@@ -221,11 +221,21 @@ def evict_old_ipos(sb, limit=10):
             name = ipo["ipo_name"]
             col = ipo.get("qdrant_collection")
             print(f"Evicting [{name}]...")
-            if client and col:
-                try:
-                    client.delete_collection(col)
-                except Exception as e:
-                    print(f"  Failed to delete Qdrant collection {col}: {e}")
+            if client:
+                from chatbot_agent import _safe_name
+                # Try all plausible collection name formats (safe_name, DB column, underscores, raw name)
+                candidates = list(dict.fromkeys(filter(None, [
+                    col,
+                    _safe_name(name),
+                    name.replace(" ", "_"),
+                    name
+                ])))
+                for c in candidates:
+                    try:
+                        client.delete_collection(c)
+                        print(f"  Deleted Qdrant collection: {c}")
+                    except Exception:
+                        pass
             sb.table("ipo_profiles").delete().eq("ipo_name", name).execute()
             sb.table("ipo_cache_registry").delete().eq("ipo_name", name).execute()
             print(f"  Successfully evicted {name}.")

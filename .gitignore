@@ -11,6 +11,8 @@ dist/
 build/
 *.egg
 .eggs/
+node_modules/
+*.pyc
 
 # ── Virtual environments ──────────────────────────────────────────────────────
 .venv/
@@ -23,6 +25,9 @@ ENV/
 *.env
 .env
 .env.*
+!.env.example
+*.pem
+*.key
 
 # ── Local vector stores (large, ephemeral) ────────────────────────────────────
 ipo_vectorstores/
@@ -37,6 +42,7 @@ SEBI_RHPs/
 ipo_analysis_cache/
 analysis_results/
 parsed_chunks_cache/
+*.pkl
 scratch/
 
 # ── IDE / editor ─────────────────────────────────────────────────────────────

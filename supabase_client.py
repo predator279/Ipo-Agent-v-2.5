@@ -107,6 +107,10 @@ def update_last_accessed(ipo_name: str) -> None:
         print(f"[supabase_client] update_last_accessed({ipo_name}) failed: {exc}")
 
 
+def _safe_collection_name(ipo_name: str) -> str:
+    return "".join(c for c in ipo_name if c.isalnum() or c in " -_").rstrip()
+
+
 def register_ipo_cached(
     ipo_name: str,
     symbol: str,
@@ -128,7 +132,7 @@ def register_ipo_cached(
             "symbol":            symbol,
             "status":            status,
             "protected":         protected,
-            "qdrant_collection": qdrant_collection or ipo_name.replace(" ", "_"),
+            "qdrant_collection": qdrant_collection or _safe_collection_name(ipo_name),
         }
         if nse_metadata is not None:
             payload["nse_metadata"] = nse_metadata
