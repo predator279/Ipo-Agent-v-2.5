@@ -24,3 +24,4 @@ Start Slice 0 with `build-slice` (verify `.venv`, `gemini-3.5-flash-lite`, Qdran
 ## Commands (run / test / lint, filled in during slice 0)
 
 ## Handoff note
+- Branch `rag-rebuild` created from `main` with 3 clean commits (`d0fb87a`, `6219738`, `73f5eed`); ready for Slice 0.
