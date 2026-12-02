@@ -2,7 +2,7 @@
 
 ## Stage 1 — Bug-Fixes, Shared Retriever & Verified Golden Set
 
-### Slice 0 — Environment & Verification Setup
+### Slice 0 — Environment & Verification Setup — ✅ done
 - **Goal:** Verify `.venv` packages, API model IDs (`gemini-3.5-flash-lite`), Qdrant Cloud collection quota (~31 collections), `pytest` runner, and record run/test/lint commands in `docs/STATE.md`.
 - **Req IDs:** Cross-cutting (`D-003`, `D-005`, `D-008`).
 - **Files:** `requirements.txt`, `api/requirements.txt`, `docs/STATE.md`, `tests/__init__.py`.
@@ -10,7 +10,7 @@
 - **Command:** `.venv\Scripts\python -m pytest tests/test_env_smoke.py -v`
 - **Done gate:** `test_env_smoke.py` passes; `gemini-3.5-flash-lite` & Qdrant quota verified; commands recorded in `docs/STATE.md`.
 
-### Slice 1 (a) — PDF Acquisition Fix & `exp_base_` Ingest
+### Slice 1 (a) — PDF Acquisition Fix & `exp_base_` Ingest — ✅ done
 - **Goal:** Isolate per-IPO folders, enforce `RHP.pdf`/`DRHP.pdf` allowlist + `BAD_PAT` blacklist, add `EXP_MODE=true` prefix guard (`exp_` required), and ingest the 5 golden-set IPOs into frozen `exp_base_*` collections.
 - **Req IDs:** `R-001` (`D-002`, `D-008`).
 - **Files:** `rhp_agent.py`, `chatbot_agent.py`, `tests/test_acquisition.py`.
@@ -90,12 +90,12 @@
 ## Stage 3 — One Clean `v2_` Prod Rebuild, Deploy & Cleanup
 
 ### Slice 7b — `v2_` Prod Rebuild, Deploy & Flag Promotion
-- **Goal:** Re-acquire clean RHPs for all ~16 prod IPOs, re-index from scratch into `v2_*` (leaving legacy collections untouched), re-extract broken `ipo_profiles`, deploy `api/` via `deploy-backend.yml`, smoke-test `v2_*`, and promote Azure App Settings (`COLLECTION_PREFIX="v2_"` + winning flags) & `nightly_precache.yml` (with instant rollback ready).
+- **Goal:** Re-acquire clean RHPs for all active prod IPOs in `ipo_cache_registry` (currently 10), re-index from scratch into `v2_*` (leaving legacy collections untouched), re-extract broken `ipo_profiles`, deploy `api/` via `deploy-backend.yml`, smoke-test `v2_*`, and promote Azure App Settings (`COLLECTION_PREFIX="v2_"` + winning flags) & `nightly_precache.yml` (with instant rollback ready).
 - **Req IDs:** `R-005` (`D-005`, `D-008`).
 - **Files:** `scripts/reindex_v2.py`, `.github/workflows/nightly_precache.yml`, `tests/test_v2_cutover.py`.
 - **Tests first:** `tests/test_v2_cutover.py` — verify `v2_` collection naming, non-destructive re-index (legacy collections untouched), and smoke query helper.
 - **Command:** `.venv\Scripts\python -m pytest tests/test_v2_cutover.py -v`
-- **Done gate:** All ~16 `v2_*` collections verified (`points_count > 0`), `api/` deployed, prod smoke test green, rollback verified.
+- **Done gate:** Every active prod IPO's `v2_*` collection verified (`points_count > 0`), `api/` deployed, prod smoke test green, rollback verified.
 
 ### Slice 7c — Dry-Run & Cleanup
 - **Goal:** Build `scripts/cleanup_local.py` (default `--dry-run`), preview deletions, and with user OK run `--apply` to remove `BAD_PAT` junk, stale `*.pkl`, `exp_*` collections, and (after `v2_` prod is verified healthy) legacy unprefixed collections; verify `.gitignore` and `.venv`.

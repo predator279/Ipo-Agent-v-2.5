@@ -17,14 +17,17 @@ Last updated: 2026-12-02
 - Verify UNVERIFIED candidate values in `eval/golden_set.json` (Slice 2a).
 
 ## Golden set — the 5 IPOs (decided 2026-12-02)
-Chosen from the 10 current prod collections, all with local material already on disk:
-| IPO | symbol | local source |
-|---|---|---|
-| BLS Polymers Limited | `BLSPOLY` | `RHP_BLSPOLY.zip` / `BLS Polymers Limited_RHP.pdf` |
-| Bombay Coated and Special Steels Limited | `BCSSL` | `Bombay Coated and Special Steels Limited_RHP.pdf` |
-| Crystal Crop Protection Limited | `CRYSTALCP` | `RHP_CRYSTALCP.zip` / `..._RHP.pdf` |
-| HGS India Limited | `HGSI` | `RHP_HGSINDIALT.zip` / `HGSINDIALIMITED RHP FINAL.pdf` |
-| Mahanadi Coalfields Limited | `MAHANADI` (NEEDS VERIFICATION) | `Mahanadi Coalfields Ltd - (RHP).pdf` |
+Chosen from the 10 current prod collections, all with local material already on disk.
+**Symbol rule (2026-12-02):** the symbol is always NSE's `symbol` field from
+`/api/public-past-issues` (or the current/upcoming endpoints), never `htmSym`
+(lower-case web slug) and never derived from the company name.
+| IPO | symbol (NSE `symbol`) | NSE `htmSym` | local source |
+|---|---|---|---|
+| BLS Polymers Limited | `BLSPOLY` | `blspoly` | `RHP_BLSPOLY.zip` / `BLS Polymers Limited_RHP.pdf` |
+| Bombay Coated and Special Steels Limited | `BCSSL` | `bcssl` | `Bombay Coated and Special Steels Limited_RHP.pdf` |
+| Crystal Crop Protection Limited | `CRYSTALCP` | `crystalcp` | `RHP_CRYSTALCP.zip` / `..._RHP.pdf` |
+| HGS (India) Limited | `HGSINDIALT` (VERIFIED against NSE `symbol`, 2026-12-02; SME) | — | `RHP_HGSINDIALT.zip` / `HGSINDIALIMITED RHP FINAL.pdf` |
+| Mahanadi Coalfields Limited | `MAHACOAL` (VERIFIED against NSE `symbol`, 2026-12-02) | `mahacoal` | `RHP_MAHACOAL.zip` |
 
 Used by: Slice 1 (a) `exp_base_*` ingest, Slice 2a golden set, Slice 3 extraction baseline.
 
@@ -44,6 +47,11 @@ Start Slice 2a: draft `eval/golden_set.json` (~40 `tuning` + ~10 `holdout`, `pag
 ## Current slice
 Slice 1 (a) — done. Files: `rhp_agent.py`, `chatbot_agent.py`, `tests/test_acquisition.py`; ingest runner in `scratch/ingest_exp_base.py` (gitignored).
 
+## Resolved in Slice 1 (a) — symbol correction
+- Mahanadi's symbol is **`MAHACOAL`** (NSE `symbol`), not the earlier inferred `MAHANADI`. The inferred value never matched NSE and would have pointed `RHP_<symbol>/` and the NSE zip URL at a non-existent symbol.
+- All five checked against the live NSE API on 2026-12-02: `BLSPOLY`, `BCSSL`, `CRYSTALCP`, `MAHACOAL` match exactly. HGS India is listed as **"HGS (India) Limited"** with `symbol: "HGSINDIALT"` (SME segment) — the earlier `HGSI` was wrong and is replaced by `HGSINDIALT` (its zip was already `RHP_HGSINDIALT.zip`).
+- Rule recorded: symbol = NSE `symbol`, never `htmSym` and never derived from the company name. Any existing per-IPO folder keyed on an old symbol must be renamed to `RHP_<NSE symbol>/` before reuse.
+
 ## Resolved in Slice 1 (a)
 - 5 `exp_base_*` collections populated, point counts exactly equal to their prod counterparts (2669 / 2775 / 3056 / 1672 / 3385). Prod's 10 collections unchanged; Qdrant total 15 of the ~31 budget.
 - `EXP_MODE=true` + `COLLECTION_PREFIX=exp_base_` enforced the guard on every write; ingest would have raised before any Qdrant contact had the prefix been wrong.
@@ -52,6 +60,9 @@ Slice 1 (a) — done. Files: `rhp_agent.py`, `chatbot_agent.py`, `tests/test_acq
 - `BAD_PAT` was silently broken in prod: `\b(gid|…)\b` never matched `Company Limited_GID.pdf` because `_` is a word character. Now boundary-based (`[\s._-]`), and `_extract_zip_pdfs` no longer swallows its own print exceptions.
 - Allowlist is enforced by normalising the primary document to `RHP.pdf`/`DRHP.pdf` in `IPO_Documents/RHP_<symbol>/` (`_promote_primary`). Zip extraction deletes duplicate non-canonical extractions.
 - Pre-existing legacy-named files in a per-IPO folder are still accepted as cache hits, so existing caches are not invalidated.
+
+## Live acquisition proof (2026-12-02)
+- `scratch/live_acquisition_check.py` ran `find_and_download_all_pdfs("Mahanadi Coalfields Limited", symbol="MAHACOAL")` with cwd set to a temp folder, so the real `IPO_Documents/` was untouched. NSE zip (`RHP_MAHACOAL.zip`, 12.5 MB) downloaded; entries `Annexure A.pdf`, `Mahanadi Coalfields Ltd - Corrigendum Filing Letter NSE.pdf`, `Mahanadi Coalfields_GID.pdf` skipped by `BAD_PAT`/allowlist; `RHP.pdf` (12.6 MB, sha256 `d9b2e2dd6628…`) promoted. Temp folder deleted afterwards (`exists=False`).
 
 ## Commands (run / test / lint, filled in during slice 0)
 - Run (Windows, from repo root): `.venv\Scripts\python <script>`
