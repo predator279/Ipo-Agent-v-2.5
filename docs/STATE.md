@@ -15,8 +15,11 @@ Last updated: 2026-12-02
 
 ## Open questions
 - Confirm 5 golden-set IPOs & verify UNVERIFIED candidate values in Slice 1/2a.
-- Qdrant Cloud holds **10** legacy collections, not the ~16 prod IPOs PLAN.md assumes — reconcile the count before Slice 7b.
-- `fastembed` is 0.2.7 locally: its sparse catalog has SPLADE only, **no `Qdrant/bm25`** (verified). Slice 4 (R-005) needs an upgrade path.
+
+## Resolved after Slice 0 (user decisions, 2026-12-02)
+- **Collection count:** 10 is the real current prod count (`ipo_cache_registry`: 8 Past + 2 Current), not ~16. Slice 7b re-indexes whatever active prod IPOs exist in `ipo_cache_registry` at cutover time; testing/eval uses the 5 golden-set `exp_*` collections. PLAN.md's "~16" wording is superseded by this.
+- **fastembed 0.2.7 → 0.9.1:** deferred to Slice 4, not a Slice 0 chore. Slice 4 must (i) bump `fastembed==0.9.1` (needs Python ≥3.10; `.venv` is 3.11.9), (ii) verify `BAAI/bge-small-en-v1.5` dense-output parity against the current 0.2.7 index (same vectors, or re-index justification), and (iii) confirm peak RSS stays under the 1,500 MB deployment constraint.
+- **Test deps:** `pytest` stays in `requirements.txt` (dev section); `api/requirements.txt` remains prod-only. No `ruff`/lint tooling for now — pytest only.
 
 ## Resolved in Slice 0
 - `gemini-3.5-flash-lite` exists for this account (listed among 65 models, exact name match) — D-003 model ID confirmed.
