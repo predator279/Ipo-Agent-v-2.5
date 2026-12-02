@@ -16,6 +16,7 @@ import os
 import re
 import json
 import time
+import shutil
 import zipfile
 import requests
 import pdfplumber
@@ -349,7 +350,41 @@ class SEBIScraper:
 MIN_REAL_DOC_BYTES = 2 * 1024 * 1024  # 2 MB
 
 # Blacklist pattern to exclude known non‑RHP PDFs (GID, corrigenda, addenda, etc.)
-BAD_PAT = re.compile(r"(?i)\b(gid|corrigendum|addendum|annexure|notice|errata)\b")
+# NOTE: `\b` does not fire around `_` because `_` is a word character, so the old
+# pattern silently accepted the real prod filenames (`Company Limited_GID.pdf`).
+BAD_PAT = re.compile(
+    r"(?i)(?:^|[\s._-])(gid|corrigendum|addendum|annexure|notice|errata)(?:[\s._-]|$)"
+)
+
+# R-001 allowlist: a per‑IPO folder may only yield these canonical names.
+ALLOWED_DOC_NAMES = ("rhp.pdf", "drhp.pdf")
+
+
+def _doc_type(filename: str) -> Optional[str]:
+    """Return 'rhp' / 'drhp' when filename is an allowlisted canonical name."""
+    name = os.path.basename(filename or "").strip().lower()
+    return name[:-4] if name in ALLOWED_DOC_NAMES else None
+
+
+def _canonical_doc_path(dest_folder: str, doc_type: str = "rhp") -> str:
+    """Path of the canonical allowlisted document name inside `dest_folder`."""
+    return os.path.join(dest_folder, "DRHP.pdf" if doc_type == "drhp" else "RHP.pdf")
+
+
+def _promote_primary(src_path: str, dest_folder: str) -> str:
+    """Copy the chosen primary document to the canonical RHP.pdf / DRHP.pdf name.
+
+    R-001 wants `IPO_Documents/RHP_<symbol>/RHP.pdf`, but sources name files
+    anything (`Company_RHP_final.pdf`, zip entries, `Upstox_<symbol>_RHP.pdf`).
+    Normalising here means the allowlist can be strict everywhere downstream.
+    """
+    doc_type = "drhp" if "drhp" in os.path.basename(src_path).lower() else "rhp"
+    target = _canonical_doc_path(dest_folder, doc_type)
+    if os.path.abspath(src_path) != os.path.abspath(target):
+        os.makedirs(dest_folder, exist_ok=True)
+        shutil.copy2(src_path, target)
+    return target
+
 
 def _ipo_folder(ipo_name: str) -> str:
     """Return the per‑IPO sub‑directory under IPO_Documents.
@@ -406,39 +441,75 @@ def _filter_and_sort_results(results: list) -> list:
 
 def _extract_zip_pdfs(zip_path: str, dest_folder: str) -> list:
     """
-    Extracts a downloaded NSE RHP zip and returns a list of dicts for all PDFs found.
-    Enforces Option A + C:
-      - Option A: Discards files matching BAD_PAT (GID, corrigenda, addenda, etc.)
-      - Option C: Discards tiny files (<2MB).
-    Returns list sorted by exact 'rhp' / 'drhp' in filename first, then largest-first.
+    Extracts a downloaded NSE RHP zip and returns the one canonical document.
+
+    Enforces R-001 / D-002:
+      - Drops entries matching BAD_PAT (GID, corrigenda, addenda, notices…).
+      - Drops files below MIN_REAL_DOC_BYTES (<2 MB).
+      - Promotes the best remaining entry to `RHP.pdf` (or `DRHP.pdf`) so the
+        per-IPO folder only ever exposes allowlisted names, and removes the
+        duplicate non-canonical extractions.
     """
     extracted = []
     try:
         with zipfile.ZipFile(zip_path, 'r') as z:
             for name in z.namelist():
-                if name.lower().endswith('.pdf'):
-                    base_name = os.path.basename(name)
-                    # Option A check
-                    if BAD_PAT.search(base_name):
-                        print(f"   ⚠️  Skipping non-prospectus zip entry (Option A filter): {base_name}")
-                        continue
+                if not name.lower().endswith('.pdf'):
+                    continue
+                base_name = os.path.basename(name)
+                # Option A check
+                if BAD_PAT.search(base_name):
+                    print(f"   ⚠️  Skipping non-prospectus zip entry (Option A filter): {base_name}")
+                    continue
 
-                    out_path = os.path.join(dest_folder, base_name)
-                    z.extract(name, dest_folder)
-                    # Handle nested dirs in zip
-                    actual_out = os.path.join(dest_folder, name)
-                    if os.path.exists(actual_out) and actual_out != out_path:
-                        os.makedirs(os.path.dirname(out_path), exist_ok=True)
-                        os.replace(actual_out, out_path)
-                    if os.path.exists(out_path):
-                        size = os.path.getsize(out_path)
-                        if size >= MIN_REAL_DOC_BYTES:
-                            extracted.append({"local_path": out_path, "_size": size, "_basename": base_name.lower()})
+                out_path = os.path.join(dest_folder, base_name)
+                z.extract(name, dest_folder)
+                # Handle nested dirs in zip
+                nested_path = os.path.join(dest_folder, name)
+                if os.path.exists(nested_path) and os.path.abspath(nested_path) != os.path.abspath(out_path):
+                    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+                    os.replace(nested_path, out_path)
+                    # Drop the now-empty directory the zip created for this entry
+                    nested_dir = os.path.dirname(nested_path)
+                    if os.path.abspath(nested_dir) != os.path.abspath(dest_folder):
+                        try:
+                            os.rmdir(nested_dir)
+                        except OSError:
+                            pass
+
+                if not os.path.exists(out_path):
+                    continue
+                size = os.path.getsize(out_path)
+                if size < MIN_REAL_DOC_BYTES:
+                    print(f"   ⚠️  Skipping small zip entry ({size / 1024:.0f} KB): {base_name}")
+                    os.remove(out_path)
+                    continue
+                extracted.append({"local_path": out_path, "_size": size, "_basename": base_name.lower()})
     except Exception as exc:
         print(f"   ⚠️  Zip extraction error: {exc}")
-        
-    # Sort by: contains 'rhp' (True first, so 0, else 1), then by size (largest first)
-    return sorted(extracted, key=lambda x: (0 if 'rhp' in x.get("_basename", "") else 1, -x["_size"]))
+
+    if not extracted:
+        return []
+
+    # Sort by: prospectus-looking name first, then largest first
+    extracted.sort(
+        key=lambda x: (0 if ('rhp' in x["_basename"] or 'drhp' in x["_basename"]) else 1, -x["_size"])
+    )
+    canonical = _promote_primary(extracted[0]["local_path"], dest_folder)
+
+    # Remove non-canonical duplicates so the folder only yields allowlisted names
+    for entry in extracted:
+        if os.path.abspath(entry["local_path"]) != os.path.abspath(canonical):
+            try:
+                os.remove(entry["local_path"])
+            except OSError:
+                pass
+
+    return [{
+        "local_path": canonical,
+        "_size": os.path.getsize(canonical),
+        "_basename": os.path.basename(canonical).lower(),
+    }]
 
 
 def _try_nse_zip_download(symbol: str, dest_folder: str) -> Optional[str]:
@@ -673,14 +744,22 @@ def find_and_download_all_pdfs(
             else:
                 print(f"   \u26a0️  ipopremium file too small ({size / 1024:.0f} KB), ignoring.")
 
-    # Deduplicate by path, sort largest first
+    # Deduplicate by path, drop any candidate whose *name* is blacklisted,
+    # then promote the winner to the canonical RHP.pdf / DRHP.pdf (R-001).
     seen = set()
     final = []
     for r in sorted(collected, key=lambda x: x.get("_size", 0), reverse=True):
         p = r["local_path"]
-        if p not in seen:
-            seen.add(p)
-            final.append(p)
+        if p in seen:
+            continue
+        seen.add(p)
+        if BAD_PAT.search(os.path.basename(p)):
+            print(f"   ⚠️  Dropping blacklisted document: {os.path.basename(p)}")
+            continue
+        final.append(p)
+
+    if final:
+        final = [_promote_primary(final[0], dest_folder)]
 
     if final:
         print(f"\n\u2705 [RHP Agent] {len(final)} usable document(s) found:")

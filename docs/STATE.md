@@ -1,6 +1,6 @@
 # STATE
 
-Phase: Slice 0 complete (environment verified) — ready for Slice 1
+Phase: Slice 1 (a) complete (acquisition fixed, `exp_base_*` frozen) — ready for Slice 2a
 Last updated: 2026-12-02
 
 ## Decided (one line each, with ID)
@@ -14,7 +14,19 @@ Last updated: 2026-12-02
 - D-008: Review hardening (Path 1 3-Stage Flow) — frozen `exp_base_`/`exp_hyb_`/`exp_parse_` prefixes, verified golden set before baseline, shared `api/retrieval.py`, `v2_` blue-green prod cutover + rollback, Freebuff-sized slices (`2a/2b/2c`, `7a/7b/7c`), `EXP_MODE` guard + `--dry-run` cleanup, numeric keep/drop rules.
 
 ## Open questions
-- Confirm 5 golden-set IPOs & verify UNVERIFIED candidate values in Slice 1/2a.
+- Verify UNVERIFIED candidate values in `eval/golden_set.json` (Slice 2a).
+
+## Golden set — the 5 IPOs (decided 2026-12-02)
+Chosen from the 10 current prod collections, all with local material already on disk:
+| IPO | symbol | local source |
+|---|---|---|
+| BLS Polymers Limited | `BLSPOLY` | `RHP_BLSPOLY.zip` / `BLS Polymers Limited_RHP.pdf` |
+| Bombay Coated and Special Steels Limited | `BCSSL` | `Bombay Coated and Special Steels Limited_RHP.pdf` |
+| Crystal Crop Protection Limited | `CRYSTALCP` | `RHP_CRYSTALCP.zip` / `..._RHP.pdf` |
+| HGS India Limited | `HGSI` | `RHP_HGSINDIALT.zip` / `HGSINDIALIMITED RHP FINAL.pdf` |
+| Mahanadi Coalfields Limited | `MAHANADI` (NEEDS VERIFICATION) | `Mahanadi Coalfields Ltd - (RHP).pdf` |
+
+Used by: Slice 1 (a) `exp_base_*` ingest, Slice 2a golden set, Slice 3 extraction baseline.
 
 ## Resolved after Slice 0 (user decisions, 2026-12-02)
 - **Collection count:** 10 is the real current prod count (`ipo_cache_registry`: 8 Past + 2 Current), not ~16. Slice 7b re-indexes whatever active prod IPOs exist in `ipo_cache_registry` at cutover time; testing/eval uses the 5 golden-set `exp_*` collections. PLAN.md's "~16" wording is superseded by this.
@@ -27,10 +39,19 @@ Last updated: 2026-12-02
 - `.venv` (Python 3.11.9) imports qdrant_client 1.18.0, fastembed 0.2.7, FlashRank 0.2.10, pytest 9.2.0; `qdrant_client.models` has SparseVector/SparseVectorParams/SparseIndexParams/Modifier.IDF/Fusion.RRF.
 
 ## Next step
-Start Slice 1 (a) with `build-slice`: `rhp_agent.py` acquisition fix + `exp_base_` ingest (`tests/test_acquisition.py`).
+Start Slice 2a: draft `eval/golden_set.json` (~40 `tuning` + ~10 `holdout`, `page_ref`, ≥1 trap/unanswerable per IPO, `status: "UNVERIFIED"`) with `tests/test_golden_set_schema.py`, then pause for user verification.
 
 ## Current slice
-Slice 0 — done. Files: `tests/__init__.py`, `tests/test_env_smoke.py`, `requirements.txt`, `api/requirements.txt`, `docs/STATE.md`; throwaway checks in `scratch/` (gitignored).
+Slice 1 (a) — done. Files: `rhp_agent.py`, `chatbot_agent.py`, `tests/test_acquisition.py`; ingest runner in `scratch/ingest_exp_base.py` (gitignored).
+
+## Resolved in Slice 1 (a)
+- 5 `exp_base_*` collections populated, point counts exactly equal to their prod counterparts (2669 / 2775 / 3056 / 1672 / 3385). Prod's 10 collections unchanged; Qdrant total 15 of the ~31 budget.
+- `EXP_MODE=true` + `COLLECTION_PREFIX=exp_base_` enforced the guard on every write; ingest would have raised before any Qdrant contact had the prefix been wrong.
+
+## Slice 1 (a) notes
+- `BAD_PAT` was silently broken in prod: `\b(gid|…)\b` never matched `Company Limited_GID.pdf` because `_` is a word character. Now boundary-based (`[\s._-]`), and `_extract_zip_pdfs` no longer swallows its own print exceptions.
+- Allowlist is enforced by normalising the primary document to `RHP.pdf`/`DRHP.pdf` in `IPO_Documents/RHP_<symbol>/` (`_promote_primary`). Zip extraction deletes duplicate non-canonical extractions.
+- Pre-existing legacy-named files in a per-IPO folder are still accepted as cache hits, so existing caches are not invalidated.
 
 ## Commands (run / test / lint, filled in during slice 0)
 - Run (Windows, from repo root): `.venv\Scripts\python <script>`

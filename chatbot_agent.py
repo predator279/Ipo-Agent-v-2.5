@@ -59,11 +59,31 @@ FINAL_K  = 8    # docs passed to the LLM after ensemble merge
 USE_QDRANT    = os.getenv("USE_QDRANT", "false").lower() == "true"
 QDRANT_URL    = os.getenv("QDRANT_URL", "")
 QDRANT_API_KEY = os.getenv("QDRANT_API_KEY", "")
+
+# Experiment isolation (D-008): every collection name is COLLECTION_PREFIX + ipo.
+# "" = legacy/prod naming, "v2_" = prod rebuild, "exp_base_" / "exp_hyb_" /
+# "exp_parse_" = frozen eval variants.
+COLLECTION_PREFIX = os.getenv("COLLECTION_PREFIX", "")
+EXP_MODE = os.getenv("EXP_MODE", "false").lower() == "true"
 # ─────────────────────────────────────────────────────────────────────────────
 
 
 def _safe_name(ipo_name: str) -> str:
     return "".join(c for c in ipo_name if c.isalnum() or c in " -_").rstrip()
+
+
+def _collection_name(ipo_name: str) -> str:
+    """Qdrant collection name, guarded so experiments can never touch prod.
+
+    Called before any Qdrant client is built, so a misconfigured experiment run
+    fails fast instead of writing into (or reading from) a prod collection.
+    """
+    if EXP_MODE and not COLLECTION_PREFIX.startswith("exp_"):
+        raise ValueError(
+            "EXP_MODE=true requires COLLECTION_PREFIX to start with 'exp_' "
+            f"(got {COLLECTION_PREFIX!r})"
+        )
+    return f"{COLLECTION_PREFIX}{_safe_name(ipo_name)}"
 
 
 # ── Qdrant/ChromaDB unified vectorstore helper ──────────────────────────────
@@ -106,7 +126,7 @@ def _get_vectorstore(collection_name: str, embeddings, create: bool = False, doc
 
 def _ipo_is_cached(ipo_name: str) -> bool:
     """Check if IPO is already in Qdrant (or local ChromaDB)."""
-    cname = _safe_name(ipo_name)
+    cname = _collection_name(ipo_name)
     if USE_QDRANT and QDRANT_URL:
         try:
             from qdrant_client import QdrantClient
@@ -136,13 +156,16 @@ def process_and_store_document(
     - Processes files from largest to smallest so the main RHP is indexed first.
     - Progress bar covers: download → parse (60%) → embed (40%).
     """
+    # ── EXP_MODE guard fires before any Qdrant contact ─────────────────────────
+    collection_name = _collection_name(ipo_name)
+
     # ── load from cache (Qdrant or ChromaDB) ───────────────────────────────────
     if _ipo_is_cached(ipo_name):
         print(f"✅ Vector store for '{ipo_name}' found in cache. Loading…")
         if st_progress_bar:
             st_progress_bar.progress(0.65, text="Generating embeddings...")
         embeddings = FastEmbedEmbeddings(model_name="BAAI/bge-small-en-v1.5")
-        return _get_vectorstore(_safe_name(ipo_name), embeddings)
+        return _get_vectorstore(collection_name, embeddings)
 
     print(f"🚧 No cache for '{ipo_name}'. Starting full pipeline.")
 
@@ -241,7 +264,7 @@ def process_and_store_document(
             try:
                 if vectorstore is None:
                     vectorstore = _get_vectorstore(
-                        _safe_name(ipo_name), embeddings, create=True, docs=batch
+                        collection_name, embeddings, create=True, docs=batch
                     )
                 else:
                     vectorstore.add_documents(documents=batch)
