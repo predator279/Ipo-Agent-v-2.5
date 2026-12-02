@@ -25,6 +25,10 @@ qdrant-client>=1.9.0
 # ── Embeddings ─────────────────────────────────────────────────────────────
 fastembed>=0.2.7
 
+# ── Reranking (Slice 5, D-005) ─────────────────────────────────────────────
+# ms-marco-MiniLM-L-12-v2 ships as ONNX; no torch/transformers needed.
+flashrank==0.2.10
+
 # ── LLM providers ─────────────────────────────────────────────────────────
 google-generativeai>=0.7.0
 
@@ -51,3 +55,6 @@ rapidfuzz>=3.9.0
 
 # ── Sentiment / news ───────────────────────────────────────────────────────
 tavily-python>=0.3.0
+
+# ── Tests (dev only) ───────────────────────────────────────────────────────
+pytest>=8.0.0

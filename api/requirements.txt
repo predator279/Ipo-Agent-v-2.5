@@ -10,4 +10,4 @@ python-dotenv
 fastembed>=0.2.7
 langchain-community
 psutil
-flashrank
+flashrank==0.2.10

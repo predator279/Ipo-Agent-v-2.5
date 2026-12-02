@@ -1,6 +1,6 @@
 # STATE
 
-Phase: Design Review Complete (ready for Slice 0)
+Phase: Slice 0 complete (environment verified) — ready for Slice 1
 Last updated: 2026-12-02
 
 ## Decided (one line each, with ID)
@@ -14,14 +14,27 @@ Last updated: 2026-12-02
 - D-008: Review hardening (Path 1 3-Stage Flow) — frozen `exp_base_`/`exp_hyb_`/`exp_parse_` prefixes, verified golden set before baseline, shared `api/retrieval.py`, `v2_` blue-green prod cutover + rollback, Freebuff-sized slices (`2a/2b/2c`, `7a/7b/7c`), `EXP_MODE` guard + `--dry-run` cleanup, numeric keep/drop rules.
 
 ## Open questions
-- Confirm 5 golden-set IPOs & verify UNVERIFIED candidate values in Slice 1/2a; verify gemini-3.5-flash-lite model ID & Qdrant Cloud collection quota in Slice 0.
+- Confirm 5 golden-set IPOs & verify UNVERIFIED candidate values in Slice 1/2a.
+- Qdrant Cloud holds **10** legacy collections, not the ~16 prod IPOs PLAN.md assumes — reconcile the count before Slice 7b.
+- `fastembed` is 0.2.7 locally: its sparse catalog has SPLADE only, **no `Qdrant/bm25`** (verified). Slice 4 (R-005) needs an upgrade path.
+
+## Resolved in Slice 0
+- `gemini-3.5-flash-lite` exists for this account (listed among 65 models, exact name match) — D-003 model ID confirmed.
+- Qdrant Cloud reachable; 10 collections, 21 free under the ~31 budget.
+- `.venv` (Python 3.11.9) imports qdrant_client 1.18.0, fastembed 0.2.7, FlashRank 0.2.10, pytest 9.2.0; `qdrant_client.models` has SparseVector/SparseVectorParams/SparseIndexParams/Modifier.IDF/Fusion.RRF.
 
 ## Next step
-Start Slice 0 with `build-slice` (verify `.venv`, `gemini-3.5-flash-lite`, Qdrant quota, and `tests/test_env_smoke.py`).
+Start Slice 1 (a) with `build-slice`: `rhp_agent.py` acquisition fix + `exp_base_` ingest (`tests/test_acquisition.py`).
 
 ## Current slice
+Slice 0 — done. Files: `tests/__init__.py`, `tests/test_env_smoke.py`, `requirements.txt`, `api/requirements.txt`, `docs/STATE.md`; throwaway checks in `scratch/` (gitignored).
 
 ## Commands (run / test / lint, filled in during slice 0)
+- Run (Windows, from repo root): `.venv\Scripts\python <script>`
+- Test: `.venv\Scripts\python -m pytest tests/test_env_smoke.py -v` (full suite later: `.venv\Scripts\python -m pytest -v`)
+- Lint: none configured yet (no ruff/flake8/black installed, no config file)
+- Model ID check: `.venv\Scripts\python scratch/check_gemini_models.py` (names only, exit 0 = found)
+- Qdrant quota check: `.venv\Scripts\python scratch/check_qdrant_quota.py` (read-only)
 
 ## Handoff note
 - Branch `rag-rebuild` created from `main` with 3 clean commits (`d0fb87a`, `6219738`, `73f5eed`); ready for Slice 0.
