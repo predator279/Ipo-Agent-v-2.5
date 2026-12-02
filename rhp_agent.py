@@ -348,6 +348,15 @@ class SEBIScraper:
 # Minimum file size to be considered a real RHP/DRHP (not a cover page / addendum)
 MIN_REAL_DOC_BYTES = 2 * 1024 * 1024  # 2 MB
 
+# Blacklist pattern to exclude known non‑RHP PDFs (GID, corrigenda, addenda, etc.)
+BAD_PAT = re.compile(r"(?i)\b(gid|corrigendum|addendum|annexure|notice|errata)\b")
+
+def _ipo_folder(ipo_name: str) -> str:
+    """Return the per‑IPO sub‑directory under IPO_Documents.
+    Uses a safe folder name (alphanumeric, underscore, dash)."""
+    safe = re.sub(r"[^a-zA-Z0-9._-]", "_", ipo_name.strip())
+    return os.path.join("IPO_Documents", f"RHP_{safe}")
+
 # Keywords in the SEBI filing page URL that indicate it's a full prospectus.
 # We prefer these over amendment/addendum pages.
 PREFERRED_URL_KEYWORDS = ["rhp", "drhp", "red-herring", "prospectus"]
@@ -398,14 +407,23 @@ def _filter_and_sort_results(results: list) -> list:
 def _extract_zip_pdfs(zip_path: str, dest_folder: str) -> list:
     """
     Extracts a downloaded NSE RHP zip and returns a list of dicts for all PDFs found.
-    Skips tiny files (<2MB). Returns list sorted by 'rhp' in filename first, then largest-first.
+    Enforces Option A + C:
+      - Option A: Discards files matching BAD_PAT (GID, corrigenda, addenda, etc.)
+      - Option C: Discards tiny files (<2MB).
+    Returns list sorted by exact 'rhp' / 'drhp' in filename first, then largest-first.
     """
     extracted = []
     try:
         with zipfile.ZipFile(zip_path, 'r') as z:
             for name in z.namelist():
                 if name.lower().endswith('.pdf'):
-                    out_path = os.path.join(dest_folder, os.path.basename(name))
+                    base_name = os.path.basename(name)
+                    # Option A check
+                    if BAD_PAT.search(base_name):
+                        print(f"   ⚠️  Skipping non-prospectus zip entry (Option A filter): {base_name}")
+                        continue
+
+                    out_path = os.path.join(dest_folder, base_name)
                     z.extract(name, dest_folder)
                     # Handle nested dirs in zip
                     actual_out = os.path.join(dest_folder, name)
@@ -415,7 +433,7 @@ def _extract_zip_pdfs(zip_path: str, dest_folder: str) -> list:
                     if os.path.exists(out_path):
                         size = os.path.getsize(out_path)
                         if size >= MIN_REAL_DOC_BYTES:
-                            extracted.append({"local_path": out_path, "_size": size, "_basename": os.path.basename(out_path).lower()})
+                            extracted.append({"local_path": out_path, "_size": size, "_basename": base_name.lower()})
     except Exception as exc:
         print(f"   ⚠️  Zip extraction error: {exc}")
         
@@ -490,31 +508,50 @@ def find_and_download_all_pdfs(
         # Crude heuristic: take first word uppercased
         symbol = ipo_name.split()[0].upper() if ipo_name else ""
 
-    # ── Check Local Cache First ──────────────────────────────────────────
-    if os.path.exists(dest_folder):
-        local_files = []
-        for f in os.listdir(dest_folder):
-            if not f.lower().endswith(".pdf"):
-                continue
-            
-            f_lower = f.lower()
-            # Match if the file contains the symbol OR the ipo name
-            symbol_match = bool(symbol and symbol.lower() in f_lower)
-            # Take the first 3 words of the IPO name to match against filenames to avoid issues with long names
-            name_prefix = " ".join(ipo_name.split()[:3]).lower()
-            name_match = bool(name_prefix and name_prefix in f_lower)
-            
-            if symbol_match or name_match:
-                path = os.path.join(dest_folder, f)
-                size = os.path.getsize(path)
-                if size >= MIN_REAL_DOC_BYTES:
-                    score = 1 if "rhp" in f_lower else 0
-                    local_files.append({"local_path": path, "_size": size, "_score": score})
+    # Option C: Route to per-IPO sub-directory under IPO_Documents
+    dest_folder = _ipo_folder(symbol or ipo_name)
+    os.makedirs(dest_folder, exist_ok=True)
+
+    # ── Check Local Cache First (checks per-IPO folder and fallback root) ─────────
+    check_dirs = [dest_folder, "IPO_Documents"]
+    for c_dir in check_dirs:
+        if os.path.exists(c_dir):
+            local_files = []
+            for f in os.listdir(c_dir):
+                if not f.lower().endswith(".pdf"):
+                    continue
+                
+                # Option A check on candidate files
+                if BAD_PAT.search(f):
+                    continue
+
+                f_lower = f.lower()
+                # If checking per-IPO folder, accept RHP/DRHP or any valid PDF inside it
+                if c_dir == dest_folder:
+                    path = os.path.join(c_dir, f)
+                    if os.path.isfile(path):
+                        size = os.path.getsize(path)
+                        if size >= MIN_REAL_DOC_BYTES:
+                            score = 2 if f_lower in ["rhp.pdf", "drhp.pdf"] else (1 if "rhp" in f_lower else 0)
+                            local_files.append({"local_path": path, "_size": size, "_score": score})
+                else:
+                    # Flat legacy check in IPO_Documents
+                    symbol_match = bool(symbol and symbol.lower() in f_lower)
+                    name_prefix = " ".join(ipo_name.split()[:3]).lower()
+                    name_match = bool(name_prefix and name_prefix in f_lower)
                     
-        if local_files:
-            local_files.sort(key=lambda x: (x["_score"], x["_size"]), reverse=True)
-            print(f"   ✅ Found existing local PDF in cache: {local_files[0]['local_path']} ({local_files[0]['_size'] / 1_048_576:.1f} MB)")
-            return [f["local_path"] for f in local_files]
+                    if symbol_match or name_match:
+                        path = os.path.join(c_dir, f)
+                        if os.path.isfile(path):
+                            size = os.path.getsize(path)
+                            if size >= MIN_REAL_DOC_BYTES:
+                                score = 1 if "rhp" in f_lower else 0
+                                local_files.append({"local_path": path, "_size": size, "_score": score})
+                        
+            if local_files:
+                local_files.sort(key=lambda x: (x["_score"], x["_size"]), reverse=True)
+                print(f"   ✅ Found existing local PDF in cache: {local_files[0]['local_path']} ({local_files[0]['_size'] / 1_048_576:.1f} MB)")
+                return [f["local_path"] for f in local_files]
 
     # ── Source 1: Upstox direct RHP link ─────────────────────────────────
     if rhp_url:
