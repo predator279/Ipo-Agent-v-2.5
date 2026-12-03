@@ -1,6 +1,6 @@
 # STATE
 
-Phase: Slice 2a complete (100-item golden set: 50 verified + 50 wave-2 awaiting verification) — ready for Slice 2b
+Phase: Slice 2b complete (shared `api/retrieval.py` extracted, prod chat delegating) — ready for Slice 2c
 Last updated: 2026-12-03
 
 ## Decided (one line each, with ID)
@@ -16,7 +16,6 @@ Last updated: 2026-12-03
 - D-010: golden set grows to ~100 items, 20 per IPO (16 tuning + 4 holdout), with a wave-2 of EBITDA / margins / net worth / borrowings / revenue CAGR / RoNW / registrar / offer size / P/E trap.
 
 ## Open questions
-- Verify the 50 wave-2 items (`ids -11..-20`) in `eval/golden_set.json`; they are `UNVERIFIED` and `eval/run_eval.py` must refuse them, so the Slice 2b/3 baseline cannot run until they are verified (or the active split is trimmed).
 - PLAN.md traceability row for `R-002` still says "~50 items, ~10 `holdout`"; needs the `~100 / ~20` wording plus the Slice 2a `✅ done` marker (PLAN.md edits need approval).
 
 ## Golden set — the 5 IPOs (decided 2026-12-02)
@@ -45,10 +44,18 @@ Used by: Slice 1 (a) `exp_base_*` ingest, Slice 2a golden set, Slice 3 extractio
 - `.venv` (Python 3.11.9) imports qdrant_client 1.18.0, fastembed 0.2.7, FlashRank 0.2.10, pytest 9.2.0; `qdrant_client.models` has SparseVector/SparseVectorParams/SparseIndexParams/Modifier.IDF/Fusion.RRF.
 
 ## Next step
-Start Slice 2b: extract the shared `api/retrieval.py` used by both `api/function_app.py` and `eval/run_eval.py`, with `tests/test_retrieval_contract.py`. Restate the slice's tasks/done gate and wait for OK before writing.
+Start Slice 2c: `eval/evaluators.py` + `eval/run_eval.py` (LangSmith with `--local` fallback, refuses non-`VERIFIED` items, maps `--mode` to the frozen prefixes), `tests/test_eval_harness.py`, then Run 1 (`baseline`) on `exp_base_*` and the row in `docs/RESULTS.md`. Restate the slice's tasks/done gate and wait for OK before writing.
 
 ## Current slice
-Slice 2a — done (schema green at 100 items). Files: `eval/golden_set.json`, `tests/test_golden_set_schema.py`, plus `docs/DECISIONS.md` (D-009, D-010), `docs/SPEC.md` (R-002 wording).
+Slice 2b — done (`tests/test_retrieval_contract.py` 6 passed, full suite 46 passed). Files: `api/retrieval.py` (new), `api/function_app.py`, `tests/test_retrieval_contract.py` (new).
+
+## Slice 2b notes
+- `api/retrieval.py` now owns `_safe_name`, the lazy `_get_embeddings` / `_get_qdrant_client` singletons, `_vectorstore`, `get_retriever` (dense MMR `k=8`/`fetch_k=24`/`lambda_mult=0.6`), `search(ipo_name, query, collection=None)`, `_get_llm` and `get_rag_chain`. `api/function_app.py` only imports `get_rag_chain`, `_get_embeddings`, `_get_rss_mb` and keeps the HTTP routes (`/chat` body unchanged).
+- `collection_name(ipo_name, collection=None)` lets `eval/run_eval.py` pass a frozen `exp_*` collection; prod keeps the sanitised IPO name. Note the golden set's prod collections are genuinely named `exp_base_<ipo_name>` with the unsanitised name, which `_safe_name` passes through unchanged.
+- The import uses `from retrieval import …` with an `api.retrieval` fallback, because Azure Functions loads `function_app.py` as a top-level module while tests import `api/` as a namespace package (no `api/__init__.py`).
+- `RETRIEVAL_MODE` is read in `_retrieval_mode()` and raises `ValueError` for anything other than `dense` (D-005: no silent dense-only fallback). Slice 4 adds `hybrid`.
+- Zero-behaviour-change check: the 1,434-char QA prompt, MMR settings and model ids (`openai/gpt-oss-120b`, `gemini-2.0-flash`, `BAAI/bge-small-en-v1.5`) are textually identical to `HEAD`.
+- `tests/test_retrieval_contract.py` (6 tests, no Qdrant/embedding/LLM contact): exported surface, `_safe_name`/`collection_name`, MMR kwargs, `search` top-k passthrough, unknown-mode refusal, and an AST check that `function_app.py` no longer defines the moved helpers and still exposes `/chat`.
 
 ## Resolved in Slice 1 (a) — symbol correction
 - Mahanadi's symbol is **`MAHACOAL`** (NSE `symbol`), not the earlier inferred `MAHANADI`. The inferred value never matched NSE and would have pointed `RHP_<symbol>/` and the NSE zip URL at a non-existent symbol.
@@ -61,7 +68,8 @@ Slice 2a — done (schema green at 100 items). Files: `eval/golden_set.json`, `t
 
 ## Slice 2a notes
 - Golden set: 100 items, 20 per IPO, 16 `tuning` + 4 `holdout` per IPO (80 / 20 overall), `page_ref` always a non-empty list of 1-based PDF pages (D-009).
-- Wave 1 (`-01`..`-10`) is user-verified and frozen (test enforces it stays `VERIFIED`); wave 2 (`-11`..`-20`) is drafted `UNVERIFIED` for manual checking.
+- Wave 1 (`-01`..`-10`) is user-verified and frozen; wave 2 (`-11`..`-20`) was user-verified on 2026-12-03, so all 100 items are `VERIFIED` and the schema test now requires every item to be `VERIFIED`.
+- `BLSPOLY-14` page ref widened to `[88, 91]` during that verification.
 - Wave 2 metrics (approved): EBITDA FY26, EBITDA margin FY26, PAT margin FY26, total equity/net worth at 31-Mar-2026, total borrowings at 31-Mar-2026, revenue CAGR FY24→FY26, RoNW FY26, registrar to the offer, total offer size in rupees, P/E at the upper end of the price band (trap).
 - Wave 2 values are taken from each RHP's own KPI table (BLSPOLY p147, CRYSTALCP p191, HGS p119, MAHACOAL p128), the basis-for-price RoNW/P/E tables (BLSPOLY p144-145, BCSSL p135, CRYSTALCP p188-189, HGS p118, MAHACOAL p126-128) and the restated balance sheets (BLSPOLY p88, BCSSL p90, CRYSTALCP p104-105, HGS p62, MAHACOAL p90-91).
 - Bombay Coated and Special Steels publishes no headline EBITDA, so its EBITDA item states the formula in the question (PBT + finance costs + D&A = Rs 890.97 million) and its margins are derived from the restated P&L (p91); CRYSTALCP and MAHACOAL PAT/EBITDA margins are defined against total income in their RHPs.

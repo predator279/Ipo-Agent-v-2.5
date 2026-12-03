@@ -127,11 +127,9 @@ def test_unanswerable_items_state_the_rhp_does_not_disclose_the_value(items):
 def test_status_values_and_verified_gate(items):
     for item in items:
         assert item["status"] in ALLOWED_STATUSES, f"{item['id']}: bad status"
-    # The first wave (ids -01..-10) was verified by the user against the RHPs and
-    # is frozen: it must stay VERIFIED. Wave-2 items (-11..-20) are drafted
-    # UNVERIFIED until the user checks them, and eval/run_eval.py refuses any
-    # UNVERIFIED item in the active split.
-    frozen = [item for item in items if int(item["id"].rsplit("-", 1)[1]) <= 10]
-    assert len(frozen) == 50, f"expected 50 frozen wave-1 items, got {len(frozen)}"
-    not_verified = [item["id"] for item in frozen if item["status"] != "VERIFIED"]
-    assert not not_verified, f"frozen wave-1 items must stay VERIFIED: {not_verified}"
+    # Every item was checked against its RHP by the user (wave 1 in Slice 2a, wave
+    # 2 on 2026-12-03) and the set is the frozen ground truth for every eval run,
+    # so nothing may be left UNVERIFIED: eval/run_eval.py refuses such items and a
+    # silently added draft would otherwise reach the baseline.
+    unverified = [item["id"] for item in items if item["status"] != "VERIFIED"]
+    assert not unverified, f"all golden-set items must be VERIFIED: {unverified}"
