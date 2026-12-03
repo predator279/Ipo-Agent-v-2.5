@@ -1,0 +1,1409 @@
+[
+  {
+    "id": "BLSPOLY-01",
+    "ipo_name": "BLS Polymers Limited",
+    "symbol": "BLSPOLY",
+    "collection": "exp_base_BLS Polymers Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was BLS Polymers' revenue from operations in FY26 (the year ended March 31, 2026)?",
+    "expected_answer": "Rs 34,942.83 lakhs",
+    "page_ref": [
+      89
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "BLSPOLY-02",
+    "ipo_name": "BLS Polymers Limited",
+    "symbol": "BLSPOLY",
+    "collection": "exp_base_BLS Polymers Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What profit did BLS Polymers report for FY26?",
+    "expected_answer": "Rs 2,700.94 lakhs",
+    "page_ref": [
+      89
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "BLSPOLY-03",
+    "ipo_name": "BLS Polymers Limited",
+    "symbol": "BLSPOLY",
+    "collection": "exp_base_BLS Polymers Limited",
+    "split": "holdout",
+    "type": "numeric",
+    "question": "How much revenue from operations did BLS Polymers earn in the three months ended June 30, 2026?",
+    "expected_answer": "Rs 10,702.55 lakhs",
+    "page_ref": [
+      89
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "BLSPOLY-04",
+    "ipo_name": "BLS Polymers Limited",
+    "symbol": "BLSPOLY",
+    "collection": "exp_base_BLS Polymers Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was BLS Polymers' profit for the three months ended June 30, 2026?",
+    "expected_answer": "Rs 1,022.98 lakhs",
+    "page_ref": [
+      89
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "BLSPOLY-05",
+    "ipo_name": "BLS Polymers Limited",
+    "symbol": "BLSPOLY",
+    "collection": "exp_base_BLS Polymers Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What share of BLS Polymers' revenue came from its top ten customers in the three months ended June 30, 2026?",
+    "expected_answer": "61.34% of revenue from operations",
+    "page_ref": [
+      31
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "BLSPOLY-06",
+    "ipo_name": "BLS Polymers Limited",
+    "symbol": "BLSPOLY",
+    "collection": "exp_base_BLS Polymers Limited",
+    "split": "tuning",
+    "type": "qualitative",
+    "question": "Who are the promoters of BLS Polymers?",
+    "expected_answer": "Vinod Aggarwal, Sushil Aggarwal, Madhukar Aggarwal, Diwakar Aggarwal and Karan Aggarwal",
+    "page_ref": [
+      7
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "BLSPOLY-07",
+    "ipo_name": "BLS Polymers Limited",
+    "symbol": "BLSPOLY",
+    "collection": "exp_base_BLS Polymers Limited",
+    "split": "tuning",
+    "type": "qualitative",
+    "question": "Which merchant banker is the book running lead manager to the BLS Polymers issue?",
+    "expected_answer": "Unistone Capital Private Limited",
+    "page_ref": [
+      2
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "BLSPOLY-08",
+    "ipo_name": "BLS Polymers Limited",
+    "symbol": "BLSPOLY",
+    "collection": "exp_base_BLS Polymers Limited",
+    "split": "holdout",
+    "type": "qualitative",
+    "question": "What are the objects of the BLS Polymers issue?",
+    "expected_answer": "Capital expenditure to expand the manufacturing facility by increasing capacity for certain existing products, funding working capital requirements, and general corporate purposes",
+    "page_ref": [
+      54
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "BLSPOLY-09",
+    "ipo_name": "BLS Polymers Limited",
+    "symbol": "BLSPOLY",
+    "collection": "exp_base_BLS Polymers Limited",
+    "split": "tuning",
+    "type": "qualitative",
+    "question": "Does the BLS Polymers issue include an offer for sale, and how many shares are in the fresh issue?",
+    "expected_answer": "No offer for sale; fresh issue of up to 1,70,00,000 equity shares of face value Rs 10 each",
+    "page_ref": [
+      1
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "BLSPOLY-10",
+    "ipo_name": "BLS Polymers Limited",
+    "symbol": "BLSPOLY",
+    "collection": "exp_base_BLS Polymers Limited",
+    "split": "tuning",
+    "type": "unanswerable",
+    "question": "What is the price band for the BLS Polymers IPO?",
+    "expected_answer": "Not disclosed in this RHP; the price band is left blank as Rs [●].",
+    "page_ref": [
+      3
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "BLSPOLY-11",
+    "ipo_name": "BLS Polymers Limited",
+    "symbol": "BLSPOLY",
+    "collection": "exp_base_BLS Polymers Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was BLS Polymers' EBITDA for FY26?",
+    "expected_answer": "Rs 4,659.55 lakhs",
+    "page_ref": [
+      147
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "BLSPOLY-12",
+    "ipo_name": "BLS Polymers Limited",
+    "symbol": "BLSPOLY",
+    "collection": "exp_base_BLS Polymers Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was BLS Polymers' EBITDA margin for FY26?",
+    "expected_answer": "13.33%",
+    "page_ref": [
+      147
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "BLSPOLY-13",
+    "ipo_name": "BLS Polymers Limited",
+    "symbol": "BLSPOLY",
+    "collection": "exp_base_BLS Polymers Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was BLS Polymers' PAT margin for FY26?",
+    "expected_answer": "7.73%",
+    "page_ref": [
+      147
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "BLSPOLY-14",
+    "ipo_name": "BLS Polymers Limited",
+    "symbol": "BLSPOLY",
+    "collection": "exp_base_BLS Polymers Limited",
+    "split": "holdout",
+    "type": "numeric",
+    "question": "What was BLS Polymers' total equity (net worth) as at March 31, 2026?",
+    "expected_answer": "Rs 9,493.40 lakhs",
+    "page_ref": [
+      88
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "BLSPOLY-15",
+    "ipo_name": "BLS Polymers Limited",
+    "symbol": "BLSPOLY",
+    "collection": "exp_base_BLS Polymers Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What were BLS Polymers' total borrowings (current plus non-current) as at March 31, 2026?",
+    "expected_answer": "Rs 5,171.89 lakhs (non-current Rs 284.49 lakhs + current Rs 4,887.40 lakhs)",
+    "page_ref": [
+      88
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "BLSPOLY-16",
+    "ipo_name": "BLS Polymers Limited",
+    "symbol": "BLSPOLY",
+    "collection": "exp_base_BLS Polymers Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was BLS Polymers' revenue CAGR from FY24 to FY26?",
+    "expected_answer": "8.59% (computed from revenue from operations of Rs 29,635.83 lakhs in FY24 and Rs 34,942.83 lakhs in FY26)",
+    "page_ref": [
+      89
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "BLSPOLY-17",
+    "ipo_name": "BLS Polymers Limited",
+    "symbol": "BLSPOLY",
+    "collection": "exp_base_BLS Polymers Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was BLS Polymers' return on net worth (RoNW) for FY26?",
+    "expected_answer": "28.45%",
+    "page_ref": [
+      145,
+      147
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "BLSPOLY-18",
+    "ipo_name": "BLS Polymers Limited",
+    "symbol": "BLSPOLY",
+    "collection": "exp_base_BLS Polymers Limited",
+    "split": "tuning",
+    "type": "qualitative",
+    "question": "Who is the registrar to the BLS Polymers issue?",
+    "expected_answer": "KFin Technologies Limited",
+    "page_ref": [
+      2
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "BLSPOLY-19",
+    "ipo_name": "BLS Polymers Limited",
+    "symbol": "BLSPOLY",
+    "collection": "exp_base_BLS Polymers Limited",
+    "split": "holdout",
+    "type": "unanswerable",
+    "question": "What is the total offer size of the BLS Polymers issue in rupees?",
+    "expected_answer": "Not disclosed in this RHP; the issue size is shown as Rs [●] because the price band is blank. The issue comprises up to 1,70,00,000 equity shares.",
+    "page_ref": [
+      1,
+      3
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "BLSPOLY-20",
+    "ipo_name": "BLS Polymers Limited",
+    "symbol": "BLSPOLY",
+    "collection": "exp_base_BLS Polymers Limited",
+    "split": "tuning",
+    "type": "unanswerable",
+    "question": "What is the P/E ratio at the upper end of the BLS Polymers price band?",
+    "expected_answer": "Not disclosed in this RHP; the price band is Rs [●] and the P/E at the cap price is shown as [?].",
+    "page_ref": [
+      144
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "BCSSL-01",
+    "ipo_name": "Bombay Coated and Special Steels Limited",
+    "symbol": "BCSSL",
+    "collection": "exp_base_Bombay Coated and Special Steels Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was Bombay Coated and Special Steels' revenue from operations in FY26?",
+    "expected_answer": "Rs 12,668.18 million",
+    "page_ref": [
+      91
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "BCSSL-02",
+    "ipo_name": "Bombay Coated and Special Steels Limited",
+    "symbol": "BCSSL",
+    "collection": "exp_base_Bombay Coated and Special Steels Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What profit after tax did Bombay Coated and Special Steels report for FY26?",
+    "expected_answer": "Rs 305.39 million",
+    "page_ref": [
+      91
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "BCSSL-03",
+    "ipo_name": "Bombay Coated and Special Steels Limited",
+    "symbol": "BCSSL",
+    "collection": "exp_base_Bombay Coated and Special Steels Limited",
+    "split": "holdout",
+    "type": "numeric",
+    "question": "How much revenue from operations did the company earn in the three months ended June 30, 2026?",
+    "expected_answer": "Rs 3,970.80 million",
+    "page_ref": [
+      91
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "BCSSL-04",
+    "ipo_name": "Bombay Coated and Special Steels Limited",
+    "symbol": "BCSSL",
+    "collection": "exp_base_Bombay Coated and Special Steels Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was the profit after tax for the three months ended June 30, 2026?",
+    "expected_answer": "Rs 150.75 million",
+    "page_ref": [
+      91
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "BCSSL-05",
+    "ipo_name": "Bombay Coated and Special Steels Limited",
+    "symbol": "BCSSL",
+    "collection": "exp_base_Bombay Coated and Special Steels Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "Which customer contributed the largest share of revenue in the three months ended June 30, 2026, and what was its share?",
+    "expected_answer": "Amber Enterprises India Limited, 19.97% of revenue from operations",
+    "page_ref": [
+      41
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "BCSSL-06",
+    "ipo_name": "Bombay Coated and Special Steels Limited",
+    "symbol": "BCSSL",
+    "collection": "exp_base_Bombay Coated and Special Steels Limited",
+    "split": "tuning",
+    "type": "qualitative",
+    "question": "Who are the promoters of Bombay Coated and Special Steels?",
+    "expected_answer": "Vijaykumar Himatrai Gupta, Nitin Vijaykumar Gupta and Bhawna Nitin Gupta",
+    "page_ref": [
+      1
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "BCSSL-07",
+    "ipo_name": "Bombay Coated and Special Steels Limited",
+    "symbol": "BCSSL",
+    "collection": "exp_base_Bombay Coated and Special Steels Limited",
+    "split": "tuning",
+    "type": "qualitative",
+    "question": "What is the company's CIN and where is its registered office?",
+    "expected_answer": "CIN U27209MH2019PLC335077; registered office at 2602, Parinee I, 7-A Shah Industrial Estate, Andheri (West), Mumbai 400053, Maharashtra",
+    "page_ref": [
+      1
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "BCSSL-08",
+    "ipo_name": "Bombay Coated and Special Steels Limited",
+    "symbol": "BCSSL",
+    "collection": "exp_base_Bombay Coated and Special Steels Limited",
+    "split": "holdout",
+    "type": "qualitative",
+    "question": "What will the net proceeds of the issue be used for?",
+    "expected_answer": "Repayment or prepayment of certain borrowings, financing capital equipment under existing lease arrangements with Siemens Financial Services Private Limited, and general corporate purposes",
+    "page_ref": [
+      52
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "BCSSL-09",
+    "ipo_name": "Bombay Coated and Special Steels Limited",
+    "symbol": "BCSSL",
+    "collection": "exp_base_Bombay Coated and Special Steels Limited",
+    "split": "tuning",
+    "type": "qualitative",
+    "question": "What is the size of the fresh issue and is there an offer for sale?",
+    "expected_answer": "Fresh issue of up to Rs 1,830.57 million; no offer for sale",
+    "page_ref": [
+      1
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "BCSSL-10",
+    "ipo_name": "Bombay Coated and Special Steels Limited",
+    "symbol": "BCSSL",
+    "collection": "exp_base_Bombay Coated and Special Steels Limited",
+    "split": "tuning",
+    "type": "unanswerable",
+    "question": "What is the price band for the Bombay Coated and Special Steels issue?",
+    "expected_answer": "Not disclosed in this RHP; the price band is shown as Rs [●].",
+    "page_ref": [
+      3
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "BCSSL-11",
+    "ipo_name": "Bombay Coated and Special Steels Limited",
+    "symbol": "BCSSL",
+    "collection": "exp_base_Bombay Coated and Special Steels Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "Using profit before tax plus finance costs plus depreciation and amortisation, what was Bombay Coated and Special Steels' EBITDA for FY26?",
+    "expected_answer": "Rs 890.97 million (PBT Rs 407.88 million + finance costs Rs 357.08 million + depreciation and amortisation Rs 126.01 million)",
+    "page_ref": [
+      91
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "BCSSL-12",
+    "ipo_name": "Bombay Coated and Special Steels Limited",
+    "symbol": "BCSSL",
+    "collection": "exp_base_Bombay Coated and Special Steels Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was Bombay Coated and Special Steels' EBITDA margin for FY26?",
+    "expected_answer": "7.03% (EBITDA of Rs 890.97 million on revenue from operations of Rs 12,668.18 million)",
+    "page_ref": [
+      91
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "BCSSL-13",
+    "ipo_name": "Bombay Coated and Special Steels Limited",
+    "symbol": "BCSSL",
+    "collection": "exp_base_Bombay Coated and Special Steels Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was Bombay Coated and Special Steels' PAT margin for FY26?",
+    "expected_answer": "2.41% (PAT of Rs 305.39 million on revenue from operations of Rs 12,668.18 million)",
+    "page_ref": [
+      91
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "BCSSL-14",
+    "ipo_name": "Bombay Coated and Special Steels Limited",
+    "symbol": "BCSSL",
+    "collection": "exp_base_Bombay Coated and Special Steels Limited",
+    "split": "holdout",
+    "type": "numeric",
+    "question": "What was Bombay Coated and Special Steels' total equity as at March 31, 2026?",
+    "expected_answer": "Rs 1,215.81 million",
+    "page_ref": [
+      90
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "BCSSL-15",
+    "ipo_name": "Bombay Coated and Special Steels Limited",
+    "symbol": "BCSSL",
+    "collection": "exp_base_Bombay Coated and Special Steels Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What were Bombay Coated and Special Steels' total borrowings (current plus non-current) as at March 31, 2026?",
+    "expected_answer": "Rs 3,384.54 million (non-current Rs 522.89 million + current Rs 2,861.65 million)",
+    "page_ref": [
+      90
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "BCSSL-16",
+    "ipo_name": "Bombay Coated and Special Steels Limited",
+    "symbol": "BCSSL",
+    "collection": "exp_base_Bombay Coated and Special Steels Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was Bombay Coated and Special Steels' revenue CAGR from FY24 to FY26?",
+    "expected_answer": "29.50% (computed from revenue from operations of Rs 7,552.59 million in FY24 and Rs 12,668.18 million in FY26)",
+    "page_ref": [
+      91
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "BCSSL-17",
+    "ipo_name": "Bombay Coated and Special Steels Limited",
+    "symbol": "BCSSL",
+    "collection": "exp_base_Bombay Coated and Special Steels Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was Bombay Coated and Special Steels' return on net worth (RoNW) for FY26?",
+    "expected_answer": "25.12%",
+    "page_ref": [
+      135
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "BCSSL-18",
+    "ipo_name": "Bombay Coated and Special Steels Limited",
+    "symbol": "BCSSL",
+    "collection": "exp_base_Bombay Coated and Special Steels Limited",
+    "split": "tuning",
+    "type": "qualitative",
+    "question": "Who is the registrar to the Bombay Coated and Special Steels issue?",
+    "expected_answer": "KFin Technologies Limited",
+    "page_ref": [
+      1
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "BCSSL-19",
+    "ipo_name": "Bombay Coated and Special Steels Limited",
+    "symbol": "BCSSL",
+    "collection": "exp_base_Bombay Coated and Special Steels Limited",
+    "split": "holdout",
+    "type": "numeric",
+    "question": "What is the total offer size of the Bombay Coated and Special Steels issue in rupees?",
+    "expected_answer": "Fresh issue of up to Rs 1,830.57 million; there is no offer for sale",
+    "page_ref": [
+      1
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "BCSSL-20",
+    "ipo_name": "Bombay Coated and Special Steels Limited",
+    "symbol": "BCSSL",
+    "collection": "exp_base_Bombay Coated and Special Steels Limited",
+    "split": "tuning",
+    "type": "unanswerable",
+    "question": "What is the P/E ratio at the upper end of the Bombay Coated and Special Steels price band?",
+    "expected_answer": "Not disclosed in this RHP; the price band is Rs [●] and the P/E at the cap price is shown as [?].",
+    "page_ref": [
+      135
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "CRYSTALCP-01",
+    "ipo_name": "Crystal Crop Protection Limited",
+    "symbol": "CRYSTALCP",
+    "collection": "exp_base_Crystal Crop Protection Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was Crystal Crop Protection's revenue from operations in FY26?",
+    "expected_answer": "Rs 31,519.68 million",
+    "page_ref": [
+      82
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "CRYSTALCP-02",
+    "ipo_name": "Crystal Crop Protection Limited",
+    "symbol": "CRYSTALCP",
+    "collection": "exp_base_Crystal Crop Protection Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was Crystal Crop Protection's profit for FY26?",
+    "expected_answer": "Rs 1,449.14 million",
+    "page_ref": [
+      106
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "CRYSTALCP-03",
+    "ipo_name": "Crystal Crop Protection Limited",
+    "symbol": "CRYSTALCP",
+    "collection": "exp_base_Crystal Crop Protection Limited",
+    "split": "holdout",
+    "type": "numeric",
+    "question": "How much revenue from operations did Crystal Crop Protection earn in the three months ended June 30, 2026?",
+    "expected_answer": "Rs 11,971.49 million",
+    "page_ref": [
+      82
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "CRYSTALCP-04",
+    "ipo_name": "Crystal Crop Protection Limited",
+    "symbol": "CRYSTALCP",
+    "collection": "exp_base_Crystal Crop Protection Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What profit did Crystal Crop Protection report for the three months ended June 30, 2026?",
+    "expected_answer": "Rs 1,357.83 million",
+    "page_ref": [
+      106
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "CRYSTALCP-05",
+    "ipo_name": "Crystal Crop Protection Limited",
+    "symbol": "CRYSTALCP",
+    "collection": "exp_base_Crystal Crop Protection Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was revenue from operations in FY25?",
+    "expected_answer": "Rs 26,905.10 million",
+    "page_ref": [
+      82
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "CRYSTALCP-06",
+    "ipo_name": "Crystal Crop Protection Limited",
+    "symbol": "CRYSTALCP",
+    "collection": "exp_base_Crystal Crop Protection Limited",
+    "split": "tuning",
+    "type": "qualitative",
+    "question": "Who are the promoters of Crystal Crop Protection?",
+    "expected_answer": "Nand Kishore Aggarwal, Ankur Aggarwal, Komal Aggarwal and Ankur Aggarwal KNK Family Trust",
+    "page_ref": [
+      1
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "CRYSTALCP-07",
+    "ipo_name": "Crystal Crop Protection Limited",
+    "symbol": "CRYSTALCP",
+    "collection": "exp_base_Crystal Crop Protection Limited",
+    "split": "tuning",
+    "type": "qualitative",
+    "question": "What is Crystal Crop Protection's CIN and where is its registered office?",
+    "expected_answer": "CIN U72100GJ1994PLC097033; registered office at 206, 2nd Floor, Span Trade Centre, Opp. Kochrab Gandhi Ashram, Near Paldi Char Rasta, Ashram Road, Ellisbridge, Ahmedabad 380006, Gujarat",
+    "page_ref": [
+      1
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "CRYSTALCP-08",
+    "ipo_name": "Crystal Crop Protection Limited",
+    "symbol": "CRYSTALCP",
+    "collection": "exp_base_Crystal Crop Protection Limited",
+    "split": "holdout",
+    "type": "qualitative",
+    "question": "What are the objects of the Crystal Crop Protection offer?",
+    "expected_answer": "Prepayment or repayment of a portion of certain outstanding borrowings of the company, investment in its material subsidiary Saffire Crop Science Private Limited to repay its borrowings, and funding inorganic growth through unidentified acquisitions and general corporate purposes",
+    "page_ref": [
+      79
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "CRYSTALCP-09",
+    "ipo_name": "Crystal Crop Protection Limited",
+    "symbol": "CRYSTALCP",
+    "collection": "exp_base_Crystal Crop Protection Limited",
+    "split": "tuning",
+    "type": "qualitative",
+    "question": "What are the fresh issue and offer for sale sizes in the Crystal Crop Protection offer?",
+    "expected_answer": "Fresh issue of up to Rs 3,550.03 million and an offer for sale of up to 3,702,694 equity shares",
+    "page_ref": [
+      1
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "CRYSTALCP-10",
+    "ipo_name": "Crystal Crop Protection Limited",
+    "symbol": "CRYSTALCP",
+    "collection": "exp_base_Crystal Crop Protection Limited",
+    "split": "tuning",
+    "type": "unanswerable",
+    "question": "What is the price band for the Crystal Crop Protection IPO?",
+    "expected_answer": "Not disclosed in this RHP; the price band is left blank as Rs [●].",
+    "page_ref": [
+      3
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "CRYSTALCP-11",
+    "ipo_name": "Crystal Crop Protection Limited",
+    "symbol": "CRYSTALCP",
+    "collection": "exp_base_Crystal Crop Protection Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was Crystal Crop Protection's EBITDA for FY26?",
+    "expected_answer": "Rs 4,562.29 million",
+    "page_ref": [
+      191
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "CRYSTALCP-12",
+    "ipo_name": "Crystal Crop Protection Limited",
+    "symbol": "CRYSTALCP",
+    "collection": "exp_base_Crystal Crop Protection Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was Crystal Crop Protection's EBITDA margin for FY26?",
+    "expected_answer": "14.47%",
+    "page_ref": [
+      191
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "CRYSTALCP-13",
+    "ipo_name": "Crystal Crop Protection Limited",
+    "symbol": "CRYSTALCP",
+    "collection": "exp_base_Crystal Crop Protection Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was Crystal Crop Protection's PAT margin for FY26?",
+    "expected_answer": "4.56% of total income",
+    "page_ref": [
+      191
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "CRYSTALCP-14",
+    "ipo_name": "Crystal Crop Protection Limited",
+    "symbol": "CRYSTALCP",
+    "collection": "exp_base_Crystal Crop Protection Limited",
+    "split": "holdout",
+    "type": "numeric",
+    "question": "What was Crystal Crop Protection's total equity as at March 31, 2026?",
+    "expected_answer": "Rs 18,256.78 million",
+    "page_ref": [
+      104
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "CRYSTALCP-15",
+    "ipo_name": "Crystal Crop Protection Limited",
+    "symbol": "CRYSTALCP",
+    "collection": "exp_base_Crystal Crop Protection Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What were Crystal Crop Protection's total borrowings (current plus non-current) as at March 31, 2026?",
+    "expected_answer": "Rs 8,200.39 million (non-current Rs 2,642.18 million + current Rs 5,558.21 million)",
+    "page_ref": [
+      104,
+      105
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "CRYSTALCP-16",
+    "ipo_name": "Crystal Crop Protection Limited",
+    "symbol": "CRYSTALCP",
+    "collection": "exp_base_Crystal Crop Protection Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was Crystal Crop Protection's revenue CAGR from FY24 to FY26?",
+    "expected_answer": "18.89% (computed from revenue from operations of Rs 22,299.27 million in FY24 and Rs 31,519.68 million in FY26)",
+    "page_ref": [
+      191
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "CRYSTALCP-17",
+    "ipo_name": "Crystal Crop Protection Limited",
+    "symbol": "CRYSTALCP",
+    "collection": "exp_base_Crystal Crop Protection Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was Crystal Crop Protection's return on net worth (RoNW) for FY26?",
+    "expected_answer": "7.14%",
+    "page_ref": [
+      189
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "CRYSTALCP-18",
+    "ipo_name": "Crystal Crop Protection Limited",
+    "symbol": "CRYSTALCP",
+    "collection": "exp_base_Crystal Crop Protection Limited",
+    "split": "tuning",
+    "type": "qualitative",
+    "question": "Who is the registrar to the Crystal Crop Protection offer?",
+    "expected_answer": "MUFG Intime India Private Limited (formerly Link Intime India Private Limited)",
+    "page_ref": [
+      2
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "CRYSTALCP-19",
+    "ipo_name": "Crystal Crop Protection Limited",
+    "symbol": "CRYSTALCP",
+    "collection": "exp_base_Crystal Crop Protection Limited",
+    "split": "holdout",
+    "type": "unanswerable",
+    "question": "What is the total offer size of the Crystal Crop Protection offer in rupees?",
+    "expected_answer": "Not disclosed in this RHP; the aggregate rupee size is shown as Rs [●] because the price band is blank. The offer comprises a fresh issue of up to Rs 3,550.03 million and an offer for sale of up to 3,702,694 equity shares.",
+    "page_ref": [
+      1,
+      3
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "CRYSTALCP-20",
+    "ipo_name": "Crystal Crop Protection Limited",
+    "symbol": "CRYSTALCP",
+    "collection": "exp_base_Crystal Crop Protection Limited",
+    "split": "tuning",
+    "type": "unanswerable",
+    "question": "What is the P/E ratio at the upper end of the Crystal Crop Protection price band?",
+    "expected_answer": "Not disclosed in this RHP; the price band is Rs [●] and the P/E at the cap price is shown as [?].",
+    "page_ref": [
+      188
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "HGSINDIALT-01",
+    "ipo_name": "HGS India Limited",
+    "symbol": "HGSINDIALT",
+    "collection": "exp_base_HGS India Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was HGS (India)'s revenue from operations in FY26 (the year ended March 31, 2026)?",
+    "expected_answer": "Rs 4,516.41 lakhs",
+    "page_ref": [
+      63
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "HGSINDIALT-02",
+    "ipo_name": "HGS India Limited",
+    "symbol": "HGSINDIALT",
+    "collection": "exp_base_HGS India Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What profit did HGS (India) report for FY26?",
+    "expected_answer": "Rs 1,164.03 lakhs",
+    "page_ref": [
+      63
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "HGSINDIALT-03",
+    "ipo_name": "HGS India Limited",
+    "symbol": "HGSINDIALT",
+    "collection": "exp_base_HGS India Limited",
+    "split": "holdout",
+    "type": "numeric",
+    "question": "How much revenue from operations did HGS (India) earn in the month ended April 30, 2026?",
+    "expected_answer": "Rs 310.59 lakhs",
+    "page_ref": [
+      63
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "HGSINDIALT-04",
+    "ipo_name": "HGS India Limited",
+    "symbol": "HGSINDIALT",
+    "collection": "exp_base_HGS India Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was the profit for the month ended April 30, 2026?",
+    "expected_answer": "Rs 111.20 lakhs",
+    "page_ref": [
+      63
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "HGSINDIALT-05",
+    "ipo_name": "HGS India Limited",
+    "symbol": "HGSINDIALT",
+    "collection": "exp_base_HGS India Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was the basic earnings per share for FY26?",
+    "expected_answer": "Rs 13.64 per equity share of face value Rs 10",
+    "page_ref": [
+      63
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "HGSINDIALT-06",
+    "ipo_name": "HGS India Limited",
+    "symbol": "HGSINDIALT",
+    "collection": "exp_base_HGS India Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What percentage of FY26 revenue came from the top ten customers?",
+    "expected_answer": "72.58% of revenue",
+    "page_ref": [
+      28
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "HGSINDIALT-07",
+    "ipo_name": "HGS India Limited",
+    "symbol": "HGSINDIALT",
+    "collection": "exp_base_HGS India Limited",
+    "split": "tuning",
+    "type": "qualitative",
+    "question": "Who are the promoters of HGS (India)?",
+    "expected_answer": "Anil Dass, Shashi Singh, Cecilia Margareta Singh Ramel and Sowar Private Limited",
+    "page_ref": [
+      3
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "HGSINDIALT-08",
+    "ipo_name": "HGS India Limited",
+    "symbol": "HGSINDIALT",
+    "collection": "exp_base_HGS India Limited",
+    "split": "holdout",
+    "type": "qualitative",
+    "question": "What are the objects of the HGS (India) offer?",
+    "expected_answer": "Replacement of plant and machinery at the existing manufacturing facility, backward integration through an in-house gold plating facility, infrastructural development of the building on the 2nd floor at the existing facility, and unidentified acquisitions and general corporate purposes",
+    "page_ref": [
+      47
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "HGSINDIALT-09",
+    "ipo_name": "HGS India Limited",
+    "symbol": "HGSINDIALT",
+    "collection": "exp_base_HGS India Limited",
+    "split": "tuning",
+    "type": "qualitative",
+    "question": "How many equity shares comprise the HGS (India) offer, and how much is the fresh issue versus the offer for sale?",
+    "expected_answer": "Up to 28,80,000 equity shares: a fresh issue of up to 23,26,000 shares and an offer for sale of up to 5,54,000 shares",
+    "page_ref": [
+      3
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "HGSINDIALT-10",
+    "ipo_name": "HGS India Limited",
+    "symbol": "HGSINDIALT",
+    "collection": "exp_base_HGS India Limited",
+    "split": "tuning",
+    "type": "unanswerable",
+    "question": "What is the offer price for the HGS (India) IPO?",
+    "expected_answer": "Not disclosed in this RHP; the offer price is shown as Rs [●] per equity share.",
+    "page_ref": [
+      3
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "HGSINDIALT-11",
+    "ipo_name": "HGS India Limited",
+    "symbol": "HGSINDIALT",
+    "collection": "exp_base_HGS India Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was HGS (India)'s EBITDA for FY26?",
+    "expected_answer": "Rs 1,689.17 lakhs",
+    "page_ref": [
+      119
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "HGSINDIALT-12",
+    "ipo_name": "HGS India Limited",
+    "symbol": "HGSINDIALT",
+    "collection": "exp_base_HGS India Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was HGS (India)'s EBITDA margin for FY26?",
+    "expected_answer": "37.40%",
+    "page_ref": [
+      119
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "HGSINDIALT-13",
+    "ipo_name": "HGS India Limited",
+    "symbol": "HGSINDIALT",
+    "collection": "exp_base_HGS India Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was HGS (India)'s PAT margin for FY26?",
+    "expected_answer": "25.77%",
+    "page_ref": [
+      119
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "HGSINDIALT-14",
+    "ipo_name": "HGS India Limited",
+    "symbol": "HGSINDIALT",
+    "collection": "exp_base_HGS India Limited",
+    "split": "holdout",
+    "type": "numeric",
+    "question": "What were HGS (India)'s total shareholders' funds as at March 31, 2026?",
+    "expected_answer": "Rs 9,918.90 lakhs",
+    "page_ref": [
+      62
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "HGSINDIALT-15",
+    "ipo_name": "HGS India Limited",
+    "symbol": "HGSINDIALT",
+    "collection": "exp_base_HGS India Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What were HGS (India)'s total borrowings as at March 31, 2026?",
+    "expected_answer": "Nil; the company had no long-term or short-term borrowings as at March 31, 2026",
+    "page_ref": [
+      62
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "HGSINDIALT-16",
+    "ipo_name": "HGS India Limited",
+    "symbol": "HGSINDIALT",
+    "collection": "exp_base_HGS India Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was HGS (India)'s revenue CAGR from FY24 to FY26?",
+    "expected_answer": "12.83% (computed from revenue from operations of Rs 3,547.74 lakhs in FY24 and Rs 4,516.41 lakhs in FY26)",
+    "page_ref": [
+      119
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "HGSINDIALT-17",
+    "ipo_name": "HGS India Limited",
+    "symbol": "HGSINDIALT",
+    "collection": "exp_base_HGS India Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was HGS (India)'s return on net worth (RoNW) for FY26?",
+    "expected_answer": "13.04%",
+    "page_ref": [
+      118
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "HGSINDIALT-18",
+    "ipo_name": "HGS India Limited",
+    "symbol": "HGSINDIALT",
+    "collection": "exp_base_HGS India Limited",
+    "split": "tuning",
+    "type": "qualitative",
+    "question": "Who is the registrar to the HGS (India) offer?",
+    "expected_answer": "KFin Technologies Limited",
+    "page_ref": [
+      2
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "HGSINDIALT-19",
+    "ipo_name": "HGS India Limited",
+    "symbol": "HGSINDIALT",
+    "collection": "exp_base_HGS India Limited",
+    "split": "holdout",
+    "type": "unanswerable",
+    "question": "What is the total offer size of the HGS (India) offer in rupees?",
+    "expected_answer": "Not disclosed in this RHP; the offer size is shown as Rs [?] because the price band is blank. The offer comprises up to 28,80,000 equity shares.",
+    "page_ref": [
+      3
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "HGSINDIALT-20",
+    "ipo_name": "HGS India Limited",
+    "symbol": "HGSINDIALT",
+    "collection": "exp_base_HGS India Limited",
+    "split": "tuning",
+    "type": "unanswerable",
+    "question": "What is the P/E ratio at the upper end of the HGS (India) price band?",
+    "expected_answer": "Not disclosed in this RHP; the price band is Rs [?] and the P/E at the cap price is shown as [?].",
+    "page_ref": [
+      118
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "MAHACOAL-01",
+    "ipo_name": "Mahanadi Coalfields Limited",
+    "symbol": "MAHACOAL",
+    "collection": "exp_base_Mahanadi Coalfields Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was Mahanadi Coalfields' revenue from operations in FY26?",
+    "expected_answer": "Rs 305,495.90 million",
+    "page_ref": [
+      33
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "MAHACOAL-02",
+    "ipo_name": "Mahanadi Coalfields Limited",
+    "symbol": "MAHACOAL",
+    "collection": "exp_base_Mahanadi Coalfields Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What profit did Mahanadi Coalfields report for FY26?",
+    "expected_answer": "Rs 106,981.20 million",
+    "page_ref": [
+      92
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "MAHACOAL-03",
+    "ipo_name": "Mahanadi Coalfields Limited",
+    "symbol": "MAHACOAL",
+    "collection": "exp_base_Mahanadi Coalfields Limited",
+    "split": "holdout",
+    "type": "numeric",
+    "question": "How much revenue from operations did Mahanadi Coalfields earn in the six months ended September 30, 2026?",
+    "expected_answer": "Rs 160,930.40 million",
+    "page_ref": [
+      33
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "MAHACOAL-04",
+    "ipo_name": "Mahanadi Coalfields Limited",
+    "symbol": "MAHACOAL",
+    "collection": "exp_base_Mahanadi Coalfields Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was the profit for the six months ended September 30, 2026?",
+    "expected_answer": "Rs 48,806.60 million",
+    "page_ref": [
+      92
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "MAHACOAL-05",
+    "ipo_name": "Mahanadi Coalfields Limited",
+    "symbol": "MAHACOAL",
+    "collection": "exp_base_Mahanadi Coalfields Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What share of revenue came from the top ten customers in the six months ended September 30, 2026?",
+    "expected_answer": "51.95% of revenue from operations",
+    "page_ref": [
+      30
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "MAHACOAL-06",
+    "ipo_name": "Mahanadi Coalfields Limited",
+    "symbol": "MAHACOAL",
+    "collection": "exp_base_Mahanadi Coalfields Limited",
+    "split": "tuning",
+    "type": "qualitative",
+    "question": "Who are the promoters of Mahanadi Coalfields?",
+    "expected_answer": "The President of India, acting through the Ministry of Coal, Government of India, and Coal India Limited",
+    "page_ref": [
+      1,
+      306
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "MAHACOAL-07",
+    "ipo_name": "Mahanadi Coalfields Limited",
+    "symbol": "MAHACOAL",
+    "collection": "exp_base_Mahanadi Coalfields Limited",
+    "split": "tuning",
+    "type": "qualitative",
+    "question": "Which banks are the book running lead managers to the Mahanadi Coalfields offer?",
+    "expected_answer": "SBI Capital Markets Limited, Axis Capital Limited, BOB Capital Markets Limited, IDBI Capital Markets & Securities Limited and IIFL Capital Services Limited",
+    "page_ref": [
+      2
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "MAHACOAL-08",
+    "ipo_name": "Mahanadi Coalfields Limited",
+    "symbol": "MAHACOAL",
+    "collection": "exp_base_Mahanadi Coalfields Limited",
+    "split": "holdout",
+    "type": "qualitative",
+    "question": "Will Mahanadi Coalfields receive any proceeds from the offer?",
+    "expected_answer": "No. It is a pure offer for sale by Coal India Limited, so the company will not receive any proceeds from the offer.",
+    "page_ref": [
+      77
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "MAHACOAL-09",
+    "ipo_name": "Mahanadi Coalfields Limited",
+    "symbol": "MAHACOAL",
+    "collection": "exp_base_Mahanadi Coalfields Limited",
+    "split": "tuning",
+    "type": "qualitative",
+    "question": "How many shares are being offered in the Mahanadi Coalfields offer, and by whom?",
+    "expected_answer": "Up to 661,836,300 equity shares of face value Rs 2 each, offered for sale by Coal India Limited; there is no fresh issue",
+    "page_ref": [
+      1
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "MAHACOAL-10",
+    "ipo_name": "Mahanadi Coalfields Limited",
+    "symbol": "MAHACOAL",
+    "collection": "exp_base_Mahanadi Coalfields Limited",
+    "split": "tuning",
+    "type": "unanswerable",
+    "question": "What is the price band for the Mahanadi Coalfields IPO?",
+    "expected_answer": "Not disclosed in this RHP; the price band is left blank as Rs [●].",
+    "page_ref": [
+      3
+    ],
+    "status": "VERIFIED"
+  },
+  {
+    "id": "MAHACOAL-11",
+    "ipo_name": "Mahanadi Coalfields Limited",
+    "symbol": "MAHACOAL",
+    "collection": "exp_base_Mahanadi Coalfields Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was Mahanadi Coalfields' EBITDA for FY26?",
+    "expected_answer": "Rs 160,849.30 million",
+    "page_ref": [
+      128
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "MAHACOAL-12",
+    "ipo_name": "Mahanadi Coalfields Limited",
+    "symbol": "MAHACOAL",
+    "collection": "exp_base_Mahanadi Coalfields Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was Mahanadi Coalfields' EBITDA margin for FY26?",
+    "expected_answer": "47.45% of total income",
+    "page_ref": [
+      128
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "MAHACOAL-13",
+    "ipo_name": "Mahanadi Coalfields Limited",
+    "symbol": "MAHACOAL",
+    "collection": "exp_base_Mahanadi Coalfields Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was Mahanadi Coalfields' PAT margin for FY26?",
+    "expected_answer": "31.56% of total income",
+    "page_ref": [
+      128
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "MAHACOAL-14",
+    "ipo_name": "Mahanadi Coalfields Limited",
+    "symbol": "MAHACOAL",
+    "collection": "exp_base_Mahanadi Coalfields Limited",
+    "split": "holdout",
+    "type": "numeric",
+    "question": "What was Mahanadi Coalfields' total equity as at March 31, 2026?",
+    "expected_answer": "Rs 214,312.03 million",
+    "page_ref": [
+      90
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "MAHACOAL-15",
+    "ipo_name": "Mahanadi Coalfields Limited",
+    "symbol": "MAHACOAL",
+    "collection": "exp_base_Mahanadi Coalfields Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What were Mahanadi Coalfields' total borrowings (current plus non-current) as at March 31, 2026?",
+    "expected_answer": "Rs 31.60 million (non-current Rs 23.50 million + current Rs 8.10 million)",
+    "page_ref": [
+      90,
+      91
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "MAHACOAL-16",
+    "ipo_name": "Mahanadi Coalfields Limited",
+    "symbol": "MAHACOAL",
+    "collection": "exp_base_Mahanadi Coalfields Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was Mahanadi Coalfields' revenue CAGR from FY24 to FY26?",
+    "expected_answer": "(1.73)%, i.e. an annual decline of 1.73%",
+    "page_ref": [
+      128
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "MAHACOAL-17",
+    "ipo_name": "Mahanadi Coalfields Limited",
+    "symbol": "MAHACOAL",
+    "collection": "exp_base_Mahanadi Coalfields Limited",
+    "split": "tuning",
+    "type": "numeric",
+    "question": "What was Mahanadi Coalfields' return on net worth (RoNW) for FY26?",
+    "expected_answer": "53.77%",
+    "page_ref": [
+      128
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "MAHACOAL-18",
+    "ipo_name": "Mahanadi Coalfields Limited",
+    "symbol": "MAHACOAL",
+    "collection": "exp_base_Mahanadi Coalfields Limited",
+    "split": "tuning",
+    "type": "qualitative",
+    "question": "Who is the registrar to the Mahanadi Coalfields offer?",
+    "expected_answer": "KFin Technologies Limited",
+    "page_ref": [
+      2
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "MAHACOAL-19",
+    "ipo_name": "Mahanadi Coalfields Limited",
+    "symbol": "MAHACOAL",
+    "collection": "exp_base_Mahanadi Coalfields Limited",
+    "split": "holdout",
+    "type": "unanswerable",
+    "question": "What is the total offer size of the Mahanadi Coalfields offer in rupees?",
+    "expected_answer": "Not disclosed in this RHP; the offer of up to 661,836,300 equity shares is shown as aggregating up to Rs [●] million because the price band is blank.",
+    "page_ref": [
+      87
+    ],
+    "status": "UNVERIFIED"
+  },
+  {
+    "id": "MAHACOAL-20",
+    "ipo_name": "Mahanadi Coalfields Limited",
+    "symbol": "MAHACOAL",
+    "collection": "exp_base_Mahanadi Coalfields Limited",
+    "split": "tuning",
+    "type": "unanswerable",
+    "question": "What is the P/E ratio at the upper end of the Mahanadi Coalfields price band?",
+    "expected_answer": "Not disclosed in this RHP; the price band is Rs [●] and the company's own P/E is shown as NA.",
+    "page_ref": [
+      126,
+      127
+    ],
+    "status": "UNVERIFIED"
+  }
+]

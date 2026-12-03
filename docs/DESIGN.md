@@ -14,7 +14,7 @@ Target design added after Gap sweep (`D-001`–`D-007`) and Design Review (`D-00
   - Config flags: `COLLECTION_PREFIX` (`""` | `"v2_"` | `"exp_*"`), `RETRIEVAL_MODE` (`dense` | `hybrid`; `dense` handles both unnamed legacy and named `exp_*`/`v2_*` dense vectors), `ENABLE_RERANKER` (`true` | `false`).
   - Temporary `/diag` and `/bench` routes removed from `api/function_app.py`.
 - **`eval/` (Evaluation Harness, `D-004`, `D-008`):**
-  - `eval/golden_set.json`: ~50 items (5 IPOs × ~10 items; ~40 `split: "tuning"`, ~10 `split: "holdout"`), drafted with `page_ref` and `status: "UNVERIFIED"`, then user-verified to `"VERIFIED"` before baseline eval.
+  - `eval/golden_set.json`: ~50 items (5 IPOs × ~10 items; ~40 `split: "tuning"`, ~10 `split: "holdout"`), drafted with `page_ref` (a list of 1-based PDF pages, so an answer repeated in two sections can cite both) and `status: "UNVERIFIED"`, then user-verified to `"VERIFIED"` before baseline eval.
   - `eval/run_eval.py`: CLI runner (`--mode baseline|hybrid|rerank|full_parse|holdout`, `--local` fallback) that maps each mode to its frozen prefix (`exp_base_`, `exp_hyb_`, `exp_parse_`), refuses `UNVERIFIED` items, calls `api/retrieval.py`, runs `retrieval_recall_py`, `numeric_match_py`, 1-call LLM-judge, tracks latency/RSS, and appends to `docs/RESULTS.md`.
 - **`scripts/cleanup_local.py` (`D-007`, `D-008`):** Defaults to `--dry-run` (lists files, `exp_*` collections, and MB to free); `--apply` deletes only after user OK. Never deletes non-`exp_` collections unless explicitly pruning legacy unprefixed collections post-`v2_` verification.
 
@@ -23,7 +23,7 @@ Target design added after Gap sweep (`D-001`–`D-007`) and Design Review (`D-00
   - Legacy prod & `exp_base_*` collections: unnamed dense vector (`384`-d, `BAAI/bge-small-en-v1.5`, Cosine).
   - Hybrid `exp_hyb_*`, `exp_parse_*`, and `v2_*` prod collections (`D-005`, `D-008`): named dense vector + named sparse vector (`Qdrant/bm25`, `Modifier.IDF`); payload preserves `page`, `type` (`"table"` | `"text"`), `important`, `source`, `source_file`.
 - **Extraction Profile JSON (`ipo_profiles` & `ipo_analysis_cache/`):** Adds `meta.financial_chunks_found` (int), `meta.tables_found` (int), `meta.llm_error` (str | null) (`D-003`).
-- **Golden Set (`eval/golden_set.json`):** Array of `{id, ipo_name, symbol, collection, split ("tuning"|"holdout"), type ("numeric"|"qualitative"|"unanswerable"), question, expected_answer, page_ref, status ("UNVERIFIED"|"VERIFIED")}` (`D-004`).
+- **Golden Set (`eval/golden_set.json`):** Array of `{id, ipo_name, symbol, collection, split ("tuning"|"holdout"), type ("numeric"|"qualitative"|"unanswerable"), question, expected_answer, page_ref ([int, ...], 1-based PDF pages), status ("UNVERIFIED"|"VERIFIED")}` (`D-004`).
 - **Results Log (`docs/RESULTS.md`):** Markdown table `| Slice / Run | Config Flags | Metric | Before | After | p50/p95 Latency | Peak RSS (MB) |` (`D-004`).
 
 ### 3. APIs & Config Flags

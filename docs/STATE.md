@@ -1,7 +1,7 @@
 # STATE
 
-Phase: Slice 1 (a) complete (acquisition fixed, `exp_base_*` frozen) — ready for Slice 2a
-Last updated: 2026-12-02
+Phase: Slice 2a complete (100-item golden set: 50 verified + 50 wave-2 awaiting verification) — ready for Slice 2b
+Last updated: 2026-12-03
 
 ## Decided (one line each, with ID)
 - D-001: Systemic root causes verified — corrigendum PDF filtering (rhp_agent), Mistral 402 + silent empty extraction caching (ipo_extractor), and dense-only MMR k=8 table recall (api/function_app); TOC selection, Qdrant partial uploads, collection naming, and embeddings ruled out.
@@ -12,9 +12,12 @@ Last updated: 2026-12-02
 - D-006: Parsing — drop TOC filter now (100% PyMuPDF Pass 1), gate Docling Pass 2 on eval table Recall@k < 85%.
 - D-007: Local cleanup — remove non-RHP junk & stale pickles, prune past RHPs after Qdrant hybrid re-indexing.
 - D-008: Review hardening (Path 1 3-Stage Flow) — frozen `exp_base_`/`exp_hyb_`/`exp_parse_` prefixes, verified golden set before baseline, shared `api/retrieval.py`, `v2_` blue-green prod cutover + rollback, Freebuff-sized slices (`2a/2b/2c`, `7a/7b/7c`), `EXP_MODE` guard + `--dry-run` cleanup, numeric keep/drop rules.
+- D-009: golden-set `page_ref` is always a list of 1-based PDF pages (an answer may sit on several pages).
+- D-010: golden set grows to ~100 items, 20 per IPO (16 tuning + 4 holdout), with a wave-2 of EBITDA / margins / net worth / borrowings / revenue CAGR / RoNW / registrar / offer size / P/E trap.
 
 ## Open questions
-- Verify UNVERIFIED candidate values in `eval/golden_set.json` (Slice 2a).
+- Verify the 50 wave-2 items (`ids -11..-20`) in `eval/golden_set.json`; they are `UNVERIFIED` and `eval/run_eval.py` must refuse them, so the Slice 2b/3 baseline cannot run until they are verified (or the active split is trimmed).
+- PLAN.md traceability row for `R-002` still says "~50 items, ~10 `holdout`"; needs the `~100 / ~20` wording plus the Slice 2a `✅ done` marker (PLAN.md edits need approval).
 
 ## Golden set — the 5 IPOs (decided 2026-12-02)
 Chosen from the 10 current prod collections, all with local material already on disk.
@@ -42,10 +45,10 @@ Used by: Slice 1 (a) `exp_base_*` ingest, Slice 2a golden set, Slice 3 extractio
 - `.venv` (Python 3.11.9) imports qdrant_client 1.18.0, fastembed 0.2.7, FlashRank 0.2.10, pytest 9.2.0; `qdrant_client.models` has SparseVector/SparseVectorParams/SparseIndexParams/Modifier.IDF/Fusion.RRF.
 
 ## Next step
-Start Slice 2a: draft `eval/golden_set.json` (~40 `tuning` + ~10 `holdout`, `page_ref`, ≥1 trap/unanswerable per IPO, `status: "UNVERIFIED"`) with `tests/test_golden_set_schema.py`, then pause for user verification.
+Start Slice 2b: extract the shared `api/retrieval.py` used by both `api/function_app.py` and `eval/run_eval.py`, with `tests/test_retrieval_contract.py`. Restate the slice's tasks/done gate and wait for OK before writing.
 
 ## Current slice
-Slice 1 (a) — done. Files: `rhp_agent.py`, `chatbot_agent.py`, `tests/test_acquisition.py`; ingest runner in `scratch/ingest_exp_base.py` (gitignored).
+Slice 2a — done (schema green at 100 items). Files: `eval/golden_set.json`, `tests/test_golden_set_schema.py`, plus `docs/DECISIONS.md` (D-009, D-010), `docs/SPEC.md` (R-002 wording).
 
 ## Resolved in Slice 1 (a) — symbol correction
 - Mahanadi's symbol is **`MAHACOAL`** (NSE `symbol`), not the earlier inferred `MAHANADI`. The inferred value never matched NSE and would have pointed `RHP_<symbol>/` and the NSE zip URL at a non-existent symbol.
@@ -55,6 +58,15 @@ Slice 1 (a) — done. Files: `rhp_agent.py`, `chatbot_agent.py`, `tests/test_acq
 ## Resolved in Slice 1 (a)
 - 5 `exp_base_*` collections populated, point counts exactly equal to their prod counterparts (2669 / 2775 / 3056 / 1672 / 3385). Prod's 10 collections unchanged; Qdrant total 15 of the ~31 budget.
 - `EXP_MODE=true` + `COLLECTION_PREFIX=exp_base_` enforced the guard on every write; ingest would have raised before any Qdrant contact had the prefix been wrong.
+
+## Slice 2a notes
+- Golden set: 100 items, 20 per IPO, 16 `tuning` + 4 `holdout` per IPO (80 / 20 overall), `page_ref` always a non-empty list of 1-based PDF pages (D-009).
+- Wave 1 (`-01`..`-10`) is user-verified and frozen (test enforces it stays `VERIFIED`); wave 2 (`-11`..`-20`) is drafted `UNVERIFIED` for manual checking.
+- Wave 2 metrics (approved): EBITDA FY26, EBITDA margin FY26, PAT margin FY26, total equity/net worth at 31-Mar-2026, total borrowings at 31-Mar-2026, revenue CAGR FY24→FY26, RoNW FY26, registrar to the offer, total offer size in rupees, P/E at the upper end of the price band (trap).
+- Wave 2 values are taken from each RHP's own KPI table (BLSPOLY p147, CRYSTALCP p191, HGS p119, MAHACOAL p128), the basis-for-price RoNW/P/E tables (BLSPOLY p144-145, BCSSL p135, CRYSTALCP p188-189, HGS p118, MAHACOAL p126-128) and the restated balance sheets (BLSPOLY p88, BCSSL p90, CRYSTALCP p104-105, HGS p62, MAHACOAL p90-91).
+- Bombay Coated and Special Steels publishes no headline EBITDA, so its EBITDA item states the formula in the question (PBT + finance costs + D&A = Rs 890.97 million) and its margins are derived from the restated P&L (p91); CRYSTALCP and MAHACOAL PAT/EBITDA margins are defined against total income in their RHPs.
+- Offer size in rupees is a deliberate second trap for four IPOs: the price band is `Rs [●]`/`Rs [?]`, so only BCSSL (fresh issue up to Rs 1,830.57 million) has a rupee figure.
+- Corrected during verification: `MAHACOAL-02` FY26 PAT is Rs 106,981.20 million (the earlier draft transcribed the FY24 column).
 
 ## Slice 1 (a) notes
 - `BAD_PAT` was silently broken in prod: `\b(gid|…)\b` never matched `Company Limited_GID.pdf` because `_` is a word character. Now boundary-based (`[\s._-]`), and `_extract_zip_pdfs` no longer swallows its own print exceptions.
