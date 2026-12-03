@@ -56,6 +56,7 @@ Slice 2b — done (`tests/test_retrieval_contract.py` 6 passed, full suite 46 pa
 - `RETRIEVAL_MODE` is read in `_retrieval_mode()` and raises `ValueError` for anything other than `dense` (D-005: no silent dense-only fallback). Slice 4 adds `hybrid`.
 - Zero-behaviour-change check: the 1,434-char QA prompt, MMR settings and model ids (`openai/gpt-oss-120b`, `gemini-2.0-flash`, `BAAI/bge-small-en-v1.5`) are textually identical to `HEAD`.
 - `tests/test_retrieval_contract.py` (6 tests, no Qdrant/embedding/LLM contact): exported surface, `_safe_name`/`collection_name`, MMR kwargs, `search` top-k passthrough, unknown-mode refusal, and an AST check that `function_app.py` no longer defines the moved helpers and still exposes `/chat`.
+- Slice 2b committed as `fd86df0` and pushed to `origin/rag-rebuild` (10 commits ahead of `main`, which stays at `03dbff6`); no deploy ran, because both deploy workflows only trigger on pushes to `main` under `api/**` or `static/**`.
 
 ## Resolved in Slice 1 (a) — symbol correction
 - Mahanadi's symbol is **`MAHACOAL`** (NSE `symbol`), not the earlier inferred `MAHANADI`. The inferred value never matched NSE and would have pointed `RHP_<symbol>/` and the NSE zip URL at a non-existent symbol.
