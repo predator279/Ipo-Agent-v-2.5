@@ -18,6 +18,13 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 
 # ── tunables ─────────────────────────────────────────────────────────────────
+# When True, Pass 1 scans every PDF page instead of only the TOC-selected subset.
+# Controlled by the DROP_TOC_FILTER env var ("true"/"1"/"yes"); tests may also
+# flip the module attribute directly.
+DROP_TOC_FILTER = os.getenv("DROP_TOC_FILTER", "false").strip().lower() in ("1", "true", "yes")
+# Characters of the previous page carried into the next page's chunks so that a
+# sentence or table row split across a page boundary keeps its context.
+CROSS_PAGE_OVERLAP = 200
 NARRATIVE_CHUNK_SIZE    = 1000   # characters per narrative chunk
 NARRATIVE_CHUNK_OVERLAP = 120
 TABLE_MAX_ROWS_INLINE   = 60     # tables larger than this get truncated in the chunk
@@ -180,8 +187,15 @@ def process_pdf_with_pdfplumber(
     if progress_callback:
         progress_callback(0.02, f"📋 Scanning table of contents ({total_pages} pages)…")
 
-    toc_sections = _detect_toc_sections(mupdf_pdf)
-    pages_to_process = _get_pages_to_process(mupdf_pdf, toc_sections)
+    # DROP_TOC_FILTER=true (Slice 6) scans every page in Pass 1. This removes
+    # the TOC edge cases where a section's first/last pages are skipped and
+    # keeps the prod behaviour (TOC subset) as the default.
+    if DROP_TOC_FILTER:
+        toc_sections = None
+        pages_to_process = set(range(len(mupdf_pdf)))
+    else:
+        toc_sections = _detect_toc_sections(mupdf_pdf)
+        pages_to_process = _get_pages_to_process(mupdf_pdf, toc_sections)
 
     # Apply max_pages cap if set
     if max_pages and max_pages < total_pages:
@@ -283,15 +297,26 @@ def process_pdf_with_pdfplumber(
             print(f"⚠️ pdfplumber pass failed: {e}")
 
     # ── Narrative text chunks from all selected pages ─────────────────────────
-    total_text_pages = len(page_data)
-    for k, (page_num, data) in enumerate(page_data.items()):
+    # Pages are processed in physical order. Each page carries a short tail of
+    # the previous page's text so that a sentence or table row split across a
+    # page boundary is not lost (cross-page overlap, Slice 6).
+    sorted_page_nums = sorted(page_data)
+    total_text_pages = len(sorted_page_nums)
+    for k, page_num in enumerate(sorted_page_nums):
+        data = page_data[page_num]
         if progress_callback and (k % 50 == 0 or k == total_text_pages - 1):
             frac = 0.65 + (k / max(total_text_pages, 1)) * 0.15  # 65% → 80%
             progress_callback(
                 frac,
                 f"✍️ Chunking text — page {page_num + 1} ({k + 1}/{total_text_pages})…"
             )
+        previous_text = ""
+        if k > 0:
+            previous_text = page_data[sorted_page_nums[k - 1]]["text"]
         narrative = data["text"]
+        if previous_text.strip():
+            tail = previous_text.strip()[-CROSS_PAGE_OVERLAP:]
+            narrative = f"[Context from previous page]\n{tail}\n\n{narrative}"
         narrative = re.sub(r"\n{3,}", "\n\n", narrative).strip()
         if len(narrative) > 80:
             chunks = text_splitter.create_documents(
