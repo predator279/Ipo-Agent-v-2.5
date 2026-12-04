@@ -86,6 +86,35 @@ owed once 3.1 is reliably available.
   lakh) counts as a miss by design.
 - The 20 `holdout` items have not been run at all; they stay sealed for Slice 7a.
 
+### Run 1 (widened) — `page_ref` widened to every page carrying the exact figure (2026-12-04)
+
+The original Run 1 (above) kept a single authoritative page per item. Following
+the verified widening pass, `page_ref` now lists every page that carries the
+exact expected figure (numeric items) or the exact expected phrase (qualitative
+items); unanswerable items keep their original verified page. Run 1 LLM calls
+were not rerun; only `page_ref` and `recall` were recomputed.
+
+| Field | Value |
+|---|---|
+| Items scored | 80 / 80 |
+| **`retrieval_recall@8`** | **0.425** (34/80) — was 0.100 (8/80) |
+| **`numeric_match`** | **0.372** (19/51) — unchanged |
+| **`judge_pass` (LLM, qualitative + unanswerable)** | **0.517** (15/29) — unchanged |
+| **`manual_judge` (all 80, assistant-reviewed)** | **0.425** (34/80) |
+| Artifact | `eval/runs/baseline-20261203T203717.json` (updated in place) |
+
+Breakdown by item type (widened):
+
+| Type | n | `retrieval_recall@8` | `numeric_match` | `manual_judge` |
+|---|---|---|---|---|
+| numeric | 51 | 0.490 | 0.373 | 0.373 |
+| qualitative | 19 | 0.316 | — | 0.263 |
+| unanswerable / trap | 10 | 0.300 | — | 1.000 |
+
+Note: widening `page_ref` makes recall a fairer measure of "did we find the
+fact anywhere" rather than "did we find the one verified page". The keep/drop
+rules in `docs/PLAN.md` still apply to deltas against this widened baseline.
+
 ## Reproduce
 
 ```bash

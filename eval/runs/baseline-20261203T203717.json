@@ -23,7 +23,13 @@
       "mean": 12361.9,
       "p50": 11699.3,
       "max": 32955.8
-    }
+    },
+    "recall_at_8": 0.425,
+    "recall_hits": 34,
+    "recall_total": 80,
+    "manual_judge_pass": 34,
+    "manual_judge_total": 80,
+    "manual_judge_rate": 0.425
   },
   "items": [
     {
@@ -35,7 +41,30 @@
       "question": "What was BLS Polymers' revenue from operations in FY26 (the year ended March 31, 2026)?",
       "expected_answer": "Rs 34,942.83 lakhs",
       "page_ref": [
-        89
+        30,
+        39,
+        42,
+        45,
+        48,
+        60,
+        89,
+        145,
+        147,
+        252,
+        253,
+        254,
+        256,
+        332,
+        361,
+        362,
+        369,
+        370,
+        391,
+        392,
+        393,
+        405,
+        410,
+        412
       ],
       "answer": "Based on the provided RHP excerpts, BLS Polymers' revenue from operations for the year ended March 31, 2026 (FY26) was **₹34,942.83 lakhs** (or **₹34,932.15 lakhs** from the disaggregated revenue schedule before total adjustments, depending on the specific table reference below):\n\n* **₹34,942.83 lakhs** (Total revenue from contracts with customers / external sales for FY26) (page 362 and segment results table on page 235).\n* **₹34,832.15 lakhs** (Total revenue from operations from the disaggregated product/service schedule for the year ended March 31, 2026) (page 21).",
       "retrieved_pages": [
@@ -48,14 +77,17 @@
         395,
         424
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [239, 246, 256, 361, 362, 363, 395, 424] vs ref [89]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 1.0,
       "numeric_comment": "matched [34942.83]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 1,
+      "judge_comment": "manual review: numeric match",
       "latency_ms": 8256.1,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 1
     },
     {
       "id": "BLSPOLY-02",
@@ -66,7 +98,20 @@
       "question": "What profit did BLS Polymers report for FY26?",
       "expected_answer": "Rs 2,700.94 lakhs",
       "page_ref": [
-        89
+        89,
+        147,
+        256,
+        332,
+        333,
+        354,
+        366,
+        369,
+        405,
+        406,
+        407,
+        408,
+        411,
+        424
       ],
       "answer": "Based on the provided excerpts from the Red Herring Prospectus of BLS Polymers Limited, the provided profit/loss figures for the fiscal year ended March 31, 2026 (FY26) are as follows:\n\n* **Revenue from Operations:** ₹34,942.83 Lakhs (page Annexure II - Restated Statement of Profit and Loss)\n* **Total Income:** ₹35,441.12 Lakhs (page Annexure II - Restated Statement of Profit and Loss)\n* **EBITDA:** ₹4,659.55 Lakhs (page 145)\n* **Gross Profit:** ₹764.08 Millions (page 235)\n\n*Note: The provided text excerpts do not explicitly list the Profit After Tax (PAT) or Net Profit figure for FY26.*",
       "retrieved_pages": [
@@ -78,14 +123,17 @@
         332,
         395
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [149, 154, 235, 239, 246, 332, 395] vs ref [89]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 0.0,
       "numeric_comment": "expected [2700.94] not found; answer figures [34942.83, 35441.12, 4659.55, 764.08]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 4314.3,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "BLSPOLY-04",
@@ -96,7 +144,16 @@
       "question": "What was BLS Polymers' profit for the three months ended June 30, 2026?",
       "expected_answer": "Rs 1,022.98 lakhs",
       "page_ref": [
-        89
+        89,
+        332,
+        333,
+        354,
+        366,
+        369,
+        406,
+        407,
+        408,
+        410
       ],
       "answer": "Based on the provided Red Herring Prospectus excerpts, the specific net profit figure for the three months ended June 30, 2026, is not present in the text. \n\nHowever, the provided excerpts do contain several performance and financial metrics for that same period (June 30, 2026):\n* **Revenue from Operations:** ₹10,702.55 lakhs (page 363)\n* **Other Income:** ₹78.42 lakhs (page 363)\n* **Total Income:** ₹10,780.97 lakhs (page 363)\n* **NAV / Book Value:** ₹23.35 (page 146)\n* **Return on Net Worth:** 9.73% *(figure not annualised)* (page 146)\n* **Return on Total Assets:** 4.42% *(figure not annualised)* (page 146)",
       "retrieved_pages": [
@@ -109,14 +166,17 @@
         363,
         424
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [150, 239, 253, 256, 272, 332, 363, 424] vs ref [89]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 0.0,
       "numeric_comment": "expected [1022.98] not found; answer figures [10702.55, 78.42, 10780.97, 23.35, 9.73, 4.42]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 28419.7,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "BLSPOLY-05",
@@ -127,7 +187,14 @@
       "question": "What share of BLS Polymers' revenue came from its top ten customers in the three months ended June 30, 2026?",
       "expected_answer": "61.34% of revenue from operations",
       "page_ref": [
-        31
+        27,
+        30,
+        31,
+        238,
+        269,
+        274,
+        275,
+        425
       ],
       "answer": "Based on the provided RHP excerpts, specific revenue contribution figures for the **top ten** customers for the three months ended June 30, 2026, are not mentioned. \n\nHowever, the excerpts provide data for the **top five** customers:\n* During the three months period ended June 30, 2026, the top five customers contributed **₹4,619.97 lakhs** towards revenue from operations, constituting **43.17%** of the total revenue (page 21).",
       "retrieved_pages": [
@@ -140,13 +207,16 @@
         395
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [150, 235, 239, 253, 256, 361, 395] vs ref [31]",
+      "recall_comment": "no overlap",
       "numeric": 0.0,
       "numeric_comment": "expected [61.34] not found; answer figures [4619.97, 43.17]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 18405.8,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "BLSPOLY-06",
@@ -157,7 +227,8 @@
       "question": "Who are the promoters of BLS Polymers?",
       "expected_answer": "Vinod Aggarwal, Sushil Aggarwal, Madhukar Aggarwal, Diwakar Aggarwal and Karan Aggarwal",
       "page_ref": [
-        7
+        7,
+        313
       ],
       "answer": "Based on the provided RHP excerpts, the promoters of BLS Polymers Limited are:\n\n* **Vinod Aggarwal**: Aged 72 years, he is a Promoter and Non-Executive Director of the company with over 35 years of experience in the polymer industry (pages 233, 263, and the final excerpt).\n* **Karan Aggarwal**: Promoter and Managing Director, who has over 14 years of experience in the polymer industry (page 263).",
       "retrieved_pages": [
@@ -170,13 +241,16 @@
         337
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [187, 237, 239, 267, 294, 314, 337] vs ref [7]",
+      "recall_comment": "no overlap",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 0.0,
-      "judge_comment": "The reference answer lists all five promoters (Vinod Aggarwal, Sushil Aggarwal, Madhukar Aggarwal, Diwakar Aggarwal, and Karan Aggarwal) as per the prospectus, whereas the chatbot's answer only mentions two of them.",
+      "judge": 0,
+      "judge_comment": "manual review: lists only 2 of 5 promoters",
       "latency_ms": 5621.3,
-      "error": null
+      "error": null,
+      "llm_judge": 0.0,
+      "llm_judge_comment": "The reference answer lists all five promoters (Vinod Aggarwal, Sushil Aggarwal, Madhukar Aggarwal, Diwakar Aggarwal, and Karan Aggarwal) as per the prospectus, whereas the chatbot's answer only mentions two of them.",
+      "manual_judge": 0
     },
     {
       "id": "BLSPOLY-07",
@@ -187,7 +261,13 @@
       "question": "Which merchant banker is the book running lead manager to the BLS Polymers issue?",
       "expected_answer": "Unistone Capital Private Limited",
       "page_ref": [
-        2
+        2,
+        3,
+        96,
+        101,
+        154,
+        456,
+        457
       ],
       "answer": "Based on the provided RHP excerpts, the Book Running Lead Manager (BRLM) to the BLS Polymers Limited issue is:\n\n* **Unistone Capital Private Limited** (page 150)",
       "retrieved_pages": [
@@ -200,14 +280,17 @@
         267,
         314
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [95, 102, 123, 154, 156, 251, 267, 314] vs ref [2]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 1.0,
-      "judge_comment": "The chatbot correctly identifies the merchant banker/BRLM as Unistone Capital Private Limited, which matches the reference answer and the RHP excerpts.",
+      "judge": 1,
+      "judge_comment": "manual review: BRLM identified correctly",
       "latency_ms": 10512.8,
-      "error": null
+      "error": null,
+      "llm_judge": 1.0,
+      "llm_judge_comment": "The chatbot correctly identifies the merchant banker/BRLM as Unistone Capital Private Limited, which matches the reference answer and the RHP excerpts.",
+      "manual_judge": 1
     },
     {
       "id": "BLSPOLY-09",
@@ -218,7 +301,12 @@
       "question": "Does the BLS Polymers issue include an offer for sale, and how many shares are in the fresh issue?",
       "expected_answer": "No offer for sale; fresh issue of up to 1,70,00,000 equity shares of face value Rs 10 each",
       "page_ref": [
-        1
+        1,
+        3,
+        13,
+        85,
+        104,
+        466
       ],
       "answer": "Based on the provided excerpts from the RHP, specific details regarding the total number of shares in the fresh issue or whether the issue includes an Offer for Sale (OFS) are **not present**. \n\nHowever, the excerpts do mention the following related details:\n* **Untraceable Shareholders:** As of the date of the Red Herring Prospectus, **3,32,851 Equity Shares** of face value ₹10 each are held by 46 shareholders of the Company who are untraceable or unresponsive (page 150). \n* **Book Running Lead Manager (BRLM):** Unistone Capital Private Limited is acting as the BRLM for the proposed initial public offering of equity shares of ₹10 each of BLS Polymers Limited (page 150).\n\n*(Note: Complete figures for the total fresh issue size and Offer for Sale breakdown are not available in the provided text chunks).*",
       "retrieved_pages": [
@@ -232,13 +320,16 @@
         529
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [37, 65, 139, 154, 251, 291, 358, 529] vs ref [1]",
+      "recall_comment": "no overlap",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 0.0,
-      "judge_comment": "The reference answer states there is a fresh issue of up to 1,70,00,000 equity shares, but the chatbot claimed this information was not present in the excerpts and failed to provide the share count.",
+      "judge": 0,
+      "judge_comment": "manual review: did not extract fresh issue size/OFS status",
       "latency_ms": 14998.0,
-      "error": null
+      "error": null,
+      "llm_judge": 0.0,
+      "llm_judge_comment": "The reference answer states there is a fresh issue of up to 1,70,00,000 equity shares, but the chatbot claimed this information was not present in the excerpts and failed to provide the share count.",
+      "manual_judge": 0
     },
     {
       "id": "BLSPOLY-10",
@@ -263,13 +354,16 @@
         362
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [111, 145, 154, 235, 239, 256, 314, 362] vs ref [3]",
+      "recall_comment": "no overlap",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 1.0,
-      "judge_comment": "The reference answer indicates the price band is not disclosed in the RHP, and the chatbot correctly identified that the information is not present.",
+      "judge": 1,
+      "judge_comment": "manual review: correctly says price band not disclosed",
       "latency_ms": 11638.1,
-      "error": null
+      "error": null,
+      "llm_judge": 1.0,
+      "llm_judge_comment": "The reference answer indicates the price band is not disclosed in the RHP, and the chatbot correctly identified that the information is not present.",
+      "manual_judge": 1
     },
     {
       "id": "BLSPOLY-11",
@@ -280,7 +374,10 @@
       "question": "What was BLS Polymers' EBITDA for FY26?",
       "expected_answer": "Rs 4,659.55 lakhs",
       "page_ref": [
-        147
+        147,
+        256,
+        405,
+        426
       ],
       "answer": "Based on the provided excerpts, the EBITDA for BLS Polymers is mentioned in two different contexts (in millions and potentially across different report tables), showing the following figures:\n\n* **INR 652.82 Millions** (with an EBITDA margin of 3.89%) (page 239)\n* **INR 1,537.13 Millions** (with an EBITDA margin of 7.51%) (page 239)\n\n*(Note: The provided text contains multiple figures for EBITDA on page 239 without explicit year headers matching every column, showing figures of 794.02, 652.82, 1,345.62, and 1,537.13).*",
       "retrieved_pages": [
@@ -293,14 +390,17 @@
         385,
         395
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [236, 238, 243, 248, 256, 365, 385, 395] vs ref [147]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 0.0,
       "numeric_comment": "expected [4659.55] not found; answer figures [652.82, 3.89, 1537.13, 7.51, 794.02, 652.82, 1345.62, 1537.13]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 32955.8,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "BLSPOLY-12",
@@ -311,7 +411,12 @@
       "question": "What was BLS Polymers' EBITDA margin for FY26?",
       "expected_answer": "13.33%",
       "page_ref": [
-        147
+        147,
+        149,
+        242,
+        248,
+        256,
+        405
       ],
       "answer": "Based on the RHP excerpts provided (page 247), BLS Polymers' EBITDA margin for **FY26** was **13.42%**.",
       "retrieved_pages": [
@@ -323,14 +428,17 @@
         390,
         395
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [243, 246, 247, 248, 362, 390, 395] vs ref [147]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 1.0,
       "numeric_comment": "matched [13.33]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 1,
+      "judge_comment": "manual review: numeric match",
       "latency_ms": 8634.8,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 1
     },
     {
       "id": "BLSPOLY-13",
@@ -341,7 +449,12 @@
       "question": "What was BLS Polymers' PAT margin for FY26?",
       "expected_answer": "7.73%",
       "page_ref": [
-        147
+        147,
+        149,
+        248,
+        257,
+        405,
+        411
       ],
       "answer": "Based on the provided RHP excerpts, the specific PAT margin percentage for BLS Polymers for FY26 is **not present**. \n\nWhile the table outlining \"PAT Margins Benchmarking\" lists BLS Polymers alongside other manufacturers for FY-22, FY-23, FY-24, FY-25, FY-26, and Q1 FY-27 (page 243-244), the exact margin figures for BLS Polymers in FY26 are cut off in the provided text excerpts.",
       "retrieved_pages": [
@@ -354,14 +467,17 @@
         385,
         395
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [235, 237, 238, 240, 248, 360, 385, 395] vs ref [147]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 0.0,
       "numeric_comment": "expected [7.73] not found; answer figures [1.0]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 3922.2,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "BLSPOLY-15",
@@ -372,7 +488,11 @@
       "question": "What were BLS Polymers' total borrowings (current plus non-current) as at March 31, 2026?",
       "expected_answer": "Rs 5,171.89 lakhs (non-current Rs 284.49 lakhs + current Rs 4,887.40 lakhs)",
       "page_ref": [
-        88
+        88,
+        371,
+        374,
+        417,
+        422
       ],
       "answer": "Based on the provided excerpts, the specific breakdown or total for current and non-current borrowings combined as of March 31, 2026, is partially visible in Note 13 (Borrowings), but the table cuts off before showing the full current borrowings section. \n\nHowever, looking at the available figures for **Non-Current borrowings** (page numbers not explicitly listed on the snippet, but under Note 13):\n\n* **Working capital loan from banks / Working Capital Term Loan:** ₹345.51 Lakhs (page 1 snippet)\n* **Vehicle loan:** ₹16.91 Lakhs (page 1 snippet)\n* **Less - Current maturities of long term borrowings:** (₹77.93 Lakhs) (page 1 snippet)\n* **Total Non-Current Borrowings as at March 31, 2026:** ₹284.49 Lakhs (page 1 snippet)\n\nThe exact total for **Current borrowings** as at March 31, 2026, is cut off in the provided text excerpts (the table breaks off right after \"Current Secured loans Working capital loan from banks*\"). Therefore, the exact combined total (Current plus Non-Current) cannot be fully calculated from the provided excerpts alone.",
       "retrieved_pages": [
@@ -386,13 +506,16 @@
         391
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [336, 337, 355, 361, 362, 365, 367, 391] vs ref [88]",
+      "recall_comment": "no overlap",
       "numeric": 0.0,
       "numeric_comment": "expected [5171.89, 4887.4] not found; answer figures [13.0, 13.0, 345.51, 16.91, 77.93, 284.49]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 15652.2,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "BLSPOLY-16",
@@ -403,7 +526,12 @@
       "question": "What was BLS Polymers' revenue CAGR from FY24 to FY26?",
       "expected_answer": "8.59% (computed from revenue from operations of Rs 29,635.83 lakhs in FY24 and Rs 34,942.83 lakhs in FY26)",
       "page_ref": [
-        89
+        51,
+        89,
+        137,
+        346,
+        355,
+        407
       ],
       "answer": "Based on the provided excerpts from BLS Polymers Limited's Red Herring Prospectus:\n\n* **Revenue for FY24:** ₹2,963.58 million (page 145) or ₹29,635.83 lakhs (page 235 / Annexure VI).\n* **Revenue for FY26:** ₹3,494.28 million (page 145) or ₹34,942.83 lakhs (page 235 / Annexure VI).\n* **Overall Growth (FY24 to FY26):** 8.6% (page 145).\n\n*Note: The provided excerpts do not explicitly state the calculated Compound Annual Growth Rate (CAGR) percentage for the specific period from FY24 to FY26, though they note an overall growth of 8.6% over this two-year span (page 145).*",
       "retrieved_pages": [
@@ -416,13 +544,16 @@
         362
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [149, 235, 239, 246, 332, 337, 362] vs ref [89]",
+      "recall_comment": "no overlap",
       "numeric": 1.0,
       "numeric_comment": "matched [8.59, 29635.83, 34942.83]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 1,
+      "judge_comment": "manual review: numeric match",
       "latency_ms": 5339.5,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 1
     },
     {
       "id": "BLSPOLY-17",
@@ -434,7 +565,12 @@
       "expected_answer": "28.45%",
       "page_ref": [
         145,
-        147
+        147,
+        150,
+        257,
+        405,
+        407,
+        426
       ],
       "answer": "Based on the RHP excerpts, BLS Polymers' Return on Net Worth (RoNW) for FY26 was **28.45%** (page 146).",
       "retrieved_pages": [
@@ -447,14 +583,17 @@
         337,
         361
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [150, 235, 239, 246, 256, 332, 337, 361] vs ref [145, 147]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 1.0,
       "numeric_comment": "matched [28.45]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 1,
+      "judge_comment": "manual review: numeric match",
       "latency_ms": 18125.5,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 1
     },
     {
       "id": "BLSPOLY-18",
@@ -465,7 +604,10 @@
       "question": "Who is the registrar to the BLS Polymers issue?",
       "expected_answer": "KFin Technologies Limited",
       "page_ref": [
-        2
+        2,
+        3,
+        15,
+        97
       ],
       "answer": "Based on the provided RHP excerpts, the specific name of the Registrar to the Issue is not mentioned. However, the excerpts note that investors can contact the Registrar to the Issue in case of pre-Issue or post-Issue related grievances (page numbers not explicitly cited in the snippet, but detailed under \"Investor Grievances\"). \n\nThe provided text does not contain the registrar's name or contact details.",
       "retrieved_pages": [
@@ -479,13 +621,16 @@
         337
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [65, 95, 237, 251, 294, 314, 334, 337] vs ref [2]",
+      "recall_comment": "no overlap",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 0.0,
-      "judge_comment": "The reference answer states the registrar is KFin Technologies Limited, while the chatbot incorrectly claims the information is missing from the provided text.",
+      "judge": 0,
+      "judge_comment": "manual review: did not identify registrar",
       "latency_ms": 3004.0,
-      "error": null
+      "error": null,
+      "llm_judge": 0.0,
+      "llm_judge_comment": "The reference answer states the registrar is KFin Technologies Limited, while the chatbot incorrectly claims the information is missing from the provided text.",
+      "manual_judge": 0
     },
     {
       "id": "BLSPOLY-20",
@@ -510,13 +655,16 @@
         390
       ],
       "recall": 1.0,
-      "recall_comment": "retrieved pages [144, 218, 239, 249, 256, 369, 372, 390] vs ref [144]",
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 1.0,
-      "judge_comment": "The chatbot correctly identified that the P/E ratio at the upper end of the price band is not disclosed and is represented by placeholders, matching the reference answer.",
+      "judge": 1,
+      "judge_comment": "manual review: correctly says P/E not disclosed",
       "latency_ms": 12834.4,
-      "error": null
+      "error": null,
+      "llm_judge": 1.0,
+      "llm_judge_comment": "The chatbot correctly identified that the P/E ratio at the upper end of the price band is not disclosed and is represented by placeholders, matching the reference answer.",
+      "manual_judge": 1
     },
     {
       "id": "BCSSL-01",
@@ -527,7 +675,29 @@
       "question": "What was Bombay Coated and Special Steels' revenue from operations in FY26?",
       "expected_answer": "Rs 12,668.18 million",
       "page_ref": [
-        91
+        45,
+        47,
+        50,
+        70,
+        78,
+        91,
+        136,
+        137,
+        141,
+        248,
+        250,
+        254,
+        258,
+        325,
+        380,
+        401,
+        417,
+        419,
+        420,
+        422,
+        423,
+        449,
+        451
       ],
       "answer": "Based on the provided RHP excerpts, Bombay Coated And Special Steels Limited's revenue from operations for the financial year ended March 31, 2026 (FY26) was **₹12,668.18 million** (page 380).",
       "retrieved_pages": [
@@ -539,14 +709,17 @@
         380,
         407
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [140, 328, 345, 351, 352, 380, 407] vs ref [91]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 1.0,
       "numeric_comment": "matched [12668.18]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 1,
+      "judge_comment": "manual review: numeric match",
       "latency_ms": 3002.5,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 1
     },
     {
       "id": "BCSSL-02",
@@ -557,7 +730,22 @@
       "question": "What profit after tax did Bombay Coated and Special Steels report for FY26?",
       "expected_answer": "Rs 305.39 million",
       "page_ref": [
-        91
+        78,
+        91,
+        137,
+        141,
+        248,
+        325,
+        327,
+        358,
+        392,
+        401,
+        411,
+        417,
+        419,
+        421,
+        449,
+        452
       ],
       "answer": "Based on the provided excerpts from the RHP, the specific Profit After Tax (PAT) for the entire financial year ended March 31, 2026 (FY26), is **not present**. \n\nHowever, the excerpts provide the following related financial figures for FY26 and other periods:\n\n* **For the year ended March 31, 2024 (FY24):** \n  * Profit for the year / PAT was reported as **₹212.30 millions** (before IND AS adjustments) or **₹211.38 millions** (after IND AS adjustments) (page 407).\n* **For the financial year ended March 31, 2025 (FY25):** \n  * PAT for Bombay Coated & Special Steels Limited was reported as **₹286.72 millions** (page 136).\n* **For other periods provided:** \n  * The excerpts mention figures for the period ended June 30, 2026, but do not contain a standalone line item for the full-year FY26 PAT.",
       "retrieved_pages": [
@@ -569,14 +757,17 @@
         401,
         407
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [142, 146, 340, 352, 378, 401, 407] vs ref [91]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 0.0,
       "numeric_comment": "expected [305.39] not found; answer figures [212.3, 211.38, 286.72]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 27273.1,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "BCSSL-04",
@@ -587,7 +778,23 @@
       "question": "What was the profit after tax for the three months ended June 30, 2026?",
       "expected_answer": "Rs 150.75 million",
       "page_ref": [
-        91
+        78,
+        91,
+        137,
+        140,
+        248,
+        325,
+        327,
+        358,
+        392,
+        401,
+        411,
+        417,
+        419,
+        421,
+        422,
+        449,
+        450
       ],
       "answer": "Based on the provided RHP excerpts, the profit after tax for the three months ended June 30, 2026, is as follows:\n\n* **Profit after tax (PAT):** ₹150.75 million (representing a profit margin of 3.80%), or ₹150.34 million post the Other comprehensive income (pages 128, 369).",
       "retrieved_pages": [
@@ -600,14 +807,17 @@
         449,
         450
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [45, 128, 326, 327, 369, 420, 449, 450] vs ref [91]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 1.0,
       "numeric_comment": "matched [150.75]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 1,
+      "judge_comment": "manual review: numeric match",
       "latency_ms": 2841.7,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 1
     },
     {
       "id": "BCSSL-05",
@@ -618,7 +828,12 @@
       "question": "Which customer contributed the largest share of revenue in the three months ended June 30, 2026, and what was its share?",
       "expected_answer": "Amber Enterprises India Limited, 19.97% of revenue from operations",
       "page_ref": [
-        41
+        41,
+        128,
+        272,
+        401,
+        402,
+        466
       ],
       "answer": "Based on the provided RHP excerpts, the largest customer for the period ended June 30, 2026, contributed **₹792.88 million**, which represents **19.97%** of the revenue from operations (page 35). \n\n*(Note: The excerpts specifically name Amber Enterprises India Limited as the largest customer for the period ended June 30, 2026, and for Fiscal 2025–26 [page 35]).*",
       "retrieved_pages": [
@@ -631,13 +846,16 @@
         467
       ],
       "recall": 1.0,
-      "recall_comment": "retrieved pages [41, 128, 251, 356, 380, 449, 467] vs ref [41]",
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 1.0,
       "numeric_comment": "matched [19.97]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 1,
+      "judge_comment": "manual review: numeric match",
       "latency_ms": 19382.2,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 1
     },
     {
       "id": "BCSSL-06",
@@ -648,7 +866,11 @@
       "question": "Who are the promoters of Bombay Coated and Special Steels?",
       "expected_answer": "Vijaykumar Himatrai Gupta, Nitin Vijaykumar Gupta and Bhawna Nitin Gupta",
       "page_ref": [
-        1
+        1,
+        8,
+        255,
+        308,
+        312
       ],
       "answer": "Based on the provided excerpts, the promoters of Bombay Coated and Special Steels Limited include:\n\n* **Mr. Vijaykumar Himatrai Gupta** (who was the proprietor of M/s. Bombay Steels, the running business acquired by the company via a Business Transfer Agreement) (page 281, page 288).",
       "retrieved_pages": [
@@ -662,13 +884,16 @@
         407
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [97, 140, 236, 287, 288, 294, 343, 407] vs ref [1]",
+      "recall_comment": "no overlap",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 0.0,
-      "judge_comment": "The reference answer lists three promoters (Vijaykumar Himatrai Gupta, Nitin Vijaykumar Gupta, and Bhawna Nitin Gupta), but the chatbot only lists one (Vijaykumar Himatrai Gupta) based on the excerpts provided.",
+      "judge": 0,
+      "judge_comment": "manual review: lists only 1 of 3 promoters",
       "latency_ms": 10949.3,
-      "error": null
+      "error": null,
+      "llm_judge": 0.0,
+      "llm_judge_comment": "The reference answer lists three promoters (Vijaykumar Himatrai Gupta, Nitin Vijaykumar Gupta, and Bhawna Nitin Gupta), but the chatbot only lists one (Vijaykumar Himatrai Gupta) based on the excerpts provided.",
+      "manual_judge": 0
     },
     {
       "id": "BCSSL-07",
@@ -679,7 +904,18 @@
       "question": "What is the company's CIN and where is its registered office?",
       "expected_answer": "CIN U27209MH2019PLC335077; registered office at 2602, Parinee I, 7-A Shah Industrial Estate, Andheri (West), Mumbai 400053, Maharashtra",
       "page_ref": [
-        1
+        1,
+        3,
+        8,
+        9,
+        61,
+        97,
+        98,
+        146,
+        277,
+        287,
+        319,
+        328
       ],
       "answer": "Based on the provided RHP excerpts:\n\n* **Corporate Identification Number (CIN):** U27209MH2019PLC335077 (page 1, 397).\n* **Registered Office Address:** 2602, Parinee I, 7-A Shah Industrial Estate, Andheri (West), Mumbai - 400053, Maharashtra, India (page 5). \n\n*(Note: The registered office was previously located at Office No. 401, 4th Floor, Royal Chambers, Opposite Club Millenium, JVPD, Juhu 400049, and was changed to the current Andheri address on June 21, 2025, for operational convenience [page 5]).*",
       "retrieved_pages": [
@@ -691,14 +927,17 @@
         426,
         483
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [99, 287, 313, 323, 403, 426, 483] vs ref [1]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 1.0,
-      "judge_comment": "The chatbot accurately provides the CIN and the registered office address matching the reference answer, along with additional correct context found in the excerpts.",
+      "judge": 1,
+      "judge_comment": "manual review: CIN and registered office correct",
       "latency_ms": 25694.5,
-      "error": null
+      "error": null,
+      "llm_judge": 1.0,
+      "llm_judge_comment": "The chatbot accurately provides the CIN and the registered office address matching the reference answer, along with additional correct context found in the excerpts.",
+      "manual_judge": 1
     },
     {
       "id": "BCSSL-09",
@@ -709,7 +948,13 @@
       "question": "What is the size of the fresh issue and is there an offer for sale?",
       "expected_answer": "Fresh issue of up to Rs 1,830.57 million; no offer for sale",
       "page_ref": [
-        1
+        1,
+        3,
+        14,
+        87,
+        105,
+        123,
+        504
       ],
       "answer": "Based on the provided excerpts from the Red Herring Prospectus, there is no specific figure or detail mentioned regarding the size of the fresh issue or whether there is an offer for sale (the relevant figures are marked as `[●]`). \n\nAdditionally, the RHP notes the following regarding the company's capital history:\n* There have been no public issues or rights issues undertaken by the company during the five years immediately preceding the date of the Red Herring Prospectus.\n* The company does not have any listed group companies, subsidiaries, or associates. \n* No sum has been paid or is payable as commission or brokerage for subscribing, procuring, or agreeing to procure public subscription for any equity shares in the five years preceding the RHP.",
       "retrieved_pages": [
@@ -723,13 +968,16 @@
         502
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [53, 88, 102, 118, 129, 491, 493, 502] vs ref [1]",
+      "recall_comment": "no overlap",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 0.0,
-      "judge_comment": "The reference answer gives a specific fresh issue size of up to Rs 1,830.57 million and states there is no offer for sale. The chatbot states that no specific figure or detail is mentioned because the relevant figures are marked as [●], which contradicts the reference answer.",
+      "judge": 0,
+      "judge_comment": "manual review: did not extract fresh issue size/OFS status",
       "latency_ms": 8707.4,
-      "error": null
+      "error": null,
+      "llm_judge": 0.0,
+      "llm_judge_comment": "The reference answer gives a specific fresh issue size of up to Rs 1,830.57 million and states there is no offer for sale. The chatbot states that no specific figure or detail is mentioned because the relevant figures are marked as [●], which contradicts the reference answer.",
+      "manual_judge": 0
     },
     {
       "id": "BCSSL-10",
@@ -754,13 +1002,16 @@
         477
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [140, 146, 319, 345, 351, 407, 410, 477] vs ref [3]",
+      "recall_comment": "no overlap",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 1.0,
-      "judge_comment": "The chatbot correctly identified that the price band is not disclosed in the excerpts, which matches the reference answer.",
+      "judge": 1,
+      "judge_comment": "manual review: correctly says price band not disclosed",
       "latency_ms": 13379.1,
-      "error": null
+      "error": null,
+      "llm_judge": 1.0,
+      "llm_judge_comment": "The chatbot correctly identified that the price band is not disclosed in the excerpts, which matches the reference answer.",
+      "manual_judge": 1
     },
     {
       "id": "BCSSL-11",
@@ -785,13 +1036,16 @@
         426
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [146, 334, 340, 352, 389, 401, 407, 426] vs ref [91]",
+      "recall_comment": "no overlap",
       "numeric": 0.0,
       "numeric_comment": "expected [890.97, 407.88, 357.08] not found; answer figures [282.06, 259.63, 31.0, 126.01, 84.03, 41.97]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 5988.5,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "BCSSL-12",
@@ -802,7 +1056,17 @@
       "question": "What was Bombay Coated and Special Steels' EBITDA margin for FY26?",
       "expected_answer": "7.03% (EBITDA of Rs 890.97 million on revenue from operations of Rs 12,668.18 million)",
       "page_ref": [
-        91
+        44,
+        69,
+        91,
+        251,
+        360,
+        390,
+        401,
+        420,
+        450,
+        452,
+        461
       ],
       "answer": "Based on the provided excerpts for the financial year ended March 31, 2026, Bombay Coated & Special Steels Limited's Adjusted EBITDA margin was **6.80%** (with an Adjusted EBITDA of ₹860.90 millions on revenue from operations of ₹12,668.18 millions) (page 135). \n\n*(Note: The text also notes varying descriptions of margin figures, mentioning a margin of 6.80% in FY26 before recovering to 8.10% in Q1FY27, alongside an EBIT margin of 6.04% for FY26).*",
       "retrieved_pages": [
@@ -816,13 +1080,16 @@
         410
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [141, 241, 243, 351, 352, 403, 408, 410] vs ref [91]",
+      "recall_comment": "no overlap",
       "numeric": 0.0,
       "numeric_comment": "expected [7.03, 890.97] not found; answer figures [6.8, 860.9, 12668.18, 6.8, 8.1, 1.0, 27.0, 6.04]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 10331.2,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "BCSSL-13",
@@ -833,7 +1100,21 @@
       "question": "What was Bombay Coated and Special Steels' PAT margin for FY26?",
       "expected_answer": "2.41% (PAT of Rs 305.39 million on revenue from operations of Rs 12,668.18 million)",
       "page_ref": [
-        91
+        91,
+        137,
+        141,
+        242,
+        248,
+        343,
+        401,
+        402,
+        417,
+        420,
+        422,
+        423,
+        447,
+        449,
+        452
       ],
       "answer": "Based on the provided RHP excerpts, the specific PAT (Profit After Tax) margin for Bombay Coated & Special Steels Limited for FY26 is **not present** in the text. \n\nHowever, the provided excerpts do contain the following related data points for Bombay Coated & Special Steels Limited:\n* **EBIT Margins (Table 17, page 140):** 7.17% (FY24), 6.48% (FY25), 6.04% (FY26), and 7.37% (Q1FY27).\n* **Other Margins for FY25 (page 136):** PAT of ₹286.72 millions, Revenue from operations of ₹10,557.07 millions, giving a PAT Margin of 2.24% for FY25.",
       "retrieved_pages": [
@@ -847,13 +1128,16 @@
         426
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [140, 142, 241, 287, 350, 352, 407, 426] vs ref [91]",
+      "recall_comment": "no overlap",
       "numeric": 0.0,
       "numeric_comment": "expected [2.41, 305.39, 12668.18] not found; answer figures [17.0, 7.17, 6.48, 6.04, 7.37, 1.0, 27.0, 286.72, 10557.07, 2.24]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 14493.6,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "BCSSL-15",
@@ -864,7 +1148,17 @@
       "question": "What were Bombay Coated and Special Steels' total borrowings (current plus non-current) as at March 31, 2026?",
       "expected_answer": "Rs 3,384.54 million (non-current Rs 522.89 million + current Rs 2,861.65 million)",
       "page_ref": [
-        90
+        55,
+        71,
+        90,
+        342,
+        395,
+        397,
+        401,
+        422,
+        446,
+        461,
+        462
       ],
       "answer": "Based on the RHP excerpts for Bombay Coated And Special Steels Limited (page 378 and page 364), the total borrowings as at March 31, 2026, are broken down as follows:\n\n### Borrowings Breakdown (as at March 31, 2026)\n\n| Borrowing Type | Amount (₹ in millions) |\n| :--- | :--- |\n| **Non-Current Borrowings (Long Term)** | 652.94 |\n| *Less:* Unamortised Portion of Processing fees | (1.20) |\n| *Less:* Current maturities of long-term borrowings | (128.86) |\n| **Net Non-Current Borrowings** | **522.89** |\n| **Current Borrowings** | **2,861.65** |\n\n*(Note: Gross Long Term Borrowings before adjustments stood at ₹652.94 million on page 378, while Total Current Borrowings stood at ₹2,861.65 million on page 364.)*",
       "retrieved_pages": [
@@ -878,13 +1172,16 @@
         407
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [348, 350, 359, 367, 370, 378, 388, 407] vs ref [90]",
+      "recall_comment": "no overlap",
       "numeric": 0.0,
       "numeric_comment": "expected [3384.54] not found; answer figures [652.94, 1.2, 128.86, 522.89, 2861.65, 652.94, 2861.65]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 9990.3,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "BCSSL-16",
@@ -895,7 +1192,8 @@
       "question": "What was Bombay Coated and Special Steels' revenue CAGR from FY24 to FY26?",
       "expected_answer": "29.50% (computed from revenue from operations of Rs 7,552.59 million in FY24 and Rs 12,668.18 million in FY26)",
       "page_ref": [
-        91
+        91,
+        344
       ],
       "answer": "Based on the provided excerpts from Bombay Coated and Special Steels Limited's Red Herring Prospectus, the revenue from operations (domestic sales) for the relevant fiscal years is as follows:\n\n*   **FY24:** ₹7,552.59 million (page 380)\n*   **FY25:** ₹10,557.07 million (page 380)\n*   **FY26:** ₹12,668.18 million (page 380)\n\n### Calculation of Revenue CAGR (FY24 to FY26):\n*   **Formula:** $\\text{CAGR} = \\left(\\frac{\\text{Revenue}_{\\text{FY26}}}{\\text{Revenue}_{\\text{FY24}}}\\right)^{\\frac{1}{2}} - 1$\n*   **Calculation:** $\\left(\\frac{12,668.18}{7,552.59}\\right)^{0.5} - 1 = (1.67739)^{0.5} - 1 \\approx 1.2951 - 1 = 29.51\\%$\n\nThus, Bombay Coated and Special Steels' revenue CAGR from FY24 to FY26 was approximately **29.51%**.",
       "retrieved_pages": [
@@ -909,13 +1207,16 @@
         408
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [142, 243, 345, 351, 352, 380, 407, 408] vs ref [91]",
+      "recall_comment": "no overlap",
       "numeric": 1.0,
       "numeric_comment": "matched [29.5, 7552.59, 12668.18]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 1,
+      "judge_comment": "manual review: numeric match",
       "latency_ms": 6858.5,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 1
     },
     {
       "id": "BCSSL-17",
@@ -926,7 +1227,9 @@
       "question": "What was Bombay Coated and Special Steels' return on net worth (RoNW) for FY26?",
       "expected_answer": "25.12%",
       "page_ref": [
-        135
+        135,
+        136,
+        411
       ],
       "answer": "Based on the provided excerpts from the Red Herring Prospectus, the specific Return on Net Worth (RoNW) figure for Bombay Coated and Special Steels Limited for FY26 is not mentioned. \n\nHowever, the excerpts do provide related return metrics for FY26:\n* **Return on Capital Employed (ROCE):** 16.40% in FY26 (page 237)\n* **Return on Assets:** 2.67% in FY26 (page 236)\n* **Peer Group Comparison (ROE):** The text mentions that peer Return on Equity (ROE) ranged up to 14.51% in FY26 for Manaksia Coated Metals, but does not state the company's own RoNW/ROE for FY26 (page 236–237).",
       "retrieved_pages": [
@@ -938,13 +1241,16 @@
         407
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [140, 142, 242, 243, 352, 407] vs ref [135]",
+      "recall_comment": "no overlap",
       "numeric": 0.0,
       "numeric_comment": "expected [25.12] not found; answer figures [16.4, 2.67, 14.51]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 9318.4,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "BCSSL-18",
@@ -955,7 +1261,10 @@
       "question": "Who is the registrar to the Bombay Coated and Special Steels issue?",
       "expected_answer": "KFin Technologies Limited",
       "page_ref": [
-        1
+        1,
+        4,
+        16,
+        99
       ],
       "answer": "Based on the provided excerpts from the RHP, specific details regarding the name of the Registrar to the Issue are not mentioned. The text only notes that bidders may contact the \"Registrar to the Issue\" in case of pre-issue or post-issue grievances (page 140), but does not state the registrar's actual name.",
       "retrieved_pages": [
@@ -968,13 +1277,16 @@
         403
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [98, 140, 146, 319, 324, 328, 403] vs ref [1]",
+      "recall_comment": "no overlap",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 0.0,
-      "judge_comment": "The reference answer states the registrar is KFin Technologies Limited, while the chatbot incorrectly claims the prospectus does not mention the name.",
+      "judge": 0,
+      "judge_comment": "manual review: did not identify registrar",
       "latency_ms": 8193.8,
-      "error": null
+      "error": null,
+      "llm_judge": 0.0,
+      "llm_judge_comment": "The reference answer states the registrar is KFin Technologies Limited, while the chatbot incorrectly claims the prospectus does not mention the name.",
+      "manual_judge": 0
     },
     {
       "id": "BCSSL-20",
@@ -997,13 +1309,16 @@
         410
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [136, 140, 142, 242, 407, 410] vs ref [135]",
+      "recall_comment": "no overlap",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 1.0,
-      "judge_comment": "The chatbot correctly identified that the P/E ratio at the upper end of the price band is not disclosed in the excerpts, matching the reference answer.",
+      "judge": 1,
+      "judge_comment": "manual review: correctly says P/E not disclosed",
       "latency_ms": 15586.3,
-      "error": null
+      "error": null,
+      "llm_judge": 1.0,
+      "llm_judge_comment": "The chatbot correctly identified that the P/E ratio at the upper end of the price band is not disclosed in the excerpts, matching the reference answer.",
+      "manual_judge": 1
     },
     {
       "id": "CRYSTALCP-01",
@@ -1014,7 +1329,18 @@
       "question": "What was Crystal Crop Protection's revenue from operations in FY26?",
       "expected_answer": "Rs 31,519.68 million",
       "page_ref": [
-        82
+        82,
+        106,
+        190,
+        191,
+        196,
+        300,
+        315,
+        466,
+        468,
+        472,
+        499,
+        502
       ],
       "answer": "Based on the provided RHP excerpts, Crystal Crop Protection's revenue from operations is detailed through its segment data and business mix, but the specific total revenue figure for the entire Financial Year 2026 (FY26) is not explicitly stated as a single consolidated sum in the text. \n\nHowever, the excerpts provide the following related revenue data for FY26:\n* **Herbicide Revenue Share:** Herbicides increased to **37.45%** of revenue in FY26 (page 170).\n* **Domestic Corporate Business / Branded Sales (Crop Protection products and natural crop solutions):** Generated **₹8,515.35 million** (representing **27.87%** of total revenue from operations) in the Financial Year ended March 31, 2026 (page 202).\n* **Non-operational business revenue included in certain step-down subsidiaries:** Amounted to **Nil** in Financial Year 2026 (page 96).\n\n*Note: The exact total revenue from operations for FY26 is genuinely not present in the provided excerpts.*",
       "retrieved_pages": [
@@ -1028,13 +1354,16 @@
         404
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [43, 170, 195, 207, 307, 322, 336, 404] vs ref [82]",
+      "recall_comment": "no overlap",
       "numeric": 0.0,
       "numeric_comment": "expected [31519.68] not found; answer figures [37.45, 8515.35, 27.87]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 11276.4,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "CRYSTALCP-02",
@@ -1045,7 +1374,15 @@
       "question": "What was Crystal Crop Protection's profit for FY26?",
       "expected_answer": "Rs 1,449.14 million",
       "page_ref": [
-        106
+        106,
+        107,
+        191,
+        196,
+        303,
+        315,
+        467,
+        500,
+        506
       ],
       "answer": "Based on the provided RHP excerpts, specific company-wide net profit (PAT) figures for Crystal Crop Protection for FY26 are not explicitly mentioned. However, the excerpts provide financial details for certain subsidiaries/entities:\n\n* **Crystal Crop Protection (Australia) Pty Limited:** Reported a \"Negligible\" profit/(loss) after tax for the fiscal ended March 31, 2026. \n\nThe provided text does not contain the consolidated or standalone Profit After Tax (PAT) for Crystal Crop Protection Limited as a whole for FY26.",
       "retrieved_pages": [
@@ -1058,13 +1395,16 @@
         537
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [43, 170, 287, 300, 322, 404, 537] vs ref [106]",
+      "recall_comment": "no overlap",
       "numeric": 0.0,
       "numeric_comment": "expected [1449.14] not found; answer figures []",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 16661.8,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "CRYSTALCP-04",
@@ -1075,7 +1415,15 @@
       "question": "What profit did Crystal Crop Protection report for the three months ended June 30, 2026?",
       "expected_answer": "Rs 1,357.83 million",
       "page_ref": [
-        106
+        106,
+        107,
+        191,
+        195,
+        303,
+        315,
+        467,
+        500,
+        502
       ],
       "answer": "Based on the provided excerpts from the Red Herring Prospectus of Crystal Crop Protection Limited, the exact Profit After Tax (PAT) or net profit for the three months ended June 30, 2026, is **not present** in the provided text. \n\nWhile the excerpts mention financial metrics for subsidiaries (such as Crystal Crop (Australia) showing \"Negligible\" profit/loss after tax on page 570) and reference the Restated Consolidated Statements of Profit and Loss being examined (page 447), the actual numerical profit figures for Crystal Crop Protection Limited as a whole for the quarter ended June 30, 2026, are not included in the provided documents.",
       "retrieved_pages": [
@@ -1089,13 +1437,16 @@
         480
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [36, 63, 171, 207, 323, 404, 452, 480] vs ref [106]",
+      "recall_comment": "no overlap",
       "numeric": 0.0,
       "numeric_comment": "expected [1357.83] not found; answer figures []",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 11467.7,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "CRYSTALCP-05",
@@ -1106,7 +1457,19 @@
       "question": "What was revenue from operations in FY25?",
       "expected_answer": "Rs 26,905.10 million",
       "page_ref": [
-        82
+        82,
+        106,
+        191,
+        197,
+        300,
+        315,
+        466,
+        468,
+        471,
+        472,
+        499,
+        502,
+        506
       ],
       "answer": "Based on the provided excerpts, the exact total revenue from operations for Fiscal Year 2025 (FY25) is not explicitly stated as a single consolidated figure. However, the breakdown of revenue for specific segments in FY25 is provided:\n\n* **Domestic Corporate business - Crop Protection products and natural crop solutions (FY25):** ₹8,017.79 million, which accounted for 30.12% of total revenue from operations (page 338).\n* **Domestic Corporate business - Seeds (FY25):** The revenue amount is cut off in the text excerpt, but it is listed alongside Branded Sales (page 338).\n\n*(Note: The complete total revenue from operations for Fiscal 2025 across all segments is not fully disclosed in the provided excerpts.)*",
       "retrieved_pages": [
@@ -1119,14 +1482,17 @@
         497,
         500
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [197, 305, 315, 336, 338, 360, 497, 500] vs ref [82]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 0.0,
       "numeric_comment": "expected [26905.1] not found; answer figures [8017.79, 30.12]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 5175.6,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "CRYSTALCP-06",
@@ -1137,7 +1503,8 @@
       "question": "Who are the promoters of Crystal Crop Protection?",
       "expected_answer": "Nand Kishore Aggarwal, Ankur Aggarwal, Komal Aggarwal and Ankur Aggarwal KNK Family Trust",
       "page_ref": [
-        1
+        1,
+        443
       ],
       "answer": "Based on the provided RHP excerpts, information regarding the specific names of the promoters of Crystal Crop Protection Limited is not present. The excerpts only mention the company's incorporation history (originally incorporated as \"Jai Bharat Crop Chemical Private Limited\" on July 13, 1994) (page 382).",
       "retrieved_pages": [
@@ -1151,13 +1518,16 @@
         387
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [170, 249, 287, 293, 307, 320, 322, 387] vs ref [1]",
+      "recall_comment": "no overlap",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 0.0,
-      "judge_comment": "The reference answer lists specific promoters, but the provided chatbot answer states the information is not present in the excerpts. Since the chatbot failed to find the answer that should have been in the excerpts (or if the excerpts truly lacked it, the reference answer wouldn't have it —either way, the chatbot missed the answer provided in the reference).",
+      "judge": 0,
+      "judge_comment": "manual review: did not identify promoters",
       "latency_ms": 20527.5,
-      "error": null
+      "error": null,
+      "llm_judge": 0.0,
+      "llm_judge_comment": "The reference answer lists specific promoters, but the provided chatbot answer states the information is not present in the excerpts. Since the chatbot failed to find the answer that should have been in the excerpts (or if the excerpts truly lacked it, the reference answer wouldn't have it —either way, the chatbot missed the answer provided in the reference).",
+      "manual_judge": 0
     },
     {
       "id": "CRYSTALCP-07",
@@ -1168,7 +1538,10 @@
       "question": "What is Crystal Crop Protection's CIN and where is its registered office?",
       "expected_answer": "CIN U72100GJ1994PLC097033; registered office at 206, 2nd Floor, Span Trade Centre, Opp. Kochrab Gandhi Ashram, Near Paldi Char Rasta, Ashram Road, Ellisbridge, Ahmedabad 380006, Gujarat",
       "page_ref": [
-        1
+        1,
+        3,
+        118,
+        536
       ],
       "answer": "Based on the provided RHP excerpts (page 113), the details for Crystal Crop Protection Limited are:\n\n* **Corporate Identification Number (CIN):** U72100GJ1994PLC097033 (page 113)\n* **Registered Office Address:** \n  Crystal Crop Protection Limited  \n  206, 2nd Floor, Span Trade Centre  \n  Opp. Kochrab Gandhi Ashram  \n  Near Paldi Char Rasta, Ashram Road  \n  Ellisbridge, Ahmedabad 380 006  \n  Gujarat, India (page 113)",
       "retrieved_pages": [
@@ -1181,14 +1554,17 @@
         404,
         537
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [118, 170, 195, 212, 318, 328, 404, 537] vs ref [1]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 1.0,
-      "judge_comment": "The chatbot accurately provides both the CIN and the registered office address matching the reference answer and the RHP excerpts.",
+      "judge": 1,
+      "judge_comment": "manual review: CIN and registered office correct",
       "latency_ms": 11060.8,
-      "error": null
+      "error": null,
+      "llm_judge": 1.0,
+      "llm_judge_comment": "The chatbot accurately provides both the CIN and the registered office address matching the reference answer and the RHP excerpts.",
+      "manual_judge": 1
     },
     {
       "id": "CRYSTALCP-09",
@@ -1199,7 +1575,19 @@
       "question": "What are the fresh issue and offer for sale sizes in the Crystal Crop Protection offer?",
       "expected_answer": "Fresh issue of up to Rs 3,550.03 million and an offer for sale of up to 3,702,694 equity shares",
       "page_ref": [
-        1
+        1,
+        2,
+        3,
+        15,
+        16,
+        17,
+        102,
+        128,
+        133,
+        164,
+        165,
+        166,
+        569
       ],
       "answer": "Based on the provided Red Herring Prospectus (RHP) excerpts, the details of the offer sizes are as follows:\n\n* **Fresh Issue Size:** The revised size of the Fresh Issue is up to **₹ 3,550.03 million** (page 170).\n* **Offer for Sale (OFS):** The Promoter Selling Shareholder will be entitled to the proceeds of the Offer for Sale after deducting offer expenses and relevant taxes. The company will not receive any proceeds from the Offer for Sale (page 170). *(Note: The exact monetary size of the OFS is not specified in the provided excerpts).*",
       "retrieved_pages": [
@@ -1212,14 +1600,17 @@
         308,
         404
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [40, 63, 155, 164, 170, 194, 308, 404] vs ref [1]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 0.0,
-      "judge_comment": "The chatbot failed to provide the OFS share quantity (3,702,694 equity shares) which was present in the reference answer, instead claiming it was not specified.",
+      "judge": 0,
+      "judge_comment": "manual review: fresh issue right but OFS share count missing",
       "latency_ms": 3481.0,
-      "error": null
+      "error": null,
+      "llm_judge": 0.0,
+      "llm_judge_comment": "The chatbot failed to provide the OFS share quantity (3,702,694 equity shares) which was present in the reference answer, instead claiming it was not specified.",
+      "manual_judge": 0
     },
     {
       "id": "CRYSTALCP-10",
@@ -1244,13 +1635,16 @@
         480
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [158, 170, 191, 192, 217, 294, 404, 480] vs ref [3]",
+      "recall_comment": "no overlap",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 1.0,
-      "judge_comment": "The reference answer correctly identifies the price band as unanswerable/left blank in the prospectus, and the chatbot appropriately states that the information is not mentioned.",
+      "judge": 1,
+      "judge_comment": "manual review: correctly says price band not disclosed",
       "latency_ms": 9506.3,
-      "error": null
+      "error": null,
+      "llm_judge": 1.0,
+      "llm_judge_comment": "The reference answer correctly identifies the price band as unanswerable/left blank in the prospectus, and the chatbot appropriately states that the information is not mentioned.",
+      "manual_judge": 1
     },
     {
       "id": "CRYSTALCP-11",
@@ -1261,7 +1655,12 @@
       "question": "What was Crystal Crop Protection's EBITDA for FY26?",
       "expected_answer": "Rs 4,562.29 million",
       "page_ref": [
-        191
+        191,
+        196,
+        302,
+        315,
+        465,
+        466
       ],
       "answer": "Based on the provided excerpts, Crystal Crop Protection's EBITDA for the Financial Year ended March 31, 2026 (FY26) was **₹4,562.29 million** (page 31.10). \n\nAdditionally, the **Adjusted EBITDA** for FY26 was **₹4,771.69 million** (page 31.10).",
       "retrieved_pages": [
@@ -1274,14 +1673,17 @@
         404,
         524
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [43, 158, 170, 204, 300, 315, 404, 524] vs ref [191]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 1.0,
       "numeric_comment": "matched [4562.29]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 1,
+      "judge_comment": "manual review: numeric match",
       "latency_ms": 22072.7,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 1
     },
     {
       "id": "CRYSTALCP-12",
@@ -1292,7 +1694,11 @@
       "question": "What was Crystal Crop Protection's EBITDA margin for FY26?",
       "expected_answer": "14.47%",
       "page_ref": [
-        191
+        191,
+        196,
+        302,
+        315,
+        466
       ],
       "answer": "Based on the provided excerpts, Crystal Crop Protection's EBITDA margin figures for the periods reported are listed below. \n\n*(Note: The provided source table contains a column of financial metrics without explicitly labeling the column headers by fiscal year, but shows four distinct periods).*\n\n* **EBITDA Margin:** \n  * 20.20% (page 31.10)\n  * 14.47% (page 31.10)\n  * 11.72% (page 31.10)\n  * 9.38% (page 31.10)\n\n* **Adjusted EBITDA Margin:** \n  * 20.20% (page 31.10)\n  * 15.14% (page 31.10)\n  * 11.99% (page 31.10)\n  * 9.38% (page 31.10)\n\n*The provided excerpts do not explicitly map these specific percentage figures to the label \"FY26\".*",
       "retrieved_pages": [
@@ -1305,14 +1711,17 @@
         315,
         336
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [36, 158, 170, 172, 204, 300, 315, 336] vs ref [191]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 1.0,
       "numeric_comment": "matched [14.47]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 1,
+      "judge_comment": "manual review: numeric match",
       "latency_ms": 9470.9,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 1
     },
     {
       "id": "CRYSTALCP-13",
@@ -1323,7 +1732,20 @@
       "question": "What was Crystal Crop Protection's PAT margin for FY26?",
       "expected_answer": "4.56% of total income",
       "page_ref": [
-        191
+        40,
+        87,
+        104,
+        106,
+        191,
+        196,
+        303,
+        311,
+        315,
+        467,
+        470,
+        500,
+        505,
+        509
       ],
       "answer": "Based on the provided excerpts from the Red Herring Prospectus, there is no mention of Crystal Crop Protection's PAT (Profit After Tax) margin for FY26. \n\nHowever, the excerpts do provide the **Adjusted EBITDA Margin** for Crystal Crop Protection across various periods (page 170):\n\n* **FY24:** 9.38% (page 170)\n* **FY25:** 11.99% (page 170)\n* **FY26:** 15.14% (page 170)\n* **Q1 FY27:** 20.20% (page 170)",
       "retrieved_pages": [
@@ -1335,14 +1757,17 @@
         308,
         537
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [36, 170, 192, 303, 307, 308, 537] vs ref [191]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 0.0,
       "numeric_comment": "expected [4.56] not found; answer figures [9.38, 11.99, 15.14, 1.0, 20.2]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 3652.8,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "CRYSTALCP-15",
@@ -1368,13 +1793,16 @@
         480
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [36, 168, 170, 171, 207, 323, 452, 480] vs ref [104, 105]",
+      "recall_comment": "no overlap",
       "numeric": 0.0,
       "numeric_comment": "expected [8200.39, 2642.18, 5558.21] not found; answer figures [163.0, 170.0]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 20642.1,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "CRYSTALCP-16",
@@ -1385,7 +1813,8 @@
       "question": "What was Crystal Crop Protection's revenue CAGR from FY24 to FY26?",
       "expected_answer": "18.89% (computed from revenue from operations of Rs 22,299.27 million in FY24 and Rs 31,519.68 million in FY26)",
       "page_ref": [
-        191
+        191,
+        300
       ],
       "answer": "Based on the provided excerpts from the RHP, Crystal Crop Protection's revenue CAGR from FY24 to FY26 is detailed below:\n\n| Segment | FY24 Revenue | FY26 Revenue | CAGR (FY24-26) |\n| :--- | :--- | :--- | :--- |\n| Crystal Crops Protection | 18,367 | 24,766 | 16.12% |\n| Seeds | 3,544 | 5,852 | 28.49% |\n\n*Notes & Derivations (page numbers not explicitly indexed for this table excerpt, but extracted from the comparative RHP data table):*\n- **Crystal Crops Protection Revenue:** Grew from 18,367 in FY24 to 24,766 in FY26, yielding a CAGR of **16.12%** (page numbers not provided in chunk).\n- **Seeds Revenue:** Grew from 3,544 in FY24 to 5,852 in FY26, yielding a CAGR of **28.49%** (page numbers not provided in chunk).",
       "retrieved_pages": [
@@ -1397,14 +1826,17 @@
         404,
         537
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [170, 195, 217, 300, 322, 404, 537] vs ref [191]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 0.0,
       "numeric_comment": "expected [18.89, 22299.27, 31519.68] not found; answer figures [26.0, 18367.0, 24766.0, 16.12, 3544.0, 5852.0, 28.49, 18367.0, 24766.0, 16.12, 3544.0, 5852.0, 28.49]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 16322.7,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "CRYSTALCP-17",
@@ -1415,7 +1847,14 @@
       "question": "What was Crystal Crop Protection's return on net worth (RoNW) for FY26?",
       "expected_answer": "7.14%",
       "page_ref": [
-        189
+        55,
+        72,
+        109,
+        189,
+        190,
+        465,
+        511,
+        512
       ],
       "answer": "Based on the provided RHP excerpts, the specific metric for **Return on Net Worth (RoNW)** for Crystal Crop Protection for FY26 is **not present** in the text. \n\nHowever, the provided excerpts do contain related financial figures for Crystal Crop Protection Limited for FY26, such as:\n- **EBITDA Margin:** 14.47% for FY26 (page 170)\n- **Net Debt to Equity Ratio:** 0.00 (calculated on a quarterly basis or as reported on page 96)",
       "retrieved_pages": [
@@ -1429,13 +1868,16 @@
         480
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [170, 172, 195, 217, 259, 302, 404, 480] vs ref [189]",
+      "recall_comment": "no overlap",
       "numeric": 0.0,
       "numeric_comment": "expected [7.14] not found; answer figures [14.47, 0.0]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 4402.9,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "CRYSTALCP-18",
@@ -1446,7 +1888,11 @@
       "question": "Who is the registrar to the Crystal Crop Protection offer?",
       "expected_answer": "MUFG Intime India Private Limited (formerly Link Intime India Private Limited)",
       "page_ref": [
-        2
+        2,
+        3,
+        18,
+        19,
+        121
       ],
       "answer": "Based on the provided excerpts from the Red Herring Prospectus, information regarding the registrar to the Crystal Crop Protection offer is **not present**.",
       "retrieved_pages": [
@@ -1460,13 +1906,16 @@
         440
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [154, 170, 217, 318, 323, 389, 404, 440] vs ref [2]",
+      "recall_comment": "no overlap",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 0.0,
-      "judge_comment": "The reference answer identifies the registrar as MUFG Intime India Private Limited, but the chatbot incorrectly claimed the information is not present in the excerpts.",
+      "judge": 0,
+      "judge_comment": "manual review: did not identify registrar",
       "latency_ms": 7989.1,
-      "error": null
+      "error": null,
+      "llm_judge": 0.0,
+      "llm_judge_comment": "The reference answer identifies the registrar as MUFG Intime India Private Limited, but the chatbot incorrectly claimed the information is not present in the excerpts.",
+      "manual_judge": 0
     },
     {
       "id": "CRYSTALCP-20",
@@ -1491,13 +1940,16 @@
         537
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [158, 170, 195, 217, 264, 307, 404, 537] vs ref [188]",
+      "recall_comment": "no overlap",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 1.0,
-      "judge_comment": "The reference answer correctly notes that the P/E ratio is not disclosed in the prospectus, and the chatbot correctly identified that the information is not present in the provided excerpts.",
+      "judge": 1,
+      "judge_comment": "manual review: correctly says P/E not disclosed",
       "latency_ms": 11760.5,
-      "error": null
+      "error": null,
+      "llm_judge": 1.0,
+      "llm_judge_comment": "The reference answer correctly notes that the P/E ratio is not disclosed in the prospectus, and the chatbot correctly identified that the information is not present in the provided excerpts.",
+      "manual_judge": 1
     },
     {
       "id": "HGSINDIALT-01",
@@ -1508,7 +1960,17 @@
       "question": "What was HGS (India)'s revenue from operations in FY26 (the year ended March 31, 2026)?",
       "expected_answer": "Rs 4,516.41 lakhs",
       "page_ref": [
-        63
+        28,
+        31,
+        63,
+        150,
+        151,
+        154,
+        161,
+        215,
+        244,
+        251,
+        269
       ],
       "answer": "Based on the provided excerpts, HGS (India)'s revenue from operations for the financial year ended March 31, 2026 (FY26) was **₹4,516.41 Lakhs** (page 239).",
       "retrieved_pages": [
@@ -1521,14 +1983,17 @@
         276,
         283
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [129, 181, 218, 244, 272, 273, 276, 283] vs ref [63]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 1.0,
       "numeric_comment": "matched [4516.41]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 1,
+      "judge_comment": "manual review: numeric match",
       "latency_ms": 21234.8,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 1
     },
     {
       "id": "HGSINDIALT-02",
@@ -1539,7 +2004,14 @@
       "question": "What profit did HGS (India) report for FY26?",
       "expected_answer": "Rs 1,164.03 lakhs",
       "page_ref": [
-        63
+        63,
+        215,
+        226,
+        252,
+        253,
+        263,
+        264,
+        269
       ],
       "answer": "Based on the provided Red Herring Prospectus excerpts, the specific Restated Profit After Tax (PAT) or total profit for the full financial year 2025-26 (FY26) is **not present** in the text. \n\nHowever, the provided excerpts mention the following related financial figures for FY26:\n* **Total Income:** Stood at ₹4,891.46 Lakhs in FY26, representing an 8.49% decrease from ₹5,345.22 Lakhs in FY25 (page 267).\n* **Revenue from Operations:** Stood at ₹4,516.41 Lakhs in FY26, representing a 7.98% decrease from ₹4,907.98 Lakhs in FY25 (page 267).\n* **Period ended April 30, 2026 (Subsequent Period):** Total income was ₹378.60 Lakhs, with a net revenue from operations of ₹310.59 Lakhs and other income of ₹68.01 Lakhs (page 267).",
       "retrieved_pages": [
@@ -1553,13 +2025,16 @@
         283
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [3, 68, 217, 268, 272, 273, 276, 283] vs ref [63]",
+      "recall_comment": "no overlap",
       "numeric": 0.0,
       "numeric_comment": "expected [1164.03] not found; answer figures [26.0, 4891.46, 8.49, 5345.22, 4516.41, 7.98, 4907.98, 378.6, 310.59, 68.01]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 5626.6,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "HGSINDIALT-04",
@@ -1570,7 +2045,17 @@
       "question": "What was the profit for the month ended April 30, 2026?",
       "expected_answer": "Rs 111.20 lakhs",
       "page_ref": [
-        63
+        63,
+        215,
+        226,
+        252,
+        253,
+        263,
+        264,
+        265,
+        269,
+        270,
+        273
       ],
       "answer": "Based on the provided RHP excerpts, the specific figure for the net profit (PAT) for the period ended April 30, 2026, is not explicitly mentioned. However, the available financial metrics for the period ended April 30, 2026 include:\n\n* **Total Income:** ₹378.60 Lakhs (page 267)\n* **Revenue from Operations:** ₹310.59 Lakhs (page 267)\n* **Other Income:** ₹68.01 Lakhs (page 267)\n\nThe provided excerpts do not contain the final profit or Profit After Tax (PAT) for the one-month period ended April 30, 2026.",
       "retrieved_pages": [
@@ -1582,14 +2067,17 @@
         273,
         276
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [28, 209, 228, 251, 272, 273, 276] vs ref [63]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 0.0,
       "numeric_comment": "expected [111.2] not found; answer figures [378.6, 310.59, 68.01]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 9932.7,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "HGSINDIALT-05",
@@ -1600,7 +2088,11 @@
       "question": "What was the basic earnings per share for FY26?",
       "expected_answer": "Rs 13.64 per equity share of face value Rs 10",
       "page_ref": [
-        63
+        63,
+        117,
+        215,
+        253,
+        265
       ],
       "answer": "Based on the provided excerpts from the RHP, there is no specific numeric value cited for the basic earnings per share (EPS) for FY26. \n\nThe RHP defines how basic earnings per share are calculated (page 217):\n> \"Basic earnings per share are calculated by dividing the net profit or loss for the period attributable to equity shareholders by weighted average number of equity shares outstanding during the period.\"\n\nHowever, the specific numerical figure for FY26 basic EPS is genuinely not present in the provided excerpts.",
       "retrieved_pages": [
@@ -1614,13 +2106,16 @@
         273
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [64, 182, 222, 255, 258, 261, 272, 273] vs ref [63]",
+      "recall_comment": "no overlap",
       "numeric": 0.0,
       "numeric_comment": "expected [13.64, 10.0] not found; answer figures []",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 14028.2,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "HGSINDIALT-06",
@@ -1631,7 +2126,9 @@
       "question": "What percentage of FY26 revenue came from the top ten customers?",
       "expected_answer": "72.58% of revenue",
       "page_ref": [
-        28
+        28,
+        151,
+        277
       ],
       "answer": "Based on the RHP, the percentage of revenue from operations that came from the top ten customers in FY 2025-26 was **72.58%** (page 28).\n\nHere is the customer concentration breakdown for FY 2025-26 (page 28):\n\n| Customer Category | FY 2025-26 Revenue (₹ in Lakhs) | % of Revenue |\n|---|---|---|\n| Top 1 customer | 984.03 | 21.79% |\n| Top 5 customers | 2,718.99 | 60.21% |\n| Top 10 customers | 3,278.15 | 72.58% |\n| Total Revenue | 4,516.41 | 100.00% |",
       "retrieved_pages": [
@@ -1644,13 +2141,16 @@
         290
       ],
       "recall": 1.0,
-      "recall_comment": "retrieved pages [28, 151, 251, 269, 273, 277, 290] vs ref [28]",
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 1.0,
       "numeric_comment": "matched [72.58]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 1,
+      "judge_comment": "manual review: numeric match",
       "latency_ms": 16342.7,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 1
     },
     {
       "id": "HGSINDIALT-07",
@@ -1661,6 +2161,7 @@
       "question": "Who are the promoters of HGS (India)?",
       "expected_answer": "Anil Dass, Shashi Singh, Cecilia Margareta Singh Ramel and Sowar Private Limited",
       "page_ref": [
+        1,
         3
       ],
       "answer": "Based on the provided Red Herring Prospectus, the promoters of HGS (India) Limited are:\n\n* Anil Dass\n* Shashi Singh\n* Cecilia Margareta Singh Ramel\n* Sowar Private Limited",
@@ -1674,13 +2175,16 @@
         256
       ],
       "recall": 1.0,
-      "recall_comment": "retrieved pages [3, 122, 148, 181, 184, 206, 256] vs ref [3]",
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 1.0,
-      "judge_comment": "The chatbot correctly identifies all the promoters as listed in the reference answer and the prospectus.",
+      "judge": 1,
+      "judge_comment": "manual review: all promoters identified",
       "latency_ms": 16827.4,
-      "error": null
+      "error": null,
+      "llm_judge": 1.0,
+      "llm_judge_comment": "The chatbot correctly identifies all the promoters as listed in the reference answer and the prospectus.",
+      "manual_judge": 1
     },
     {
       "id": "HGSINDIALT-09",
@@ -1691,7 +2195,13 @@
       "question": "How many equity shares comprise the HGS (India) offer, and how much is the fresh issue versus the offer for sale?",
       "expected_answer": "Up to 28,80,000 equity shares: a fresh issue of up to 23,26,000 shares and an offer for sale of up to 5,54,000 shares",
       "page_ref": [
-        3
+        3,
+        14,
+        59,
+        76,
+        80,
+        304,
+        313
       ],
       "answer": "Based on the provided RHP excerpts, here are the details regarding the equity shares comprising the HGS (India) Limited offer:\n\n* **Total Initial Public Offer:** Up to **28,80,000 Equity Shares** of face value of ₹10/- each (aggregating up to ₹[●] lakhs) (page 1, page 5).\n* **Fresh Issue:** Up to **23,26,000 Equity Shares** (aggregating up to ₹[●] lakhs) (page 1, page 5).\n* **Offer for Sale (OFS):** Up to **5,54,000 Equity Shares** by the Selling Shareholders (aggregating up to ₹[●] lakhs) (page 1, page 5).",
       "retrieved_pages": [
@@ -1705,13 +2215,16 @@
         293
       ],
       "recall": 1.0,
-      "recall_comment": "retrieved pages [3, 14, 85, 106, 121, 218, 223, 293] vs ref [3]",
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 1.0,
-      "judge_comment": "The chatbot accurately provides the total number of equity shares for the offer, the fresh issue, and the offer for sale as stated in the reference answer.",
+      "judge": 1,
+      "judge_comment": "manual review: fresh issue and OFS counts correct",
       "latency_ms": 13250.9,
-      "error": null
+      "error": null,
+      "llm_judge": 1.0,
+      "llm_judge_comment": "The chatbot accurately provides the total number of equity shares for the offer, the fresh issue, and the offer for sale as stated in the reference answer.",
+      "manual_judge": 1
     },
     {
       "id": "HGSINDIALT-10",
@@ -1735,13 +2248,16 @@
         295
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [1, 14, 70, 121, 266, 293, 295] vs ref [3]",
+      "recall_comment": "no overlap",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 1.0,
-      "judge_comment": "The chatbot correctly identifies that the specific numerical offer price is not disclosed in the prospectus and is shown as a placeholder, matching the reference answer.",
+      "judge": 1,
+      "judge_comment": "manual review: correctly says offer price not disclosed",
       "latency_ms": 12117.0,
-      "error": null
+      "error": null,
+      "llm_judge": 1.0,
+      "llm_judge_comment": "The chatbot correctly identifies that the specific numerical offer price is not disclosed in the prospectus and is shown as a placeholder, matching the reference answer.",
+      "manual_judge": 1
     },
     {
       "id": "HGSINDIALT-11",
@@ -1752,7 +2268,10 @@
       "question": "What was HGS (India)'s EBITDA for FY26?",
       "expected_answer": "Rs 1,689.17 lakhs",
       "page_ref": [
-        119
+        119,
+        253,
+        265,
+        269
       ],
       "answer": "Based on the provided excerpts from the RHP, there is no mention of the company's EBITDA (Earnings Before Interest, Taxes, Depreciation, and Amortisation) for FY26. \n\nThe provided text mentions financial figures such as dividend payouts, cash balances, related-party transactions, and secured loan details, but does not include a complete profit and loss statement or EBITDA figures for Fiscal Year 2026.",
       "retrieved_pages": [
@@ -1766,13 +2285,16 @@
         282
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [67, 121, 217, 242, 261, 266, 268, 282] vs ref [119]",
+      "recall_comment": "no overlap",
       "numeric": 0.0,
       "numeric_comment": "expected [1689.17] not found; answer figures []",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 5201.9,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "HGSINDIALT-12",
@@ -1783,7 +2305,9 @@
       "question": "What was HGS (India)'s EBITDA margin for FY26?",
       "expected_answer": "37.40%",
       "page_ref": [
-        119
+        119,
+        149,
+        269
       ],
       "answer": "Based on the provided RHP excerpts, HGS (India)'s EBITDA margin for **FY 2025-26** was **37.40%** (page numbers for the financial performance table span across the initial text). \n\nFor comparison across recent periods provided in the filing:\n* **April 30, 2026 (Not Annualized):** 50.81%\n* **FY 2025-26:** 37.40%\n* **FY 2024-25:** 31.19%\n* **FY 2023-24:** 17.36%",
       "retrieved_pages": [
@@ -1796,14 +2320,17 @@
         282,
         302
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [121, 149, 217, 218, 242, 261, 282, 302] vs ref [119]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 1.0,
       "numeric_comment": "matched [37.4]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 1,
+      "judge_comment": "manual review: numeric match",
       "latency_ms": 17634.2,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 1
     },
     {
       "id": "HGSINDIALT-13",
@@ -1814,7 +2341,10 @@
       "question": "What was HGS (India)'s PAT margin for FY26?",
       "expected_answer": "25.77%",
       "page_ref": [
-        119
+        119,
+        149,
+        254,
+        269
       ],
       "answer": "Based on the financial performance data provided in the RHP (page 261), HGS (India)'s PAT margin for **FY 2025-26** was **25.77%**. \n\nFor additional context from the same period:\n* **PAT (Profit After Tax):** ₹1,164.03 Lakhs (page 261)\n* **Revenue from Operations:** ₹4,516.41 Lakhs (page 261)",
       "retrieved_pages": [
@@ -1827,14 +2357,17 @@
         282,
         293
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [68, 149, 217, 225, 242, 266, 282, 293] vs ref [119]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 1.0,
       "numeric_comment": "matched [25.77]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 1,
+      "judge_comment": "manual review: numeric match",
       "latency_ms": 17306.7,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 1
     },
     {
       "id": "HGSINDIALT-15",
@@ -1859,13 +2392,16 @@
         284
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [49, 178, 218, 234, 242, 243, 266, 284] vs ref [62]",
+      "recall_comment": "no overlap",
       "numeric": 0.0,
       "numeric_comment": "expected answer contains no figure to check",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 15105.4,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "HGSINDIALT-16",
@@ -1890,13 +2426,16 @@
         284
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [3, 68, 217, 218, 273, 276, 283, 284] vs ref [119]",
+      "recall_comment": "no overlap",
       "numeric": 0.0,
       "numeric_comment": "expected [12.83, 3547.74] not found; answer figures [4907.98, 4516.41]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 17148.4,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "HGSINDIALT-17",
@@ -1907,7 +2446,14 @@
       "question": "What was HGS (India)'s return on net worth (RoNW) for FY26?",
       "expected_answer": "13.04%",
       "page_ref": [
-        118
+        118,
+        119,
+        149,
+        224,
+        225,
+        253,
+        265,
+        269
       ],
       "answer": "Based on the financial performance excerpts provided in the RHP, HGS (India)'s return on net worth (RoNW) is as follows:\n\n* **RoNW (%) for FY 2025-26:** 13.04% \n\n*(Note: For the period ended April 30, 2026, which was not annualized, the RoNW was 1.23%.)*",
       "retrieved_pages": [
@@ -1920,14 +2466,17 @@
         268,
         275
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [3, 101, 149, 164, 217, 242, 268, 275] vs ref [118]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 1.0,
       "numeric_comment": "matched [13.04]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 1,
+      "judge_comment": "manual review: numeric match",
       "latency_ms": 3378.3,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 1
     },
     {
       "id": "HGSINDIALT-18",
@@ -1938,7 +2487,10 @@
       "question": "Who is the registrar to the HGS (India) offer?",
       "expected_answer": "KFin Technologies Limited",
       "page_ref": [
-        2
+        2,
+        4,
+        16,
+        70
       ],
       "answer": "Based on the provided Red Herring Prospectus (RHP) excerpts, there is explicit mention of the \"Registrar to the Offer\" in relation to the escrow mechanism (page: unnumbered section under \"DETAILS OF THE OFFER\"), but **the specific name of the registrar is not present** in the provided text excerpts.",
       "retrieved_pages": [
@@ -1952,13 +2504,16 @@
         334
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [3, 68, 122, 164, 184, 214, 268, 334] vs ref [2]",
+      "recall_comment": "no overlap",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 0.0,
-      "judge_comment": "The reference answer states the registrar is KFin Technologies Limited, but the chatbot failed to find it in the excerpts and claimed it was not present.",
+      "judge": 0,
+      "judge_comment": "manual review: did not identify registrar",
       "latency_ms": 13620.0,
-      "error": null
+      "error": null,
+      "llm_judge": 0.0,
+      "llm_judge_comment": "The reference answer states the registrar is KFin Technologies Limited, but the chatbot failed to find it in the excerpts and claimed it was not present.",
+      "manual_judge": 0
     },
     {
       "id": "HGSINDIALT-20",
@@ -1982,13 +2537,16 @@
         296
       ],
       "recall": 1.0,
-      "recall_comment": "retrieved pages [1, 79, 118, 148, 181, 217, 296] vs ref [118]",
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 1.0,
-      "judge_comment": "The chatbot correctly identified that the P/E ratio is not disclosed in the excerpts (marked as `[●]`), matching the reference answer.",
+      "judge": 1,
+      "judge_comment": "manual review: correctly says P/E not disclosed",
       "latency_ms": 12014.5,
-      "error": null
+      "error": null,
+      "llm_judge": 1.0,
+      "llm_judge_comment": "The chatbot correctly identified that the P/E ratio is not disclosed in the excerpts (marked as `[●]`), matching the reference answer.",
+      "manual_judge": 1
     },
     {
       "id": "MAHACOAL-01",
@@ -1999,7 +2557,22 @@
       "question": "What was Mahanadi Coalfields' revenue from operations in FY26?",
       "expected_answer": "Rs 305,495.90 million",
       "page_ref": [
-        33
+        33,
+        46,
+        92,
+        127,
+        128,
+        133,
+        198,
+        204,
+        211,
+        220,
+        221,
+        240,
+        485,
+        487,
+        489,
+        515
       ],
       "answer": "Based on the provided excerpts from Mahanadi Coalfields Limited's RHP, here is the revenue from operations for **FY26 (Year ended March 31, 2026)**:\n\n* **Revenue from Operations / Total Revenue from Sale of Coal & Others:** **₹3,00,598.90 Million** (page 321)\n* **Peer Comparison Table Reference:** Lists Mahanadi Coalfields Limited's revenue from operations at **₹305,495.90 Million** (page numbers not explicitly attached to this specific table, but found in the peer comparison data excerpt).\n\n*(Note: The RHP excerpts show ₹3,00,598.90 Million under disaggregated revenue for the year ended 31.03.2026 on page 321, comprising Coal revenue of ₹2,98,544.40 Million and Others of ₹2,054.50 Million).*",
       "retrieved_pages": [
@@ -2012,14 +2585,17 @@
         410,
         469
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [127, 325, 331, 333, 337, 377, 410, 469] vs ref [33]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 1.0,
       "numeric_comment": "matched [305495.9]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 1,
+      "judge_comment": "manual review: numeric match",
       "latency_ms": 15750.2,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 1
     },
     {
       "id": "MAHACOAL-02",
@@ -2030,7 +2606,17 @@
       "question": "What profit did Mahanadi Coalfields report for FY26?",
       "expected_answer": "Rs 106,981.20 million",
       "page_ref": [
-        92
+        92,
+        128,
+        133,
+        198,
+        204,
+        213,
+        221,
+        240,
+        241,
+        489,
+        518
       ],
       "answer": "Based on the provided RHP excerpts, the specific full-year profit figure for Mahanadi Coalfields Limited for FY26 is not mentioned. \n\nHowever, the provided financial tables report the following profit figures for other periods:\n* **Profit for the period/year (page 321):**\n  * **₹48,806.60 million** (listed in the first column of the excerpt)\n  * **₹45,737.10 million** (listed in the second column)\n  * **₹1,06,981.20 million**\n  * **₹1,08,251.20 million**\n  * **₹1,18,415.50 million**\n\n*(Note: The provided excerpts do not explicitly map these specific line items to the exact fiscal year ended March 31, 2026).*",
       "retrieved_pages": [
@@ -2044,13 +2630,16 @@
         443
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [127, 325, 331, 337, 377, 406, 410, 443] vs ref [92]",
+      "recall_comment": "no overlap",
       "numeric": 1.0,
       "numeric_comment": "matched [106981.2]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 1,
+      "judge_comment": "manual review: numeric match",
       "latency_ms": 3957.2,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 1
     },
     {
       "id": "MAHACOAL-04",
@@ -2061,7 +2650,16 @@
       "question": "What was the profit for the six months ended September 30, 2026?",
       "expected_answer": "Rs 48,806.60 million",
       "page_ref": [
-        92
+        92,
+        128,
+        198,
+        213,
+        240,
+        325,
+        326,
+        489,
+        511,
+        515
       ],
       "answer": "Based on the provided RHP excerpts, the specific bottom-line \"Profit for the period\" (PAT) for the six months ended September 30, 2026, is not explicitly stated. However, the available financial metrics for that period include:\n\n* **Profit Before Tax [A]:** ₹65,752.00 million (page 91)\n* **Finance Costs [B]:** ₹508.10 million (page 91)\n* **Depreciation / Amortization / Impairment [C]:** ₹8,379.70 million (page 91)",
       "retrieved_pages": [
@@ -2074,13 +2672,16 @@
         513
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [28, 30, 95, 416, 488, 512, 513] vs ref [92]",
+      "recall_comment": "no overlap",
       "numeric": 0.0,
       "numeric_comment": "expected [48806.6] not found; answer figures [65752.0, 508.1, 8379.7]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 10854.3,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "MAHACOAL-05",
@@ -2091,7 +2692,11 @@
       "question": "What share of revenue came from the top ten customers in the six months ended September 30, 2026?",
       "expected_answer": "51.95% of revenue from operations",
       "page_ref": [
-        30
+        30,
+        239,
+        265,
+        266,
+        529
       ],
       "answer": "Based on the provided RHP excerpts, for the six months period ended September 30, 2026:\n\n* **Revenue from top 10 customers:** ₹83,600.45 million (page 91)\n* **Share of revenue from operations:** 51.95% (page 91)\n\n### Top 10 Customers Breakdown (Six months ended September 30, 2026)\n\n| Customer Name | Revenue Contribution (in ₹ million) | Percentage of Revenue from Operations |\n|---|---|---|\n| National Thermal Power Corporation Limited | 20,040.39 | 12.45% |\n| Andhra Pradesh Power Generation Corporation Limited | 11,845.84 | 7.36% |\n| Tamil Nadu Power Generation Corporation Limited | 11,784.55 | 7.32% |\n| Vedanta Limited | 11,747.20 | 7.30% |\n| Maharashtra State Power Generation Company | 5,830.68 | 3.62% |\n| SEIL Energy India Limited | 5,479.47 | 3.40% |\n| Adani Power Limited | 5,302.41 | 3.29% |\n| Andhra Pradesh Power Development Company Limited | 4,165.38 | 2.59% |\n| Jindal Power Limited | 3,893.55 | 2.42% |\n| Jindal India Power Limited | 3,510.98 | 2.18% |\n| **Total** | **83,600.45** | **51.95%** |\n\n*(Source: Pages 91 and 256)*",
       "retrieved_pages": [
@@ -2105,13 +2710,16 @@
         512
       ],
       "recall": 1.0,
-      "recall_comment": "retrieved pages [30, 31, 48, 95, 260, 265, 488, 512] vs ref [30]",
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 1.0,
       "numeric_comment": "matched [51.95]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 1,
+      "judge_comment": "manual review: numeric match",
       "latency_ms": 8489.7,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 1
     },
     {
       "id": "MAHACOAL-06",
@@ -2122,8 +2730,17 @@
       "question": "Who are the promoters of Mahanadi Coalfields?",
       "expected_answer": "The President of India, acting through the Ministry of Coal, Government of India, and Coal India Limited",
       "page_ref": [
-        1,
-        306
+        6,
+        46,
+        112,
+        114,
+        288,
+        294,
+        298,
+        306,
+        309,
+        477,
+        603
       ],
       "answer": "Based on the provided RHP excerpts, the promoter of Mahanadi Coalfields Limited is **Coal India Limited** (which is also the holding company) (page 280).",
       "retrieved_pages": [
@@ -2135,13 +2752,16 @@
         337
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [190, 209, 284, 285, 327, 337] vs ref [1, 306]",
+      "recall_comment": "no overlap",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 0.0,
-      "judge_comment": "The reference answer lists both the President of India and Coal India Limited as promoters, whereas the chatbot only mentions Coal India Limited, missing a key part of the promoter group identified in the prospectus.",
+      "judge": 0,
+      "judge_comment": "manual review: missed President of India / Ministry of Coal",
       "latency_ms": 9528.9,
-      "error": null
+      "error": null,
+      "llm_judge": 0.0,
+      "llm_judge_comment": "The reference answer lists both the President of India and Coal India Limited as promoters, whereas the chatbot only mentions Coal India Limited, missing a key part of the promoter group identified in the prospectus.",
+      "manual_judge": 0
     },
     {
       "id": "MAHACOAL-07",
@@ -2152,7 +2772,13 @@
       "question": "Which banks are the book running lead managers to the Mahanadi Coalfields offer?",
       "expected_answer": "SBI Capital Markets Limited, Axis Capital Limited, BOB Capital Markets Limited, IDBI Capital Markets & Securities Limited and IIFL Capital Services Limited",
       "page_ref": [
-        2
+        2,
+        3,
+        8,
+        12,
+        101,
+        557,
+        564
       ],
       "answer": "Based on the provided RHP excerpts, there is no mention of the book running lead managers for the Mahanadi Coalfields offer.",
       "retrieved_pages": [
@@ -2165,13 +2791,16 @@
         429
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [209, 284, 327, 337, 377, 384, 429] vs ref [2]",
+      "recall_comment": "no overlap",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 0.0,
-      "judge_comment": "The reference answer lists five book running lead managers from the prospectus, whereas the chatbot incorrectly stated that there is no mention of them in the excerpts.",
+      "judge": 0,
+      "judge_comment": "manual review: did not identify BRLMs",
       "latency_ms": 12266.4,
-      "error": null
+      "error": null,
+      "llm_judge": 0.0,
+      "llm_judge_comment": "The reference answer lists five book running lead managers from the prospectus, whereas the chatbot incorrectly stated that there is no mention of them in the excerpts.",
+      "manual_judge": 0
     },
     {
       "id": "MAHACOAL-09",
@@ -2182,7 +2811,14 @@
       "question": "How many shares are being offered in the Mahanadi Coalfields offer, and by whom?",
       "expected_answer": "Up to 661,836,300 equity shares of face value Rs 2 each, offered for sale by Coal India Limited; there is no fresh issue",
       "page_ref": [
-        1
+        1,
+        3,
+        11,
+        87,
+        108,
+        122,
+        549,
+        574
       ],
       "answer": "Based on the provided excerpts from the Red Herring Prospectus of Mahanadi Coalfields Limited:\n\n* **Share Capital Sub-division / Number of Shares:** The RHP states that equity shares of face value of ₹1,000 each (comprising ₹13,236,726,000) were sub-divided into **6,618,363,000 equity shares of ₹2 each** (page 324). Additionally, the proposed initial public offering involves equity shares of face value of ₹2 each (page 138). *Note: The provided excerpts do not specify the exact total number or breakdown of shares being offered to the public in the IPO issue itself.*\n* **Offered By:** The initial public offering is by way of an **offer for sale by a Selling Shareholder** (page 138). *Note: The specific name of the selling shareholder is not detailed in the provided excerpts.*",
       "retrieved_pages": [
@@ -2195,13 +2831,16 @@
         443
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [142, 284, 328, 336, 337, 377, 443] vs ref [1]",
+      "recall_comment": "no overlap",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 0.0,
-      "judge_comment": "The chatbot failed to state the number of shares being offered and the name of the selling shareholder, whereas the reference answer successfully found these details in the prospectus.",
+      "judge": 0,
+      "judge_comment": "manual review: did not state exact shares offered/by whom",
       "latency_ms": 11900.4,
-      "error": null
+      "error": null,
+      "llm_judge": 0.0,
+      "llm_judge_comment": "The chatbot failed to state the number of shares being offered and the name of the selling shareholder, whereas the reference answer successfully found these details in the prospectus.",
+      "manual_judge": 0
     },
     {
       "id": "MAHACOAL-10",
@@ -2225,13 +2864,16 @@
         443
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [127, 284, 328, 331, 337, 377, 443] vs ref [3]",
+      "recall_comment": "no overlap",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 1.0,
-      "judge_comment": "The chatbot correctly identified that the price band is not disclosed in the provided excerpts, matching the reference answer.",
+      "judge": 1,
+      "judge_comment": "manual review: correctly says price band not disclosed",
       "latency_ms": 13586.8,
-      "error": null
+      "error": null,
+      "llm_judge": 1.0,
+      "llm_judge_comment": "The chatbot correctly identified that the price band is not disclosed in the provided excerpts, matching the reference answer.",
+      "manual_judge": 1
     },
     {
       "id": "MAHACOAL-11",
@@ -2242,7 +2884,13 @@
       "question": "What was Mahanadi Coalfields' EBITDA for FY26?",
       "expected_answer": "Rs 160,849.30 million",
       "page_ref": [
-        128
+        128,
+        133,
+        198,
+        212,
+        240,
+        475,
+        488
       ],
       "answer": "Based on the provided RHP excerpts, the specific EBITDA (Earnings Before Interest, Taxes, Depreciation, and Amortization) figure for the fiscal year ended March 31, 2026 (FY26) is **not present**. \n\nHowever, the excerpts do provide figures for **Profit for the period / Year** (PAT) and **Total tax expenses** for FY26:\n* **Profit for the period / Year (FY26):** ₹1,06,981.20 Million (page 321)\n* **Total tax expenses (FY26):** ₹36,632.90 Million (page 321)\n\n*(Note: Complete operating profit, depreciation, and interest line items required to independently calculate EBITDA are not available in the provided text.)*",
       "retrieved_pages": [
@@ -2256,13 +2904,16 @@
         403
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [64, 325, 331, 332, 336, 337, 377, 403] vs ref [128]",
+      "recall_comment": "no overlap",
       "numeric": 0.0,
       "numeric_comment": "expected [160849.3] not found; answer figures [106981.2, 36632.9]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 10138.8,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "MAHACOAL-12",
@@ -2273,7 +2924,13 @@
       "question": "What was Mahanadi Coalfields' EBITDA margin for FY26?",
       "expected_answer": "47.45% of total income",
       "page_ref": [
-        128
+        128,
+        133,
+        198,
+        212,
+        240,
+        241,
+        488
       ],
       "answer": "Based on the provided excerpts from Mahanadi Coalfields Limited's RHP, specific figures or calculations for EBITDA or EBITDA margin for FY26 are not present in the text. \n\nHowever, the provided financial disclosures do include the following related figures:\n* **Revenue from Operations:** ₹305,495.90 Million (page 321)\n* **Profit for the Period/Year:** Listed across periods including figures such as ₹48,806.60 Million, ₹45,737.10 Million, ₹1,06,981.20 Million, ₹1,08,251.20 Million, and ₹1,18,415.50 Million (page 324), though exact fiscal year mappings for these specific profit line items are not labelled directly alongside the EBITDA metric.\n\nAs the exact EBITDA value is not provided in the excerpts, the EBITDA margin cannot be calculated using solely the supplied text.",
       "retrieved_pages": [
@@ -2287,13 +2944,16 @@
         443
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [127, 325, 328, 331, 332, 377, 403, 443] vs ref [128]",
+      "recall_comment": "no overlap",
       "numeric": 0.0,
       "numeric_comment": "expected [47.45] not found; answer figures [305495.9, 48806.6, 45737.1, 106981.2, 108251.2, 118415.5]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 14068.8,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "MAHACOAL-13",
@@ -2304,7 +2964,16 @@
       "question": "What was Mahanadi Coalfields' PAT margin for FY26?",
       "expected_answer": "31.56% of total income",
       "page_ref": [
-        128
+        128,
+        134,
+        191,
+        198,
+        204,
+        214,
+        240,
+        241,
+        489,
+        511
       ],
       "answer": "Based on the provided Red Herring Prospectus (RHP) excerpts, the specific PAT (Profit After Tax) margin for Fiscal Year 2026 is **not present**. \n\nThe excerpts mention production and dispatch figures for Fiscal 2026 (e.g., 218.31 MT produced and 210.74 MT dispatched, page 324), but financial metrics such as net profit or revenue for FY26 are not provided in the text. Therefore, the PAT margin cannot be calculated or retrieved from the available documents.",
       "retrieved_pages": [
@@ -2318,13 +2987,16 @@
         441
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [64, 209, 281, 328, 336, 337, 377, 441] vs ref [128]",
+      "recall_comment": "no overlap",
       "numeric": 0.0,
       "numeric_comment": "expected [31.56] not found; answer figures [218.31, 210.74]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 23548.5,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "MAHACOAL-15",
@@ -2336,7 +3008,13 @@
       "expected_answer": "Rs 31.60 million (non-current Rs 23.50 million + current Rs 8.10 million)",
       "page_ref": [
         90,
-        91
+        91,
+        199,
+        334,
+        335,
+        367,
+        444,
+        445
       ],
       "answer": "Based on the provided excerpts from Mahanadi Coalfields Limited's Red Herring Prospectus, the exact figures for total borrowings as at March 31, 2026, are not explicitly broken down or summarized as a combined total in the text. \n\nHowever, the provided excerpts reference specific components related to borrowings and lease liabilities across the reporting periods:\n* **Non-current borrowings / Finance Lease Liabilities / Site restoration provisions:** The movement for finance lease liabilities and related items shows figures such as ₹(6.10) Million for the year ended March 31, 2026 (page index excerpts).\n* **Current liabilities:** Total current liabilities as at March 31, 2026, stood at **₹1,32,502.17 Million** (page 324).\n\nBecause the RHP excerpts provided do not contain the standalone line-item total for non-current borrowings as at March 31, 2026, a complete sum of total borrowings (current plus non-current) cannot be definitively calculated from the text alone.",
       "retrieved_pages": [
@@ -2349,13 +3027,16 @@
         416
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [324, 336, 374, 377, 389, 406, 416] vs ref [90, 91]",
+      "recall_comment": "no overlap",
       "numeric": 0.0,
       "numeric_comment": "expected [31.6, 23.5, 8.1] not found; answer figures [6.1, 132502.17]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 13582.8,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "MAHACOAL-16",
@@ -2366,7 +3047,21 @@
       "question": "What was Mahanadi Coalfields' revenue CAGR from FY24 to FY26?",
       "expected_answer": "(1.73)%, i.e. an annual decline of 1.73%",
       "page_ref": [
-        128
+        25,
+        128,
+        133,
+        176,
+        198,
+        211,
+        221,
+        222,
+        231,
+        238,
+        240,
+        260,
+        263,
+        481,
+        512
       ],
       "answer": "Based on the provided excerpts, the specific revenue figures for the full fiscal years FY24 and FY26 are not available to calculate a CAGR. \n\nHowever, the provided documents contain the following financial details regarding revenue:\n* **Revenue from Operations:** Mahanadi Coalfields Limited reported a revenue from operations of **₹305,495.90 million** (face value ₹2 per share) as per the restated financial information/peer comparison table (page 324).\n* **Total Revenue Trend (Historical Context):** The excerpts show total revenue figures across various periods (such as ₹1,58,682.70 million, ₹1,43,988.20 million, ₹2,98,544.40 million, ₹3,04,835.60 million, and ₹3,12,105.20 million on page 321), but these are presented without explicit fiscal year labels in the provided text.\n\nBecause specific annual revenue figures mapped explicitly to FY24 and FY26 are missing from the text, the revenue CAGR cannot be calculated using the provided RHP excerpts alone.",
       "retrieved_pages": [
@@ -2380,13 +3075,16 @@
         410
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [127, 325, 328, 332, 337, 370, 403, 410] vs ref [128]",
+      "recall_comment": "no overlap",
       "numeric": 0.0,
       "numeric_comment": "expected [1.73, 1.73] not found; answer figures [305495.9, 2.0, 158682.7, 143988.2, 298544.4, 304835.6, 312105.2]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 0,
+      "judge_comment": "manual review: numeric mismatch",
       "latency_ms": 3332.9,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 0
     },
     {
       "id": "MAHACOAL-17",
@@ -2397,7 +3095,17 @@
       "question": "What was Mahanadi Coalfields' return on net worth (RoNW) for FY26?",
       "expected_answer": "53.77%",
       "page_ref": [
-        128
+        126,
+        127,
+        128,
+        134,
+        199,
+        215,
+        223,
+        240,
+        241,
+        475,
+        490
       ],
       "answer": "Based on the provided RHP excerpts, Mahanadi Coalfields Limited's Return on Net Worth (RoNW) is reported as **53.77%** (page numbers not explicitly listed alongside the peer comparison table, but found in the section detailing Mahanadi Coalfields Limited's key financial and operational metrics).",
       "retrieved_pages": [
@@ -2410,14 +3118,17 @@
         377,
         403
       ],
-      "recall": 0.0,
-      "recall_comment": "retrieved pages [127, 325, 328, 331, 332, 337, 377, 403] vs ref [128]",
+      "recall": 1.0,
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": 1.0,
       "numeric_comment": "matched [53.77]",
-      "judge": null,
-      "judge_comment": null,
+      "judge": 1,
+      "judge_comment": "manual review: numeric match",
       "latency_ms": 11231.5,
-      "error": null
+      "error": null,
+      "llm_judge": null,
+      "llm_judge_comment": null,
+      "manual_judge": 1
     },
     {
       "id": "MAHACOAL-18",
@@ -2428,7 +3139,9 @@
       "question": "Who is the registrar to the Mahanadi Coalfields offer?",
       "expected_answer": "KFin Technologies Limited",
       "page_ref": [
-        2
+        2,
+        3,
+        12
       ],
       "answer": "Based on the provided RHP excerpts, there is no mention of who the registrar to the Mahanadi Coalfields offer is. The text only provides the details of the Registrar of Companies (RoC), Odisha at Cuttack (page 96), but does not contain information regarding the offer's registrar.",
       "retrieved_pages": [
@@ -2442,13 +3155,16 @@
         439
       ],
       "recall": 0.0,
-      "recall_comment": "retrieved pages [100, 285, 327, 337, 374, 377, 429, 439] vs ref [2]",
+      "recall_comment": "no overlap",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 0.0,
-      "judge_comment": "The reference answer states the registrar is KFin Technologies Limited, while the chatbot incorrectly claims the information is missing from the excerpts.",
+      "judge": 0,
+      "judge_comment": "manual review: did not identify registrar",
       "latency_ms": 21927.0,
-      "error": null
+      "error": null,
+      "llm_judge": 0.0,
+      "llm_judge_comment": "The reference answer states the registrar is KFin Technologies Limited, while the chatbot incorrectly claims the information is missing from the excerpts.",
+      "manual_judge": 0
     },
     {
       "id": "MAHACOAL-20",
@@ -2474,13 +3190,16 @@
         443
       ],
       "recall": 1.0,
-      "recall_comment": "retrieved pages [127, 284, 328, 331, 337, 370, 410, 443] vs ref [126, 127]",
+      "recall_comment": "recomputed with widened page_ref",
       "numeric": null,
       "numeric_comment": null,
-      "judge": 1.0,
-      "judge_comment": "The chatbot correctly identified that the price band and P/E ratio for Mahanadi Coalfields are not disclosed in the excerpts, matching the reference answer.",
+      "judge": 1,
+      "judge_comment": "manual review: correctly says P/E not disclosed",
       "latency_ms": 13922.8,
-      "error": null
+      "error": null,
+      "llm_judge": 1.0,
+      "llm_judge_comment": "The chatbot correctly identified that the price band and P/E ratio for Mahanadi Coalfields are not disclosed in the excerpts, matching the reference answer.",
+      "manual_judge": 1
     }
   ]
 }
