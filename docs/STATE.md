@@ -43,11 +43,20 @@ Used by: Slice 1 (a) `exp_base_*` ingest, Slice 2a golden set, Slice 3 extractio
 - Qdrant Cloud reachable; 10 collections, 21 free under the ~31 budget.
 - `.venv` (Python 3.11.9) imports qdrant_client 1.18.0, fastembed 0.2.7, FlashRank 0.2.10, pytest 9.2.0; `qdrant_client.models` has SparseVector/SparseVectorParams/SparseIndexParams/Modifier.IDF/Fusion.RRF.
 
+## GPU embedding (characterised 2026-12-05, parked)
+- Hardware: NVIDIA RTX 3050 (4096 MB) visible to the OS (`nvidia-smi` works).
+- Current `.venv` stack is CPU-only: `fastembed 0.2.7`, `onnxruntime 1.23.2` exposes only `['AzureExecutionProvider', 'CPUExecutionProvider']` (no `CUDAExecutionProvider`); `torch 2.10.0+cpu`, `torch.cuda.is_available()` is False. Asking fastembed for `providers=["CUDAExecutionProvider"]` fails because ORT has no CUDA build here.
+- Conclusion: local GPU embedding is NOT a config toggle in the current `.venv`. It needs either (a) a CUDA-capable ORT/fastembed build installed here (install/build question, win32 failure modes possible), or (b) a torch-native embedder (e.g. `sentence-transformers` / torch load of `BAAI/bge-small-en-v1.5`) verified to see this GPU. Both need verification on this machine before commitment.
+- Benefit is real-but-bounded for this workload: `BAAI/bge-small-en-v1.5` is a small ~139 MB / 384-dim model; the ingest volume ( ~16.4k table points + narrative across 5 RHPs, batched at 25) is already fast on CPU; the GPU win is throughput/parallelism, mostly a one-time cost per re-index. Not the bottleneck the D-016 header defect is.
+- Recommendation: keep the CPU embedding path for now; pursue GPU embedding only as a separate, measured follow-up if you want it. Do not mix it into the `exp_tbl_` re-ingest.
+
 ## Next step
-Start Slice 2c: `eval/evaluators.py` + `eval/run_eval.py` (LangSmith with `--local` fallback, refuses non-`VERIFIED` items, maps `--mode` to the frozen prefixes), `tests/test_eval_harness.py`, then Run 1 (`baseline`) on `exp_base_*` and the row in `docs/RESULTS.md`. Restate the slice's tasks/done gate and wait for OK before writing.
+- MAHACOAL forced re-parse (optional): delete `parsed_chunks_cache_exp_tbl/MAHACOAL*` and re-run `--only MAHACOAL --recreate` to make the on-disk pickle match the fixed code; parked because Qdrant is internally consistent and RESULTS.md doesn't need a matching on-disk cache.
+- Manual judge pass on all 80 Run 5 answers (fill the `manual_judge` row in RESULTS.md); qualitative + unanswerable items need assistant review against reference answers.
+- GPU embedding follow-up (characterised, parked): see below.
 
 ## Current slice
-Slice 2b — done (`tests/test_retrieval_contract.py` 6 passed, full suite 46 passed). Files: `api/retrieval.py` (new), `api/function_app.py`, `tests/test_retrieval_contract.py` (new).
+Slice 6g — table-structure chunking: `_repair_table` header-pollution defect fixed, regression-tested (23 parsing tests pass, full suite 90/90), re-ingested, audited, and Run 5 complete. Run 5 result: `retrieval_recall@8` 0.5844 (vs Run 4's 0.438, +14.6 pp), `numeric_match` 0.2708 (vs 0.314, -4.3 pp), 3 transport errors (MAHACOAL SSL timeouts), latency 9,896 ms mean. Fix is in `document_processor.py`; RESULTS.md delta written. Files touched this thread: `document_processor.py`, `tests/test_parsing.py`, `docs/DECISIONS.md` (D-016, D-017, D-018), `docs/STATE.md`, `docs/RESULTS.md`, `eval/run_eval.py` (offset/limit for chunked runs, reverted).
 
 ## Slice 2b notes
 - `api/retrieval.py` now owns `_safe_name`, the lazy `_get_embeddings` / `_get_qdrant_client` singletons, `_vectorstore`, `get_retriever` (dense MMR `k=8`/`fetch_k=24`/`lambda_mult=0.6`), `search(ipo_name, query, collection=None)`, `_get_llm` and `get_rag_chain`. `api/function_app.py` only imports `get_rag_chain`, `_get_embeddings`, `_get_rss_mb` and keeps the HTTP routes (`/chat` body unchanged).

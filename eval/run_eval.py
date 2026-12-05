@@ -25,9 +25,15 @@ is 8K TPM / 200K TPD — far too small for ~189 calls — so this harness remove
 that key from its own process and pins the model explicitly. `api/retrieval.py`
 itself is untouched (it is outside this slice's file list).
 
-Rate limits (both Flash-Lite models): 15 RPM, 500 RPD, 250K TPM. A chain invoke
-spends two model calls (question rewrite + answer) and a judged item adds one, so
-the default pacer is 6 invokes/minute ≈ 12-14 calls/minute.
+Rate limits (both Flash-Lite models): 15 RPM, 500 RPD, 250K TPM per API key. A
+chain invoke spends two model calls (question rewrite + answer) and a judged item
+adds one, so the default pacer is 6 invokes/minute ≈ 12-14 calls/minute. When a
+key returns 429 RESOURCE_EXHAUSTED the run moves to `GEMINI_API_KEY2` on the same
+model, and only then to the fallback model.
+
+`--no-judge` skips LLM grading entirely: numeric items are still scored by
+`numeric_match_py`, and the qualitative / unanswerable answers are left with
+`judge: null` so the assistant can grade them against the reference answers.
 """
 
 import argparse
@@ -91,21 +97,38 @@ def resolve_backend(local=False):
     return "langsmith" if os.environ.get("LANGSMITH_API_KEY") else "local"
 
 
+# Ordered Gemini keys. When the first key runs out (429 RESOURCE_EXHAUSTED) the
+# run rebuilds the model on the next key before it considers a model fallback.
+KEY_ENV_VARS = ("GEMINI_API_KEY", "GEMINI_API_KEY2")
+
+
+def api_keys():
+    """Every configured Gemini key, in priority order (no duplicates)."""
+    keys = []
+    for index, name in enumerate(KEY_ENV_VARS):
+        value = os.environ.get(name)
+        if not value and index == 0:
+            value = os.environ.get("GOOGLE_API_KEY")
+        if value and value not in keys:
+            keys.append(value)
+    return keys
+
+
 def api_key():
-    key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
-    if not key:
+    keys = api_keys()
+    if not keys:
         raise SystemExit(
             "GEMINI_API_KEY is not set. Add it to the gitignored .env (see .env.example) — "
             f"runs need {PRIMARY_MODEL} (or {FALLBACK_MODEL}) for answers and "
             f"{JUDGE_MODEL} for the judge."
         )
-    return key
+    return keys[0]
 
 
-def make_llm(model):
+def make_llm(model, key=None):
     from langchain_google_genai import ChatGoogleGenerativeAI
 
-    return ChatGoogleGenerativeAI(model=model, temperature=0, api_key=api_key())
+    return ChatGoogleGenerativeAI(model=model, temperature=0, api_key=key or api_key())
 
 
 def pin_models(gen_model=GEN_MODEL, judge_model=JUDGE_MODEL):
@@ -156,35 +179,59 @@ def preflight_one(name, llm, attempts=4, backoff=20.0):
     return False
 
 
-def activate_models(primary=PRIMARY_MODEL, fallback=FALLBACK_MODEL, judge_model=JUDGE_MODEL):
-    """Pick a generation model that actually answers, then pin it. Returns (gen, judge, name)."""
-    gen = make_llm(primary)
-    name = primary
-    if not preflight_one(primary, gen):
-        print(f"  {primary} unavailable — using fallback {fallback}", flush=True)
-        gen, name = make_llm(fallback), fallback
-        if not preflight_one(f"fallback {fallback}", gen):
-            raise SystemExit(
-                f"Neither {primary} nor {fallback} is answering right now. "
-                "Both are 15 RPM / 500 RPD / 250K TPM; retry when Google's capacity returns."
-            )
+def activate_models(
+    primary=PRIMARY_MODEL,
+    fallback=FALLBACK_MODEL,
+    judge_model=JUDGE_MODEL,
+    use_judge=True,
+):
+    """Pick a generation model that answers on some key, then pin it.
 
-    judge = make_llm(judge_model)
-    judge_name = judge_model
-    if not preflight_one(f"judge {judge_model}", judge):
-        # The judge shares the 3.5 pool, so a 3.5 outage takes out both roles.
-        judge_name = fallback
-        judge = make_llm(fallback)
-        print(f"  judge unavailable — using fallback {fallback}", flush=True)
-        if not preflight_one(f"judge fallback {fallback}", judge):
-            raise SystemExit(
-                f"Neither {judge_model} nor {fallback} can judge; qualitative items are unscorable."
-            )
+    Order tried: primary on each configured key, then fallback on each key.
+    Returns `(gen, judge, model_name, judge_name, key_index)`; `judge` is None
+    when `use_judge=False` (answers are graded by the assistant afterwards).
+    """
+    keys = api_keys()
+    gen = name = None
+    key_index = 0
+    for model in (primary, fallback):
+        for index in range(len(keys)):
+            label = model if len(keys) == 1 else f"{model} (key #{index + 1})"
+            candidate = make_llm(model, key=keys[index])
+            if preflight_one(label, candidate):
+                gen, name, key_index = candidate, model, index
+                break
+        if gen is not None:
+            break
+
+    if gen is None:
+        raise SystemExit(
+            f"Neither {primary} nor {fallback} answers on any configured key "
+            f"({len(keys)} key(s)). Both are 15 RPM / 500 RPD / 250K TPM; retry when "
+            "Google's capacity returns or add another key as GEMINI_API_KEY2."
+        )
 
     import api.retrieval as retrieval
 
     retrieval._get_llm = lambda: gen
-    return gen, judge, name, judge_name
+
+    judge = None
+    judge_name = "manual"
+    if use_judge:
+        judge = make_llm(judge_model, key=keys[key_index])
+        judge_name = judge_model
+        if not preflight_one(f"judge {judge_model}", judge):
+            # The judge shares the 3.5 pool, so a 3.5 outage takes out both roles.
+            judge_name = fallback
+            judge = make_llm(fallback, key=keys[key_index])
+            print(f"  judge unavailable — using fallback {fallback}", flush=True)
+            if not preflight_one(f"judge fallback {fallback}", judge):
+                raise SystemExit(
+                    f"Neither {judge_model} nor {fallback} can judge; "
+                    "rerun with --no-judge to grade the answers manually."
+                )
+
+    return gen, judge, name, judge_name, key_index
 
 
 # --- pacing + retries ------------------------------------------------------
@@ -296,10 +343,10 @@ def build_payload(mode, prefix, backend, rows, elapsed_s, models=None):
 # --- main loop -------------------------------------------------------------
 
 
-def run(mode, local, limit=None, rpm=DEFAULT_RPM, out_dir=RUNS_DIR, models=None):
+def run(mode, local, limit=None, rpm=DEFAULT_RPM, out_dir=RUNS_DIR, models=None, judge_enabled=True):
     from eval import evaluators as ev
 
-    items = select_items(load_items(), mode, limit)
+    items = select_items(load_items(), mode, limit=limit)
     prefix = ev.prefix_for_mode(mode)
     backend = resolve_backend(local)
     if backend == "local":
@@ -310,7 +357,12 @@ def run(mode, local, limit=None, rpm=DEFAULT_RPM, out_dir=RUNS_DIR, models=None)
     print(f"Items           : {len(items)}")
     print(f"Collection      : {prefix}<ipo_name>")
     print(f"Generation model: {PRIMARY_MODEL} (fallback {FALLBACK_MODEL})")
-    print(f"Judge model     : {JUDGE_MODEL}")
+    print(f"API keys        : {len(api_keys())}")
+    print(
+        f"Judge model     : {JUDGE_MODEL}"
+        if judge_enabled
+        else "Judge model     : none (manual review, 0 judge calls)"
+    )
     print(f"Pacing          : {rpm} invokes/min (~{rpm * 2}-{rpm * 2 + 1} calls/min)")
     print(f"Backend         : {backend}")
     print("-" * 78, flush=True)
@@ -318,10 +370,11 @@ def run(mode, local, limit=None, rpm=DEFAULT_RPM, out_dir=RUNS_DIR, models=None)
     requested_gen = (models or {}).get("generation", PRIMARY_MODEL)
     requested_judge = (models or {}).get("judge", JUDGE_MODEL)
 
-    gen, judge, active_model, active_judge = activate_models(
+    gen, judge, active_model, active_judge, key_index = activate_models(
         primary=requested_gen,
         fallback=FALLBACK_MODEL if requested_gen != FALLBACK_MODEL else PRIMARY_MODEL,
         judge_model=requested_judge,
+        use_judge=judge_enabled,
     )
 
     import api.retrieval as retrieval
@@ -331,7 +384,7 @@ def run(mode, local, limit=None, rpm=DEFAULT_RPM, out_dir=RUNS_DIR, models=None)
     rows = []
     started = time.time()
     consecutive_failures = 0
-    state = {"model": active_model, "switched": False}
+    state = {"model": active_model, "switched": False, "key": key_index}
 
     def attempt(item):
         """Answer + score one item. Raises on transport/quota failure."""
@@ -342,6 +395,7 @@ def run(mode, local, limit=None, rpm=DEFAULT_RPM, out_dir=RUNS_DIR, models=None)
             "ipo_name": item["ipo_name"],
             "collection": collection,
             "model": state["model"],
+            "api_key_slot": state["key"] + 1,
             "question": item["question"],
             "expected_answer": item["expected_answer"],
             "page_ref": item["page_ref"],
@@ -390,6 +444,8 @@ def run(mode, local, limit=None, rpm=DEFAULT_RPM, out_dir=RUNS_DIR, models=None)
             numeric = ev.numeric_match_py(row["answer"], item["expected_answer"])
             row["numeric"] = numeric["score"]
             row["numeric_comment"] = numeric["comment"]
+        elif judge is None:
+            row["judge_comment"] = "manual review pending (no LLM judge in this run)"
         else:
             score, reason = judge_item(judge, item, row["answer"], pacer)
             row["judge"] = score
@@ -403,18 +459,40 @@ def run(mode, local, limit=None, rpm=DEFAULT_RPM, out_dir=RUNS_DIR, models=None)
         except Exception as exc:  # noqa: BLE001 - a single item must not kill the run
             message = f"{type(exc).__name__}: {exc}"
             quota_like = any(hint in message.lower() for hint in _QUOTA_HINTS)
-            if quota_like and not state["switched"]:
-                other = FALLBACK_MODEL if state["model"] == PRIMARY_MODEL else PRIMARY_MODEL
-                print(f"  switching generation model: {state['model']} -> {other}", flush=True)
-                state["switched"] = True
-                state["model"] = other
-                gen = make_llm(other)
-                retrieval._get_llm = lambda: gen
-                chains.clear()
-                try:
-                    row = attempt(item)
-                except Exception as retry_exc:  # noqa: BLE001
-                    message = f"{type(retry_exc).__name__}: {retry_exc}"
+            if quota_like:
+                # Key 1 exhausted? Move to key 2 on the same model first.
+                keys = api_keys()
+                if state["key"] + 1 < len(keys) and not state["switched"]:
+                    state["key"] += 1
+                    print(
+                        f"  switching Gemini key: #{state['key']} -> #{state['key'] + 1}",
+                        flush=True,
+                    )
+                    gen = make_llm(state["model"], key=keys[state["key"]])
+                    retrieval._get_llm = lambda: gen
+                    chains.clear()
+                    try:
+                        row = attempt(item)
+                    except Exception as retry_exc:  # noqa: BLE001
+                        message = f"{type(retry_exc).__name__}: {retry_exc}"
+
+                if row is None and not state["switched"]:
+                    other = (
+                        FALLBACK_MODEL if state["model"] == PRIMARY_MODEL else PRIMARY_MODEL
+                    )
+                    print(
+                        f"  switching generation model: {state['model']} -> {other}",
+                        flush=True,
+                    )
+                    state["switched"] = True
+                    state["model"] = other
+                    gen = make_llm(other, key=keys[state["key"]])
+                    retrieval._get_llm = lambda: gen
+                    chains.clear()
+                    try:
+                        row = attempt(item)
+                    except Exception as retry_exc:  # noqa: BLE001
+                        message = f"{type(retry_exc).__name__}: {retry_exc}"
 
             if row is None:
                 row = {"id": item["id"], "type": item["type"], "model": state["model"],
@@ -479,13 +557,23 @@ def main(argv=None):
 
     parser = argparse.ArgumentParser(description="Run the IPO RAG golden set.")
     parser.add_argument("--mode", required=True, choices=sorted(ev.MODE_PREFIX))
-    parser.add_argument("--local", action="store_true", help="no LangSmith upload or tracing")
-    parser.add_argument("--limit", type=int, default=None, help="run only the first N items")
+    parser.add_argument(
+        "--local", action="store_true", help="no LangSmith upload or tracing",
+    )
+    parser.add_argument(
+        "--limit", type=int, default=None,
+        help="run only the first N items",
+    )
     parser.add_argument(
         "--rpm", type=int, default=DEFAULT_RPM,
         help="chain invokes per minute (each spends ~2 model calls; default 6 ≈ 12-14 calls/min)",
     )
     parser.add_argument("--gen-model", default=PRIMARY_MODEL, help="generation model")
+    parser.add_argument(
+        "--no-judge",
+        action="store_true",
+        help="skip LLM judging; qualitative/trap answers are graded manually afterwards",
+    )
     parser.add_argument("--out-dir", default=str(RUNS_DIR))
     args = parser.parse_args(argv)
 
@@ -495,7 +583,9 @@ def main(argv=None):
 
     run(
         args.mode, args.local, limit=args.limit, rpm=args.rpm,
-        out_dir=args.out_dir, models={"generation": args.gen_model, "judge": JUDGE_MODEL},
+        out_dir=args.out_dir,
+        models={"generation": args.gen_model, "judge": JUDGE_MODEL},
+        judge_enabled=not args.no_judge,
     )
     return 0
 

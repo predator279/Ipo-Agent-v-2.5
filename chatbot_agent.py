@@ -170,7 +170,11 @@ def process_and_store_document(
     print(f"🚧 No cache for '{ipo_name}'. Starting full pipeline.")
 
     import pickle
-    cache_dir = "parsed_chunks_cache"
+    # Parsed chunks are cached per experiment variant, so a new chunking mode
+    # can never silently reuse chunks another one built (D-014).
+    cache_dir = "parsed_chunks_cache" + (
+        f"_{COLLECTION_PREFIX.rstrip('_')}" if COLLECTION_PREFIX else ""
+    )
     os.makedirs(cache_dir, exist_ok=True)
     cache_file = os.path.join(cache_dir, f"{_safe_name(ipo_name)}.pkl")
 

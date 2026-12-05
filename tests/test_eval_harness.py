@@ -70,6 +70,7 @@ def test_mode_to_prefix_map():
     assert ev.prefix_for_mode("hybrid") == "exp_hyb_"
     assert ev.prefix_for_mode("rerank") == "exp_hyb_"  # reranker runs on the hybrid index
     assert ev.prefix_for_mode("full_parse") == "exp_parse_"
+    assert ev.prefix_for_mode("table_parse") == "exp_tbl_"  # Slice 6g table index
     assert ev.prefix_for_mode("baseline", override="exp_custom") == "exp_custom"
 
 
@@ -204,12 +205,14 @@ def test_activate_models_switches_to_fallback(monkeypatch):
     def fast_preflight(name, llm, **_kwargs):
         return not llm.fail
 
+    monkeypatch.setenv("GEMINI_API_KEY", "key-one")
+    monkeypatch.delenv("GEMINI_API_KEY2", raising=False)
     monkeypatch.setattr(run_eval, "preflight_one", fast_preflight)
 
-    # Only the first model built (the primary 3.5) is unavailable.
+    # Only the first model built (the primary 3.5 on key #1) is unavailable.
     created = []
 
-    def factory(model):
+    def factory(model, key=None):
         failing = not created
         created.append(model)
         return _Model(model, fail=failing)
@@ -218,12 +221,45 @@ def test_activate_models_switches_to_fallback(monkeypatch):
 
     original = retrieval._get_llm
     try:
-        gen, judge, name, judge_name = run_eval.activate_models()
+        gen, judge, name, judge_name, _key = run_eval.activate_models()
         assert name == run_eval.FALLBACK_MODEL
         assert gen.model == run_eval.FALLBACK_MODEL
         assert judge.model == run_eval.JUDGE_MODEL
         assert judge_name == run_eval.JUDGE_MODEL
         assert retrieval._get_llm() is gen
+    finally:
+        monkeypatch.setattr(retrieval, "_get_llm", original)
+
+
+def test_api_keys_reads_the_second_key(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "key-one")
+    monkeypatch.setenv("GEMINI_API_KEY2", "key-two")
+    assert run_eval.api_keys() == ["key-one", "key-two"]
+
+    monkeypatch.delenv("GEMINI_API_KEY2")
+    assert run_eval.api_keys() == ["key-one"]
+
+
+def test_activate_models_skips_the_judge_when_disabled(monkeypatch):
+    import api.retrieval as retrieval
+
+    created = []
+
+    def factory(model, key=None):
+        created.append((model, key))
+        return _Model(model)
+
+    monkeypatch.setenv("GEMINI_API_KEY", "key-one")
+    monkeypatch.delenv("GEMINI_API_KEY2", raising=False)
+    monkeypatch.setattr(run_eval, "preflight_one", lambda name, llm, **_: True)
+    monkeypatch.setattr(run_eval, "make_llm", factory)
+
+    original = retrieval._get_llm
+    try:
+        gen, judge, name, judge_name, key_index = run_eval.activate_models(use_judge=False)
+        assert judge is None and judge_name == "manual"
+        assert name == run_eval.PRIMARY_MODEL and key_index == 0
+        assert [model for model, _ in created] == [run_eval.PRIMARY_MODEL]
     finally:
         monkeypatch.setattr(retrieval, "_get_llm", original)
 

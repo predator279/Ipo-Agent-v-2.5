@@ -1,8 +1,9 @@
-"""Slice 6 (f) — DROP_TOC_FILTER and full-pass parsing (R-007).
+"""Slice 6 (f)/(g) — parsing: DROP_TOC_FILTER (R-007) and table structure.
 
-Offline only: builds a small synthetic multi-section PDF in a temp dir and
-checks that the flag switches Pass 1 from the TOC-selected subset to a full
-scan. No Qdrant, no network.
+Offline only: builds small synthetic PDFs in a temp dir and checks the flag
+that switches Pass 1 from the TOC-selected subset to a full scan, then the
+table pipeline (header repair, per-cell long-form rendering, page-break merge,
+and the narrative de-duplication of table pages). No Qdrant, no network.
 """
 
 import os
@@ -65,3 +66,416 @@ def test_cross_page_overlap_carries_previous_page_context(tmp_path, monkeypatch)
 
     # At least one text chunk should contain the cross-page context marker.
     assert any("[Context from previous page]" in d.page_content for d in docs)
+
+
+# --- Slice 6 (g) — table structure, option (c) rendering -------------------
+
+
+def _table(columns, rows, **overrides):
+    table = {
+        "table_id": 1,
+        "page": 7,
+        "columns": columns,
+        "rows": rows,
+        "caption": "",
+        "unit": None,
+        "important": True,
+    }
+    table.update(overrides)
+    return table
+
+
+def test_repair_table_joins_multirow_header_and_names_padding_column():
+    repaired = dp._repair_table([
+        ["", "FY26", "FY25"],
+        ["", "Rs. million", "Rs. million"],
+        ["EBITDA", "2,090.61", "1,800.00"],
+    ])
+
+    assert repaired["columns"] == ["col1", "FY26 Rs. million", "FY25 Rs. million"]
+    assert repaired["rows"] == [["EBITDA", "2,090.61", "1,800.00"]]
+
+
+def test_repair_table_drops_merged_cell_padding_columns():
+    repaired = dp._repair_table([
+        ["", "", "Particulars", "FY26"],
+        ["", "", "EBITDA", "2,090.61"],
+    ])
+
+    assert repaired["columns"] == ["Particulars", "FY26"]
+    assert repaired["rows"] == [["EBITDA", "2,090.61"]]
+
+
+def test_table_parts_repeat_the_header_and_never_cut_a_row():
+    columns = ["Particulars", "FY26"]
+    rows = [[f"item {i}", f"{i},000.00"] for i in range(200)]
+
+    parts = dp._table_parts(columns, rows)
+
+    assert len(parts) > 1
+    assert [row for part in parts for row in part] == rows
+    assert all(len(row) == len(columns) for part in parts for row in part)
+
+
+def test_longform_lines_keep_the_row_label_column_and_unit():
+    lines = dp._longform_lines(
+        ["Particulars", "FY26", "FY25"],
+        [["EBITDA", "2,090.61", "1,800.00"]],
+        "₹ million",
+    )
+
+    assert lines == [
+        "EBITDA — FY26: 2,090.61 (₹ million)",
+        "EBITDA — FY25: 1,800.00 (₹ million)",
+    ]
+
+
+def test_longform_keeps_percent_cells_readable_and_skips_empty_cells():
+    percent = dp._longform_lines(
+        ["Particulars", "FY26"], [["EBITDA margin", "12.3"]], "%"
+    )
+    empty = dp._longform_lines(["a", "b"], [["x", ""]], None)
+
+    assert percent == ["EBITDA margin — FY26: 12.3%"]
+    assert empty == []
+
+
+def test_detect_unit_prefers_the_tables_own_header():
+    assert dp._detect_unit("FY26 Rs. million FY25", "") == "₹ million"
+    assert dp._detect_unit("EBITDA margin (%)", "") == "%"
+    assert dp._detect_unit("Particulars", "") is None
+
+
+def test_narrow_table_that_fits_stays_markdown():
+    docs = dp._table_documents(
+        [_table(["Particulars", "FY26"], [["EBITDA", "2,090.61"]],
+                table_id=3, caption="Statement of profit", unit="₹ million")],
+        "RHP.pdf",
+    )
+
+    assert len(docs) == 1
+    assert docs[0].page_content.startswith("[TABLE — page 7]")
+    assert "| Particulars | FY26 |" in docs[0].page_content
+    assert docs[0].metadata == {
+        "page": 7,
+        "type": "table",
+        "important": True,
+        "source": "RHP.pdf",
+        "table_id": 3,
+        "part": 1,
+        "n_parts": 1,
+        "unit": "₹ million",
+        "columns": ["Particulars", "FY26"],
+    }
+
+
+def test_wide_table_renders_one_self_contained_line_per_cell():
+    columns = ["Particulars"] + [f"FY{20 + i}" for i in range(10)]
+    rows = [["EBITDA"] + [f"{i},000.00" for i in range(10)]]
+
+    docs = dp._table_documents([_table(columns, rows, unit="₹ million")], "RHP.pdf")
+
+    assert docs
+    for doc in docs:
+        assert doc.metadata["n_parts"] == len(docs)
+        assert "| Particulars |" not in doc.page_content  # no markdown grid
+        for line in doc.page_content.split("\n")[1:]:
+            assert " — " in line and ": " in line and "(₹ million)" in line
+
+
+def test_split_table_repeats_table_id_and_numbers_every_part():
+    columns = ["Particulars", "FY26", "FY25"]
+    rows = [
+        [f"line item number {i}", f"{i},000.00", f"{i + 500},000.00"]
+        for i in range(80)
+    ]
+
+    docs = dp._table_documents([_table(columns, rows, table_id=9)], "RHP.pdf")
+
+    assert len(docs) > 1
+    assert [doc.metadata["part"] for doc in docs] == list(range(1, len(docs) + 1))
+    assert {doc.metadata["table_id"] for doc in docs} == {9}
+    assert all(doc.metadata["n_parts"] == len(docs) for doc in docs)
+    # every figure keeps its own row label, even in the last part
+    for doc in docs:
+        for line in doc.page_content.split("\n")[1:]:
+            assert "line item number" in line
+
+
+def test_table_continuation_merges_a_page_break_only():
+    pending = {
+        "columns": ["Particulars", "FY26", "FY25"],
+        "last_page": 4,
+        "last_bottom": 800.0,
+        "page_height": 842.0,
+    }
+    continued = [["EBITDA", "2,090.61", "1,800.00"]]
+    bbox = (72, 40, 500, 200)
+
+    assert dp._is_table_continuation(pending, continued, bbox, 842.0, 5)
+
+    repeated_header = [["Particulars", "FY26", "FY25"], ["PAT", "450.10", "390.55"]]
+    assert not dp._is_table_continuation(pending, repeated_header, bbox, 842.0, 5)
+    # a table that starts mid-page is a new table, not a continuation
+    assert not dp._is_table_continuation(pending, continued, (72, 400, 500, 600), 842.0, 5)
+    # a gap page ends the table
+    assert not dp._is_table_continuation(pending, continued, bbox, 842.0, 6)
+
+
+def test_strip_table_lines_drops_the_numeric_dump_only():
+    text = (
+        "The restated financial statements are set out below.\n"
+        "EBITDA\n2,090.61\n1,800.00\n"
+    )
+
+    stripped = dp._strip_table_lines(text)
+
+    assert "restated financial statements" in stripped
+    assert "2,090.61" not in stripped
+    assert "1,800.00" not in stripped
+
+
+def _make_table_pdf(path: str) -> str:
+    """One page with a drawn 3-column grid plus PyMuPDF numeric rows."""
+    doc = fitz.open()
+    page = doc.new_page()
+    xs = [72, 220, 340, 460]
+    ys = [150, 175, 200, 225, 250]
+    for x in xs:
+        page.draw_line((x, ys[0]), (x, ys[-1]), color=(0, 0, 0), width=0.5)
+    for y in ys:
+        page.draw_line((xs[0], y), (xs[-1], y), color=(0, 0, 0), width=0.5)
+    cells = [
+        ["", "", ""],
+        ["", "FY26", "FY25"],
+        ["", "Rs. million", "Rs. million"],
+        ["EBITDA", "2,090.61", "1,800.00"],
+        ["PAT", "450.10", "390.55"],
+    ]
+    for row_index, row in enumerate(cells):
+        for col_index, text in enumerate(row):
+            if text:
+                page.insert_text(
+                    (xs[col_index] + 3, ys[row_index] + 17), text, fontsize=8
+                )
+    # PyMuPDF emits one line per text object, so Pass 1's "3+ numbers on one
+    # line" heuristic needs explicit numeric rows (real RHP tables have them).
+    for offset, line in enumerate([
+        "EBITDA 2,090.61 1,800.00 12.3 45.6",
+        "PAT 450.10 390.55 8.1 9.4",
+        "Revenue 3,120.40 2,880.10 11.2 12.5",
+    ]):
+        page.insert_text((72, 300 + offset * 14), line, fontsize=8)
+    doc.save(path)
+    doc.close()
+    return path
+
+
+def test_table_page_yields_one_table_chunk_and_no_duplicate_narrative(
+    tmp_path, monkeypatch
+):
+    monkeypatch.setattr(dp, "DROP_TOC_FILTER", True)
+    pdf_path = _make_table_pdf(str(tmp_path / "table.pdf"))
+
+    docs = dp.process_pdf_with_pdfplumber(pdf_path)
+
+    tables = [d for d in docs if d.metadata["type"] == "table"]
+    assert len(tables) == 1
+    assert tables[0].metadata["table_id"] == 1
+    assert tables[0].metadata["part"] == 1
+    assert tables[0].metadata["n_parts"] == 1
+    assert tables[0].metadata["unit"] == "₹ million"
+    assert "2,090.61" in tables[0].page_content
+    # the same figures must not come back as a second, headerless text chunk
+    assert not any(
+        d.metadata["type"] == "text" and "2,090.61" in d.page_content for d in docs
+    )
+
+
+# --- D-016: header-pollution fix regression ----------------------------------
+
+# The defect: on unruled tables pdfplumber merges several logical rows into one
+# physical row, so a cell like "1,399.76\n-\n-" was collapsed to "1,399.76 - -"
+# by _clean_cell BEFORE header detection. _is_header_row then saw figures and
+# called the row a data row, folding the figures into the column names. The raw
+# shapes below are taken verbatim from the pdfplumber dumps of BLS Polymers
+# p333 (table 2) and p335 (cash-flow table); see scratch/dump_raw_tables.py.
+
+
+def test_repair_table_does_not_fold_merged_figures_into_header_p333():
+    # BLS p333, table 2 (Reserve & Surplus). The buggy output was:
+    #   columns[1] == 'Reserve & Surplus General Reserve (Note 12) 1 ,399.76 - -'
+    # i.e. the figures from the merged data row were folded into the header.
+    raw = [
+        ["Particulars", "Reserve & Surplus", "", "Other comprehensive income", "Total"],
+        ["", "General Reserve\n(Note 12)", "Retained Earning\n(Note 12)", "Remeasurement of net\ndefined benefit liability", ""],
+        ["Balance as on April 1, 2023\nProfit for the year\nRe-measureme",
+         "1 ,399.76\n-\n-",
+         "1 ,563.85\n752.20\n-",
+         "1 .97\n-\n4 .77",
+         "2,965.58\n752.20\n4.77"],
+        ["Total", "1 ,399.76", "2 ,316.05", "6 .74", "3,722.55"],
+    ]
+    repaired = dp._repair_table(raw)
+
+    # Column names are labels only — no figure appears in a column name.
+    for col in repaired["columns"]:
+        assert not dp._is_numeric_cell(col), f"figure folded into header column: {col!r}"
+    assert repaired["columns"] == [
+        "Particulars",
+        "Reserve & Surplus General Reserve (Note 12)",
+        "Retained Earning (Note 12)",
+        "Other comprehensive income Remeasurement of net defined benefit liability",
+        "Total",
+    ]
+    # The merged data row (row 2) unrolls into three logical rows, each carrying its
+    # own label line from column 0 and its own figure from the other columns.
+    assert len(repaired["rows"]) == 4
+    assert repaired["rows"][0] == ["Balance as on April 1, 2023", "1 ,399.76", "1 ,563.85", "1 .97", "2,965.58"]
+    assert repaired["rows"][1] == ["Profit for the year", "-", "752.20", "-", "752.20"]
+    assert repaired["rows"][2] == ["Re-measureme", "-", "-", "4 .77", "4.77"]
+    assert repaired["rows"][3] == ["Total", "1 ,399.76", "2 ,316.05", "6 .74", "3,722.55"]
+    # The figures are in the BODY, not the header.
+    body_text = "\n".join(" ".join(row) for row in repaired["rows"])
+    assert "1 ,399.76" in body_text
+    assert "2,965.58" in body_text
+    assert "3,722.55" in body_text
+
+
+def test_repair_table_does_not_fold_merged_figures_into_header_p335():
+    # BLS p335, cash-flow table. Every data cell here holds ~6-10 newline-
+    # separated figures; the old code collapsed each header cell into a blob of
+    # figures ('For the Year ended March 31, 2026 3 ,598.55 773.08 ...').
+    raw = [
+        ["Particulars", "For the Period ended\nJune 30, 2026", "For the Year ended\nMarch 31, 2026",
+         "For the Year ended\nMarch 31, 2025", "For the Year ended\nMarch 31, 2024"],
+        ["CASH FLOW FROM OPERATING ACTIVITIES:\nProfit before tax\nAdjus",
+         "1 ,368.33\n176.45\n76.41\n( 19.00)\n(0.02)\n-\n( 55.02)\n11.05\n2.52",
+         "3 ,598.55\n773.08\n287.92\n(1.06)\n(100.15)\n-\n(279.82)\n20.95\n17.",
+         "2,827.05\n8 31.80\n3 07.46\n( 11.90)\n( 414.39)\n24.60\n( 252.03)\n",
+         "9 69.33\n8 64.76\n2 70.82\n(1.32)\n( 279.80)\n-\n( 145.01)\n2 7.98\n"],
+        ["Operating profit before working capital changes\n(Increase) /",
+         "1,644.58\n( 52.31)\n(2,257.48)\n353.42\n30.39\n(376.76)\n247.74\n10",
+         "4 ,283.64\n( 1,801.54)\n6 3.99\n(508.04)\n5 .34\n273.50\n2,273.92\n",
+         "3,374.47\n7 28.25\n(1,106.41)\n( 954.05)\n4.77\n1 17.09\n7 49.06\n1",
+         "1,708.11\n215.57\n( 112.42)\n( 214.12)\n(1.44)\n( 497.39)\n( 623.6"],
+    ]
+    repaired = dp._repair_table(raw)
+
+    for col in repaired["columns"]:
+        assert not dp._is_numeric_cell(col), f"figure folded into header column: {col!r}"
+    # Each header column names the period; the figures live in the body.
+    assert repaired["columns"] == [
+        "Particulars",
+        "For the Period ended June 30, 2026",
+        "For the Year ended March 31, 2026",
+        "For the Year ended March 31, 2025",
+        "For the Year ended March 31, 2024",
+    ]
+    # The two merged data rows unroll into one logical row per label line.
+    assert len(repaired["rows"]) == 17
+    assert repaired["rows"][0] == ["CASH FLOW FROM OPERATING ACTIVITIES:", "1 ,368.33", "3 ,598.55", "2,827.05", "9 69.33"]
+    assert repaired["rows"][9] == ["Operating profit before working capital changes", "1,644.58", "4 ,283.64", "3,374.47", "1,708.11"]
+    # The figures are in the BODY, not the header.
+    body_text = "\n".join(" ".join(row) for row in repaired["rows"])
+    assert "1 ,368.33" in body_text
+    assert "3 ,598.55" in body_text
+    assert "1,644.58" in body_text
+    assert "4 ,283.64" in body_text
+    assert "9 69.33" in body_text  # space-as-thousands-separator still recognised
+
+
+def test_repair_table_unrolls_a_merged_data_row_into_several_logical_rows():
+    # A body row whose cells each hold two label+figure lines unrolls into two
+    # logical rows, one per label line (the realistic pdfplumber merged-row case).
+    raw = [
+        ["Particulars", "FY26", "FY25"],
+        ["EBITDA (reported)\nEBITDA (adjusted)", "2,090.61\n1,900.00", "1,800.00\n1,700.00"],
+        ["PAT (reported)\nPAT (adjusted)", "450.10\n400.00", "390.55\n350.00"],
+    ]
+    repaired = dp._repair_table(raw)
+
+    assert repaired["columns"] == ["Particulars", "FY26", "FY25"]
+    assert repaired["rows"] == [
+        ["EBITDA (reported)", "2,090.61", "1,800.00"],
+        ["EBITDA (adjusted)", "1,900.00", "1,700.00"],
+        ["PAT (reported)", "450.10", "390.55"],
+        ["PAT (adjusted)", "400.00", "350.00"],
+    ]
+
+
+def test_repair_table_keeps_single_line_rows_intact():
+    raw = [
+        ["Particulars", "FY26"],
+        ["EBITDA", "2,090.61"],
+    ]
+    repaired = dp._repair_table(raw)
+
+    assert repaired["rows"] == [["EBITDA", "2,090.61"]]
+
+
+def test_repair_table_header_row_with_a_parenthetical_note_stays_a_header():
+    # A header row whose only non-blank cells are labels like '(Note 12)' must
+    # stay a header — the bug fix is line-aware, not 'any number anywhere'.
+    raw = [
+        ["Particulars", "Reserve & Surplus", ""],
+        ["", "General Reserve\n(Note 12)", ""],
+        ["EBITDA", "2,090.61", "1,800.00"],
+    ]
+    repaired = dp._repair_table(raw)
+
+    assert repaired["columns"] == ["Particulars", "Reserve & Surplus General Reserve (Note 12)", "col3"]
+    assert repaired["rows"] == [["EBITDA", "2,090.61", "1,800.00"]]
+
+
+def test_is_header_row_is_line_aware():
+    # A merged physical row that carries a figure in one of its lines is data.
+    assert not dp._is_header_row(["Balance as on April 1, 2023\nProfit for the year",
+                                   "1 ,399.76\n-\n-", ""])
+    # A header row with only labels stays a header.
+    assert dp._is_header_row(["Particulars", "Reserve & Surplus", ""])
+    assert dp._is_header_row(["", "General Reserve\n(Note 12)", ""])
+    # A row whose cells are blank is not a header (no lines to judge) — it falls
+    # through to body, same as before.
+    # An all-blank row has no numeric lines, so _is_header_row calls it a header
+    # (same as the old code). In _repair_table such rows are filtered out before
+    # header detection, so this branch is never exercised in practice.
+    assert dp._is_header_row(["", "", ""])
+    # pdfplumber's space-after-comma artefact ("1 ,399.76") and space-as-thousands-
+    # separator artefact ("9 69.33") are both recognised as figures now.
+    assert not dp._is_header_row(["Particulars", "1 ,399.76", "9 69.33"])
+    assert dp._is_numeric_cell("1 ,399.76")
+    assert dp._is_numeric_cell("9 69.33")
+    assert dp._is_numeric_cell("( 19.00)")
+    assert dp._is_numeric_cell("(2,257.48)")
+    # bare years are still labels, not data.
+    assert not dp._is_numeric_cell("2023")
+    assert not dp._is_numeric_cell("1999")
+
+
+def test_table_continuation_uses_any_numeric_line_to_recognise_a_data_row():
+    pending = {
+        "columns": ["Particulars", "FY26", "FY25"],
+        "last_page": 4,
+        "last_bottom": 800.0,
+        "page_height": 842.0,
+    }
+    bbox = (72, 40, 500, 200)
+
+    # A merged data row on the next page continues the table even though its first
+    # cell's lead line is a label, because a later cell carries figures.
+    # raw must be a list of rows (each row a list of cells), as found.extract()
+    # returns; a single merged data row is one row with three cells.
+    merged_data_row = [
+        ["Operating profit\n(Increase) / decrease in working capital",
+         "1,644.58\n( 52.31)\n(2,257.48)",
+         "4 ,283.64\n( 1,801.54)\n6 3.99"],
+    ]
+    assert dp._is_table_continuation(pending, merged_data_row, bbox, 842.0, 5)
+
+    # A simple data row (one line per cell) also continues.
+    assert dp._is_table_continuation(pending, [["EBITDA", "2,090.61", "1,800.00"]], bbox, 842.0, 5)
+
+    # A repeated header row (no numeric lines anywhere) starts a new table.
+    repeated_header = [["Particulars", "FY26", "FY25"], ["PAT", "450.10", "390.55"]]
+    assert not dp._is_table_continuation(pending, repeated_header, bbox, 842.0, 5)

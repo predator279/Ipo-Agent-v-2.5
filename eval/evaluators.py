@@ -24,6 +24,7 @@ MODE_PREFIX = {
     "hybrid": "exp_hyb_",
     "rerank": "exp_hyb_",
     "full_parse": "exp_parse_",
+    "table_parse": "exp_tbl_",
     "holdout": "exp_base_",
 }
 
