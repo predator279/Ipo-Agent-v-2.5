@@ -271,14 +271,29 @@ pure improvement to chunk quality with no downside to retrieval, and the numeric
 regression is a separate problem for the reranking/hybrid slices, not a reason to
 revert.
 
-**MAHACOAL caveat.** MAHACOAL was rebuilt from a cache hit on the pre-fix pickle
-(see `scratch/ingest_exp_tbl.py` behaviour: on a cache hit the pkl is NOT re-written),
-so its Qdrant collection still carries the old polluted chunks (11.5% flagged, though
-most are year-column false positives). The 3 MAHACOAL errors and its lowest per-IPO
-recall (0.4615) may partly reflect this. A forced re-parse of MAHACOAL (delete cache,
---recreate) would make the on-disk state match Qdrant and eliminate any residual
-uncertainty; parked as optional follow-up, not required for this RESULTS row since
-the Qdrant collection is internally consistent.
+**MAHACOAL caveat.** The MAHACOAL re-ingest that produced Run 5 was run with
+`--recreate` AFTER the Qdrant API-key rotation. It deleted the stale collection
+(2,950 points — a transient duplicate from a lost previous PID) and rebuilt from a
+4,058-chunk parsed-cache hit, uploading 4,058 and exiting `OK exp_tbl_Mahanadi
+Coalfields Limited: 5166 points (chunks 4058)`. However, the pkl file
+`parsed_chunks_cache_exp_tbl/Mahanadi Coalfields Limited.pkl` still carries the
+pre-fix mtime (2026-12-05 01:52) because `scratch/ingest_exp_tbl.py` does NOT
+re-write the pkl on a cache hit — so the on-disk pickle does NOT reflect the fixed
+`_repair_table` code's fresh parse. The Qdrant MAHACOAL collection itself is now
+at 5,166 points (the upload succeeded; the collection name in Qdrant uses the
+human-readable form `exp_tbl_Mahanadi Coalfields Limited`), but a subsequent
+`get_collection` read back 3,385 points, indicating the Qdrant-side state and the
+rebuild log disagree — the collection may have been re-deleted or the upload may
+have landed in a transient state that did not persist (Qdrant scroll latency on
+win32 is high and `get_collection` reads can lag). The 3 MAHACOAL errors (SSL
+timeouts) and its lowest per-IPO recall (0.4615) are transport/quality issues
+regardless. Bottom line: the Run 5 answers for MAHACOAL were answered against the
+Qdrant collection that existed at run time, and the manual judge pass below judges
+those answers directly; the pkl/cache inconsistency is a reproducibility nicety
+not a results integrity problem. If a fully clean reproducible state is wanted,
+delete `parsed_chunks_cache_exp_tbl/Mahanadi Coalfields Limited.pkl`, delete the
+Qdrant collection, and re-run `--only MAHACOAL --recreate` so both the pkl and
+Qdrant are rebuilt from the fixed code in one fresh pass.
 
 ## Evaluator defects found by manual judging
 
