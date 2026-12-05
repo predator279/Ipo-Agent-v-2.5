@@ -1,7 +1,7 @@
 # STATE
 
-Phase: Slice 2b complete (shared `api/retrieval.py` extracted, prod chat delegating) — ready for Slice 2c
-Last updated: 2026-12-03
+Phase: Stage 2 — Slice 6g complete (table-chunking fix, Run 5 logged and manually judged); next per PLAN.md: Slice 6h (remove TOC path), then Slice 4 (hybrid on the table-fixed chunks)
+Last updated: 2026-12-06
 
 ## Decided (one line each, with ID)
 - D-001: Systemic root causes verified — corrigendum PDF filtering (rhp_agent), Mistral 402 + silent empty extraction caching (ipo_extractor), and dense-only MMR k=8 table recall (api/function_app); TOC selection, Qdrant partial uploads, collection naming, and embeddings ruled out.
@@ -14,9 +14,18 @@ Last updated: 2026-12-03
 - D-008: Review hardening (Path 1 3-Stage Flow) — frozen `exp_base_`/`exp_hyb_`/`exp_parse_` prefixes, verified golden set before baseline, shared `api/retrieval.py`, `v2_` blue-green prod cutover + rollback, Freebuff-sized slices (`2a/2b/2c`, `7a/7b/7c`), `EXP_MODE` guard + `--dry-run` cleanup, numeric keep/drop rules.
 - D-009: golden-set `page_ref` is always a list of 1-based PDF pages (an answer may sit on several pages).
 - D-010: golden set grows to ~100 items, 20 per IPO (16 tuning + 4 holdout), with a wave-2 of EBITDA / margins / net worth / borrowings / revenue CAGR / RoNW / registrar / offer size / P/E trap.
+- D-011/D-012/D-013: eval runs `--local`, generate with `gemini-3.5-flash-lite` (3.1 fallback), record the answering model per run; holdout sealed until Slice 7a.
+- D-014/D-015: table chunking in frozen `exp_tbl_*` (`table_parse` mode); markdown ≤ 8 columns, else one long-form line per cell.
+- D-016/D-017/D-018: fix `_repair_table` header pollution in place; docling parked as a spike; GPU embedding parked.
+- D-019: TOC-based page selection removed permanently (Slice 6h); justified on coverage/simplicity, not eval evidence.
+- D-020: chain is baseline → full parse → table fix → borderless tables → hybrid → rerank; hybrid indexes the final parsed chunks.
+- D-021: manual judge is the primary quality metric for now; artifacts must store it; evaluator defects fixed in Slice 6i.
+- D-022: `page_ref` lists every page carrying the figure; widened Run 1 (0.425) is the baseline.
+- D-023: keep/drop rules read on `manual_judge` overall; recall is diagnostic; unanswerable must stay 1.000.
+- D-024: parsing before retrieval — Slice 6j borderless-table detection (pdfplumber text strategy vs docling spike) before Slice 4.
 
 ## Open questions
-- PLAN.md traceability row for `R-002` still says "~50 items, ~10 `holdout`"; needs the `~100 / ~20` wording plus the Slice 2a `✅ done` marker (PLAN.md edits need approval).
+- Derived-figure questions (CAGR, margins, EBITDA by formula): answer-layer approach not decided yet (see thread 2026-12-06).
 
 ## Golden set — the 5 IPOs (decided 2026-12-02)
 Chosen from the 10 current prod collections, all with local material already on disk.
@@ -51,6 +60,8 @@ Used by: Slice 1 (a) `exp_base_*` ingest, Slice 2a golden set, Slice 3 extractio
 - Recommendation: keep the CPU embedding path for now; pursue GPU embedding only as a separate, measured follow-up if you want it. Do not mix it into the `exp_tbl_` re-ingest.
 
 ## Next step
+- Slice 6j spike (`spikes/borderless_tables.py`): pdfplumber text-strategy vs docling on the pages behind the 17 Run 5 "retrieved but misread" numeric items. Docling install cost to be checked and confirmed with the user before installing.
+- Then Slice 6h (remove TOC path) and Slice 6i (evaluator fixes + stored `manual_judge`), then wire the 6j winner and run Run 6, then Slice 4.
 - Manual judge pass on all 80 Run 5 answers: **done** — `manual_judge` row in RESULTS.md filled (35/77 = 0.4545; 3 MAHACOAL transport errors excluded from the 77 scorable items). Qualitative 11/19 = 0.5789, unanswerable 10/10 = 1.0000, numeric 14/48 = 0.2917.
 - MAHACOAL pkl/cache consistency (optional): the Run 5 MAHACOAL re-ingest ran with `--recreate` after the Qdrant key rotation, deleted a stale 2,950-point duplicate, then parsed MAHACOAL fresh — the on-disk pkl was deleted before this rebuild (the only MAHACOAL pkl deletion in this thread), so `_repair_table` actually ran on MAHACOAL's PDF here and the Qdrant upload was a first-time parse. The 4 other exp_tbl pkls on disk (BLS/BCSSL/CRYSTALCP/HGS, mtimes 2026-12-05 01:14–01:40) are the post-fix parses used for Run 5 and their Qdrant collections carry the fixed-code results. Qdrant currently reads MAHACOAL back at 3,385 points on `get_collection`, which disagrees with the 5,166 in the rebuild log — scroll confirms 4,058 actual MAHACOAL records are present (the points did land), so the discrepancy is `get_collection` lag on win32, not a lost upload. If a fully clean reproducible state is wanted: re-run `--only MAHACOAL --recreate` fresh so both pkl + Qdrant are rebuilt from the fixed code in one pass.
 - GPU embedding follow-up (characterised, parked): see below.
