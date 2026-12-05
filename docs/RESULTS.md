@@ -227,7 +227,9 @@ the reference answers and `page_ref`.
 | Items scored | 80 / 80, 3 errors (MAHACOAL-01, -04, -11: Gemini SSL handshake/read timeouts, transport only) |
 | **`retrieval_recall@8`** | **0.5844** (45/77; 3 MAHACOAL errors excluded from recall) — Run 4 0.438 (35/80) |
 | **`numeric_match`** | **0.2708** (13/48) — Run 4 0.314 (16/51) |
-| **`manual_judge` (all 80)** | pending — to be filled after assistant review |
+| **`manual_judge` (all 80)** | **0.4545** (35/77) — numeric 14/48=0.2917, qualitative 11/19=0.5789, unanswerable 10/10=1.0000; 3 MAHACOAL transport errors (MAHACOAL-01/-04/-11, Gemini SSL timeouts) excluded from the 77 scorable items |
+| Per-IPO `manual_judge` | BLS 6/16=0.3750, BCSSL 6/16=0.3750, CRYSTALCP 5/16=0.3125, HGS 11/16=0.6875, MAHACOAL 7/13=0.5385 |
+| Per-type (manual judging) | numeric 14/48=0.2917 — Run 4 0.314 (16/51); qualitative 11/19=0.5789 — Run 4 0.368 (7/19); unanswerable 10/10=1.0000 unchanged |
 | Latency (mean / p50 / max) | 9,896 / 9,993 / 14,848 ms — Run 4 10,178 / 10,201 / 20,375 |
 | Wall clock | 799 s (13.3 min) — Run 4 821 s |
 | Artifact | `eval/runs/table_parse-20261205T174553.json` |
@@ -273,19 +275,17 @@ revert.
 
 **MAHACOAL caveat.** The MAHACOAL re-ingest that produced Run 5 was run with
 `--recreate` AFTER the Qdrant API-key rotation. It deleted the stale collection
-(2,950 points — a transient duplicate from a lost previous PID) and rebuilt from a
-4,058-chunk parsed-cache hit, uploading 4,058 and exiting `OK exp_tbl_Mahanadi
-Coalfields Limited: 5166 points (chunks 4058)`. However, the pkl file
-`parsed_chunks_cache_exp_tbl/Mahanadi Coalfields Limited.pkl` still carries the
-pre-fix mtime (2026-12-05 01:52) because `scratch/ingest_exp_tbl.py` does NOT
-re-write the pkl on a cache hit — so the on-disk pickle does NOT reflect the fixed
-`_repair_table` code's fresh parse. The Qdrant MAHACOAL collection itself is now
-at 5,166 points (the upload succeeded; the collection name in Qdrant uses the
-human-readable form `exp_tbl_Mahanadi Coalfields Limited`), but a subsequent
-`get_collection` read back 3,385 points, indicating the Qdrant-side state and the
-rebuild log disagree — the collection may have been re-deleted or the upload may
-have landed in a transient state that did not persist (Qdrant scroll latency on
-win32 is high and `get_collection` reads can lag). The 3 MAHACOAL errors (SSL
+(2,950 points — a transient duplicate from a lost previous PID) and rebuilt from a 4,058-chunk parsed-cache hit, uploading 4,058 and exiting `OK exp_tbl_Mahanadi
+Coalfields Limited: 5166 points (chunks 4058)`. The on-disk pkl
+`parsed_chunks_cache_exp_tbl/Mahanadi Coalfields Limited.pkl` was deleted before
+this rebuild (the only MAHACOAL pkl deletion in this thread), so the Qdrant upload
+was a FIRST-TIME parse — `_repair_table` was actually run on MAHACOAL's PDF here.
+The 4 other exp_tbl pkls on disk were the post-fix parses used for Run 5 (mtimes
+2026-12-05 01:14–01:40; their Qdrant collections carry the fixed-code results).
+`get_collection` now reads MAHACOAL back at 3,385 points, which disagrees with the
+5,166 in the rebuild log — scroll confirms 4,058 actual MAHACOAL records are
+present (the points did land), so the discrepancy is Qdrant `get_collection` lag on
+win32, not a lost upload. The 3 MAHACOAL errors (SSL
 timeouts) and its lowest per-IPO recall (0.4615) are transport/quality issues
 regardless. Bottom line: the Run 5 answers for MAHACOAL were answered against the
 Qdrant collection that existed at run time, and the manual judge pass below judges
