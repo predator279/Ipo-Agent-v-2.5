@@ -234,13 +234,18 @@ the reference answers and `page_ref`.
 | Wall clock | 799 s (13.3 min) — Run 4 821 s |
 | Artifact | `eval/runs/table_parse-20261205T174553.json` (the authoritative Run 5 run; 3 earlier partial runs with `--limit` were abandoned mid-build and are not the Run 5 result) |
 
-Breakdown by item type (preliminary, pre-manual-review):
+Breakdown by item type (77 scorable items; recall and `numeric_match` recomputed
+from the artifact on 2026-12-06, manual judging from the manual pass):
 
-| Type | n | `retrieval_recall@8` | `numeric_match` |
-|---|---|---|---|
-| numeric | 48 | TBD | 0.2708 (13/48) |
-| qualitative | 19 | TBD | — |
-| unanswerable / trap | 10 | TBD | — |
+| Type | n | `retrieval_recall@8` | `numeric_match` | `manual_judge` |
+|---|---|---|---|---|
+| numeric | 48 | 0.5833 (28/48) | 0.2708 (13/48) | 0.2917 (14/48) |
+| qualitative | 19 | 0.6316 (12/19) | — | 0.5789 (11/19) |
+| unanswerable / trap | 10 | 0.5000 (5/10) | — | 1.0000 (10/10) |
+
+The artifact stores recall and `numeric_match` per item but not the per-item
+`manual_judge` verdicts; only the aggregates above exist (D-021 requires them in
+the artifact from the next run on).
 
 Per-IPO `retrieval_recall@8` (items with recall scored):
 
@@ -252,26 +257,29 @@ Per-IPO `retrieval_recall@8` (items with recall scored):
 | HGS India Limited | 16 | 0.7500 |
 | Mahanadi Coalfields Limited | 13 | 0.4615 |
 
-**Delta vs Run 4 (full_parse, `exp_parse_*`).** `retrieval_recall@8` **+14.6 pp**
-(0.438 → 0.5844) — the headline improvement, driven by clean table chunks now
-being retrievable instead of header-polluted noise. `numeric_match` **−4.3 pp**
-(0.314 → 0.2708) — expected: more clean tables indexed means more candidate figures
-in the k=8 slots, and the model still misreads fiscal-year columns; the 3 errors are
-transport failures, not quality. Latency −282 ms mean, −5,527 ms max. The 3 MAHA
-COAL errors (SSL timeouts) are retry-able transport issues, not data problems.
+**Deltas on the same 77 items (D-023).** The 3 errored MAHACOAL items
+(-01/-04/-11) are excluded from both sides; Run 1 and Run 4 were recomputed from
+their artifacts on those 77 items.
 
-**Keep/drop reading (R-007, D-016).** The table-chunking fix clears the `>= +10 pp`
-recall keep rule on the primary metric by a wide margin (+14.6 pp). The numeric
-regression (−4.3 pp) is within the `>= -2 pp` tolerance only if measured on the
-same n, but the n shifted (48 vs 51 numeric items scored) because 3 MAHACOAL items
-errored; excluding those, the numeric n is 48 vs Run 4's 51, and the regression is
-−4.3 pp on a smaller base. The recall gain is structural (clean tables = retrievable
-tables) and persistent; the numeric loss is a question of whether the model can
-exploit the cleaner index, which is exactly what the reranker (Slice 5) and hybrid
-(Slice 4) runs are for. Recommendation: **keep** the `_repair_table` fix — it is a
-pure improvement to chunk quality with no downside to retrieval, and the numeric
-regression is a separate problem for the reranking/hybrid slices, not a reason to
-revert.
+| Metric (77 items) | Run 1 baseline | Run 4 full_parse | Run 5 table_parse | Δ vs Run 4 | Δ vs Run 1 |
+|---|---|---|---|---|---|
+| **`manual_judge` (primary)** | 0.4286 (33) | 0.4156 (32) | **0.4545 (35)** | **+3.9 pp** | **+2.6 pp** |
+| `retrieval_recall@8` (diagnostic) | 0.4286 (33) | 0.4286 (33) | 0.5844 (45) | +15.6 pp | +15.6 pp |
+| numeric `manual_judge` (48) | 0.3750 (18) | 0.3125 (15) | 0.2917 (14) | −2.1 pp | −8.3 pp |
+| unanswerable (guard) | 1.000 | 1.000 | 1.000 | 0 | 0 |
+
+Latency −282 ms mean, −5,527 ms max vs Run 4. The 3 MAHACOAL errors are Gemini
+SSL timeouts (transport), not data problems.
+
+**Keep/drop reading (R-007, D-016, D-023).** The parsing rule is `>= -2 pp` on
+`manual_judge` overall. Run 5 is +3.9 pp vs Run 4 and +2.6 pp vs the baseline, and
+the unanswerable guard holds at 1.000, so the `_repair_table` fix is **kept**. The
+hybrid `>= +10 pp` rule does not apply to a parsing slice; the +15.6 pp recall gain
+is a diagnostic, not the keep criterion. The gains are small in absolute terms
+(2–3 items) and come from qualitative answers (11/19 vs 7/19 in Run 4). Numeric
+answers did **not** improve: 14/48 vs 15/48 in Run 4 and 18/48 in the baseline, so
+finding the right page more often has not yet turned into reading the right
+figure. That numeric gap is the open problem for the next slices.
 
 **MAHACOAL caveat.** The MAHACOAL re-ingest that produced Run 5 was run with
 `--recreate` AFTER the Qdrant API-key rotation. It deleted the stale collection
@@ -294,23 +302,6 @@ not a results integrity problem. If a fully clean reproducible state is wanted,
 delete `parsed_chunks_cache_exp_tbl/Mahanadi Coalfields Limited.pkl`, delete the
 Qdrant collection, and re-run `--only MAHACOAL --recreate` so both the pkl and
 Qdrant are rebuilt from the fixed code in one fresh pass.
-
-## Evaluator defects found by manual judging
-
-Manual review caught two places where the deterministic numeric evaluator
-overstates or understates correctness. Both are recorded here rather than fixed
-silently:
-
-- **1% relative tolerance is too wide for percentages.** `BLSPOLY-12` answered
-  `13.42%` against a reference of `13.33%` and `numeric_match_py` scored it 1.0,
-  because the tolerance is `max(1% of expected, 0.01)` = 0.13. For a rupee figure
-  that is harmless; for a margin it accepts a wrong answer.
-- **Year context is not enforced inside an answer.** `CRYSTALCP-12` quoted
-  `14.47%` against FY25 and `11.72%` against FY26; the reference is 14.47% for
-  FY26. The evaluator saw both 14.47 and the string `FY26` and scored 1.0.
-
-`HGSINDIALT-15` is the mirror case: the reference is "Nil", the answer says
-"₹0 (Nil)", and the evaluator scores 0 because there is no figure to compare.
 
 ## Reproduce
 

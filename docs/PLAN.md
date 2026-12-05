@@ -18,15 +18,15 @@
 - **Command:** `.venv\Scripts\python -m pytest tests/test_acquisition.py -v`
 - **Done gate:** `test_acquisition.py` passes and 5 `exp_base_*` collections are populated in Qdrant (`points_count > 0`, prod untouched).
 
-### Slice 2a — Golden Set Draft & User Verification
-- **Goal:** Draft `eval/golden_set.json` (~40 `tuning` + ~10 `holdout`, with `page_ref`, >= 1 trap/unanswerable per IPO, tagged `status: "UNVERIFIED"`), then **pause for user verification** against RHP PDFs.
+### Slice 2a — Golden Set Draft & User Verification — ✅ done
+- **Goal:** Draft `eval/golden_set.json` (100 items: 80 `tuning` + 20 `holdout`, 20 per IPO, with `page_ref` as a list of pages, >= 1 trap/unanswerable per IPO, tagged `status: "UNVERIFIED"`), then **pause for user verification** against RHP PDFs (`D-009`, `D-010`, `D-022`).
 - **Req IDs:** `R-002` (`D-004`, `D-008`).
 - **Files:** `eval/golden_set.json`, `tests/test_golden_set_schema.py`.
 - **Tests first:** `tests/test_golden_set_schema.py` — validate counts, `holdout` split, `page_ref`, and unanswerable items.
 - **Command:** `.venv\Scripts\python -m pytest tests/test_golden_set_schema.py -v`
 - **Done gate:** Schema tests pass AND user marks evaluated items `status: "VERIFIED"` before Slice 2c runs.
 
-### Slice 2b — Shared `api/retrieval.py` Extraction
+### Slice 2b — Shared `api/retrieval.py` Extraction — ✅ done
 - **Goal:** Extract retrieval, singletons, and QA chain from `api/function_app.py` into `api/retrieval.py` (preserving exact current dense MMR behavior) so prod and eval execute identical code.
 - **Req IDs:** `R-003` (`D-008`).
 - **Files:** `api/retrieval.py`, `api/function_app.py`, `tests/test_retrieval_contract.py`.
@@ -34,7 +34,7 @@
 - **Command:** `.venv\Scripts\python -m pytest tests/test_retrieval_contract.py -v`
 - **Done gate:** `test_retrieval_contract.py` passes with zero behavior change to prod chat.
 
-### Slice 2c — Eval Harness & RAG Baseline Run
+### Slice 2c — Eval Harness & RAG Baseline Run — ✅ done (Run 1; `page_ref` widened per `D-022`)
 - **Goal:** Build `eval/evaluators.py` & `eval/run_eval.py` (LangSmith + `--local` fallback, refuses `UNVERIFIED` items, maps modes to frozen prefixes) and run **Run 1 (`baseline`)** on `exp_base_*`.
 - **Req IDs:** `R-002`, `R-003` (`D-004`, `D-008`).
 - **Files:** `eval/evaluators.py`, `eval/run_eval.py`, `docs/RESULTS.md`, `tests/test_eval_harness.py`.
@@ -52,15 +52,19 @@
 
 ---
 
-## Stage 2 — Measure the 3 Levers on `exp_*`
+## Stage 2 — Measure the Levers on `exp_*`, One Change at a Time
+
+**Execution order (`D-020`):** parsing was fixed before retrieval, so the measured chain is Run 1 baseline → Slice 6 (f) Run 4 → Slice 6g Run 5 → Slice 6h → Slice 6i → Slice 6j Run 6 → Slice 4 (d) Run 2 → Slice 5 (e) Run 3. Parsing is finished before retrieval (`D-024`); every later slice builds on the final parsed chunks.
+
+**Keep/drop metric (`D-023`):** every keep/drop rule below is read on `manual_judge` overall (scorable items, errored items excluded from both sides of the delta); `retrieval_recall@8` is a diagnostic; `unanswerable` must stay at 1.000.
 
 ### Slice 4 (d) — Hybrid Retrieval (`exp_hyb_`)
-- **Goal:** Index dense + `Qdrant/bm25` sparse vectors (`Modifier.IDF`) into frozen `exp_hyb_*` collections, support `RETRIEVAL_MODE=dense|hybrid` (`Fusion.RRF`) in `api/retrieval.py` (handling both unnamed and named dense vectors), and run **Run 2 (`--mode hybrid`)**.
+- **Goal:** Index dense + `Qdrant/bm25` sparse vectors (`Modifier.IDF`) into frozen `exp_hyb_*` collections built from the Run 5 table-fixed, all-pages chunks (`D-020`), support `RETRIEVAL_MODE=dense|hybrid` (`Fusion.RRF`) in `api/retrieval.py` (handling both unnamed and named dense vectors), and run **Run 2 (`--mode hybrid`)**. Includes the deferred `fastembed==0.9.1` bump with dense-parity and RSS checks (see `docs/STATE.md`).
 - **Req IDs:** `R-005` (`D-005`, `D-008`).
 - **Files:** `chatbot_agent.py`, `api/retrieval.py`, `tests/test_hybrid_retrieval.py`, `docs/RESULTS.md`.
 - **Tests first:** `tests/test_hybrid_retrieval.py` — test `RETRIEVAL_MODE=dense` (unnamed & named) vs `hybrid` (`Fusion.RRF`), sparse vector creation with `Qdrant/bm25`.
 - **Command:** `.venv\Scripts\python -m pytest tests/test_hybrid_retrieval.py -v` then `.venv\Scripts\python -m eval.run_eval --mode hybrid --local`
-- **Done gate:** Tests pass; `docs/RESULTS.md` logs `hybrid` delta and keep/drop decision (`>= +10 pp`, `<= +500 ms`).
+- **Done gate:** Tests pass; `docs/RESULTS.md` logs `hybrid` delta vs Run 5 and keep/drop decision (`>= +10 pp` `manual_judge`, `<= +500 ms`).
 
 ### Slice 5 (e) — FlashRank Reranker & Probe Cleanup
 - **Goal:** Add `ENABLE_RERANKER` flag using FlashRank `ms-marco-MiniLM-L-12-v2` + singletons in `api/retrieval.py`, remove `/diag` & `/bench` from `api/function_app.py`, and run **Run 3 (`--mode rerank`)** on `exp_hyb_*`.
@@ -70,7 +74,7 @@
 - **Command:** `.venv\Scripts\python -m pytest tests/test_reranker.py -v` then `.venv\Scripts\python -m eval.run_eval --mode rerank --local`
 - **Done gate:** Tests pass, `/diag` & `/bench` removed, `docs/RESULTS.md` logs `rerank` delta and keep/drop decision (`>= +5 pp`, `< 1,500 MB` RSS, `<= +1,000 ms`).
 
-### Slice 6 (f) — Parsing Upgrade (`DROP_TOC_FILTER` on `exp_parse_`)
+### Slice 6 (f) — Parsing Upgrade (`DROP_TOC_FILTER` on `exp_parse_`) — ✅ done (Run 4; flag superseded by `D-019`)
 - **Goal:** Add `DROP_TOC_FILTER` flag in `document_processor.py` for 100% PyMuPDF Pass 1 scan + pdfplumber Pass 2, ingest into frozen `exp_parse_*`, and run **Run 4 (`--mode full_parse`)**.
 - **Req IDs:** `R-007` (`D-006`, `D-008`).
 - **Files:** `document_processor.py`, `tests/test_parsing.py`, `docs/RESULTS.md`.
@@ -78,8 +82,40 @@
 - **Command:** `.venv\Scripts\python -m pytest tests/test_parsing.py -v` then `.venv\Scripts\python -m eval.run_eval --mode full_parse --local`
 - **Done gate:** Tests pass; `docs/RESULTS.md` logs `full_parse` delta and keep/drop decision (`>= -2 pp`, `< 85%` table recall triggers `R-011` Docling spike).
 
+### Slice 6g — Table-Structure Chunking (`exp_tbl_`) — ✅ done (Run 5)
+- **Goal:** Render tables as self-contained chunks (markdown when ≤ 8 columns and one chunk, else one `Row label — Column: value (unit)` line per cell), fix the `_repair_table` header-pollution defect, ingest into frozen `exp_tbl_*` (`DROP_TOC_FILTER=true`, per-variant `parsed_chunks_cache_exp_tbl/`), and run **Run 5 (`--mode table_parse`)**.
+- **Req IDs:** `R-007` (`D-014`, `D-015`, `D-016`, `D-017`, `D-018`).
+- **Files:** `document_processor.py`, `eval/evaluators.py`, `tests/test_parsing.py`, `docs/RESULTS.md`.
+- **Tests first:** `tests/test_parsing.py` — table parts repeat the header and never cut a row, long-form keeps row label/column/unit, merged figures are never folded into the header, merged data rows unroll into logical rows.
+- **Command:** `.venv\Scripts\python -m pytest tests/test_parsing.py -v` then `.venv\Scripts\python -m eval.run_eval --mode table_parse --local --no-judge`
+- **Done gate:** Tests pass; header-pollution audit logged; `docs/RESULTS.md` logs `table_parse` delta and keep/drop decision (`>= -2 pp` `manual_judge`). Result: +3.9 pp vs Run 4 → kept.
+
+### Slice 6h — Remove the TOC Path Permanently
+- **Goal:** Delete TOC-based page selection and the `DROP_TOC_FILTER` flag from `document_processor.py`, so every page is always parsed and chunked (`D-019`). No re-ingest: the `exp_tbl_*` collections were already built with every page.
+- **Req IDs:** `R-007` (`D-019`).
+- **Files:** `document_processor.py`, `tests/test_parsing.py`.
+- **Tests first:** `tests/test_parsing.py` — a sample multi-section PDF is fully scanned with no env var set; the `DROP_TOC_FILTER` tests are replaced, not left skipped.
+- **Command:** `.venv\Scripts\python -m pytest -v`
+- **Done gate:** Full suite passes; no reference to `DROP_TOC_FILTER` or TOC page selection remains in the ingest path.
+
+### Slice 6i — Evaluator Fixes & Manual-Judge Storage
+- **Goal:** Fix the three `numeric_match_py` defects (percentage tolerance, year context inside an answer, "Nil" answers) and make every run artifact carry per-item `manual_judge` plus a `manual_judge_*` aggregate (`D-021`).
+- **Req IDs:** `R-002` (`D-021`, `D-023`).
+- **Files:** `eval/evaluators.py`, `eval/run_eval.py`, `tests/test_eval_harness.py`.
+- **Tests first:** `tests/test_eval_harness.py` — `13.42%` vs `13.33%` is a miss, an answer that pairs the expected figure with the wrong year is a miss, `"₹0 (Nil)"` matches a `Nil` reference, and the run payload has `manual_judge` fields.
+- **Command:** `.venv\Scripts\python -m pytest tests/test_eval_harness.py -v`
+- **Done gate:** Tests pass; the fixed evaluator is re-scored on the Run 5 artifact and its numeric score is compared with the manual 14/48 in `docs/RESULTS.md`.
+
+### Slice 6j — Borderless Table Detection
+- **Goal:** Detect the unruled KPI/financial tables that Pass 2 misses today (they are stored as one-value-per-line text), so every figure keeps its row label and year column. Spike first in `/spikes/borderless_tables.py` comparing pdfplumber text-strategy detection with docling on the pages behind the Run 5 "retrieved but misread" numeric items; wire the winner into `document_processor.py`, ingest into a new frozen `exp_*` prefix, and run **Run 6** (`D-024`, `D-017`).
+- **Req IDs:** `R-007` (`D-017`, `D-024`).
+- **Files:** `spikes/borderless_tables.py` (throwaway), `document_processor.py`, `eval/evaluators.py`, `tests/test_parsing.py`, `docs/RESULTS.md`.
+- **Tests first:** `tests/test_parsing.py` — a borderless KPI table fixture (e.g. BLS p405) yields a table chunk in which each figure carries its row label and fiscal-year column; ruled tables keep the Slice 6g behaviour.
+- **Command:** `.venv\Scripts\python -m pytest tests/test_parsing.py -v` then `.venv\Scripts\python -m eval.run_eval --mode <new mode> --local --no-judge`
+- **Done gate:** Spike numbers logged; target is every expected figure on the target pages correctly labelled, minimum 14 of the 17 Run 5 misread items; Run 6 keep/drop on `manual_judge` (`>= -2 pp`) logged in `docs/RESULTS.md`.
+
 ### Slice 7a — Hold-Out Eval
-- **Goal:** Run one final evaluation pass on the ~10 `VERIFIED` `holdout` items using the winning flag combination and log in `docs/RESULTS.md`.
+- **Goal:** Run one final evaluation pass on the 20 `VERIFIED` `holdout` items using the winning flag combination and log in `docs/RESULTS.md`.
 - **Req IDs:** `R-009` (`D-004`).
 - **Files:** `docs/RESULTS.md`.
 - **Command:** `.venv\Scripts\python -m eval.run_eval --mode holdout --local`
@@ -109,11 +145,11 @@
 | Req ID | Acceptance Criteria | Test File | Slice |
 |---|---|---|---|
 | **R-001** | `BAD_PAT` rejected, `RHP_<symbol>/` isolated, `EXP_MODE` guard, 5 `exp_base_*` | `tests/test_acquisition.py` | Slice 1 (a) |
-| **R-002** | ~50 items, ~10 `holdout`, `page_ref`, traps, `VERIFIED`-only gate | `tests/test_golden_set_schema.py`, `tests/test_eval_harness.py` | Slice 2a, 2c |
+| **R-002** | 100 items (80 `tuning` / 20 `holdout`), `page_ref` list, traps, `VERIFIED`-only gate, fixed evaluators + stored `manual_judge` | `tests/test_golden_set_schema.py`, `tests/test_eval_harness.py` | Slice 2a, 2c, 6i |
 | **R-003** | Shared `api/retrieval.py`, baseline on `exp_base_*`, LangSmith + `--local`, `RESULTS.md` | `tests/test_retrieval_contract.py`, `tests/test_eval_harness.py` | Slice 2b, 2c |
 | **R-004** | No partial cache/Supabase write, 30s timeout, `meta`, Gemini baseline | `tests/test_extraction_resilience.py` | Slice 3 (c) |
 | **R-005** | `RETRIEVAL_MODE` (`dense`/`hybrid`) on `exp_hyb_*`, keep rule, `v2_` rebuild/deploy | `tests/test_hybrid_retrieval.py`, `tests/test_v2_cutover.py` | Slice 4 (d), 7b |
 | **R-006** | `ENABLE_RERANKER` FlashRank + singletons, RSS < 1,500 MB, no `/diag`/`/bench`, keep rule | `tests/test_reranker.py` | Slice 5 (e) |
-| **R-007** | `DROP_TOC_FILTER=true` on `exp_parse_*`, keep/Docling gate logged | `tests/test_parsing.py` | Slice 6 (f) |
+| **R-007** | All pages parsed (TOC path removed), table-structure chunks on `exp_tbl_*`, keep/Docling gate logged | `tests/test_parsing.py` | Slice 6 (f), 6g, 6h, 6j |
 | **R-008** | `--dry-run` default, junk/`*.pkl`/`exp_*` removed, `.venv` kept, `.gitignore` | `tests/test_cleanup.py` | Slice 7c |
 | **R-009** | Single-pass `holdout` eval logged in `docs/RESULTS.md` | `eval/run_eval.py --mode holdout` | Slice 7a |
