@@ -232,7 +232,7 @@ the reference answers and `page_ref`.
 | Per-type (manual judging) | numeric 14/48=0.2917 — Run 4 0.314 (16/51); qualitative 11/19=0.5789 — Run 4 0.368 (7/19); unanswerable 10/10=1.0000 unchanged |
 | Latency (mean / p50 / max) | 9,896 / 9,993 / 14,848 ms — Run 4 10,178 / 10,201 / 20,375 |
 | Wall clock | 799 s (13.3 min) — Run 4 821 s |
-| Artifact | `eval/runs/table_parse-20261205T174553.json` |
+| Artifact | `eval/runs/table_parse-20261205T174553.json` (the authoritative Run 5 run; 3 earlier partial runs with `--limit` were abandoned mid-build and are not the Run 5 result) |
 
 Breakdown by item type (preliminary, pre-manual-review):
 
