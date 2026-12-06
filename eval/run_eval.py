@@ -301,6 +301,25 @@ def judge_item(judge, item, answer, pacer):
 # --- payload ---------------------------------------------------------------
 
 
+def manual_aggregate(rows):
+    """manual_judge totals over judged, non-errored rows (D-021). Counts, not means."""
+    judged = [r for r in rows if r.get("manual_judge") is not None and not r.get("error")]
+    by_type = {}
+    for r in judged:
+        t = by_type.setdefault(r.get("type"), {"pass": 0, "n": 0, "rate": None})
+        t["pass"] += int(r["manual_judge"])
+        t["n"] += 1
+    for t in by_type.values():
+        t["rate"] = round(t["pass"] / t["n"], 4)
+    passed = sum(int(r["manual_judge"]) for r in judged)
+    return {
+        "manual_judge_pass": passed if judged else None,
+        "manual_judge_total": len(judged),
+        "manual_judge_rate": round(passed / len(judged), 4) if judged else None,
+        "manual_judge_by_type": by_type,
+    }
+
+
 def build_payload(mode, prefix, backend, rows, elapsed_s, models=None):
     models = models or {"generation": GEN_MODEL, "judge": JUDGE_MODEL}
     recalled = [r["recall"] for r in rows if r.get("recall") is not None]
@@ -335,6 +354,7 @@ def build_payload(mode, prefix, backend, rows, elapsed_s, models=None):
                 "p50": round(statistics.median(latencies), 1) if latencies else None,
                 "max": round(max(latencies), 1) if latencies else None,
             },
+            **manual_aggregate(rows),
         },
         "items": rows,
     }
@@ -407,6 +427,8 @@ def run(mode, local, limit=None, rpm=DEFAULT_RPM, out_dir=RUNS_DIR, models=None,
             "numeric_comment": None,
             "judge": None,
             "judge_comment": None,
+            "manual_judge": None,
+            "manual_judge_comment": None,
             "latency_ms": None,
             "error": None,
         }
@@ -441,7 +463,8 @@ def run(mode, local, limit=None, rpm=DEFAULT_RPM, out_dir=RUNS_DIR, models=None,
         row["recall_comment"] = recall["comment"]
 
         if item["type"] == "numeric":
-            numeric = ev.numeric_match_py(row["answer"], item["expected_answer"])
+            numeric = ev.numeric_match_py(row["answer"], item["expected_answer"],
+                                             question=item["question"])
             row["numeric"] = numeric["score"]
             row["numeric_comment"] = numeric["comment"]
         elif judge is None:
@@ -497,6 +520,7 @@ def run(mode, local, limit=None, rpm=DEFAULT_RPM, out_dir=RUNS_DIR, models=None,
             if row is None:
                 row = {"id": item["id"], "type": item["type"], "model": state["model"],
                        "error": message, "recall": None, "numeric": None, "judge": None,
+                       "manual_judge": None, "manual_judge_comment": None,
                        "latency_ms": None}
                 consecutive_failures += 1
                 print(f"[{index:>2}/{len(items)}] {item['id']:<12} ERROR {message}", flush=True)

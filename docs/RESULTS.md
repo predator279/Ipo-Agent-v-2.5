@@ -100,14 +100,14 @@ were not rerun; only `page_ref` and `recall` were recomputed.
 | **`retrieval_recall@8`** | **0.425** (34/80) — was 0.100 (8/80) |
 | **`numeric_match`** | **0.372** (19/51) — unchanged |
 | **`judge_pass` (LLM, qualitative + unanswerable)** | **0.517** (15/29) — unchanged |
-| **`manual_judge` (all 80, assistant-reviewed)** | **0.425** (34/80) |
+| **`manual_judge` (all 80, assistant-reviewed)** | **0.3875** (31/80) — corrected 2026-12-06 (D-026); recorded as 0.425 (34/80) before three numeric verdicts copied from the old evaluator were fixed |
 | Artifact | `eval/runs/baseline-20261203T203717.json` (updated in place) |
 
 Breakdown by item type (widened):
 
 | Type | n | `retrieval_recall@8` | `numeric_match` | `manual_judge` |
 |---|---|---|---|---|
-| numeric | 51 | 0.490 | 0.373 | 0.373 |
+| numeric | 51 | 0.490 | 0.373 | 0.314 (corrected, D-026; was 0.373) |
 | qualitative | 19 | 0.316 | — | 0.263 |
 | unanswerable / trap | 10 | 0.300 | — | 1.000 |
 
@@ -170,6 +170,8 @@ document types, so the 85% table gate cannot be evaluated from this run. It need
 a retrieval-only pass that records `metadata.type` for each retrieved chunk.
 
 ## Evaluator defects found by manual judging
+
+**Fixed in Slice 6i (D-021); see "Slice 6i — evaluator fixes and re-score" below.**
 
 Manual review caught two places where the deterministic numeric evaluator
 overstates or understates correctness. Both are recorded here rather than fixed
@@ -257,29 +259,30 @@ Per-IPO `retrieval_recall@8` (items with recall scored):
 | HGS India Limited | 16 | 0.7500 |
 | Mahanadi Coalfields Limited | 13 | 0.4615 |
 
-**Deltas on the same 77 items (D-023).** The 3 errored MAHACOAL items
+**Deltas on the same 77 items (D-023).** Run 1 values use the D-026 corrected
+baseline (three evaluator-copied numeric verdicts fixed). The 3 errored MAHACOAL items
 (-01/-04/-11) are excluded from both sides; Run 1 and Run 4 were recomputed from
 their artifacts on those 77 items.
 
 | Metric (77 items) | Run 1 baseline | Run 4 full_parse | Run 5 table_parse | Δ vs Run 4 | Δ vs Run 1 |
 |---|---|---|---|---|---|
-| **`manual_judge` (primary)** | 0.4286 (33) | 0.4156 (32) | **0.4545 (35)** | **+3.9 pp** | **+2.6 pp** |
+| **`manual_judge` (primary)** | 0.3896 (30) | 0.4156 (32) | **0.4545 (35)** | **+3.9 pp** | **+6.5 pp** |
 | `retrieval_recall@8` (diagnostic) | 0.4286 (33) | 0.4286 (33) | 0.5844 (45) | +15.6 pp | +15.6 pp |
-| numeric `manual_judge` (48) | 0.3750 (18) | 0.3125 (15) | 0.2917 (14) | −2.1 pp | −8.3 pp |
+| numeric `manual_judge` (48) | 0.3125 (15) | 0.3125 (15) | 0.2917 (14) | −2.1 pp | −2.1 pp |
 | unanswerable (guard) | 1.000 | 1.000 | 1.000 | 0 | 0 |
 
 Latency −282 ms mean, −5,527 ms max vs Run 4. The 3 MAHACOAL errors are Gemini
 SSL timeouts (transport), not data problems.
 
 **Keep/drop reading (R-007, D-016, D-023).** The parsing rule is `>= -2 pp` on
-`manual_judge` overall. Run 5 is +3.9 pp vs Run 4 and +2.6 pp vs the baseline, and
+`manual_judge` overall. Run 5 is +3.9 pp vs Run 4 and +6.5 pp vs the corrected baseline, and
 the unanswerable guard holds at 1.000, so the `_repair_table` fix is **kept**. The
 hybrid `>= +10 pp` rule does not apply to a parsing slice; the +15.6 pp recall gain
 is a diagnostic, not the keep criterion. The gains are small in absolute terms
-(2–3 items) and come from qualitative answers (11/19 vs 7/19 in Run 4). Numeric
-answers did **not** improve: 14/48 vs 15/48 in Run 4 and 18/48 in the baseline, so
-finding the right page more often has not yet turned into reading the right
-figure. That numeric gap is the open problem for the next slices.
+(3–5 items) and come from qualitative answers (11/19 vs 7/19 in Run 4). Numeric
+answers did **not** improve: 14/48 vs 15/48 in Run 4 and 15/48 in the corrected
+baseline, so finding the right page more often has not yet turned into reading the
+right figure. Slice 6j targets that gap (D-024, D-025).
 
 **MAHACOAL caveat.** The MAHACOAL re-ingest that produced Run 5 was run with
 `--recreate` AFTER the Qdrant API-key rotation. It deleted the stale collection
@@ -302,6 +305,30 @@ not a results integrity problem. If a fully clean reproducible state is wanted,
 delete `parsed_chunks_cache_exp_tbl/Mahanadi Coalfields Limited.pkl`, delete the
 Qdrant collection, and re-run `--only MAHACOAL --recreate` so both the pkl and
 Qdrant are rebuilt from the fixed code in one fresh pass.
+
+## Slice 6i — evaluator fixes and re-score (2026-12-06)
+
+`numeric_match_py` now (1) compares percentages at the answer's own precision and
+never against a plain amount, (2) requires the matched figure to be tied to the
+asked year — nearest year label in its table row or sentence, else the heading
+line above, else (no year anywhere) only when it is the single distinct figure of
+its kind, (3) matches a `Nil` reference to an answer saying nil / Rs 0, and
+(4) ignores parenthetical working in the reference. Run artifacts now carry
+per-item `manual_judge` / `manual_judge_comment` and a `manual_judge_*`
+aggregate; `eval/apply_manual_judge.py` writes hand verdicts into a run.
+
+Existing artifacts re-scored read-only with the fixed evaluator (numeric items,
+errored items excluded):
+
+| Run | old evaluator | fixed evaluator | agreement with hand verdicts |
+|---|---|---|---|
+| Run 1 baseline | 19/51 | 16/51 | 51/51 after D-026 (the 3 disagreements were evaluator-copied verdicts) |
+| Run 4 full_parse | 16/51 | 16/51 | **51/51** (old evaluator 47/51) |
+| Run 5 table_parse | 13/48 | 15/48 | n/a — no per-item hand verdicts exist; hand total 14/48 |
+
+Run 5's per-item manual verdicts were never recorded (the working file
+`scratch/judge_run5_work.txt` is blank), so its 35/77 and 14/48 cannot be checked
+item by item; from Run 6 on, verdicts go into the artifact (D-021).
 
 ## Reproduce
 
