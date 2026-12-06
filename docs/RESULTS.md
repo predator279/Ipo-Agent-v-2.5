@@ -100,14 +100,14 @@ were not rerun; only `page_ref` and `recall` were recomputed.
 | **`retrieval_recall@8`** | **0.425** (34/80) — was 0.100 (8/80) |
 | **`numeric_match`** | **0.372** (19/51) — unchanged |
 | **`judge_pass` (LLM, qualitative + unanswerable)** | **0.517** (15/29) — unchanged |
-| **`manual_judge` (all 80, assistant-reviewed)** | **0.3875** (31/80) — corrected 2026-12-06 (D-026); recorded as 0.425 (34/80) before three numeric verdicts copied from the old evaluator were fixed |
+| **`manual_judge` (all 80, assistant-reviewed)** | **0.425** (34/80) |
 | Artifact | `eval/runs/baseline-20261203T203717.json` (updated in place) |
 
 Breakdown by item type (widened):
 
 | Type | n | `retrieval_recall@8` | `numeric_match` | `manual_judge` |
 |---|---|---|---|---|
-| numeric | 51 | 0.490 | 0.373 | 0.314 (corrected, D-026; was 0.373) |
+| numeric | 51 | 0.490 | 0.373 | 0.373 |
 | qualitative | 19 | 0.316 | — | 0.263 |
 | unanswerable / trap | 10 | 0.300 | — | 1.000 |
 
@@ -259,30 +259,29 @@ Per-IPO `retrieval_recall@8` (items with recall scored):
 | HGS India Limited | 16 | 0.7500 |
 | Mahanadi Coalfields Limited | 13 | 0.4615 |
 
-**Deltas on the same 77 items (D-023).** Run 1 values use the D-026 corrected
-baseline (three evaluator-copied numeric verdicts fixed). The 3 errored MAHACOAL items
+**Deltas on the same 77 items (D-023).** The 3 errored MAHACOAL items
 (-01/-04/-11) are excluded from both sides; Run 1 and Run 4 were recomputed from
 their artifacts on those 77 items.
 
 | Metric (77 items) | Run 1 baseline | Run 4 full_parse | Run 5 table_parse | Δ vs Run 4 | Δ vs Run 1 |
 |---|---|---|---|---|---|
-| **`manual_judge` (primary)** | 0.3896 (30) | 0.4156 (32) | **0.4545 (35)** | **+3.9 pp** | **+6.5 pp** |
+| **`manual_judge` (primary)** | 0.4286 (33) | 0.4156 (32) | **0.4545 (35)** | **+3.9 pp** | **+2.6 pp** |
 | `retrieval_recall@8` (diagnostic) | 0.4286 (33) | 0.4286 (33) | 0.5844 (45) | +15.6 pp | +15.6 pp |
-| numeric `manual_judge` (48) | 0.3125 (15) | 0.3125 (15) | 0.2917 (14) | −2.1 pp | −2.1 pp |
+| numeric `manual_judge` (48) | 0.3750 (18) | 0.3125 (15) | 0.2917 (14) | −2.1 pp | −8.3 pp |
 | unanswerable (guard) | 1.000 | 1.000 | 1.000 | 0 | 0 |
 
 Latency −282 ms mean, −5,527 ms max vs Run 4. The 3 MAHACOAL errors are Gemini
 SSL timeouts (transport), not data problems.
 
 **Keep/drop reading (R-007, D-016, D-023).** The parsing rule is `>= -2 pp` on
-`manual_judge` overall. Run 5 is +3.9 pp vs Run 4 and +6.5 pp vs the corrected baseline, and
+`manual_judge` overall. Run 5 is +3.9 pp vs Run 4 and +2.6 pp vs the baseline, and
 the unanswerable guard holds at 1.000, so the `_repair_table` fix is **kept**. The
 hybrid `>= +10 pp` rule does not apply to a parsing slice; the +15.6 pp recall gain
 is a diagnostic, not the keep criterion. The gains are small in absolute terms
-(3–5 items) and come from qualitative answers (11/19 vs 7/19 in Run 4). Numeric
-answers did **not** improve: 14/48 vs 15/48 in Run 4 and 15/48 in the corrected
-baseline, so finding the right page more often has not yet turned into reading the
-right figure. Slice 6j targets that gap (D-024, D-025).
+(2–3 items) and come from qualitative answers (11/19 vs 7/19 in Run 4). Numeric
+answers did **not** improve: 14/48 vs 15/48 in Run 4 and 18/48 in the baseline, so
+finding the right page more often has not yet turned into reading the right
+figure. That numeric gap is the open problem for the next slices (Slice 6j, D-024/D-025).
 
 **MAHACOAL caveat.** The MAHACOAL re-ingest that produced Run 5 was run with
 `--recreate` AFTER the Qdrant API-key rotation. It deleted the stale collection
@@ -322,7 +321,7 @@ errored items excluded):
 
 | Run | old evaluator | fixed evaluator | agreement with hand verdicts |
 |---|---|---|---|
-| Run 1 baseline | 19/51 | 16/51 | 51/51 after D-026 (the 3 disagreements were evaluator-copied verdicts) |
+| Run 1 baseline | 19/51 | 16/51 | 48/51 — the 3 disagreements (BLSPOLY-12, CRYSTALCP-12, MAHACOAL-02) are numeric verdicts that were copied from the old evaluator, not set by hand; left unchanged pending a user decision |
 | Run 4 full_parse | 16/51 | 16/51 | **51/51** (old evaluator 47/51) |
 | Run 5 table_parse | 13/48 | 15/48 | n/a — no per-item hand verdicts exist; hand total 14/48 |
 

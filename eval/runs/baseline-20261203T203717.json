@@ -27,26 +27,9 @@
     "recall_at_8": 0.425,
     "recall_hits": 34,
     "recall_total": 80,
-    "manual_judge_pass": 31,
+    "manual_judge_pass": 34,
     "manual_judge_total": 80,
-    "manual_judge_rate": 0.3875,
-    "manual_judge_by_type": {
-      "numeric": {
-        "pass": 16,
-        "n": 51,
-        "rate": 0.3137
-      },
-      "qualitative": {
-        "pass": 5,
-        "n": 19,
-        "rate": 0.2632
-      },
-      "unanswerable": {
-        "pass": 10,
-        "n": 10,
-        "rate": 1.0
-      }
-    }
+    "manual_judge_rate": 0.425
   },
   "items": [
     {
@@ -104,8 +87,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: numeric match"
+      "manual_judge": 1
     },
     {
       "id": "BLSPOLY-02",
@@ -151,8 +133,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "BLSPOLY-04",
@@ -195,8 +176,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "BLSPOLY-05",
@@ -236,8 +216,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "BLSPOLY-06",
@@ -271,8 +250,7 @@
       "error": null,
       "llm_judge": 0.0,
       "llm_judge_comment": "The reference answer lists all five promoters (Vinod Aggarwal, Sushil Aggarwal, Madhukar Aggarwal, Diwakar Aggarwal, and Karan Aggarwal) as per the prospectus, whereas the chatbot's answer only mentions two of them.",
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: lists only 2 of 5 promoters"
+      "manual_judge": 0
     },
     {
       "id": "BLSPOLY-07",
@@ -312,8 +290,7 @@
       "error": null,
       "llm_judge": 1.0,
       "llm_judge_comment": "The chatbot correctly identifies the merchant banker/BRLM as Unistone Capital Private Limited, which matches the reference answer and the RHP excerpts.",
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: BRLM identified correctly"
+      "manual_judge": 1
     },
     {
       "id": "BLSPOLY-09",
@@ -352,8 +329,7 @@
       "error": null,
       "llm_judge": 0.0,
       "llm_judge_comment": "The reference answer states there is a fresh issue of up to 1,70,00,000 equity shares, but the chatbot claimed this information was not present in the excerpts and failed to provide the share count.",
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: did not extract fresh issue size/OFS status"
+      "manual_judge": 0
     },
     {
       "id": "BLSPOLY-10",
@@ -387,8 +363,7 @@
       "error": null,
       "llm_judge": 1.0,
       "llm_judge_comment": "The reference answer indicates the price band is not disclosed in the RHP, and the chatbot correctly identified that the information is not present.",
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: correctly says price band not disclosed"
+      "manual_judge": 1
     },
     {
       "id": "BLSPOLY-11",
@@ -425,8 +400,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "BLSPOLY-12",
@@ -464,8 +438,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "corrected 2026-12-06 (D-026): answer 13.42%, reference 13.33%; was 1 copied from the old numeric evaluator"
+      "manual_judge": 1
     },
     {
       "id": "BLSPOLY-13",
@@ -504,8 +477,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "BLSPOLY-15",
@@ -543,8 +515,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "BLSPOLY-16",
@@ -582,8 +553,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: numeric match"
+      "manual_judge": 1
     },
     {
       "id": "BLSPOLY-17",
@@ -623,8 +593,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: numeric match"
+      "manual_judge": 1
     },
     {
       "id": "BLSPOLY-18",
@@ -661,8 +630,7 @@
       "error": null,
       "llm_judge": 0.0,
       "llm_judge_comment": "The reference answer states the registrar is KFin Technologies Limited, while the chatbot incorrectly claims the information is missing from the provided text.",
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: did not identify registrar"
+      "manual_judge": 0
     },
     {
       "id": "BLSPOLY-20",
@@ -696,8 +664,7 @@
       "error": null,
       "llm_judge": 1.0,
       "llm_judge_comment": "The chatbot correctly identified that the P/E ratio at the upper end of the price band is not disclosed and is represented by placeholders, matching the reference answer.",
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: correctly says P/E not disclosed"
+      "manual_judge": 1
     },
     {
       "id": "BCSSL-01",
@@ -752,8 +719,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: numeric match"
+      "manual_judge": 1
     },
     {
       "id": "BCSSL-02",
@@ -801,8 +767,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "BCSSL-04",
@@ -852,8 +817,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: numeric match"
+      "manual_judge": 1
     },
     {
       "id": "BCSSL-05",
@@ -891,8 +855,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: numeric match"
+      "manual_judge": 1
     },
     {
       "id": "BCSSL-06",
@@ -930,8 +893,7 @@
       "error": null,
       "llm_judge": 0.0,
       "llm_judge_comment": "The reference answer lists three promoters (Vijaykumar Himatrai Gupta, Nitin Vijaykumar Gupta, and Bhawna Nitin Gupta), but the chatbot only lists one (Vijaykumar Himatrai Gupta) based on the excerpts provided.",
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: lists only 1 of 3 promoters"
+      "manual_judge": 0
     },
     {
       "id": "BCSSL-07",
@@ -975,8 +937,7 @@
       "error": null,
       "llm_judge": 1.0,
       "llm_judge_comment": "The chatbot accurately provides the CIN and the registered office address matching the reference answer, along with additional correct context found in the excerpts.",
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: CIN and registered office correct"
+      "manual_judge": 1
     },
     {
       "id": "BCSSL-09",
@@ -1016,8 +977,7 @@
       "error": null,
       "llm_judge": 0.0,
       "llm_judge_comment": "The reference answer gives a specific fresh issue size of up to Rs 1,830.57 million and states there is no offer for sale. The chatbot states that no specific figure or detail is mentioned because the relevant figures are marked as [●], which contradicts the reference answer.",
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: did not extract fresh issue size/OFS status"
+      "manual_judge": 0
     },
     {
       "id": "BCSSL-10",
@@ -1051,8 +1011,7 @@
       "error": null,
       "llm_judge": 1.0,
       "llm_judge_comment": "The chatbot correctly identified that the price band is not disclosed in the excerpts, which matches the reference answer.",
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: correctly says price band not disclosed"
+      "manual_judge": 1
     },
     {
       "id": "BCSSL-11",
@@ -1086,8 +1045,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "BCSSL-12",
@@ -1131,8 +1089,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "BCSSL-13",
@@ -1180,8 +1137,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "BCSSL-15",
@@ -1225,8 +1181,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "BCSSL-16",
@@ -1261,8 +1216,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: numeric match"
+      "manual_judge": 1
     },
     {
       "id": "BCSSL-17",
@@ -1296,8 +1250,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "BCSSL-18",
@@ -1333,8 +1286,7 @@
       "error": null,
       "llm_judge": 0.0,
       "llm_judge_comment": "The reference answer states the registrar is KFin Technologies Limited, while the chatbot incorrectly claims the prospectus does not mention the name.",
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: did not identify registrar"
+      "manual_judge": 0
     },
     {
       "id": "BCSSL-20",
@@ -1366,8 +1318,7 @@
       "error": null,
       "llm_judge": 1.0,
       "llm_judge_comment": "The chatbot correctly identified that the P/E ratio at the upper end of the price band is not disclosed in the excerpts, matching the reference answer.",
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: correctly says P/E not disclosed"
+      "manual_judge": 1
     },
     {
       "id": "CRYSTALCP-01",
@@ -1412,8 +1363,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "CRYSTALCP-02",
@@ -1454,8 +1404,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "CRYSTALCP-04",
@@ -1497,8 +1446,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "CRYSTALCP-05",
@@ -1544,8 +1492,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "CRYSTALCP-06",
@@ -1580,8 +1527,7 @@
       "error": null,
       "llm_judge": 0.0,
       "llm_judge_comment": "The reference answer lists specific promoters, but the provided chatbot answer states the information is not present in the excerpts. Since the chatbot failed to find the answer that should have been in the excerpts (or if the excerpts truly lacked it, the reference answer wouldn't have it —either way, the chatbot missed the answer provided in the reference).",
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: did not identify promoters"
+      "manual_judge": 0
     },
     {
       "id": "CRYSTALCP-07",
@@ -1618,8 +1564,7 @@
       "error": null,
       "llm_judge": 1.0,
       "llm_judge_comment": "The chatbot accurately provides both the CIN and the registered office address matching the reference answer and the RHP excerpts.",
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: CIN and registered office correct"
+      "manual_judge": 1
     },
     {
       "id": "CRYSTALCP-09",
@@ -1665,8 +1610,7 @@
       "error": null,
       "llm_judge": 0.0,
       "llm_judge_comment": "The chatbot failed to provide the OFS share quantity (3,702,694 equity shares) which was present in the reference answer, instead claiming it was not specified.",
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: fresh issue right but OFS share count missing"
+      "manual_judge": 0
     },
     {
       "id": "CRYSTALCP-10",
@@ -1700,8 +1644,7 @@
       "error": null,
       "llm_judge": 1.0,
       "llm_judge_comment": "The reference answer correctly identifies the price band as unanswerable/left blank in the prospectus, and the chatbot appropriately states that the information is not mentioned.",
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: correctly says price band not disclosed"
+      "manual_judge": 1
     },
     {
       "id": "CRYSTALCP-11",
@@ -1740,8 +1683,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: numeric match"
+      "manual_judge": 1
     },
     {
       "id": "CRYSTALCP-12",
@@ -1779,8 +1721,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "corrected 2026-12-06 (D-026): lists four margins, none tied to FY26; was 1 copied from the old numeric evaluator"
+      "manual_judge": 1
     },
     {
       "id": "CRYSTALCP-13",
@@ -1826,8 +1767,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "CRYSTALCP-15",
@@ -1862,8 +1802,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "CRYSTALCP-16",
@@ -1897,8 +1836,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "CRYSTALCP-17",
@@ -1939,8 +1877,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "CRYSTALCP-18",
@@ -1978,8 +1915,7 @@
       "error": null,
       "llm_judge": 0.0,
       "llm_judge_comment": "The reference answer identifies the registrar as MUFG Intime India Private Limited, but the chatbot incorrectly claimed the information is not present in the excerpts.",
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: did not identify registrar"
+      "manual_judge": 0
     },
     {
       "id": "CRYSTALCP-20",
@@ -2013,8 +1949,7 @@
       "error": null,
       "llm_judge": 1.0,
       "llm_judge_comment": "The reference answer correctly notes that the P/E ratio is not disclosed in the prospectus, and the chatbot correctly identified that the information is not present in the provided excerpts.",
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: correctly says P/E not disclosed"
+      "manual_judge": 1
     },
     {
       "id": "HGSINDIALT-01",
@@ -2058,8 +1993,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: numeric match"
+      "manual_judge": 1
     },
     {
       "id": "HGSINDIALT-02",
@@ -2100,8 +2034,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "HGSINDIALT-04",
@@ -2144,8 +2077,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "HGSINDIALT-05",
@@ -2183,8 +2115,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "HGSINDIALT-06",
@@ -2219,8 +2150,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: numeric match"
+      "manual_judge": 1
     },
     {
       "id": "HGSINDIALT-07",
@@ -2254,8 +2184,7 @@
       "error": null,
       "llm_judge": 1.0,
       "llm_judge_comment": "The chatbot correctly identifies all the promoters as listed in the reference answer and the prospectus.",
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: all promoters identified"
+      "manual_judge": 1
     },
     {
       "id": "HGSINDIALT-09",
@@ -2295,8 +2224,7 @@
       "error": null,
       "llm_judge": 1.0,
       "llm_judge_comment": "The chatbot accurately provides the total number of equity shares for the offer, the fresh issue, and the offer for sale as stated in the reference answer.",
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: fresh issue and OFS counts correct"
+      "manual_judge": 1
     },
     {
       "id": "HGSINDIALT-10",
@@ -2329,8 +2257,7 @@
       "error": null,
       "llm_judge": 1.0,
       "llm_judge_comment": "The chatbot correctly identifies that the specific numerical offer price is not disclosed in the prospectus and is shown as a placeholder, matching the reference answer.",
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: correctly says offer price not disclosed"
+      "manual_judge": 1
     },
     {
       "id": "HGSINDIALT-11",
@@ -2367,8 +2294,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "HGSINDIALT-12",
@@ -2404,8 +2330,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: numeric match"
+      "manual_judge": 1
     },
     {
       "id": "HGSINDIALT-13",
@@ -2442,8 +2367,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: numeric match"
+      "manual_judge": 1
     },
     {
       "id": "HGSINDIALT-15",
@@ -2477,8 +2401,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "HGSINDIALT-16",
@@ -2512,8 +2435,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "HGSINDIALT-17",
@@ -2554,8 +2476,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: numeric match"
+      "manual_judge": 1
     },
     {
       "id": "HGSINDIALT-18",
@@ -2592,8 +2513,7 @@
       "error": null,
       "llm_judge": 0.0,
       "llm_judge_comment": "The reference answer states the registrar is KFin Technologies Limited, but the chatbot failed to find it in the excerpts and claimed it was not present.",
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: did not identify registrar"
+      "manual_judge": 0
     },
     {
       "id": "HGSINDIALT-20",
@@ -2626,8 +2546,7 @@
       "error": null,
       "llm_judge": 1.0,
       "llm_judge_comment": "The chatbot correctly identified that the P/E ratio is not disclosed in the excerpts (marked as `[●]`), matching the reference answer.",
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: correctly says P/E not disclosed"
+      "manual_judge": 1
     },
     {
       "id": "MAHACOAL-01",
@@ -2676,8 +2595,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: numeric match"
+      "manual_judge": 1
     },
     {
       "id": "MAHACOAL-02",
@@ -2721,8 +2639,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "corrected 2026-12-06 (D-026): says FY26 profit not mentioned, lists unlabelled figures; was 1 copied from the old numeric evaluator"
+      "manual_judge": 1
     },
     {
       "id": "MAHACOAL-04",
@@ -2764,8 +2681,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "MAHACOAL-05",
@@ -2803,8 +2719,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: numeric match"
+      "manual_judge": 1
     },
     {
       "id": "MAHACOAL-06",
@@ -2846,8 +2761,7 @@
       "error": null,
       "llm_judge": 0.0,
       "llm_judge_comment": "The reference answer lists both the President of India and Coal India Limited as promoters, whereas the chatbot only mentions Coal India Limited, missing a key part of the promoter group identified in the prospectus.",
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: missed President of India / Ministry of Coal"
+      "manual_judge": 0
     },
     {
       "id": "MAHACOAL-07",
@@ -2886,8 +2800,7 @@
       "error": null,
       "llm_judge": 0.0,
       "llm_judge_comment": "The reference answer lists five book running lead managers from the prospectus, whereas the chatbot incorrectly stated that there is no mention of them in the excerpts.",
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: did not identify BRLMs"
+      "manual_judge": 0
     },
     {
       "id": "MAHACOAL-09",
@@ -2927,8 +2840,7 @@
       "error": null,
       "llm_judge": 0.0,
       "llm_judge_comment": "The chatbot failed to state the number of shares being offered and the name of the selling shareholder, whereas the reference answer successfully found these details in the prospectus.",
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: did not state exact shares offered/by whom"
+      "manual_judge": 0
     },
     {
       "id": "MAHACOAL-10",
@@ -2961,8 +2873,7 @@
       "error": null,
       "llm_judge": 1.0,
       "llm_judge_comment": "The chatbot correctly identified that the price band is not disclosed in the provided excerpts, matching the reference answer.",
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: correctly says price band not disclosed"
+      "manual_judge": 1
     },
     {
       "id": "MAHACOAL-11",
@@ -3002,8 +2913,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "MAHACOAL-12",
@@ -3043,8 +2953,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "MAHACOAL-13",
@@ -3087,8 +2996,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "MAHACOAL-15",
@@ -3128,8 +3036,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "MAHACOAL-16",
@@ -3177,8 +3084,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: numeric mismatch"
+      "manual_judge": 0
     },
     {
       "id": "MAHACOAL-17",
@@ -3222,8 +3128,7 @@
       "error": null,
       "llm_judge": null,
       "llm_judge_comment": null,
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: numeric match"
+      "manual_judge": 1
     },
     {
       "id": "MAHACOAL-18",
@@ -3259,8 +3164,7 @@
       "error": null,
       "llm_judge": 0.0,
       "llm_judge_comment": "The reference answer states the registrar is KFin Technologies Limited, while the chatbot incorrectly claims the information is missing from the excerpts.",
-      "manual_judge": 0,
-      "manual_judge_comment": "manual review: did not identify registrar"
+      "manual_judge": 0
     },
     {
       "id": "MAHACOAL-20",
@@ -3295,8 +3199,7 @@
       "error": null,
       "llm_judge": 1.0,
       "llm_judge_comment": "The chatbot correctly identified that the price band and P/E ratio for Mahanadi Coalfields are not disclosed in the excerpts, matching the reference answer.",
-      "manual_judge": 1,
-      "manual_judge_comment": "manual review: correctly says P/E not disclosed"
+      "manual_judge": 1
     }
   ]
 }
