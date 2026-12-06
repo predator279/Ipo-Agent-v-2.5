@@ -1,8 +1,8 @@
-"""Slice 6 (f)/(g) — parsing: DROP_TOC_FILTER (R-007) and table structure.
+"""Slices 6 (f)/(g)/(h) — parsing (R-007): every page is scanned, and table structure.
 
-Offline only: builds small synthetic PDFs in a temp dir and checks the flag
-that switches Pass 1 from the TOC-selected subset to a full scan, then the
-table pipeline (header repair, per-cell long-form rendering, page-break merge,
+Offline only: builds small synthetic PDFs in a temp dir and checks that Pass 1
+always scans every page (the TOC page selection was removed in Slice 6h,
+D-019), then the table pipeline (header repair, per-cell long-form rendering, page-break merge,
 and the narrative de-duplication of table pages). No Qdrant, no network.
 """
 
@@ -29,20 +29,9 @@ def _make_sample_pdf(path: str, pages: int = 30) -> str:
     return path
 
 
-def test_drop_toc_filter_false_uses_toc_subset(tmp_path, monkeypatch):
-    monkeypatch.setattr(dp, "DROP_TOC_FILTER", False)
-    pdf_path = _make_sample_pdf(str(tmp_path / "sample.pdf"))
-
-    docs = dp.process_pdf_with_pdfplumber(pdf_path)
-
-    pages = {d.metadata["page"] for d in docs}
-    # TOC subset skips the first few pages (cover/early content).
-    assert 1 not in pages
-    assert len(pages) < 30
-
-
-def test_drop_toc_filter_true_scans_all_pages(tmp_path, monkeypatch):
-    monkeypatch.setattr(dp, "DROP_TOC_FILTER", True)
+def test_every_page_is_scanned_even_when_the_pdf_has_a_toc(tmp_path):
+    # The sample has a TOC that the old selection used to narrow Pass 1 to a
+    # subset (skipping page 1). Slice 6h: every page is parsed, no flag needed.
     pdf_path = _make_sample_pdf(str(tmp_path / "sample.pdf"))
 
     docs = dp.process_pdf_with_pdfplumber(pdf_path)
@@ -51,14 +40,34 @@ def test_drop_toc_filter_true_scans_all_pages(tmp_path, monkeypatch):
     assert pages == set(range(1, 31)), f"expected all 30 pages, got {sorted(pages)[:5]}...{sorted(pages)[-3:]}"
 
 
-def test_drop_toc_filter_env_var_is_honoured(monkeypatch):
-    monkeypatch.setenv("DROP_TOC_FILTER", "true")
-    # Re-evaluate the module constant the way import does.
-    assert os.getenv("DROP_TOC_FILTER", "").strip().lower() in ("1", "true", "yes")
+def test_toc_page_selection_and_its_flag_are_gone():
+    for name in ("DROP_TOC_FILTER", "TARGET_SECTIONS",
+                 "_detect_toc_sections", "_get_pages_to_process"):
+        assert not hasattr(dp, name), f"{name} should be removed (D-019)"
+
+
+def test_drop_toc_filter_env_var_has_no_effect(tmp_path, monkeypatch):
+    import importlib
+    monkeypatch.setenv("DROP_TOC_FILTER", "false")
+    importlib.reload(dp)
+    try:
+        pdf_path = _make_sample_pdf(str(tmp_path / "sample.pdf"))
+        pages = {d.metadata["page"] for d in dp.process_pdf_with_pdfplumber(pdf_path)}
+        assert pages == set(range(1, 31))
+    finally:
+        monkeypatch.delenv("DROP_TOC_FILTER")
+        importlib.reload(dp)
+
+
+def test_max_pages_still_caps_the_scan(tmp_path):
+    pdf_path = _make_sample_pdf(str(tmp_path / "sample.pdf"))
+
+    docs = dp.process_pdf_with_pdfplumber(pdf_path, max_pages=10)
+
+    assert {d.metadata["page"] for d in docs} == set(range(1, 11))
 
 
 def test_cross_page_overlap_carries_previous_page_context(tmp_path, monkeypatch):
-    monkeypatch.setattr(dp, "DROP_TOC_FILTER", True)
     monkeypatch.setattr(dp, "CROSS_PAGE_OVERLAP", 12)
     pdf_path = _make_sample_pdf(str(tmp_path / "sample.pdf"))
 
@@ -274,7 +283,6 @@ def _make_table_pdf(path: str) -> str:
 def test_table_page_yields_one_table_chunk_and_no_duplicate_narrative(
     tmp_path, monkeypatch
 ):
-    monkeypatch.setattr(dp, "DROP_TOC_FILTER", True)
     pdf_path = _make_table_pdf(str(tmp_path / "table.pdf"))
 
     docs = dp.process_pdf_with_pdfplumber(pdf_path)
