@@ -98,7 +98,7 @@
 - **Command:** `.venv\Scripts\python -m pytest -v`
 - **Done gate:** Full suite passes; no reference to `DROP_TOC_FILTER` or TOC page selection remains in the ingest path.
 
-### Slice 6i — Evaluator Fixes & Manual-Judge Storage
+### Slice 6i — Evaluator Fixes & Manual-Judge Storage — ✅ done
 - **Goal:** Fix the three `numeric_match_py` defects (percentage tolerance, year context inside an answer, "Nil" answers) and make every run artifact carry per-item `manual_judge` plus a `manual_judge_*` aggregate (`D-021`).
 - **Req IDs:** `R-002` (`D-021`, `D-023`).
 - **Files:** `eval/evaluators.py`, `eval/run_eval.py`, `tests/test_eval_harness.py`.
