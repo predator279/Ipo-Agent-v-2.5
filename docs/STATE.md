@@ -1,6 +1,6 @@
 # STATE
 
-Phase: Stage 2 — Slice 6i complete (evaluator fixes, stored `manual_judge`, baseline corrected per D-026); next per PLAN.md: Slice 6j (table-page check, skip-page + repair-crash fixes, Run 6)
+Phase: Stage 2 — Slice 6i complete (evaluator fixes, stored `manual_judge`); next per PLAN.md: Slice 6j (table-page check, skip-page + repair-crash fixes, Run 6)
 Last updated: 2026-12-06
 
 ## Decided (one line each, with ID)
@@ -24,10 +24,11 @@ Last updated: 2026-12-06
 - D-023: keep/drop rules read on `manual_judge` overall; recall is diagnostic; unanswerable must stay 1.000.
 - D-024: parsing before retrieval — fix table parsing before Slice 4.
 - D-025: split into Slice 6j (page check `aligned rows >= 3 OR drawn lines >= 10`, skip-page and repair-crash fixes, Run 6) and Slice 6k (borderless extractor, Run 7).
-- D-026: Run 1 baseline numeric verdicts BLSPOLY-12 / CRYSTALCP-12 / MAHACOAL-02 corrected to 0 (were copied from the old evaluator); baseline `manual_judge` 31/80.
 
 ## Open questions
 - Derived-figure questions (CAGR, margins, EBITDA by formula): answer-layer approach not decided yet (see thread 2026-12-06).
+- Run 1 baseline: 3 numeric `manual_judge` verdicts (BLSPOLY-12, CRYSTALCP-12, MAHACOAL-02) were copied from the old evaluator, not set by hand, and look wrong; baseline left at 34/80 until the user decides whether to correct them.
+- Failure-stage attribution for failed items (parsing / chunking / retrieval / generation / evaluation): methodology proposed 2026-12-06, not decided.
 
 ## Golden set — the 5 IPOs (decided 2026-12-02)
 Chosen from the 10 current prod collections, all with local material already on disk.
@@ -69,7 +70,7 @@ Used by: Slice 1 (a) `exp_base_*` ingest, Slice 2a golden set, Slice 3 extractio
 - GPU embedding follow-up (characterised, parked): see below.
 
 ## Current slice
-Slice 6i — evaluator fixes (D-021): `numeric_match_py` compares percentages at the answer's precision (never against plain amounts), ties the figure to the asked year (nearest label in row/sentence, heading above, or single distinct figure), matches `Nil`, ignores parenthetical working; `run_eval.py` passes the question and stores per-item `manual_judge` + aggregate; new `eval/apply_manual_judge.py`. Fixed evaluator agrees 51/51 with Run 4 hand verdicts (old 47/51). Baseline corrected (D-026): `manual_judge` 31/80 (was 34/80), 30/77 on Run 5's items; Run 5 is +6.5 pp vs baseline. Full suite 109/109.
+Slice 6i — evaluator fixes (D-021): `numeric_match_py` compares percentages at the answer's precision (never against plain amounts), ties the figure to the asked year (nearest label in row/sentence, heading above, or single distinct figure), matches `Nil`, ignores parenthetical working; `run_eval.py` passes the question and stores per-item `manual_judge` + aggregate; new `eval/apply_manual_judge.py`. Fixed evaluator agrees 51/51 with Run 4 hand verdicts (old 47/51). Baseline artifact unchanged (34/80); see open questions. Full suite 109/109.
 
 Previous: Slice 6h — TOC path removed (D-019): `document_processor.py` drops `DROP_TOC_FILTER`, `TARGET_SECTIONS`, `_detect_toc_sections`, `_get_pages_to_process`; Pass 1 always scans every page (`max_pages` still caps). `tests/test_parsing.py`: 3 flag tests replaced by 4 (full scan with a TOC present, symbols gone, env var has no effect, `max_pages` cap). Full suite 91/91. SPEC.md R-007 and DESIGN.md updated. No re-ingest needed (`exp_tbl_*` was built with every page). Note: untracked `scratch/ingest_exp_parse.py` / `scratch/ingest_exp_tbl.py` still reference `DROP_TOC_FILTER` and must be fixed before the Slice 6j re-ingest.
 
