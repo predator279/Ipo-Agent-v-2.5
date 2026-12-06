@@ -54,7 +54,7 @@
 
 ## Stage 2 — Measure the Levers on `exp_*`, One Change at a Time
 
-**Execution order (`D-020`):** parsing was fixed before retrieval, so the measured chain is Run 1 baseline → Slice 6 (f) Run 4 → Slice 6g Run 5 → Slice 6h → Slice 6i → Slice 6j Run 6 → Slice 4 (d) Run 2 → Slice 5 (e) Run 3. Parsing is finished before retrieval (`D-024`); every later slice builds on the final parsed chunks.
+**Execution order (`D-020`):** parsing was fixed before retrieval, so the measured chain is Run 1 baseline → Slice 6 (f) Run 4 → Slice 6g Run 5 → Slice 6h → Slice 6i → Slice 6j Run 6 → Slice 6k Run 7 → Slice 4 (d) Run 2 → Slice 5 (e) Run 3. Parsing is finished before retrieval (`D-024`, `D-025`); every later slice builds on the final parsed chunks.
 
 **Keep/drop metric (`D-023`):** every keep/drop rule below is read on `manual_judge` overall (scorable items, errored items excluded from both sides of the delta); `retrieval_recall@8` is a diagnostic; `unanswerable` must stay at 1.000.
 
@@ -106,13 +106,21 @@
 - **Command:** `.venv\Scripts\python -m pytest tests/test_eval_harness.py -v`
 - **Done gate:** Tests pass; the fixed evaluator is re-scored on the Run 5 artifact and its numeric score is compared with the manual 14/48 in `docs/RESULTS.md`.
 
-### Slice 6j — Borderless Table Detection
-- **Goal:** Detect the unruled KPI/financial tables that Pass 2 misses today (they are stored as one-value-per-line text), so every figure keeps its row label and year column. Spike first in `/spikes/borderless_tables.py` comparing pdfplumber text-strategy detection with docling on the pages behind the Run 5 "retrieved but misread" numeric items; wire the winner into `document_processor.py`, ingest into a new frozen `exp_*` prefix, and run **Run 6** (`D-024`, `D-017`).
-- **Req IDs:** `R-007` (`D-017`, `D-024`).
-- **Files:** `spikes/borderless_tables.py` (throwaway), `document_processor.py`, `eval/evaluators.py`, `tests/test_parsing.py`, `docs/RESULTS.md`.
-- **Tests first:** `tests/test_parsing.py` — a borderless KPI table fixture (e.g. BLS p405) yields a table chunk in which each figure carries its row label and fiscal-year column; ruled tables keep the Slice 6g behaviour.
+### Slice 6j — Ingest Fixes: Table-Page Check, Skip Pages, Repair Crash
+- **Goal:** Make every table page reach pdfplumber (`D-024`, `D-025`): replace `_page_likely_has_table` with "aligned rows >= 3 OR drawn lines >= 10", stop `_is_skip_page` from dropping pages that hold tables (e.g. HGS p119), and fix the `_repair_table` IndexError, logging per-page errors instead of swallowing them. Same table engine (pdfplumber lines) and Slice 6g rendering; ingest into a new frozen `exp_*` prefix and run **Run 6**.
+- **Req IDs:** `R-007` (`D-024`, `D-025`).
+- **Files:** `document_processor.py`, `eval/evaluators.py` (new mode/prefix), `tests/test_parsing.py`, `docs/RESULTS.md`.
+- **Tests first:** `tests/test_parsing.py` — the new check accepts a one-value-per-line KPI page (e.g. BLS p147/p405 text) and a ruled page, and rejects plain prose; a skip-classified page that holds a table is still table-parsed; `_repair_table` on the BLS p407 / CRYSTALCP p467 shapes no longer raises; a per-page extraction error is logged, not silently dropped.
 - **Command:** `.venv\Scripts\python -m pytest tests/test_parsing.py -v` then `.venv\Scripts\python -m eval.run_eval --mode <new mode> --local --no-judge`
-- **Done gate:** Spike numbers logged; target is every expected figure on the target pages correctly labelled, minimum 14 of the 17 Run 5 misread items; Run 6 keep/drop on `manual_judge` (`>= -2 pp`) logged in `docs/RESULTS.md`.
+- **Done gate:** Tests pass; the check's recall on `spikes/table_gt/` labels is logged; the 17 Run 5 misread items are re-checked (target: all correctly labelled, minimum 14 of 17); Run 6 keep/drop on `manual_judge` (`>= -2 pp` vs Run 5) logged in `docs/RESULTS.md`.
+
+### Slice 6k — Borderless Table Extraction
+- **Goal:** Extract borderless/mixed financial tables that the pdfplumber lines engine misses (~47% found today, ~12% of all pages) (`D-025`, `D-017`). First label figures by hand (row label + year column) on the borderless/mixed pages; then spike a tuned pdfplumber text strategy vs docling in `/spikes`, used only where the lines engine finds nothing but the page has aligned rows >= 3; wire in the winner, ingest into a new frozen `exp_*` prefix, and run **Run 7**.
+- **Req IDs:** `R-007` (`D-017`, `D-025`).
+- **Files:** `spikes/` (throwaway), `document_processor.py`, `eval/evaluators.py`, `tests/test_parsing.py`, `docs/RESULTS.md`.
+- **Tests first:** `tests/test_parsing.py` — a borderless financial table fixture yields a table chunk where each figure carries its row label and fiscal-year column; ruled tables keep the Slice 6g/6j behaviour.
+- **Command:** `.venv\Scripts\python -m pytest tests/test_parsing.py -v` then `.venv\Scripts\python -m eval.run_eval --mode <new mode> --local --no-judge`
+- **Done gate:** Spike numbers on the figure-level labels logged; any new dependency approved first; Run 7 keep/drop on `manual_judge` (`>= -2 pp` vs Run 6) logged in `docs/RESULTS.md`.
 
 ### Slice 7a — Hold-Out Eval
 - **Goal:** Run one final evaluation pass on the 20 `VERIFIED` `holdout` items using the winning flag combination and log in `docs/RESULTS.md`.
@@ -150,6 +158,6 @@
 | **R-004** | No partial cache/Supabase write, 30s timeout, `meta`, Gemini baseline | `tests/test_extraction_resilience.py` | Slice 3 (c) |
 | **R-005** | `RETRIEVAL_MODE` (`dense`/`hybrid`) on `exp_hyb_*`, keep rule, `v2_` rebuild/deploy | `tests/test_hybrid_retrieval.py`, `tests/test_v2_cutover.py` | Slice 4 (d), 7b |
 | **R-006** | `ENABLE_RERANKER` FlashRank + singletons, RSS < 1,500 MB, no `/diag`/`/bench`, keep rule | `tests/test_reranker.py` | Slice 5 (e) |
-| **R-007** | All pages parsed (TOC path removed), table-structure chunks on `exp_tbl_*`, keep/Docling gate logged | `tests/test_parsing.py` | Slice 6 (f), 6g, 6h, 6j |
+| **R-007** | All pages parsed (TOC path removed), table-structure chunks on `exp_tbl_*`, every table page reaches the table engine, borderless tables extracted, keep/Docling gate logged | `tests/test_parsing.py` | Slice 6 (f), 6g, 6h, 6j, 6k |
 | **R-008** | `--dry-run` default, junk/`*.pkl`/`exp_*` removed, `.venv` kept, `.gitignore` | `tests/test_cleanup.py` | Slice 7c |
 | **R-009** | Single-pass `holdout` eval logged in `docs/RESULTS.md` | `eval/run_eval.py --mode holdout` | Slice 7a |
