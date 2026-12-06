@@ -90,7 +90,7 @@
 - **Command:** `.venv\Scripts\python -m pytest tests/test_parsing.py -v` then `.venv\Scripts\python -m eval.run_eval --mode table_parse --local --no-judge`
 - **Done gate:** Tests pass; header-pollution audit logged; `docs/RESULTS.md` logs `table_parse` delta and keep/drop decision (`>= -2 pp` `manual_judge`). Result: +3.9 pp vs Run 4 → kept.
 
-### Slice 6h — Remove the TOC Path Permanently
+### Slice 6h — Remove the TOC Path Permanently — ✅ done
 - **Goal:** Delete TOC-based page selection and the `DROP_TOC_FILTER` flag from `document_processor.py`, so every page is always parsed and chunked (`D-019`). No re-ingest: the `exp_tbl_*` collections were already built with every page.
 - **Req IDs:** `R-007` (`D-019`).
 - **Files:** `document_processor.py`, `tests/test_parsing.py`.

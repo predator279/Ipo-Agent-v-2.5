@@ -1,12 +1,10 @@
-# document_processor.py  (v3 — smart TOC-based chunking, dual-pass, detailed progress)
+# document_processor.py  (v4 — every page, dual-pass, table-structure chunking)
 #
-# Key improvements over v2:
-#   1. TOC detection: scans first 30 pages for section page numbers → skips 80% of useless pages
-#   2. Dual-pass: Pass 1 = PyMuPDF (fast, 10s) on selected pages, detects table pages
-#                 Pass 2 = pdfplumber ONLY on table-detected pages (~20-30% of selected pages)
-#   3. Embedding batch size 256 (was 64) for faster ingest
-#   4. Detailed progress bar with section names, page counts, pass labels
-#   5. Still falls back to full-doc scan if TOC not found (≥3 sections)
+#   1. Every page is parsed (TOC-based page selection removed in Slice 6h, D-019)
+#   2. Dual-pass: Pass 1 = PyMuPDF (fast) text on every page, detects table pages
+#                 Pass 2 = pdfplumber on table-detected pages only
+#   3. Tables become self-contained chunks (Slice 6g, D-014..D-016)
+#   4. Detailed progress bar with page counts and pass labels
 
 import os
 import re
@@ -18,10 +16,6 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 
 # ── tunables ─────────────────────────────────────────────────────────────────
-# When True, Pass 1 scans every PDF page instead of only the TOC-selected subset.
-# Controlled by the DROP_TOC_FILTER env var ("true"/"1"/"yes"); tests may also
-# flip the module attribute directly.
-DROP_TOC_FILTER = os.getenv("DROP_TOC_FILTER", "false").strip().lower() in ("1", "true", "yes")
 # Characters of the previous page carried into the next page's chunks so that a
 # sentence or table row split across a page boundary keeps its context.
 CROSS_PAGE_OVERLAP = 200
@@ -57,22 +51,6 @@ SKIP_PAGE_HINTS = [
     "disclaimer clause", "definition of technical", "abbreviations",
 ]
 
-# TOC keywords → section tag mapping for smart page selection
-TARGET_SECTIONS = {
-    "business overview":       "business",
-    "industry overview":       "industry",
-    "our business":            "business",
-    "risk factors":            "risks",
-    "financial statements":    "financials",
-    "restated financial":      "financials",
-    "objects of the issue":    "objects",
-    "utilisation of proceeds": "objects",
-    "management discussion":   "mgmt",
-    "basis of allotment":      "allotment",
-    "promoters":               "promoters",
-    "litigation":              "legal",
-    "key performance":         "kpis",
-}
 # ─────────────────────────────────────────────────────────────────────────────
 
 
@@ -476,55 +454,6 @@ def _strip_table_lines(text: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", "\n".join(kept)).strip()
 
 
-# ── NEW: TOC detection ───────────────────────────────────────────────────────
-
-def _detect_toc_sections(mupdf_pdf) -> dict:
-    """
-    Fast pass: scan first 30 pages for TOC-style lines like:
-      "Risk Factors .............. 45"
-    Returns: {section_tag: start_page_0indexed}
-    Falls back to None (→ full scan) if <3 sections detected.
-    """
-    toc_pattern = re.compile(
-        r'([A-Za-z ]{8,60})\s*[.·]{3,}\s*(\d{2,4})', re.IGNORECASE
-    )
-    section_pages = {}
-    for pg_num in range(min(30, len(mupdf_pdf))):
-        try:
-            text = mupdf_pdf[pg_num].get_text("text")
-        except Exception:
-            continue
-        for match in toc_pattern.finditer(text):
-            title = match.group(1).strip().lower()
-            try:
-                page_num_from_toc = int(match.group(2))
-            except ValueError:
-                continue
-            for keyword, tag in TARGET_SECTIONS.items():
-                if keyword in title and tag not in section_pages:
-                    section_pages[tag] = max(0, page_num_from_toc - 1)  # 0-indexed
-
-    return section_pages if len(section_pages) >= 3 else None
-
-
-def _get_pages_to_process(mupdf_pdf, toc_sections: dict) -> set:
-    """
-    Build set of page indices to process, based on TOC detection.
-    Each section gets ±20 page buffer to catch overflow.
-    Falls back to all pages if toc_sections is None.
-    """
-    if not toc_sections:
-        return set(range(len(mupdf_pdf)))  # fallback: full document
-
-    pages = set()
-    section_starts = sorted(toc_sections.values())
-    for i, start in enumerate(section_starts):
-        end = section_starts[i + 1] if i + 1 < len(section_starts) else len(mupdf_pdf)
-        for p in range(max(0, start - 5), min(len(mupdf_pdf), end + 20)):
-            pages.add(p)
-    return pages
-
-
 def _page_likely_has_table(raw_text: str) -> bool:
     """
     Heuristic: does this page likely have a structured financial table?
@@ -539,7 +468,7 @@ def _page_likely_has_table(raw_text: str) -> bool:
     return tabular_lines >= 3
 
 
-# ── Main processing function (v3) ────────────────────────────────────────────
+# ── Main processing function (v4) ────────────────────────────────────────────
 
 def process_pdf_with_pdfplumber(
     pdf_path: str,
@@ -548,8 +477,8 @@ def process_pdf_with_pdfplumber(
 ) -> List[Document]:
     """
     Dual-pass approach for fast chunking of large RHP/DRHP PDFs:
-      Pass 1: PyMuPDF scans TOC-selected pages (~10 sec), detects table pages
-      Pass 2: pdfplumber runs ONLY on table-detected pages (~20-30% of selected)
+      Pass 1: PyMuPDF scans every page, detects table pages
+      Pass 2: pdfplumber runs ONLY on table-detected pages
     Returns a flat list of LangChain Document objects ready for embedding.
     """
     print(f"\n📄 Opening PDF: {pdf_path}")
@@ -563,42 +492,14 @@ def process_pdf_with_pdfplumber(
 
     total_pages = len(mupdf_pdf)
 
-    # ── TOC scan ──────────────────────────────────────────────────────────────
-    if progress_callback:
-        progress_callback(0.02, f"📋 Scanning table of contents ({total_pages} pages)…")
-
-    # DROP_TOC_FILTER=true (Slice 6) scans every page in Pass 1. This removes
-    # the TOC edge cases where a section's first/last pages are skipped and
-    # keeps the prod behaviour (TOC subset) as the default.
-    if DROP_TOC_FILTER:
-        toc_sections = None
-        pages_to_process = set(range(len(mupdf_pdf)))
-    else:
-        toc_sections = _detect_toc_sections(mupdf_pdf)
-        pages_to_process = _get_pages_to_process(mupdf_pdf, toc_sections)
-
-    # Apply max_pages cap if set
+    # Every page is parsed (Slice 6h, D-019); max_pages only caps the scan.
+    pages_to_process = set(range(total_pages))
     if max_pages and max_pages < total_pages:
         pages_to_process = {p for p in pages_to_process if p < max_pages}
 
-    if toc_sections:
-        section_names = list(toc_sections.keys())
-        if progress_callback:
-            progress_callback(
-                0.05,
-                f"✅ Found {len(toc_sections)} sections "
-                f"({len(pages_to_process)}/{total_pages} pages selected): "
-                f"{', '.join(section_names)}"
-            )
-        print(f"✅ TOC detected — {len(toc_sections)} sections, "
-              f"{len(pages_to_process)}/{total_pages} pages will be processed.")
-    else:
-        if progress_callback:
-            progress_callback(
-                0.05,
-                f"⚠️ TOC not detected — full scan mode ({total_pages} pages)"
-            )
-        print(f"⚠️ TOC not detected — processing all {total_pages} pages.")
+    if progress_callback:
+        progress_callback(0.05, f"📄 Scanning {len(pages_to_process)}/{total_pages} pages")
+    print(f"📄 Scanning {len(pages_to_process)}/{total_pages} pages.")
 
     # ── Pass 1: PyMuPDF fast text + table detection ───────────────────────────
     page_data = {}  # {page_num: {text: str, has_table: bool, important: bool}}
