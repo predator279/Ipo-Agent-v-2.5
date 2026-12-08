@@ -1,6 +1,6 @@
 # STATE
 
-Phase: Stage 2 — Slice 6i complete (evaluator fixes, stored `manual_judge`); next per PLAN.md: Slice 6j (table-page check, skip-page + repair-crash fixes, Run 6)
+Phase: Stage 2 — Slice 6i complete (evaluator fixes, stored `manual_judge`); next per PLAN.md: Slice 6j (ingest fixes, page standard D-026, three-step check D-027, Run 6)
 Last updated: 2026-12-06
 
 ## Decided (one line each, with ID)
@@ -24,11 +24,12 @@ Last updated: 2026-12-06
 - D-023: keep/drop rules read on `manual_judge` overall; recall is diagnostic; unanswerable must stay 1.000.
 - D-024: parsing before retrieval — fix table parsing before Slice 4.
 - D-025: split into Slice 6j (page check `aligned rows >= 3 OR drawn lines >= 10`, skip-page and repair-crash fixes, Run 6) and Slice 6k (borderless extractor, Run 7).
+- D-026: "page" always means the physical PDF page counted from 1 (chunk metadata, labels, `page_ref`, citations); built in Slice 6j.
+- D-027: automatic three-step check on numeric items (indexed and readable → retrieved → answered); first failing step gives the failure stage; built in Slice 6j.
 
 ## Open questions
 - Derived-figure questions (CAGR, margins, EBITDA by formula): answer-layer approach not decided yet (see thread 2026-12-06).
 - Run 1 baseline: 3 numeric `manual_judge` verdicts (BLSPOLY-12, CRYSTALCP-12, MAHACOAL-02) were copied from the old evaluator, not set by hand, and look wrong; baseline left at 34/80 until the user decides whether to correct them.
-- Failure-stage attribution for failed items (parsing / chunking / retrieval / generation / evaluation): methodology proposed 2026-12-06, not decided.
 
 ## Golden set — the 5 IPOs (decided 2026-12-02)
 Chosen from the 10 current prod collections, all with local material already on disk.
@@ -64,7 +65,7 @@ Used by: Slice 1 (a) `exp_base_*` ingest, Slice 2a golden set, Slice 3 extractio
 
 ## Next step
 - Slice 6j spike done (D-025): the Run 5 misreads come from ingest, not the table engine — the Pass 2 page check skips ~70% of table pages (all 15 KPI target pages), HGS p119 is dropped as a skip page, `_repair_table` crashes are swallowed. Human-labelled page benchmark in `spikes/table_gt/` (uncommitted); spike script `spikes/borderless_tables.py` (uncommitted).
-- Next: Slice 6j (new page check, skip-page + repair-crash fixes, Run 6; fix `scratch/ingest_exp_tbl.py` first) → Slice 6k (borderless extractor, Run 7) → Slice 4.
+- Next: Slice 6j in 3 steps — (1) ingest + page fixes, (2) prompt page labels, (3) three-step check + Run 6; fix `scratch/ingest_exp_tbl.py` first → Slice 6k (borderless extractor, Run 7) → Slice 4.
 - Manual judge pass on all 80 Run 5 answers: **done** — `manual_judge` row in RESULTS.md filled (35/77 = 0.4545; 3 MAHACOAL transport errors excluded from the 77 scorable items). Qualitative 11/19 = 0.5789, unanswerable 10/10 = 1.0000, numeric 14/48 = 0.2917.
 - MAHACOAL pkl/cache consistency (optional): the Run 5 MAHACOAL re-ingest ran with `--recreate` after the Qdrant key rotation, deleted a stale 2,950-point duplicate, then parsed MAHACOAL fresh — the on-disk pkl was deleted before this rebuild (the only MAHACOAL pkl deletion in this thread), so `_repair_table` actually ran on MAHACOAL's PDF here and the Qdrant upload was a first-time parse. The 4 other exp_tbl pkls on disk (BLS/BCSSL/CRYSTALCP/HGS, mtimes 2026-12-05 01:14–01:40) are the post-fix parses used for Run 5 and their Qdrant collections carry the fixed-code results. Qdrant currently reads MAHACOAL back at 3,385 points on `get_collection`, which disagrees with the 5,166 in the rebuild log — scroll confirms 4,058 actual MAHACOAL records are present (the points did land), so the discrepancy is `get_collection` lag on win32, not a lost upload. If a fully clean reproducible state is wanted: re-run `--only MAHACOAL --recreate` fresh so both pkl + Qdrant are rebuilt from the fixed code in one pass.
 - GPU embedding follow-up (characterised, parked): see below.
