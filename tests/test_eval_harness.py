@@ -470,3 +470,192 @@ def test_bare_list_of_unlabelled_amounts_is_a_miss():
               "* Rs 1,08,251.20 Million")
     assert ev.numeric_match_py(answer, "Rs 106,981.20 million",
                                question="What profit did Mahanadi report for FY26?")["score"] == 0.0
+
+
+# --- Slice 6j step 3: three-step check + citation accuracy (D-026, D-027) ----
+
+MD_TABLE = """[TABLE — page 147]
+Key performance indicators
+Unit: ₹ million
+| Particulars | For the Year ended March 31, 2026 | For the Year ended March 31, 2025 |
+|---|---|---|
+| EBITDA | 2,090.61 | 1,800.00 |
+| EBITDA Margin (%) | 13.42 | 12.10 |"""
+
+LONGFORM = """[TABLE — page 405]
+Revenue from operations — Fiscal 2026: 15,575.43 (₹ million)
+Revenue from operations — Fiscal 2025: 13,010.20 (₹ million)"""
+
+KPI_DUMP = """Revenue from operations
+15,575.43
+13,010.20
+Fiscal 2026
+Fiscal 2025"""
+
+
+def test_figure_in_text_uses_the_6i_number_rules():
+    assert ev.figure_in_text(MD_TABLE, "₹2,090.61 million")
+    assert ev.figure_in_text(MD_TABLE, "13.42%")        # a % column value without the sign
+    assert not ev.figure_in_text(MD_TABLE, "13.33%")    # percent: rounding, not 1 %
+    assert ev.figure_in_text("total 1 ,399.76 lakh", "1,399.76")  # pdfplumber spacing
+    assert ev.figure_in_text("Borrowings: Nil", "Nil")
+    assert not ev.figure_in_text(MD_TABLE, "₹9,999.00 million")
+
+
+def test_readable_needs_the_row_label_and_the_asked_year_beside_the_figure():
+    q = "What was EBITDA for FY2026?"
+    assert ev.readable_in_text(MD_TABLE, "₹2,090.61 million", q)   # header column year
+    assert not ev.readable_in_text(MD_TABLE, "₹1,800.00 million", q)  # FY25 column
+    assert ev.readable_in_text(LONGFORM, "₹15,575.43 million",
+                               "What was revenue from operations in Fiscal 2026?")
+    # the one-value-per-line dump: figure present, year far away -> not readable
+    assert ev.figure_in_text(KPI_DUMP, "15,575.43")
+    assert not ev.readable_in_text(KPI_DUMP, "15,575.43",
+                                   "What was revenue from operations in Fiscal 2026?")
+
+
+def test_readable_without_an_asked_year_needs_only_a_label():
+    assert ev.readable_in_text("Total offer size: 1,250.00 million", "₹1,250.00 million",
+                               "What is the total offer size?")
+    assert not ev.readable_in_text("1,250.00", "1,250.00", "What is the total offer size?")
+
+
+def test_split_year_header_counts_as_the_year():
+    table = """[TABLE — page 407]
+| Particulars | For the Year ended March 31, 2 026 |
+|---|---|
+| Revenue | 1,000.00 |"""
+    assert ev.readable_in_text(table, "1,000.00", "Revenue in FY26?")
+
+
+def test_cited_pages_reads_page_citations_only():
+    answer = ("EBITDA was ₹2,090.61 million in FY26 (page 147). Margin was 13.42% "
+              "(pages 147, 405). See also p. 12 and Page 9.")
+    assert ev.cited_pages(answer) == [9, 12, 147, 405]
+    assert ev.cited_pages("Revenue grew to 1,234 in FY26.") == []
+
+
+def test_citation_accuracy_counts_cited_pages_among_the_retrieved():
+    rows = [
+        {"answer": "x (page 147) y (page 401)", "retrieved_pages": [147, 405], "error": None},
+        {"answer": "no citation", "retrieved_pages": [3], "error": None},
+        {"answer": "(page 5)", "retrieved_pages": [], "error": "timeout"},  # errored: skipped
+    ]
+    assert ev.citation_accuracy(rows) == {"cited": 2, "cited_in_retrieved": 1, "rate": 0.5,
+                                          "answers_with_citations": 1}
+
+
+def test_failure_stage_is_the_first_failing_step():
+    assert ev.failure_stage(indexed=False, readable=False, retrieved=False, answered=False) == "parsing"
+    assert ev.failure_stage(indexed=True, readable=False, retrieved=True, answered=False) == "parsing"
+    assert ev.failure_stage(indexed=True, readable=True, retrieved=False, answered=False) == "retrieval"
+    assert ev.failure_stage(indexed=True, readable=True, retrieved=True, answered=False) == "generation"
+    assert ev.failure_stage(indexed=True, readable=True, retrieved=True, answered=True) == "pass"
+    # step 1 not computed (no index check file): stage starts at retrieval
+    assert ev.failure_stage(indexed=None, readable=None, retrieved=False, answered=False) == "retrieval"
+
+
+def test_ingest_fix_mode_maps_to_exp_ing():
+    assert ev.prefix_for_mode("ingest_fix") == "exp_ing_"
+
+
+class _LCDoc:
+    def __init__(self, text, page, kind="text", _id="id-1"):
+        self.page_content = text
+        self.metadata = {"page": page, "type": kind, "_id": _id, "page_label": "[TEXT — page 1]\n"}
+
+
+def test_row_records_retrieved_chunks_and_steps():
+    item = _item(type="numeric", question="What was EBITDA for FY2026?",
+                 expected_answer="₹2,090.61 million", page_ref=[147])
+    docs = [_LCDoc("Our business grew.", 12, _id="a"), _LCDoc(MD_TABLE, 147, "table", _id="b")]
+    row = {"answer": "EBITDA was ₹2,090.61 million in FY2026 (page 147).", "error": None}
+
+    run_eval.record_retrieval(row, item, docs)
+
+    assert row["retrieved_chunks"] == [
+        {"id": "a", "page": 12, "type": "text", "text": "Our business grew."},
+        {"id": "b", "page": 147, "type": "table", "text": MD_TABLE},
+    ]
+    assert row["step_retrieved"] is True
+    assert row["cited_pages"] == [147]
+
+
+def test_payload_reports_the_three_steps_and_citation_accuracy():
+    rows = [
+        {"id": "N-1", "type": "numeric", "numeric": 1.0, "manual_judge": None, "error": None,
+         "step_indexed": True, "step_readable": True, "step_retrieved": True,
+         "answer": "(page 147)", "retrieved_pages": [147]},
+        {"id": "N-2", "type": "numeric", "numeric": 0.0, "manual_judge": 1, "error": None,
+         "step_indexed": True, "step_readable": True, "step_retrieved": True,
+         "answer": "", "retrieved_pages": []},
+        {"id": "N-3", "type": "numeric", "numeric": 0.0, "manual_judge": None, "error": None,
+         "step_indexed": True, "step_readable": False, "step_retrieved": False,
+         "answer": "", "retrieved_pages": []},
+        {"id": "Q-1", "type": "qualitative", "numeric": None, "manual_judge": None, "error": None,
+         "answer": "", "retrieved_pages": []},
+    ]
+    agg = run_eval.build_payload("ingest_fix", "exp_ing_", "local", rows, 1.0)["aggregate"]
+    steps = agg["three_step"]
+    assert steps["numeric_n"] == 3
+    assert (steps["indexed"], steps["readable"], steps["retrieved"], steps["answered"]) == (3, 2, 2, 2)
+    assert steps["stages"] == {"pass": 2, "parsing": 1}
+    assert agg["citation_accuracy"]["cited"] == 1
+    payload_items = run_eval.build_payload("ingest_fix", "exp_ing_", "local", rows, 1.0)["items"]
+    assert [r.get("failure_stage") for r in payload_items] == ["pass", "pass", "parsing", None]
+
+
+def test_index_check_results_are_merged_into_rows(tmp_path):
+    check = tmp_path / "check_index-exp_ing_-x.json"
+    check.write_text(json.dumps({"prefix": "exp_ing_", "items": {
+        "N-1": {"indexed": True, "readable": False, "pages_scanned": [147]}}}), encoding="utf-8")
+    rows = [{"id": "N-1", "type": "numeric"}, {"id": "N-2", "type": "numeric"}]
+    run_eval.merge_index_check(rows, check)
+    assert (rows[0]["step_indexed"], rows[0]["step_readable"]) == (True, False)
+    assert rows[1].get("step_indexed") is None
+
+
+def test_apply_manual_judge_refreshes_the_three_step_totals(tmp_path):
+    from eval import apply_manual_judge as amj
+    rows = [{"id": "N-1", "type": "numeric", "numeric": 0.0, "manual_judge": None,
+             "manual_judge_comment": None, "error": None, "step_indexed": True,
+             "step_readable": True, "step_retrieved": True, "answer": "", "retrieved_pages": []}]
+    run = tmp_path / "run.json"
+    run.write_text(json.dumps(run_eval.build_payload("ingest_fix", "exp_ing_", "local", rows, 1.0)),
+                   encoding="utf-8")
+    verdicts = tmp_path / "v.json"
+    verdicts.write_text(json.dumps({"N-1": [1, "right figure, right year"]}), encoding="utf-8")
+    agg = amj.apply(run, verdicts)
+    assert agg["three_step"]["answered"] == 1 and agg["three_step"]["stages"] == {"pass": 1}
+
+
+def test_check_index_scans_only_page_ref_pages_and_skips_holdout():
+    from eval import check_index as ci
+    items = [
+        _item(id="N-1", type="numeric", split="tuning", question="EBITDA for FY2026?",
+              expected_answer="₹2,090.61 million", page_ref=[147]),
+        _item(id="N-2", type="numeric", split="tuning", question="Revenue in Fiscal 2026?",
+              expected_answer="15,575.43", page_ref=[405]),
+        _item(id="H-1", type="numeric", split="holdout", expected_answer="1", page_ref=[1]),
+        _item(id="Q-1", type="qualitative", split="tuning", expected_answer="x", page_ref=[1]),
+    ]
+    picked = ci.numeric_tuning_items(items)
+    assert [i["id"] for i in picked] == ["N-1", "N-2"]
+    chunks = {"BLS Polymers Limited": [
+        {"page": 147, "text": MD_TABLE},
+        {"page": 405, "text": KPI_DUMP},
+        {"page": 12, "text": LONGFORM},  # readable, but not a page_ref page of N-2
+    ]}
+    results = ci.check_items(picked, chunks)
+    assert (results["N-1"]["indexed"], results["N-1"]["readable"]) == (True, True)
+    assert (results["N-2"]["indexed"], results["N-2"]["readable"]) == (True, False)
+    assert ci.summarise(results) == {"numeric_n": 2, "indexed": 2, "readable": 1}
+
+
+def test_chunk_percent_match_needs_the_stated_decimals():
+    # CRYSTALCP-12 on exp_tbl_: a bare "14" in a polluted table row matched 14.47%
+    assert not ev.figure_in_text("branded formulation business — 26,905.10#: 14 (₹ million)", "14.47%")
+    assert ev.figure_in_text("EBITDA Margin 14.47", "14.47%")
+    assert ev.figure_in_text("EBITDA Margin 14%", "14%")
+    # answers keep the 6i rounding rule
+    assert ev.numeric_match_py("EBITDA margin was 13.4% in FY26.", "13.42%")["score"] == 1.0

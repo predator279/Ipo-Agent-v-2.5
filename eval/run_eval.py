@@ -320,7 +320,77 @@ def manual_aggregate(rows):
     }
 
 
+def record_retrieval(row, item, docs):
+    """Store what was retrieved (chunk ids + text) and step 2 of the D-027 check."""
+    from eval import evaluators as ev
+
+    chunks = []
+    for doc in docs:
+        metadata = doc.metadata or {}
+        page = metadata.get("page")
+        chunks.append({
+            "id": metadata.get("_id"),
+            "page": int(page) if isinstance(page, (int, float)) and not isinstance(page, bool) else page,
+            "type": metadata.get("type"),
+            "text": doc.page_content,
+        })
+    row["retrieved_chunks"] = chunks
+    row["retrieved_pages"] = sorted({c["page"] for c in chunks if isinstance(c["page"], int)})
+    row["step_retrieved"] = (
+        any(ev.figure_in_text(c["text"], item["expected_answer"]) for c in chunks)
+        if item["type"] == "numeric" else None
+    )
+    row["cited_pages"] = ev.cited_pages(row.get("answer"))
+    return row
+
+
+def merge_index_check(rows, check_path):
+    """Copy step 1 (indexed, readable) from an eval/check_index.py file into rows."""
+    check = json.loads(Path(check_path).read_text(encoding="utf-8"))
+    results = check.get("items", {})
+    for row in rows:
+        found = results.get(row.get("id"))
+        if found:
+            row["step_indexed"] = found.get("indexed")
+            row["step_readable"] = found.get("readable")
+    return rows
+
+
+def latest_index_check(prefix, runs_dir=RUNS_DIR):
+    matches = sorted(Path(runs_dir).glob(f"check_index-{prefix}*.json"))
+    return matches[-1] if matches else None
+
+
+def three_step_aggregate(rows):
+    """D-027 funnel over numeric, non-errored rows; sets each row's failure_stage.
+
+    "Answered" is the manual verdict when there is one (D-021), else numeric_match.
+    """
+    from eval import evaluators as ev
+
+    numeric = [r for r in rows if r.get("type") == "numeric" and not r.get("error")]
+    stages = {}
+    counts = {"indexed": 0, "readable": 0, "retrieved": 0, "answered": 0}
+    for row in numeric:
+        answered = (row["manual_judge"] == 1 if row.get("manual_judge") is not None
+                    else (row.get("numeric") == 1.0 if row.get("numeric") is not None else None))
+        steps = {"indexed": row.get("step_indexed"), "readable": row.get("step_readable"),
+                 "retrieved": row.get("step_retrieved"), "answered": answered}
+        for key, value in steps.items():
+            counts[key] += value is True
+        row["failure_stage"] = ev.failure_stage(**steps)
+        stages[row["failure_stage"]] = stages.get(row["failure_stage"], 0) + 1
+    return {
+        "numeric_n": len(numeric),
+        "index_check_n": sum(1 for r in numeric if r.get("step_indexed") is not None),
+        **counts,
+        "stages": stages,
+    }
+
+
 def build_payload(mode, prefix, backend, rows, elapsed_s, models=None):
+    from eval import evaluators as ev
+
     models = models or {"generation": GEN_MODEL, "judge": JUDGE_MODEL}
     recalled = [r["recall"] for r in rows if r.get("recall") is not None]
     numeric = [r["numeric"] for r in rows if r.get("numeric") is not None]
@@ -355,6 +425,8 @@ def build_payload(mode, prefix, backend, rows, elapsed_s, models=None):
                 "max": round(max(latencies), 1) if latencies else None,
             },
             **manual_aggregate(rows),
+            "three_step": three_step_aggregate(rows),
+            "citation_accuracy": ev.citation_accuracy(rows),
         },
         "items": rows,
     }
@@ -450,13 +522,7 @@ def run(mode, local, limit=None, rpm=DEFAULT_RPM, out_dir=RUNS_DIR, models=None,
 
         docs = result.get("context") or []
         row["answer"] = result.get("answer", "")
-        row["retrieved_pages"] = sorted(
-            {
-                int(doc.metadata["page"])
-                for doc in docs
-                if isinstance((doc.metadata or {}).get("page"), (int, float))
-            }
-        )
+        record_retrieval(row, item, docs)
 
         recall = ev.retrieval_recall_py(docs, item["page_ref"], k=len(docs) or None)
         row["recall"] = recall["score"]
@@ -545,6 +611,12 @@ def run(mode, local, limit=None, rpm=DEFAULT_RPM, out_dir=RUNS_DIR, models=None,
         rows.append(row)
 
     elapsed = time.time() - started
+    check_path = latest_index_check(prefix)
+    if check_path:
+        merge_index_check(rows, check_path)
+        print(f"index check     : {check_path.name} (step 1 merged)")
+    else:
+        print(f"index check     : none for {prefix} (run eval.check_index first for step 1)")
     payload = build_payload(
         mode, prefix, backend, rows, elapsed,
         models={"generation": active_model, "judge": active_judge},
@@ -565,6 +637,8 @@ def run(mode, local, limit=None, rpm=DEFAULT_RPM, out_dir=RUNS_DIR, models=None,
     print(f"retrieval_recall@8: {aggregate['retrieval_recall@8']}  (n={aggregate['recall_n']})")
     print(f"numeric_pass    : {aggregate['numeric_pass']}  (n={aggregate['numeric_n']})")
     print(f"judge_pass      : {aggregate['judge_pass']}  (n={aggregate['judge_n']})")
+    print(f"three-step      : {aggregate['three_step']}")
+    print(f"citations       : {aggregate['citation_accuracy']}")
     print(f"latency ms      : {aggregate['latency_ms']}")
     print(f"elapsed         : {payload['elapsed_s']} s")
     print(f"results         : {path}")
