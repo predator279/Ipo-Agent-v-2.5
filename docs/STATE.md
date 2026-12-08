@@ -28,9 +28,10 @@ Last updated: 2026-12-08
 - D-027: automatic three-step check on numeric items (indexed and readable → retrieved → answered); first failing step gives the failure stage; built in Slice 6j.
 - D-028: Slice 6j runs in mode `ingest_fix` on frozen `exp_ing_*`; `exp_tbl_*` untouched.
 - D-029: 6j kept; −2 pp rule read on the average of two runs, a miss inside run-to-run noise is a tie, then process steps decide.
+- D-030: in production keep at most 10 past-IPO collections (current/upcoming not capped); not applied while testing.
 
 ## Open questions
-- Qdrant budget is 30 of ~31 collections; Slice 4's `exp_hyb_*` needs 5 more, so one frozen set (likely `exp_parse_*`) must be retired first.
+- Qdrant capacity (checked by user on the dashboard, 2026-12-08): 30 of 1,000 collections, 517 MiB of 4 GiB disk, 189 MiB of 1 GiB RAM. The earlier "~31 collections" budget was wrong; no frozen set needs retiring. RAM is the limit to watch (~30–45 MiB per 5-collection set, estimate).
 - 18 table pages are still missed by the page check (not inspected); 3 known misreads remain (HGSINDIALT-05/-06, BCSSL-12).
 - Derived-figure questions (CAGR, margins, EBITDA by formula): answer-layer approach not decided yet (see thread 2026-12-06).
 - Run 1 baseline: 3 numeric `manual_judge` verdicts (BLSPOLY-12, CRYSTALCP-12, MAHACOAL-02) were copied from the old evaluator, not set by hand, and look wrong; baseline left at 34/80 until the user decides whether to correct them.
@@ -57,7 +58,7 @@ Used by: Slice 1 (a) `exp_base_*` ingest, Slice 2a golden set, Slice 3 extractio
 
 ## Resolved in Slice 0
 - `gemini-3.5-flash-lite` exists for this account (listed among 65 models, exact name match) — D-003 model ID confirmed.
-- Qdrant Cloud reachable; 10 collections, 21 free under the ~31 budget.
+- Qdrant Cloud reachable; 10 collections at Slice 0. The "~31" was a prod retention rule, not a Qdrant limit (that is 1,000 collections): in production, at most 10 past-IPO collections are kept. It does not apply while testing (frozen `exp_*` sets are not counted).
 - `.venv` (Python 3.11.9) imports qdrant_client 1.18.0, fastembed 0.2.7, FlashRank 0.2.10, pytest 9.2.0; `qdrant_client.models` has SparseVector/SparseVectorParams/SparseIndexParams/Modifier.IDF/Fusion.RRF.
 
 ## GPU embedding (characterised 2026-12-05, parked)
