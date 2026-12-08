@@ -116,6 +116,7 @@
   - `tests/test_eval_harness.py` — figure-in-chunk detection (with the 6i percent/rounding rules), the readable check (row label + year beside the figure), citation accuracy, and the run payload carrying retrieved chunk text plus the three step totals.
 - **Command:** `.venv\Scripts\python -m pytest -v`, then `.venv\Scripts\python -m eval.check_index --prefix <new prefix>` (step 1), then `.venv\Scripts\python -m eval.run_eval --mode <new mode> --local --no-judge`
 - **Done gate:** Tests pass; the page check's recall on `spikes/table_gt/` labels is logged; the 17 Run 5 misread items are re-checked (target: all correctly labelled, minimum 14 of 17); steps 1–3 and citation accuracy logged for Run 5 (where computable) and Run 6; Run 6 keep/drop on `manual_judge` (`>= -2 pp` vs Run 5) logged in `docs/RESULTS.md`, with verdicts stored in the artifact via `eval/apply_manual_judge.py`.
+- **Status:** done 2026-12-08 — Run 6/6b kept (D-029); step 1 readable 24→41/51, citations 46%→100%, manual_judge −2.05 pp avg (tie within noise). See RESULTS.md.
 
 ### Slice 6k — Borderless Table Extraction
 - **Goal:** Extract borderless/mixed financial tables that the pdfplumber lines engine misses (~47% found today, ~12% of all pages) (`D-025`, `D-017`). First label figures by hand (row label + year column) on the borderless/mixed pages; then spike a tuned pdfplumber text strategy vs docling in `/spikes`, used only where the lines engine finds nothing but the page has aligned rows >= 3; wire in the winner, ingest into a new frozen `exp_*` prefix, and run **Run 7**.

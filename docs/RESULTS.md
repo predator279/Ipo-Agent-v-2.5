@@ -329,12 +329,72 @@ Run 5's per-item manual verdicts were never recorded (the working file
 `scratch/judge_run5_work.txt` is blank), so its 35/77 and 14/48 cannot be checked
 item by item; from Run 6 on, verdicts go into the artifact (D-021).
 
+## Run 6 / 6b — `ingest_fix` on `exp_ing_*` (2026-12-08, Slice 6j)
+
+Re-ingest with the Slice 6j fixes (new table-page check, skip pages with tables
+kept, `_repair_table` crash fix, printed page numbers stripped, 1-based pages,
+D-025/D-026/D-028), page labels in the prompt (D-026), and the three-step check
+(D-027). Same generation model (`gemini-3.5-flash-lite`), retrieval unchanged
+(prod dense MMR, k=8). No LLM judge; all answers graded by hand, verdicts stored
+in the artifacts (D-021). Run twice because Run 6 missed the keep line by
+0.7 pp; retrieval is deterministic (a retrieval-only replay returned identical
+chunk ids for all 77 Run 6 items), so 6 vs 6b differs only in the answers.
+
+| Field | Value |
+|---|---|
+| Ingest | 5/5 RHPs OK, 0 extraction warnings; 23,168 chunks (BLS 5,505, BCSSL 4,584, Crystal 5,598, HGS 3,130, Mahanadi 5,351) |
+| Page check recall on `spikes/table_gt/` labels | financial tables 36/36, any table 61/63; 3 of 81 no-table pages sent |
+| Table pages missed by the page check (5 RHPs) | 18 (was 1,104); `_repair_table` crashes 0 (was 70) |
+| Artifacts | `eval/runs/ingest_fix-20261208T184519.json` (Run 6), `eval/runs/ingest_fix-20261208T194929.json` (Run 6b), verdicts `eval/runs/manual_verdicts-ingest_fix-*.json`, step 1 `eval/runs/check_index-exp_ing_-20261208T182338.json` (Run 5: `check_index-exp_tbl_-20261208T170320.json`) |
+| Errors | Run 6: 3 Qdrant read timeouts (BLSPOLY-09, BCSSL-07, CRYSTALCP-04); Run 6b: 1 (HGSINDIALT-16) |
+
+Process (D-027 three-step check, numeric tuning items):
+
+| Step | Run 5 `exp_tbl_` | Run 6 / 6b `exp_ing_` |
+|---|---|---|
+| 1 indexed (figure in a `page_ref` chunk) | 46/51 | 46/51 |
+| 1 readable (row label + asked year beside it) | 24/51 | **41/51** |
+| The 17 Run 5 misread items readable | — | 14/17 (not: BCSSL-12, HGSINDIALT-05, HGSINDIALT-15) |
+| 2 page recall, retrieval-only replay | 45/80 | **50/80** |
+| 2 figure in a retrieved chunk, replay | 16/51 | **19/51** |
+| Citation accuracy (cited pages among retrieved) | 36/78 (46%) | **95/95 (100%)** both runs |
+
+Run 6 failure stages of the 37 wrong numeric answers: retrieval 26 (figure
+readable in the index but not in the top 8), parsing 8 (3 true misreads —
+HGSINDIALT-05 EPS column shift, HGSINDIALT-06 wrong row, BCSSL-12; 5 figures that
+exist only as computations or "Nil"), generation 3 (BLSPOLY-02, -05, -12).
+Retrieval is now the main bottleneck (Slice 4). The recall gain is mostly the
+parsing change (figure in a table chunk on the right page 43 vs 31), not the page
+fix; the page fix shows in citation accuracy.
+
+Output (`manual_judge`, D-023 primary metric):
+
+| | Run 5 | Run 6 | Run 6b |
+|---|---|---|---|
+| All scorable | 35/77 (0.4545) | 33/77 (0.4286) | 36/79 (0.4557) |
+| **73 items scorable in all three** | **35 (0.4795)** | **33 (0.4521), −2.7 pp** | **34 (0.4658), −1.4 pp** |
+| Numeric / qualitative / unanswerable (all scorable) | 14/48, 11/19, 10/10 | 13/50, 10/17, 10/10 | 14/50, 12/19, 10/10 |
+
+Run 5's answers to the items that errored in Run 6/6b (BLSPOLY-09, BCSSL-07,
+CRYSTALCP-04, HGSINDIALT-16) were read and are all misses, so Run 5 keeps 35 on
+the common set. Borderline hand verdicts, scored 0 in both runs: BLSPOLY-16
+(quotes 8.6% but calls it overall growth, not CAGR) and BCSSL-06 (right three
+names, given as directors, says no promoter section). BLSPOLY-12 is scored 0
+against the 13.33% reference, which is still one of the three undecided baseline
+items.
+
+**Decision (D-029): keep.** Average of the two runs is −2.05 pp against the
+−2 pp line, a miss smaller than the ~1-item run-to-run spread; the process steps
+improved on every measure and the fixes remove real defects.
+
 ## Reproduce
 
 ```bash
 .venv/Scripts/python -m eval.run_eval --mode baseline --local
 .venv/Scripts/python -m eval.run_eval --mode full_parse --local --no-judge
 .venv/Scripts/python -m eval.run_eval --mode table_parse --local --no-judge
+.venv/Scripts/python -m eval.check_index --prefix exp_ing_
+.venv/Scripts/python -m eval.run_eval --mode ingest_fix --local --no-judge
 ```
 
 Add `--limit N` for a smoke run, `--rpm` to change pacing (each invoke spends

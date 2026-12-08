@@ -1,0 +1,318 @@
+{
+ "BLSPOLY-01": [
+  1,
+  "34,942.83 lakhs, FY26"
+ ],
+ "BLSPOLY-02": [
+  0,
+  "says FY26 PAT not in excerpts; gives EPS and revenue only"
+ ],
+ "BLSPOLY-04": [
+  1,
+  "1,022.97 lacs vs 1,022.98 (rounding), right period"
+ ],
+ "BLSPOLY-05": [
+  0,
+  "gives top five 43.17%; says top ten not present"
+ ],
+ "BLSPOLY-06": [
+  1,
+  "all five promoters"
+ ],
+ "BLSPOLY-07": [
+  1,
+  "Unistone Capital"
+ ],
+ "BLSPOLY-10": [
+  1,
+  "correctly says price band not given"
+ ],
+ "BLSPOLY-11": [
+  0,
+  "says EBITDA not stated"
+ ],
+ "BLSPOLY-12": [
+  0,
+  "13.42% vs reference 13.33% (reference itself still undecided, see baseline note)"
+ ],
+ "BLSPOLY-13": [
+  0,
+  "says PAT margin not available"
+ ],
+ "BLSPOLY-15": [
+  1,
+  "5,171.89 lacs total borrowings"
+ ],
+ "BLSPOLY-16": [
+  0,
+  "BORDERLINE: quotes 8.6% but calls it overall growth and says no CAGR is stated"
+ ],
+ "BLSPOLY-17": [
+  1,
+  "28.45%"
+ ],
+ "BLSPOLY-18": [
+  1,
+  "KFin Technologies"
+ ],
+ "BLSPOLY-20": [
+  1,
+  "P/E shown as [●]"
+ ],
+ "BCSSL-01": [
+  1,
+  "12,668.18 million"
+ ],
+ "BCSSL-02": [
+  0,
+  "says FY26 PAT not present"
+ ],
+ "BCSSL-04": [
+  0,
+  "gives PBT 206.46; says PAT not present"
+ ],
+ "BCSSL-05": [
+  0,
+  "says largest customer not present; gives top-10 share"
+ ],
+ "BCSSL-06": [
+  0,
+  "BORDERLINE: names the three right people but as directors and says no promoter section exists"
+ ],
+ "BCSSL-09": [
+  0,
+  "fresh issue right; says OFS info not present (reference: no OFS)"
+ ],
+ "BCSSL-10": [
+  1,
+  "price band Rs [●]"
+ ],
+ "BCSSL-11": [
+  0,
+  "says PBT/finance cost/D&A for FY26 not present"
+ ],
+ "BCSSL-12": [
+  0,
+  "says FY26 EBITDA margin not present; gives FY25 7.02%"
+ ],
+ "BCSSL-13": [
+  1,
+  "2.41% FY26"
+ ],
+ "BCSSL-15": [
+  0,
+  "says borrowings figures not present"
+ ],
+ "BCSSL-16": [
+  1,
+  "computes 29.51% vs 29.50% (rounding), right inputs"
+ ],
+ "BCSSL-17": [
+  0,
+  "gives RoE 29.92% instead of RoNW 25.12%"
+ ],
+ "BCSSL-18": [
+  1,
+  "names KFin as registrar; also lists a second 'Williams R' entry as a discrepancy"
+ ],
+ "BCSSL-20": [
+  1,
+  "correctly not present"
+ ],
+ "CRYSTALCP-01": [
+  0,
+  "says revenue figure not present"
+ ],
+ "CRYSTALCP-02": [
+  0,
+  "says profit not present"
+ ],
+ "CRYSTALCP-05": [
+  0,
+  "says FY25 revenue not present"
+ ],
+ "CRYSTALCP-06": [
+  0,
+  "names only the trust; misses three promoters"
+ ],
+ "CRYSTALCP-07": [
+  1,
+  "CIN and full address"
+ ],
+ "CRYSTALCP-09": [
+  0,
+  "gives only [●] placeholders; reference has Rs 3,550.03 million and 3,702,694 shares"
+ ],
+ "CRYSTALCP-10": [
+  1,
+  "price band not given"
+ ],
+ "CRYSTALCP-11": [
+  0,
+  "says EBITDA not reported"
+ ],
+ "CRYSTALCP-12": [
+  0,
+  "says not reported; gives adjusted 15.14%; reference 14.47%"
+ ],
+ "CRYSTALCP-13": [
+  0,
+  "says PAT margin not present"
+ ],
+ "CRYSTALCP-15": [
+  0,
+  "says borrowings not present"
+ ],
+ "CRYSTALCP-16": [
+  0,
+  "28.49% vs 18.89% (wrong figure)"
+ ],
+ "CRYSTALCP-17": [
+  0,
+  "says RoNW not present"
+ ],
+ "CRYSTALCP-18": [
+  0,
+  "says registrar not present"
+ ],
+ "CRYSTALCP-20": [
+  1,
+  "P/E NA; correctly not available"
+ ],
+ "HGSINDIALT-01": [
+  1,
+  "4,516.41 lakhs"
+ ],
+ "HGSINDIALT-02": [
+  0,
+  "gives FY25 PBT; says FY26 PAT not present"
+ ],
+ "HGSINDIALT-04": [
+  0,
+  "says April 2026 profit not present"
+ ],
+ "HGSINDIALT-05": [
+  1,
+  "13.64 for FY26 (same misread table as Run 6; model picked the right column this time)"
+ ],
+ "HGSINDIALT-06": [
+  0,
+  "56.24% vs 72.58%"
+ ],
+ "HGSINDIALT-07": [
+  1,
+  "all four promoters"
+ ],
+ "HGSINDIALT-09": [
+  1,
+  "28,80,000 / 23,26,000 / 5,54,000"
+ ],
+ "HGSINDIALT-10": [
+  1,
+  "offer price Rs [●]"
+ ],
+ "HGSINDIALT-11": [
+  0,
+  "says EBITDA not present"
+ ],
+ "HGSINDIALT-12": [
+  1,
+  "37.40%"
+ ],
+ "HGSINDIALT-13": [
+  1,
+  "25.77%"
+ ],
+ "HGSINDIALT-15": [
+  0,
+  "says borrowings not mentioned (reference: Nil)"
+ ],
+ "HGSINDIALT-17": [
+  1,
+  "13.04%"
+ ],
+ "HGSINDIALT-18": [
+  1,
+  "KFin Technologies"
+ ],
+ "HGSINDIALT-20": [
+  1,
+  "P/E [●]"
+ ],
+ "MAHACOAL-01": [
+  0,
+  "says revenue not present"
+ ],
+ "MAHACOAL-02": [
+  1,
+  "1,06,981.20 million"
+ ],
+ "MAHACOAL-04": [
+  0,
+  "gives PBT and tax (difference is the answer) but no profit figure"
+ ],
+ "MAHACOAL-05": [
+  1,
+  "51.95%"
+ ],
+ "MAHACOAL-06": [
+  1,
+  "President of India via MoC and Coal India"
+ ],
+ "MAHACOAL-07": [
+  0,
+  "says BRLMs not present"
+ ],
+ "MAHACOAL-09": [
+  1,
+  "661,836,300 shares, OFS by Coal India"
+ ],
+ "MAHACOAL-10": [
+  1,
+  "price band Rs [●]"
+ ],
+ "MAHACOAL-11": [
+  0,
+  "says EBITDA not present"
+ ],
+ "MAHACOAL-12": [
+  0,
+  "says not present"
+ ],
+ "MAHACOAL-13": [
+  0,
+  "says not present"
+ ],
+ "MAHACOAL-15": [
+  0,
+  "says not present"
+ ],
+ "MAHACOAL-16": [
+  0,
+  "says revenue not present"
+ ],
+ "MAHACOAL-17": [
+  0,
+  "says RoNW NA; reference 53.77%"
+ ],
+ "MAHACOAL-18": [
+  0,
+  "says registrar not present"
+ ],
+ "MAHACOAL-20": [
+  1,
+  "not present, price Rs [●]"
+ ],
+ "BLSPOLY-09": [
+  1,
+  "no OFS ('Not Applicable'); fresh issue 1,70,00,000 shares"
+ ],
+ "BCSSL-07": [
+  1,
+  "CIN and full registered office address"
+ ],
+ "CRYSTALCP-04": [
+  0,
+  "says Q1 profit not present; gives EBITDA"
+ ]
+}

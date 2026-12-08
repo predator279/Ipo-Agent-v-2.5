@@ -13,9 +13,9 @@ import json
 from pathlib import Path
 
 try:
-    from eval.run_eval import manual_aggregate
+    from eval.run_eval import manual_aggregate, three_step_aggregate
 except ImportError:  # run as a script from eval/
-    from run_eval import manual_aggregate
+    from run_eval import manual_aggregate, three_step_aggregate
 
 
 def apply(run_path, verdicts_path):
@@ -45,6 +45,7 @@ def apply(run_path, verdicts_path):
         rows[item_id]["manual_judge"] = score
         rows[item_id]["manual_judge_comment"] = comment
     run["aggregate"].update(manual_aggregate(run["items"]))
+    run["aggregate"]["three_step"] = three_step_aggregate(run["items"])
     run_path.write_text(json.dumps(run, indent=2, ensure_ascii=False), encoding="utf-8")
     return run["aggregate"]
 

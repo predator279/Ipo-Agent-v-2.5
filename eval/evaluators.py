@@ -25,6 +25,7 @@ MODE_PREFIX = {
     "rerank": "exp_hyb_",
     "full_parse": "exp_parse_",
     "table_parse": "exp_tbl_",
+    "ingest_fix": "exp_ing_",
     "holdout": "exp_base_",
 }
 
@@ -323,3 +324,147 @@ def parse_verdict(text):
 def needs_judge(item):
     """Numeric items are scored in Python; everything else costs one judge call."""
     return item.get("type") != "numeric"
+
+
+# --- Slice 6j: three-step check + citation accuracy (D-026, D-027) ---------
+#
+# Step 1 (indexed and readable) and step 2 (retrieved) look for the expected
+# figure inside chunk text with the same number rules as numeric_match_py
+# (percent = rounding of the stated decimals, amounts = 1 %). "Readable" also
+# needs a row label and, when the question names a year, that year beside the
+# figure: a markdown row is read together with its header cell, so
+# "| EBITDA | 2,090.61 |" under "March 31, 2026" counts, while a
+# one-value-per-line dump with the years far away does not.
+
+_SPLIT_YEAR = re.compile(r"\b([12])\s+(9\d{2}|0\d{2})(?![\d.,])")     # "2 026" -> "2026"
+_SPLIT_THOUSANDS = re.compile(r"(?<=\d)\s+,\s*(?=\d)|(?<=\d),\s+(?=\d{3}\b)")  # "1 ,399"
+_NOT_A_LABEL = re.compile(
+    r"\b(?:for|the|year|years|ended|fiscal|period|as|at|and|of|in|on|unit|"
+    r"million|crore|lakh|billion|rs|inr)\b", re.I)
+_PAGE_CITE = re.compile(
+    r"\b(?:pages?|pp?\.)\s*(\d{1,4}(?:\s*(?:,|and|&|-|–)\s*\d{1,4})*)", re.I)
+
+
+def _normalise_chunk(text):
+    text = _SPLIT_YEAR.sub(r"\1\2", text or "")
+    return _SPLIT_THOUSANDS.sub(",", text)
+
+
+def _cells(line):
+    return [cell.strip() for cell in line.strip().strip("|").split("|")]
+
+
+def _reading_lines(text):
+    """Chunk lines, with every markdown row expanded to `label — header: value`."""
+    out, header = [], None
+    for line in _normalise_chunk(text).splitlines():
+        stripped = line.strip()
+        if not stripped.startswith("|"):
+            header = None
+            out.append(stripped)
+            continue
+        cells = _cells(stripped)
+        if all(re.fullmatch(r":?-{2,}:?", c) for c in cells if c):
+            continue  # separator row
+        if header is None:
+            header = cells
+            continue
+        label = cells[0] if cells else ""
+        for index, cell in enumerate(cells[1:], start=1):
+            name = header[index] if index < len(header) else ""
+            out.append(f"{label} — {name}: {cell}")
+    return out
+
+
+def _hit(value, is_percent, figure, rel_tol=0.01, expected_decimals=0):
+    """Chunk-level match. Chunks carry the exact figure, so a percent with
+    decimals must be stated with at least as many (a bare "14" is not 14.47%)."""
+    _, actual, actual_percent, decimals = figure
+    if not is_percent and actual_percent:
+        return False
+    if is_percent and decimals < expected_decimals:
+        return False
+    return _same(value, is_percent, actual, decimals, rel_tol, True)
+
+
+def figure_in_text(text, expected, rel_tol=0.01):
+    """Every expected figure appears somewhere in the chunk text."""
+    headline = _headline(expected)
+    wanted_figures = _figures(headline)
+    text = _normalise_chunk(text)
+    if not wanted_figures:
+        return bool(_NIL.search(headline) and _NIL.search(text))
+    spans = _figure_spans(text)
+    return all(any(_hit(v, p, f, rel_tol, d) for f in spans) for v, p, d in wanted_figures)
+
+
+def _has_label(line):
+    rest = line
+    for start, end, _ in sorted(_year_spans(line), reverse=True):
+        rest = rest[:start] + " " + rest[end:]
+    rest = _NOT_A_LABEL.sub(" ", _strip_non_values(rest))
+    return bool(re.search(r"[A-Za-z]{3,}", rest))
+
+
+def readable_in_text(text, expected, question=None, rel_tol=0.01):
+    """Each expected figure sits on a line with a row label and the asked year."""
+    headline = _headline(expected)
+    wanted_figures = _figures(headline)
+    wanted_years = _years(headline) or _years(question)
+    lines = _reading_lines(text)
+    if not wanted_figures:
+        return any(_NIL.search(l) and _has_label(l) for l in lines) if _NIL.search(headline) else False
+
+    def readable(value, is_percent, decimals):
+        for line in lines:
+            hits = [f for f in _figure_spans(line) if _hit(value, is_percent, f, rel_tol, decimals)]
+            if not hits or not _has_label(line):
+                continue
+            if not wanted_years:
+                return True
+            years = _year_spans(line)
+            for start, *_ in hits:
+                if years:
+                    nearest = min(years, key=lambda y: min(abs(start - y[0]), abs(start - y[1])))
+                    if nearest[2] in wanted_years:
+                        return True
+        return False
+
+    return all(readable(v, p, d) for v, p, d in wanted_figures)
+
+
+def cited_pages(answer):
+    """Sorted page numbers the answer cites: "(page 147)", "pages 147, 405", "p. 12"."""
+    pages = set()
+    for group in _PAGE_CITE.findall(answer or ""):
+        pages.update(int(n) for n in re.findall(r"\d+", group))
+    return sorted(pages)
+
+
+def citation_accuracy(rows):
+    """Cited pages that are among the retrieved pages, over non-errored rows (D-026)."""
+    cited = inside = answers = 0
+    for row in rows:
+        if row.get("error"):
+            continue
+        pages = cited_pages(row.get("answer"))
+        if not pages:
+            continue
+        answers += 1
+        retrieved = set(row.get("retrieved_pages") or [])
+        cited += len(pages)
+        inside += sum(1 for p in pages if p in retrieved)
+    return {"cited": cited, "cited_in_retrieved": inside,
+            "rate": round(inside / cited, 4) if cited else None,
+            "answers_with_citations": answers}
+
+
+def failure_stage(indexed, readable, retrieved, answered):
+    """First failing step of the D-027 check; None means the step was not run."""
+    if indexed is False or readable is False:
+        return "parsing"
+    if retrieved is False:
+        return "retrieval"
+    if answered is False:
+        return "generation"
+    return "pass"
