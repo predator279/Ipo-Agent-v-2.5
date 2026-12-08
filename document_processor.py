@@ -6,6 +6,7 @@
 #   3. Tables become self-contained chunks (Slice 6g, D-014..D-016)
 #   4. Detailed progress bar with page counts and pass labels
 
+import logging
 import os
 import re
 import pdfplumber
@@ -13,6 +14,8 @@ import fitz  # PyMuPDF — fast text extraction
 from typing import List, Optional
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+logger = logging.getLogger("document_processor")
 
 
 # ── tunables ─────────────────────────────────────────────────────────────────
@@ -84,6 +87,8 @@ _UNIT_PLAIN_RE = re.compile(
 )
 _UNIT_NORMAL = {"mn": "million", "bn": "billion", "cr": "crore", "lac": "lakh"}
 _NUM_TOKEN = re.compile(r"\d[\d,.]*")
+# Day + year, as pdfplumber splits a header date: "31, 2026" or "31, 2 026".
+_DATE_FRAGMENT = re.compile(r"^\s*\d{1,2},\s*(?:1\s*9|2\s*0)\s*\d\s*\d\s*$")
 
 
 def _clean_cell(cell) -> str:
@@ -111,6 +116,8 @@ def _is_numeric_cell(cell: str) -> bool:
     ("1 ,399.76") or a space used as a thousands separator ("9 69.33") — so we
     strip both commas and internal whitespace before calling float().
     """
+    if _DATE_FRAGMENT.match(cell):
+        return False  # "31, 2 026" is "March 31, 2026" split by pdfplumber
     match = _VALUE_CELL.match(cell)
     if not match:
         return False
@@ -217,7 +224,7 @@ def _repair_table(table: list) -> Optional[dict]:
         ]
     else:
         keep = [col for col in range(width) if any(row[col] for row in body)]
-        columns = [f"col{col + 1}" for col in keep]
+        columns = [""] * width  # named col<N> below, indexed by original column
 
     columns = [columns[col] or f"col{col + 1}" for col in keep]
     seen = {}
@@ -454,18 +461,61 @@ def _strip_table_lines(text: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", "\n".join(kept)).strip()
 
 
-def _page_likely_has_table(raw_text: str) -> bool:
+# Page check (Slice 6j, D-025): benchmarked on 150 hand-labelled pages in
+# spikes/table_gt/ - no financial or borderless table missed, ~58% of pages sent.
+_PAGE_NUM_WORD = re.compile(r"^\(?-?[\d,]*\d(\.\d+)?%?\)?#?$")
+TABLE_MIN_ALIGNED_ROWS = 3   # rows with 3+ numbers on one baseline
+TABLE_MIN_DRAWN_LINES  = 10  # ruling segments / rectangles on the page
+
+
+def _page_has_table(page) -> bool:
+    """True when a PyMuPDF page has aligned numeric rows or drawn ruling.
+
+    Uses word positions, not the text dump: a KPI table whose values come out
+    one per line in `get_text("text")` still has its values on one baseline.
     """
-    Heuristic: does this page likely have a structured financial table?
-    Checks for multiple numbers on a line or heavy spacing (column alignment).
-    """
-    lines = raw_text.split('\n')
-    tabular_lines = sum(
-        1 for line in lines
-        if len(re.findall(r'\b\d[\d,.-]+\b', line)) >= 3   # 3+ numbers on one line
-        or line.count('  ') >= 4                             # multiple double-spaces
-    )
-    return tabular_lines >= 3
+    rows: dict = {}
+    for word in page.get_text("words"):
+        token = word[4]
+        if _PAGE_NUM_WORD.match(token) and any(ch.isdigit() for ch in token):
+            key = round(word[3] / 3)
+            rows[key] = rows.get(key, 0) + 1
+    if sum(1 for count in rows.values() if count >= 3) >= TABLE_MIN_ALIGNED_ROWS:
+        return True
+    segments = 0
+    for drawing in page.get_drawings():
+        segments += sum(1 for item in drawing["items"] if item[0] in ("l", "re"))
+        if segments >= TABLE_MIN_DRAWN_LINES:
+            return True
+    return False
+
+
+# Printed page numbers (D-026): "page" always means the 1-based PDF page, so the
+# folio printed in the top/bottom margin is removed from the page text.
+PAGE_MARGIN_FRACTION = 0.08
+_FOLIO = re.compile(r"^(?:page\s*)?[-–—]?\s*([ivxlcdm]+|\d{1,4})\s*[-–—]?$", re.IGNORECASE)
+
+
+def _strip_printed_page_number(page, text: str) -> str:
+    """Drop the printed page-number line found in the page's top/bottom margin."""
+    height = page.rect.height
+    folios = []
+    for block in page.get_text("blocks"):
+        content = block[4].strip()
+        in_margin = (block[1] > height * (1 - PAGE_MARGIN_FRACTION)
+                     or block[3] < height * PAGE_MARGIN_FRACTION)
+        if in_margin and _FOLIO.match(content):
+            folios.append(content)
+    if not folios:
+        return text
+    lines = text.split("\n")
+    for folio in folios:
+        # remove the last line equal to the folio (bottom folios come last)
+        for index in range(len(lines) - 1, -1, -1):
+            if lines[index].strip() == folio:
+                del lines[index]
+                break
+    return "\n".join(lines)
 
 
 # ── Main processing function (v4) ────────────────────────────────────────────
@@ -515,17 +565,25 @@ def process_pdf_with_pdfplumber(
                 f"({i + 1}/{n} selected pages)…"
             )
         try:
-            raw_text = mupdf_pdf[page_num].get_text("text")
-        except Exception:
-            raw_text = ""
+            mupdf_page = mupdf_pdf[page_num]
+            raw_text = _strip_printed_page_number(
+                mupdf_page, mupdf_page.get_text("text"))
+            has_table = _page_has_table(mupdf_page)
+        except Exception as e:
+            logger.warning("page %d: PyMuPDF read failed: %s", page_num + 1, e)
+            raw_text, has_table = "", False
 
-        if _is_skip_page(raw_text):
+        skip = _is_skip_page(raw_text)
+        if skip and not has_table:
             continue
 
         page_data[page_num] = {
             "text":      raw_text,
-            "has_table": _page_likely_has_table(raw_text),
+            "has_table": has_table,
             "important": _is_important_page(raw_text),
+            # a skip-hint page is kept only for its tables (HGS p119); its
+            # boilerplate prose stays out of the narrative chunks
+            "skip_text": skip,
         }
 
     table_pages = [p for p, d in page_data.items() if d["has_table"]]
@@ -558,22 +616,28 @@ def process_pdf_with_pdfplumber(
                         f"📋 Pass 2/2 — Extracting tables: page {page_num + 1} "
                         f"({j + 1}/{len(table_pages)} table pages)…"
                     )
+                page = page_num + 1  # 1-based PDF page (D-026)
                 try:
                     pl_page = plumber_pdf.pages[page_num]
                     page_height = pl_page.height
-                    floor = 0.0  # a caption never reaches above the previous table
-                    for found in pl_page.find_tables() or []:
+                    found_tables = pl_page.find_tables() or []
+                except Exception as e:
+                    logger.warning("page %d: pdfplumber find_tables failed: %s", page, e)
+                    continue
+                floor = 0.0  # a caption never reaches above the previous table
+                for found in found_tables:
+                    try:
                         raw = found.extract()
                         repaired = _repair_table(raw)
                         if not repaired:
                             continue
                         bbox = tuple(found.bbox)
                         if _is_table_continuation(pending, raw, bbox,
-                                                  page_height, page_num):
+                                                  page_height, page):
                             # One table across a page break: keep one table_id and
                             # one header, and append the continued body rows.
                             pending["rows"].extend(repaired["rows"])
-                            pending["last_page"] = page_num
+                            pending["last_page"] = page
                             pending["last_bottom"] = bbox[3]
                             pending["page_height"] = page_height
                             tabled_pages.add(page_num)
@@ -582,14 +646,14 @@ def process_pdf_with_pdfplumber(
                         caption = _caption_above(pl_page, bbox[1], floor)
                         table = {
                             "table_id":    len(tables) + 1,
-                            "page":        page_num + 1,
+                            "page":        page,
                             "columns":     repaired["columns"],
                             "rows":        repaired["rows"],
                             "caption":     caption,
                             "unit":        _detect_unit(repaired["header_text"],
                                                         caption),
                             "important":   page_data[page_num]["important"],
-                            "last_page":   page_num,
+                            "last_page":   page,
                             "last_bottom": bbox[3],
                             "page_height": page_height,
                         }
@@ -597,8 +661,8 @@ def process_pdf_with_pdfplumber(
                         pending = table
                         tabled_pages.add(page_num)
                         floor = bbox[3]
-                except Exception:
-                    pass
+                    except Exception as e:
+                        logger.warning("page %d: table extraction failed: %s", page, e)
             plumber_pdf.close()
         except Exception as e:
             print(f"⚠️ pdfplumber pass failed: {e}")
@@ -622,7 +686,7 @@ def process_pdf_with_pdfplumber(
         previous_text = ""
         if k > 0:
             previous_text = page_data[sorted_page_nums[k - 1]]["narrative"]
-        narrative = data["text"]
+        narrative = "" if data["skip_text"] else data["text"]
         if page_num in tabled_pages:
             # The same table reaches Pass 1 as a plain text dump, so a table page
             # would be indexed twice; keep only the prose pdfplumber left over.
