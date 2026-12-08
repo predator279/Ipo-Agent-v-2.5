@@ -8,6 +8,7 @@ No Qdrant, embeddings model or LLM is touched.
 """
 
 import ast
+import os
 import importlib.util
 from pathlib import Path
 
@@ -160,3 +161,95 @@ def test_function_app_delegates_retrieval_to_shared_module():
         if kw.arg == "route" and isinstance(kw.value, ast.Constant)
     }
     assert "chat" in routes, "/api/chat route must survive the extraction"
+
+
+# --- Slice 6j step 2: page labels and the citation rule (D-026) --------------
+
+from langchain_core.documents import Document
+from langchain_core.messages import AIMessage
+from langchain_core.runnables import RunnableLambda
+
+
+def _labelled_docs():
+    return [
+        Document(page_content="Revenue from operations rose to 1,234.50 million.",
+                 metadata={"page": 405, "type": "text"}),
+        Document(page_content="[TABLE — page 147]\n| Particulars | FY26 |\n|---|---|\n| EBITDA | 2,090.61 |",
+                 metadata={"page": 147, "type": "table"}),
+        Document(page_content="Our registrar is Bigshare Services.",
+                 metadata={"type": "text"}),  # an old chunk without a page
+    ]
+
+
+def test_every_document_reaches_the_model_with_its_page_label(retrieval, monkeypatch):
+    seen = []
+
+    def fake_llm(prompt_value):
+        seen.append(prompt_value.to_string())
+        return AIMessage(content="ok")
+
+    monkeypatch.setattr(retrieval, "_get_llm", lambda: RunnableLambda(fake_llm))
+    monkeypatch.setattr(retrieval, "get_retriever",
+                        lambda ipo, collection=None: RunnableLambda(lambda q: _labelled_docs()))
+
+    result = retrieval.get_rag_chain("BLS Polymers Limited").invoke(
+        {"input": "What was EBITDA in FY26?", "chat_history": []})
+
+    prompt = seen[0]
+    assert "[TEXT — page 405]\nRevenue from operations rose" in prompt
+    assert prompt.count("[TABLE — page 147]") == 1          # not doubled
+    assert "[TEXT — page unknown]\nOur registrar" in prompt
+    # the retrieved documents handed back to callers are unchanged
+    assert [d.page_content for d in result["context"]] == [d.page_content for d in _labelled_docs()]
+
+
+def test_page_label_comes_from_metadata(retrieval):
+    text, table, bare = _labelled_docs()
+    assert retrieval.page_label(text) == "[TEXT — page 405]"
+    assert retrieval.page_label(table) == "[TABLE — page 147]"
+    assert retrieval.page_label(bare) == "[TEXT — page unknown]"
+
+
+def test_qa_prompt_tells_the_model_to_cite_only_the_labels(retrieval):
+    prompt = retrieval.QA_SYSTEM_PROMPT
+    assert "[TEXT — page N]" in prompt and "[TABLE — page N]" in prompt
+    assert "Cite only the page number N from the label" in prompt
+    assert "Never cite page numbers printed inside the excerpt text" in prompt
+    assert "(page 312)" not in prompt  # the old free-form example is gone
+
+
+class _FakeStore:
+    """Chroma-like store: dense retriever only (no .get, so BM25 is skipped)."""
+
+    def as_retriever(self, **kwargs):
+        return RunnableLambda(lambda q: _labelled_docs())
+
+
+def test_streamlit_chain_uses_the_same_labels_and_prompt(monkeypatch):
+    import chatbot_agent
+
+    seen = []
+
+    def fake_llm(prompt_value):
+        seen.append(prompt_value.to_string())
+        return AIMessage(content="ok")
+
+    monkeypatch.setattr(chatbot_agent, "get_llm",
+                        lambda **kwargs: RunnableLambda(fake_llm))
+    chain = chatbot_agent.create_rag_chain(_FakeStore())
+    chain.invoke({"input": "What was EBITDA in FY26?", "chat_history": []})
+
+    prompt = seen[0]
+    assert "[TEXT — page 405]\nRevenue from operations rose" in prompt
+    assert prompt.count("[TABLE — page 147]") == 1
+    assert "Cite only the page number N from the label" in prompt
+    assert "(page 312)" not in prompt
+
+
+def test_rag_prompt_module_has_no_import_side_effects(monkeypatch):
+    monkeypatch.delenv("FASTEMBED_CACHE_PATH", raising=False)
+    spec = importlib.util.spec_from_file_location("rag_prompt_probe", ROOT / "api" / "rag_prompt.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    assert "FASTEMBED_CACHE_PATH" not in os.environ
+    assert callable(module.page_label) and "{context}" in module.QA_SYSTEM_PROMPT

@@ -14,6 +14,11 @@ import os
 # function_app.py before importing this module).
 os.environ.setdefault("FASTEMBED_CACHE_PATH", "/tmp/fastembed_cache")
 
+try:  # prod runs with api/ as the import root (see function_app.py)
+    from rag_prompt import DOCUMENT_PROMPT, QA_SYSTEM_PROMPT, label_documents, page_label  # noqa: F401
+except ImportError:
+    from api.rag_prompt import DOCUMENT_PROMPT, QA_SYSTEM_PROMPT, label_documents, page_label  # noqa: F401
+
 DEFAULT_K = 8
 DEFAULT_FETCH_K = 24
 DEFAULT_LAMBDA_MULT = 0.6
@@ -140,33 +145,14 @@ def get_rag_chain(ipo_name: str, collection: str = None):
     ])
 
     history_aware_retriever = create_history_aware_retriever(llm, retriever, contextualize_q_prompt)
-
-    qa_system_prompt = """You are a senior financial analyst assistant specialising in Indian IPOs.
-You answer questions using ONLY the excerpts from the company's Red Herring Prospectus (RHP) or DRHP provided below.
-
-Guidelines:
-- If a chunk is labelled [TABLE — page N], treat it as a markdown table and extract exact numbers.
-- Cite the page number when quoting a figure (e.g. "Revenue was ₹120 Cr (page 312)").
-- If multiple chunks contain conflicting numbers, state the discrepancy and cite both pages.
-- If the information is genuinely not present in the provided excerpts, say so clearly.
-  Do NOT invent numbers or draw on external knowledge.
-- For financial metrics (revenue, PAT, EBITDA, margins), always include the fiscal year / period.
-- Respond in clear, structured prose. Use bullet points for lists of risks or objects of issue.
-
-Table & Formatting Guidelines for Narrow Chat Sidepanel:
-- Keep tables compact with at most 3 to 4 columns (e.g. `Fiscal Year | Revenue | YoY Growth`).
-- Every markdown table row MUST be strictly on a single line. NEVER put raw unescaped newlines or bullet points inside table cells `| ... |`.
-- If explaining calculations, derivations, or adjustments, place them as bullet points BELOW the table under a "Notes & Derivations" subheading.
-- If comparing several metrics across periods, prefer a clean key-value card or bullet format if a table would be too crowded for a narrow window.
-
-CONTEXT FROM RHP:
-{context}"""
+    labelled_retriever = label_documents(history_aware_retriever)
 
     qa_prompt = ChatPromptTemplate.from_messages([
-        ("system", qa_system_prompt),
+        ("system", QA_SYSTEM_PROMPT),
         MessagesPlaceholder("chat_history"),
         ("human", "{input}"),
     ])
 
-    question_answer_chain = create_stuff_documents_chain(llm, qa_prompt)
-    return create_retrieval_chain(history_aware_retriever, question_answer_chain)
+    question_answer_chain = create_stuff_documents_chain(
+        llm, qa_prompt, document_prompt=DOCUMENT_PROMPT)
+    return create_retrieval_chain(labelled_retriever, question_answer_chain)
