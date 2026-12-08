@@ -487,3 +487,166 @@ def test_table_continuation_uses_any_numeric_line_to_recognise_a_data_row():
     # A repeated header row (no numeric lines anywhere) starts a new table.
     repeated_header = [["Particulars", "FY26", "FY25"], ["PAT", "450.10", "390.55"]]
     assert not dp._is_table_continuation(pending, repeated_header, bbox, 842.0, 5)
+
+
+# --- Slice 6j step 1: ingest fixes and page standard (D-024, D-025, D-026) ----
+
+import logging
+
+
+def _page_with(draw=None, text_at=()):
+    """A one-page in-memory PDF; returns (doc, page)."""
+    doc = fitz.open()
+    page = doc.new_page()
+    for point, text in text_at:
+        page.insert_text(point, text, fontsize=8)
+    if draw:
+        draw(page)
+    return doc, page
+
+
+def test_page_check_accepts_a_one_value_per_line_kpi_page():
+    # BLS p147/p405 shape: label + one value per text object, but the values
+    # of a row sit on the same baseline (aligned rows), and no ruling.
+    items = []
+    for r, label in enumerate(["Revenue", "EBITDA", "PAT", "RoCE"]):
+        y = 150 + r * 20
+        items.append(((72, y), label))
+        for c, value in enumerate(["1,234.50", "1,100.20", "980.75"]):
+            items.append(((300 + c * 80, y), value))
+    doc, page = _page_with(text_at=items)
+    assert page.get_text("text").count("\n") >= 12  # one value per line in text
+    assert dp._page_has_table(page)
+
+
+def test_page_check_accepts_a_ruled_page_without_numbers():
+    def grid(page):
+        for x in (72, 200, 330, 460):
+            page.draw_line((x, 150), (x, 300))
+        for y in (150, 180, 210, 240, 270, 300):
+            page.draw_line((72, y), (460, y))
+    doc, page = _page_with(grid, [((80, 170), "Name of the director")])
+    assert dp._page_has_table(page)
+
+
+def test_page_check_rejects_plain_prose():
+    lines = [((72, 100 + i * 14), "Our Company was incorporated in 2026 and its "
+              "revenue grew 12.5% over the year to March 31, 2026.") for i in range(30)]
+    doc, page = _page_with(text_at=lines)
+    assert not dp._page_has_table(page)
+
+
+def test_old_text_only_page_check_is_gone():
+    assert not hasattr(dp, "_page_likely_has_table")
+
+
+def _make_skip_page_table_pdf(path: str) -> str:
+    """HGS p119 shape: 'abbreviations' in the opening text, plus a ruled table."""
+    doc = fitz.open()
+    page = doc.new_page()
+    page.insert_text((72, 60), "Key performance indicators and their abbreviations", fontsize=9)
+    xs, ys = [72, 220, 340, 460], [150, 175, 200, 225, 250, 275]  # 10 ruling lines
+    for x in xs:
+        page.draw_line((x, ys[0]), (x, ys[-1]))
+    for y in ys:
+        page.draw_line((xs[0], y), (xs[-1], y))
+    for r, row in enumerate([["", "FY26", "FY25"], ["RoCE", "18.40", "16.20"],
+                             ["Net Worth", "7,770.31", "6,120.00"],
+                             ["EBITDA", "2,090.61", "1,800.00"],
+                             ["PAT", "450.10", "390.55"]]):
+        for c, text in enumerate(row):
+            if text:
+                page.insert_text((xs[c] + 3, ys[r] + 17), text, fontsize=8)
+    doc.save(path)
+    doc.close()
+    return path
+
+
+def test_skip_classified_page_that_holds_a_table_is_still_table_parsed(tmp_path):
+    pdf_path = _make_skip_page_table_pdf(str(tmp_path / "skip.pdf"))
+    page_text = fitz.open(pdf_path)[0].get_text("text")
+    assert dp._is_skip_page(page_text)  # the hint still fires …
+
+    docs = dp.process_pdf_with_pdfplumber(pdf_path)
+
+    tables = [d for d in docs if d.metadata["type"] == "table"]
+    assert tables, "a skip-hint page with a table must reach pdfplumber"
+    assert "7,770.31" in tables[0].page_content
+    assert tables[0].metadata["page"] == 1
+
+
+def test_repair_table_with_padding_columns_and_no_header_does_not_raise():
+    # BLS p407 / CRYSTALCP p467 shape: no header row is detected, and an empty
+    # padding column is dropped -> the old code indexed the reduced list by the
+    # original column number (IndexError, swallowed 70 times in Run 5).
+    raw = [
+        ["Revenue", "1,000.00", "", "12.5"],
+        ["EBITDA", "250.00", None, "3.1"],
+    ]
+    repaired = dp._repair_table(raw)
+    assert repaired["rows"] == [["Revenue", "1,000.00", "12.5"],
+                                ["EBITDA", "250.00", "3.1"]]
+    assert len(repaired["columns"]) == 3
+
+
+def test_repair_table_keeps_a_split_year_header_as_a_header():
+    # BLS p407: pdfplumber reads "March 31, 2026" as "31, 2 026"; that line is a
+    # date, not a figure, so the row stays the header and figures keep their year.
+    raw = [
+        ["Particulars", "For the Year\nended March\n31, 2 026", "", "For the Year\nended March\n31, 2 025"],
+        ["Revenue", "1,000.00", "", "900.00"],
+    ]
+    repaired = dp._repair_table(raw)
+    assert repaired["rows"] == [["Revenue", "1,000.00", "900.00"]]
+    assert "2 026" in repaired["columns"][1] and "2 025" in repaired["columns"][2]
+
+
+def test_per_table_extraction_error_is_logged_not_swallowed(tmp_path, monkeypatch, caplog):
+    pdf_path = _make_table_pdf(str(tmp_path / "table.pdf"))
+
+    def boom(raw):
+        raise RuntimeError("synthetic repair failure")
+
+    monkeypatch.setattr(dp, "_repair_table", boom)
+    with caplog.at_level(logging.WARNING, logger="document_processor"):
+        docs = dp.process_pdf_with_pdfplumber(pdf_path)
+
+    messages = [r.getMessage() for r in caplog.records]
+    assert any("page 1" in m and "synthetic repair failure" in m for m in messages)
+    assert any(d.metadata["type"] == "text" for d in docs)  # the page is not lost
+
+
+def _make_page_number_pdf(path: str) -> str:
+    doc = fitz.open()
+    for i in range(3):
+        page = doc.new_page()  # 595 x 842
+        page.insert_text((72, 80), f"MARKER{i}START", fontsize=9)
+        for k in range(20):
+            page.insert_text((72, 110 + k * 14),
+                             "The Company reported total income for the year. " * 2, fontsize=8)
+        page.insert_text((72, 420), "88", fontsize=8)          # a lone figure mid-page
+        page.insert_text((72, 440), "4,321.09", fontsize=8)
+        page.insert_text((290, 810), str(301 + i), fontsize=8)  # printed page number
+    doc.save(path)
+    doc.close()
+    return path
+
+
+def test_printed_page_number_line_is_stripped_and_figures_stay(tmp_path):
+    docs = dp.process_pdf_with_pdfplumber(_make_page_number_pdf(str(tmp_path / "pn.pdf")))
+    text = "\n".join(d.page_content for d in docs)
+    for printed in ("301", "302", "303"):
+        assert printed not in text
+    assert "\n88\n" in f"\n{text}\n" and "4,321.09" in text
+
+
+def test_every_chunk_page_is_the_pdf_index_plus_one(tmp_path):
+    docs = dp.process_pdf_with_pdfplumber(_make_page_number_pdf(str(tmp_path / "pn.pdf")))
+    for i in range(3):
+        own = [d for d in docs if f"MARKER{i}START" in d.page_content]
+        assert own and all(d.metadata["page"] == i + 1 for d in own)
+
+
+def test_table_chunk_page_is_one_based(tmp_path):
+    docs = dp.process_pdf_with_pdfplumber(_make_table_pdf(str(tmp_path / "t.pdf")))
+    assert [d.metadata["page"] for d in docs if d.metadata["type"] == "table"] == [1]
