@@ -74,6 +74,22 @@ def test_mode_to_prefix_map():
     assert ev.prefix_for_mode("baseline", override="exp_custom") == "exp_custom"
 
 
+def test_mode_to_retrieval_mode_map():
+    # Slice 4: `--mode hybrid` must query with RETRIEVAL_MODE=hybrid; dense now
+    # also works on exp_hyb_'s named vector, so a missing switch would silently
+    # measure dense on the hybrid index.
+    assert ev.retrieval_mode_for("hybrid") == "hybrid"
+    assert ev.retrieval_mode_for("rerank") == "hybrid"
+    for mode in ("baseline", "full_parse", "table_parse", "ingest_fix", "header_fix", "holdout"):
+        assert ev.retrieval_mode_for(mode) == "dense"
+
+
+def test_build_payload_records_retrieval_mode(monkeypatch):
+    monkeypatch.setenv("RETRIEVAL_MODE", "hybrid")
+    payload = run_eval.build_payload("hybrid", "exp_hyb_", "local", [], 1.0)
+    assert payload["retrieval_mode"] == "hybrid"
+
+
 def test_unknown_mode_is_rejected():
     with pytest.raises(ValueError):
         ev.prefix_for_mode("dense_only")

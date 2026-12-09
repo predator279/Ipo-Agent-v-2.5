@@ -468,9 +468,53 @@ Retrieval only, no answer model (`eval/step2_3way.py`), 80 tuning items, top 8:
   trigger (a Slice 4 finding traced to the `exp_hdr_` changes) — open for the
   user.
 
-`manual_judge` keep/drop (Run 2) not run yet. Artifacts:
-`eval/runs/step2_3way-20261209T062923Z.json` (A, B, C, A2),
+Artifacts: `eval/runs/step2_3way-20261209T062923Z.json` (A, B, C, A2),
 `eval/runs/step2_3way-20261209T063123Z.json` (I, A).
+
+## Run 2 / 2b — `hybrid` on `exp_hyb_*` (2026-12-09, Slice 4, R-005)
+
+`--mode hybrid --local --no-judge`, `gemini-3.5-flash-lite`, 80 tuning items,
+0 errors in both runs. `run_eval` now sets `RETRIEVAL_MODE` from the run mode
+(before this fix `--mode hybrid` would have queried dense on `exp_hyb_`) and
+records it in the artifact (`retrieval_mode: hybrid`). Manual verdicts drafted
+by Claude, checked and accepted by the user.
+
+| Metric | Run 6 | Run 6b | Run 2 | Run 2b |
+|---|---|---|---|---|
+| `manual_judge` (all scorable) | 33/77 | 36/79 | **47/80 (0.5875)** | **47/80** |
+| — numeric | 13/50 | 14/50 | 24/51 | 24/51 |
+| — qualitative | 10/17 | 12/19 | 13/19 | 13/19 |
+| — unanswerable | 10/10 | 10/10 | **10/10** | **10/10** |
+| `retrieval_recall@8` | 0.6104 | 0.6329 | 0.7625 | 0.7625 |
+| `numeric_match` | 0.28 | 0.28 | 0.4314 | 0.4510 |
+| D-027 step 2 retrieved / step 3 answered (51) | 19 / 13 | 19 / 14 | 24 / 22 | 24 / 23 |
+| Citation accuracy | 100% | 100% | 100% (114) | 100% (125) |
+| Latency mean / p95 | 15.8 / 36.7 s | 12.0 / 21.2 s | 10.4 / 18.7 s | 10.2 / 16.1 s |
+
+**D-029 reading** (76 items scorable in all four runs): Run 6 33, Run 6b 34
+(average 33.5 = 44.08%); Run 2 45, Run 2b 45 (59.21%) → **+15.1 pp**. Numeric
+13/14 → 24 of 49; qualitative 10 → 11 of 17; unanswerable 10/10 kept. Run 2 and
+2b scored identically (run-to-run spread 0 items this time).
+
+**Keep rule (R-005):** `manual_judge` ≥ +10 pp ✅ (+15.1); p95 latency delta
+≤ +500 ms ✅ (lower: retrieval 282 ms vs 565 ms for dense+MMR, the rest is the
+answer model); `unanswerable` 1.000 ✅. **Decision: keep hybrid** (user-accepted
+verdicts, 2026-12-09).
+
+- 17 items wrong in both Run 6 and 6b are now right (e.g. MAHACOAL-07/-12/-13/
+  -15/-17, CRYSTALCP-09/-12/-15/-17, BCSSL-04/-05, BLSPOLY-05/-13/-16).
+- 5 items right in both Run 6 and 6b are now wrong: BLSPOLY-06 (2 of 5
+  promoters), BLSPOLY-15 and HGSINDIALT-13 ("not present"), HGSINDIALT-01 (total
+  revenue "not stated"), BCSSL-18 (registrar "not named").
+- Failure stages (51 numeric): retrieval 26 → 21, parsing 10/9 → 9,
+  generation 3 → 3. Retrieval is still the largest stage.
+- Evaluator misses seen (no change made): `numeric_match` scored CRYSTALCP-15
+  (Run 2, ₹8,200.39 million) and HGSINDIALT-17 (both runs, "13.04% for FY
+  2025-26") as wrong.
+
+Artifacts: `eval/runs/hybrid-20261209T125609.json`,
+`eval/runs/hybrid-20261209T131008.json`, their `manual_verdicts-*` files,
+`eval/runs/check_index-exp_hyb_-20261209T124040.json`.
 
 ## Reproduce
 
@@ -483,6 +527,8 @@ Retrieval only, no answer model (`eval/step2_3way.py`), 80 tuning items, top 8:
 .venv/Scripts/python -m eval.check_index --prefix exp_hdr_
 .venv/Scripts/python scratch/fastembed_parity.py --compare scratch/parity_0.2.7.npz --with-bm25
 .venv/Scripts/python -m eval.step2_3way
+.venv/Scripts/python -m eval.check_index --prefix exp_hyb_
+.venv/Scripts/python -m eval.run_eval --mode hybrid --local --no-judge
 ```
 
 Add `--limit N` for a smoke run, `--rpm` to change pacing (each invoke spends

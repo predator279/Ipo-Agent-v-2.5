@@ -405,6 +405,7 @@ def build_payload(mode, prefix, backend, rows, elapsed_s, models=None):
         "mode": mode,
         "split": "holdout" if mode == "holdout" else "tuning",
         "collection_prefix": prefix,
+        "retrieval_mode": os.environ.get("RETRIEVAL_MODE", "dense"),
         "backend": backend,
         "models": models,
         "finished_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -440,6 +441,8 @@ def run(mode, local, limit=None, rpm=DEFAULT_RPM, out_dir=RUNS_DIR, models=None,
 
     items = select_items(load_items(), mode, limit=limit)
     prefix = ev.prefix_for_mode(mode)
+    # The run mode decides how retrieval queries the index (no stale env value).
+    os.environ["RETRIEVAL_MODE"] = ev.retrieval_mode_for(mode)
     backend = resolve_backend(local)
     if backend == "local":
         os.environ["LANGSMITH_TRACING"] = "false"
@@ -448,6 +451,7 @@ def run(mode, local, limit=None, rpm=DEFAULT_RPM, out_dir=RUNS_DIR, models=None,
     print(f"Split           : {'holdout' if mode == 'holdout' else 'tuning'}")
     print(f"Items           : {len(items)}")
     print(f"Collection      : {prefix}<ipo_name>")
+    print(f"Retrieval mode  : {os.environ['RETRIEVAL_MODE']}")
     print(f"Generation model: {PRIMARY_MODEL} (fallback {FALLBACK_MODEL})")
     print(f"API keys        : {len(api_keys())}")
     print(

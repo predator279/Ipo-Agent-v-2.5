@@ -31,6 +31,15 @@ MODE_PREFIX = {
 }
 
 
+HYBRID_MODES = {"hybrid", "rerank"}
+
+
+def retrieval_mode_for(mode):
+    """RETRIEVAL_MODE a run mode queries with (Slice 4: hybrid on exp_hyb_)."""
+    prefix_for_mode(mode)  # unknown modes fail here
+    return "hybrid" if mode in HYBRID_MODES else "dense"
+
+
 def prefix_for_mode(mode, override=None):
     """Frozen collection prefix for a run mode (`--prefix` wins when given)."""
     if override:
