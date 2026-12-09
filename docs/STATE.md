@@ -1,6 +1,6 @@
 # STATE
 
-Phase: Stage 2 — Slice 6k (small) complete (header/serial/unit fixes, `exp_hdr_*`, step 1 readable 41 -> 42; Run 7 skipped, D-033); next per PLAN.md: Slice 4 (hybrid)
+Phase: Stage 2 — Slice 4 (hybrid) complete: hybrid kept (+15.1 pp `manual_judge`, Run 2/2b); next per PLAN.md: Slice 5 (reranker, Run 3)
 Last updated: 2026-12-09
 
 ## Decided (one line each, with ID)
@@ -32,8 +32,12 @@ Last updated: 2026-12-09
 - D-031: Slice 6k cut to small cheap fixes measured on step 1; full borderless extractor parked in SPEC Later.
 - D-032: Slice 6k runs in mode `header_fix` on frozen `exp_hdr_*`; `exp_ing_*` untouched.
 - D-033: Run 7 skipped (1-item step 1 gain is inside run-to-run noise); 6k fixes kept; Slice 6k closed.
+- D-034: pipeline is hybrid → reranker → diversity step; hybrid returns plain top-k after RRF, no MMR; dense keeps its MMR.
+- D-035: hybrid = dense top-24 + bm25 top-24, RRF, top-8 (own `query_points`); `exp_hyb_` (and `v2_`) use named `dense` + `sparse` (IDF) vectors.
 
 ## Open questions
+- `exp_hdr_` step 2 drop (D-033 revisit trigger): today's dense+MMR retrieves 19/51 on `exp_ing_` but 15/51 on `exp_hdr_`; hybrid recovers 2 of the 6 lost, BLSPOLY-02, BLSPOLY-12, HGSINDIALT-05, HGSINDIALT-15 stay unretrieved. Does not change the Slice 4 keep decision.
+- `numeric_match` misses: CRYSTALCP-15 (Run 2, ₹8,200.39 million) and HGSINDIALT-17 ("13.04% for FY 2025-26") scored wrong; small Debug task.
 - Qdrant capacity (checked by user on the dashboard, 2026-12-08, before `exp_hdr_*` added 5 more, now ~35): 30 of 1,000 collections, 517 MiB of 4 GiB disk, 189 MiB of 1 GiB RAM. The earlier "~31 collections" budget was wrong; no frozen set needs retiring. RAM is the limit to watch (~30–45 MiB per 5-collection set, estimate).
 - 18 table pages the page check misses: inspected, all boxed prose with 0 figures (no fix). HGSINDIALT-05 fixed in 6k; HGSINDIALT-06 still not readable; BCSSL-12 is a derived figure (see next line).
 - Derived-figure questions (CAGR, margins, EBITDA by formula): answer-layer approach not decided yet (see thread 2026-12-06).
@@ -56,7 +60,7 @@ Used by: Slice 1 (a) `exp_base_*` ingest, Slice 2a golden set, Slice 3 extractio
 
 ## Resolved after Slice 0 (user decisions, 2026-12-02)
 - **Collection count:** 10 is the real current prod count (`ipo_cache_registry`: 8 Past + 2 Current), not ~16. Slice 7b re-indexes whatever active prod IPOs exist in `ipo_cache_registry` at cutover time; testing/eval uses the 5 golden-set `exp_*` collections. PLAN.md's "~16" wording is superseded by this.
-- **fastembed 0.2.7 → 0.9.1:** deferred to Slice 4, not a Slice 0 chore. Slice 4 must (i) bump `fastembed==0.9.1` (needs Python ≥3.10; `.venv` is 3.11.9), (ii) verify `BAAI/bge-small-en-v1.5` dense-output parity against the current 0.2.7 index (same vectors, or re-index justification), and (iii) confirm peak RSS stays under the 1,500 MB deployment constraint.
+- **fastembed 0.2.7 → 0.9.1:** ✅ done in Slice 4a (dense vectors bit-identical, query-path peak 354 MB with `Qdrant/bm25`; commit e1c5358). Was deferred to Slice 4, not a Slice 0 chore. Slice 4 must (i) bump `fastembed==0.9.1` (needs Python ≥3.10; `.venv` is 3.11.9), (ii) verify `BAAI/bge-small-en-v1.5` dense-output parity against the current 0.2.7 index (same vectors, or re-index justification), and (iii) confirm peak RSS stays under the 1,500 MB deployment constraint.
 - **Test deps:** `pytest` stays in `requirements.txt` (dev section); `api/requirements.txt` remains prod-only. No `ruff`/lint tooling for now — pytest only.
 
 ## Resolved in Slice 0
@@ -72,14 +76,16 @@ Used by: Slice 1 (a) `exp_base_*` ingest, Slice 2a golden set, Slice 3 extractio
 - Recommendation: keep the CPU embedding path for now; pursue GPU embedding only as a separate, measured follow-up if you want it. Do not mix it into the `exp_tbl_` re-ingest.
 
 ## Next step
-- Next: Slice 4 (hybrid). Retrieval is now the main bottleneck (26 of 37 wrong numeric answers in Run 6).
+- Next: Slice 5 (reranker, Run 3 on `exp_hyb_*`). Retrieval is still the largest failure stage (21 of 51 numeric items in Run 2, down from 26).
 - Slice 6j spike done (D-025): the Run 5 misreads come from ingest, not the table engine — the Pass 2 page check skips ~70% of table pages (all 15 KPI target pages), HGS p119 is dropped as a skip page, `_repair_table` crashes are swallowed. Human-labelled page benchmark in `spikes/table_gt/` (uncommitted); spike script `spikes/borderless_tables.py` (uncommitted).
 - Manual judge pass on all 80 Run 5 answers: **done** — `manual_judge` row in RESULTS.md filled (35/77 = 0.4545; 3 MAHACOAL transport errors excluded from the 77 scorable items). Qualitative 11/19 = 0.5789, unanswerable 10/10 = 1.0000, numeric 14/48 = 0.2917.
 - MAHACOAL pkl/cache consistency (optional): the Run 5 MAHACOAL re-ingest ran with `--recreate` after the Qdrant key rotation, deleted a stale 2,950-point duplicate, then parsed MAHACOAL fresh — the on-disk pkl was deleted before this rebuild (the only MAHACOAL pkl deletion in this thread), so `_repair_table` actually ran on MAHACOAL's PDF here and the Qdrant upload was a first-time parse. The 4 other exp_tbl pkls on disk (BLS/BCSSL/CRYSTALCP/HGS, mtimes 2026-12-05 01:14–01:40) are the post-fix parses used for Run 5 and their Qdrant collections carry the fixed-code results. Qdrant currently reads MAHACOAL back at 3,385 points on `get_collection`, which disagrees with the 5,166 in the rebuild log — scroll confirms 4,058 actual MAHACOAL records are present (the points did land), so the discrepancy is `get_collection` lag on win32, not a lost upload. If a fully clean reproducible state is wanted: re-run `--only MAHACOAL --recreate` fresh so both pkl + Qdrant are rebuilt from the fixed code in one pass.
 - GPU embedding follow-up (characterised, parked): see below.
 
 ## Current slice
-Slice 6k (small, D-031..D-033) — `_repair_table` borrows headers 1-2 grid columns away and spans top-row group headers, folds serial columns into row labels, no money unit on %/EPS/per-share values; ingested `exp_hdr_*`; step 1 readable 41 -> 42; Run 7 skipped. See RESULTS.md "Slice 6k (small)". Full suite 147/147.
+Slice 4 (d) — 4a: fastembed 0.9.1 (dense vectors bit-identical, peak 354 MB). 4b: hybrid in `api/retrieval.py` + `INDEX_MODE` ingest, `exp_hyb_*` built from `exp_hdr_` chunks, retry-safe `uuid5` point ids, 3-way step 2 check 15 -> 24/51. Run 2/2b: 47/80 each, +15.1 pp vs Run 6/6b on 76 common items, p95 lower, unanswerable 10/10 -> keep. See RESULTS.md "Slice 4a", "Slice 4b", "Run 2 / 2b". Commits e1c5358, 688d242, 36f624e. Full suite 166/166.
+
+Previous: Slice 6k (small, D-031..D-033) — `_repair_table` borrows headers 1-2 grid columns away and spans top-row group headers, folds serial columns into row labels, no money unit on %/EPS/per-share values; ingested `exp_hdr_*`; step 1 readable 41 -> 42; Run 7 skipped. See RESULTS.md "Slice 6k (small)". Full suite 147/147.
 
 Previous: Slice 6j — ingest fixes, page standard (D-026), three-step check (D-027), Run 6/6b kept (D-029); see RESULTS.md "Run 6 / 6b". Commits bb724c1 (step 1), 4dcca79 (step 2), plus the step 3 commit. Full suite 139/139.
 
