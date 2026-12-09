@@ -233,6 +233,54 @@ def _top_k() -> int:
     return int(raw)
 
 
+def _query_rewrite_enabled() -> bool:
+    """`QUERY_REWRITE` (R-013): on by default since Run 8 (D-040); false/0/no
+    turns it off; unknown values refused."""
+    value = os.environ.get("QUERY_REWRITE", "").strip().lower()
+    if value in ("false", "0", "no"):
+        return False
+    if value in ("", "true", "1", "yes"):
+        return True
+    raise ValueError(f"QUERY_REWRITE={value!r} is not supported; use true or false.")
+
+
+def _own_name_pattern(ipo_name: str):
+    """Regex for the IPO's own name: "Limited"/"Ltd" optional, possessive and
+    "(India)"-style parentheses tolerated, case-insensitive."""
+    import re
+    words = [w for w in re.split(r"[\s()]+", ipo_name)
+             if w and w.lower().rstrip(".") not in ("limited", "ltd")]
+    body = r"[\s()&,.-]*".join(r"\(?" + re.escape(w) + r"\)?" for w in words)
+    return re.compile(
+        r"\b" + body + r"(?:\s+(?:limited|ltd\.?))?(?P<poss>'s|’s|'|’)?(?!\w)",
+        re.IGNORECASE,
+    )
+
+
+def _expand_fy(match) -> str:
+    yy = int(match.group(1))
+    return (f"FY{yy:02d} Fiscal 20{yy:02d} financial year 20{yy - 1:02d}-{yy:02d} "
+            f"year ended March 31, 20{yy:02d}")
+
+
+def rewrite_query(query: str, ipo_name: str) -> str:
+    """Retrieval query only (R-013): drop the IPO's own name (each collection is
+    one company, so it only pulls in name-only chunks) and expand `FYxx` to the
+    RHP's year wordings. The answer model still gets the original question."""
+    import re
+    out = _own_name_pattern(ipo_name).sub(
+        lambda m: "the company's" if m.group("poss") else "the company", query)
+    out = re.sub(r"\bFY\s?(\d{2})\b", _expand_fy, out)
+    return re.sub(r"\s{2,}", " ", out).strip()
+
+
+def _with_rewrite(retriever, ipo_name: str):
+    if not _query_rewrite_enabled():
+        return retriever
+    from langchain_core.runnables import RunnableLambda
+    return RunnableLambda(lambda q: rewrite_query(q, ipo_name)) | retriever
+
+
 def _retrieval_mode() -> str:
     """`dense` (default) or `hybrid`. Never fall back to dense silently (D-005)."""
     mode = os.environ.get("RETRIEVAL_MODE", "dense").strip().lower() or "dense"
@@ -303,17 +351,17 @@ def get_retriever(ipo_name: str, collection: str = None):
     rerank = _reranker_enabled()
     name = collection_name(ipo_name, collection)
     if mode == "hybrid":
-        return _hybrid_retriever(name, rerank=rerank)
+        return _with_rewrite(_hybrid_retriever(name, rerank=rerank), ipo_name)
     if rerank:
         raise ValueError(
             "ENABLE_RERANKER=true needs RETRIEVAL_MODE=hybrid (the reranker runs after "
             "hybrid, D-034/D-036; no silent dense path, D-005)"
         )
     store = _vectorstore(name, _get_embeddings(), _get_qdrant_client())
-    return store.as_retriever(
+    return _with_rewrite(store.as_retriever(
         search_type="mmr",
         search_kwargs={"k": DEFAULT_K, "fetch_k": DEFAULT_FETCH_K, "lambda_mult": DEFAULT_LAMBDA_MULT},
-    )
+    ), ipo_name)
 
 
 def search(ipo_name: str, query: str, collection: str = None):

@@ -617,19 +617,13 @@
     "split": "tuning",
     "type": "numeric",
     "question": "What was Bombay Coated and Special Steels' EBITDA margin for FY26?",
-    "expected_answer": "7.03% (EBITDA of Rs 890.97 million on revenue from operations of Rs 12,668.18 million)",
+    "expected_answer": "6.80% (Adjusted EBITDA of Rs 860.90 million on revenue from operations of Rs 12,668.18 million)",
     "page_ref": [
-      44,
-      69,
-      91,
-      251,
-      360,
-      390,
-      401,
-      420,
-      450,
-      452,
-      461
+      137,
+      141,
+      248,
+      417,
+      419
     ],
     "status": "VERIFIED"
   },
@@ -1398,9 +1392,10 @@
     "split": "tuning",
     "type": "numeric",
     "question": "What were HGS (India)'s total borrowings as at March 31, 2026?",
-    "expected_answer": "Nil; the company had no long-term or short-term borrowings as at March 31, 2026",
+    "expected_answer": "Rs 0.01 lakhs (short-term cash credit from Canara Bank per the restated statement of short-term borrowings on page 229; shown as nil on page 62)",
     "page_ref": [
-      62
+      62,
+      229
     ],
     "status": "VERIFIED"
   },

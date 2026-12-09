@@ -418,6 +418,7 @@ def build_payload(mode, prefix, backend, rows, elapsed_s, models=None):
         "collection_prefix": prefix,
         "retrieval_mode": os.environ.get("RETRIEVAL_MODE", "dense"),
         "reranker": os.environ.get("ENABLE_RERANKER", "").strip().lower() in ("true", "1", "yes"),
+        "query_rewrite": os.environ.get("QUERY_REWRITE", "").strip().lower() not in ("false", "0", "no"),
         # unset: what the retriever really uses (hybrid default 12, dense MMR 8)
         "retrieval_k": int(os.environ.get("RETRIEVAL_TOP_K", "").strip()
                            or (12 if os.environ.get("RETRIEVAL_MODE", "dense") == "hybrid" else 8)),
@@ -462,6 +463,7 @@ def run(mode, local, limit=None, rpm=DEFAULT_RPM, out_dir=RUNS_DIR, models=None,
     os.environ["RETRIEVAL_MODE"] = ev.retrieval_mode_for(mode)
     os.environ["ENABLE_RERANKER"] = "true" if ev.reranker_for(mode) else "false"
     os.environ["RETRIEVAL_TOP_K"] = str(ev.top_k_for(mode))
+    os.environ["QUERY_REWRITE"] = "true" if ev.query_rewrite_for(mode) else "false"
     backend = resolve_backend(local)
     if backend == "local":
         os.environ["LANGSMITH_TRACING"] = "false"
@@ -473,6 +475,7 @@ def run(mode, local, limit=None, rpm=DEFAULT_RPM, out_dir=RUNS_DIR, models=None,
     print(f"Retrieval mode  : {os.environ['RETRIEVAL_MODE']}")
     print(f"Reranker        : {os.environ['ENABLE_RERANKER']}")
     print(f"Top k to model  : {os.environ['RETRIEVAL_TOP_K']}")
+    print(f"Query rewrite   : {os.environ['QUERY_REWRITE']}")
     print(f"Generation model: {PRIMARY_MODEL} (fallback {FALLBACK_MODEL})")
     print(f"API keys        : {len(api_keys())}")
     print(

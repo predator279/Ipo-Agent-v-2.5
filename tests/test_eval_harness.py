@@ -145,6 +145,28 @@ def test_recall_at_8_stays_comparable_when_12_chunks_are_retrieved():
     assert agg["retrieval_recall@k"] == 1
 
 
+def test_rewrite_mode_maps_to_hybrid_top_12_with_query_rewrite():
+    # Slice 5c / R-013 (D-038): Run 8 = Run 3's setup + QUERY_REWRITE.
+    assert ev.prefix_for_mode("rewrite") == "exp_hyb_"
+    assert ev.retrieval_mode_for("rewrite") == "hybrid"
+    assert ev.top_k_for("rewrite") == 12
+    assert ev.reranker_for("rewrite") is False
+    assert ev.query_rewrite_for("rewrite") is True
+    for mode in ("hybrid", "hybrid12", "rerank", "baseline", "header_fix", "holdout"):
+        assert ev.query_rewrite_for(mode) is False
+    with pytest.raises(ValueError):
+        ev.query_rewrite_for("dense_only")
+
+
+def test_build_payload_records_query_rewrite(monkeypatch):
+    monkeypatch.setenv("QUERY_REWRITE", "true")
+    assert run_eval.build_payload("rewrite", "exp_hyb_", "local", [], 1.0)["query_rewrite"] is True
+    monkeypatch.setenv("QUERY_REWRITE", "false")
+    assert run_eval.build_payload("hybrid12", "exp_hyb_", "local", [], 1.0)["query_rewrite"] is False
+    monkeypatch.delenv("QUERY_REWRITE")  # unset = the app default (on, D-040)
+    assert run_eval.build_payload("rewrite", "exp_hyb_", "local", [], 1.0)["query_rewrite"] is True
+
+
 def test_unknown_mode_is_rejected():
     with pytest.raises(ValueError):
         ev.prefix_for_mode("dense_only")

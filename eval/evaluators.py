@@ -24,6 +24,7 @@ MODE_PREFIX = {
     "hybrid": "exp_hyb_",
     "rerank": "exp_hyb_",
     "hybrid12": "exp_hyb_",
+    "rewrite": "exp_hyb_",
     "full_parse": "exp_parse_",
     "table_parse": "exp_tbl_",
     "ingest_fix": "exp_ing_",
@@ -32,9 +33,9 @@ MODE_PREFIX = {
 }
 
 
-HYBRID_MODES = {"hybrid", "rerank", "hybrid12"}
+HYBRID_MODES = {"hybrid", "rerank", "hybrid12", "rewrite"}
 # Slice 5b / R-012 (D-037): chunks hybrid sends to the answer model per mode.
-MODE_TOP_K = {"hybrid12": 12}
+MODE_TOP_K = {"hybrid12": 12, "rewrite": 12}
 
 
 def retrieval_mode_for(mode):
@@ -47,6 +48,12 @@ def top_k_for(mode):
     """RETRIEVAL_TOP_K a run mode queries with (default 8; `hybrid12` -> 12)."""
     prefix_for_mode(mode)  # unknown modes fail here
     return MODE_TOP_K.get(mode, 8)
+
+
+def query_rewrite_for(mode):
+    """QUERY_REWRITE a run mode queries with (Slice 5c, D-038: only `rewrite`)."""
+    prefix_for_mode(mode)  # unknown modes fail here
+    return mode == "rewrite"
 
 
 def reranker_for(mode):

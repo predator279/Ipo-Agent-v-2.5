@@ -91,6 +91,7 @@ def test_collection_name_matches_prod_safe_name(retrieval):
 def test_dense_retriever_keeps_prod_mmr_settings(retrieval, monkeypatch):
     store = _RecordingStore()
     seen = _stub_backend(retrieval, monkeypatch, store)
+    monkeypatch.setenv("QUERY_REWRITE", "false")  # pins the raw MMR retriever
 
     retrieval.get_retriever("BLS Polymers Limited")
 

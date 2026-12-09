@@ -54,7 +54,7 @@
 
 ## Stage 2 — Measure the Levers on `exp_*`, One Change at a Time
 
-**Execution order (`D-020`):** parsing was fixed before retrieval, so the measured chain is Run 1 baseline → Slice 6 (f) Run 4 → Slice 6g Run 5 → Slice 6h → Slice 6i → Slice 6j Run 6 → Slice 6k (step 1 only, Run 7 skipped, `D-033`) → Slice 4 (d) Run 2 → Slice 5 (e) Run 3 (hybrid top 12). Parsing is finished before retrieval (`D-024`, `D-025`); every later slice builds on the final parsed chunks.
+**Execution order (`D-020`):** parsing was fixed before retrieval, so the measured chain is Run 1 baseline → Slice 6 (f) Run 4 → Slice 6g Run 5 → Slice 6h → Slice 6i → Slice 6j Run 6 → Slice 6k (step 1 only, Run 7 skipped, `D-033`) → Slice 4 (d) Run 2 → Slice 5 (e) Run 3 (hybrid top 12) → Slice 5c Run 8 (query rewrite). Parsing is finished before retrieval (`D-024`, `D-025`); every later slice builds on the final parsed chunks.
 
 **Keep/drop metric (`D-023`):** every keep/drop rule below is read on `manual_judge` overall (scorable items, errored items excluded from both sides of the delta); `retrieval_recall@8` is a diagnostic; `unanswerable` must stay at 1.000.
 
@@ -66,7 +66,7 @@
 - **Command:** `.venv\Scripts\python -m pytest tests/test_hybrid_retrieval.py -v` then `.venv\Scripts\python -m eval.run_eval --mode hybrid --local`
 - **Done gate:** Tests pass; `docs/RESULTS.md` logs `hybrid` delta vs the Run 6/6b average (`D-029`; no `manual_judge` run exists on `exp_hdr_*`, `D-033`) plus D-027 step 2 vs `exp_hdr_*`, and keep/drop decision (`>= +10 pp` `manual_judge`, `<= +500 ms`).
 
-### Slice 5 (e) — Reranker Trial, Probe Cleanup & Hybrid Top 12
+### Slice 5 (e) — Reranker Trial, Probe Cleanup & Hybrid Top 12 ✅
 - **Goal:** Try FlashRank `ms-marco-MiniLM-L-12-v2` behind `ENABLE_RERANKER`, remove `/diag` & `/bench` from `api/function_app.py`, then run **Run 3 (`--mode hybrid12`)**: hybrid RRF top 12 on `exp_hyb_*` (`D-037`).
 - **Req IDs:** `R-006`, `R-012` (`D-005`, `D-008`, `D-035`, `D-037`).
 - **Files:** `api/retrieval.py`, `api/function_app.py`, `eval/evaluators.py`, `eval/run_eval.py`, `eval/step2_3way.py`, `tests/test_reranker.py`, `tests/test_hybrid_retrieval.py`, `tests/test_eval_harness.py`, `docs/RESULTS.md`.
@@ -75,6 +75,14 @@
 - **Command:** `.venv\Scripts\python -m pytest tests/test_reranker.py tests/test_hybrid_retrieval.py tests/test_eval_harness.py -v` then `.venv\Scripts\python -m eval.run_eval --mode hybrid12 --local --no-judge`
 - **Done gate:** Tests pass, `/diag` & `/bench` removed, `docs/RESULTS.md` logs the reranker drop and the `hybrid12` delta with keep/drop (`>= +5 pp` `manual_judge`, `<= +1,000 ms` p95, `unanswerable` 1.000).
 - **Diversity step (`D-034`):** screened in 5a, not added (classic MMR hurts hybrid; rank-aware MMR +1/+2 at most, `D-037`).
+
+### Slice 5c — Retrieval Query Rewrite (Run 8) ✅
+- **Goal:** `QUERY_REWRITE` (drop own IPO name, expand `FYxx`) for the retrieval query only; run **Run 8 (`--mode rewrite`)** on `exp_hyb_*`, top 12.
+- **Req IDs:** `R-013` (`D-038`).
+- **Files:** `api/retrieval.py`, `eval/evaluators.py`, `eval/run_eval.py`, `tests/test_query_rewrite.py`, `tests/test_eval_harness.py`, `docs/RESULTS.md`.
+- **Tests first**, then a step 2 re-screen with the general rule (no answer model), then Run 8 / 8b with manual judging.
+- **Command:** `.venv\Scripts\python -m pytest tests/test_query_rewrite.py tests/test_eval_harness.py -v` then `.venv\Scripts\python -m eval.run_eval --mode rewrite --local --no-judge`
+- **Done gate:** tests pass; `docs/RESULTS.md` logs the step 2 screen, the Run 8 delta and keep/drop (`>= +5 pp`, `<= +1,000 ms` p95, `unanswerable` 1.000).
 
 ### Slice 6 (f) — Parsing Upgrade (`DROP_TOC_FILTER` on `exp_parse_`) — ✅ done (Run 4; flag superseded by `D-019`)
 - **Goal:** Add `DROP_TOC_FILTER` flag in `document_processor.py` for 100% PyMuPDF Pass 1 scan + pdfplumber Pass 2, ingest into frozen `exp_parse_*`, and run **Run 4 (`--mode full_parse`)**.
@@ -128,8 +136,14 @@
 - **Command:** `.venv\Scripts\python -m pytest tests/test_parsing.py -v` then `.venv\Scripts\python -m eval.check_index --prefix exp_hdr_`
 - **Done gate:** Tests pass; `colN` chunk count and step 1 readable logged before/after; Run 7 keep/drop on `manual_judge` (`D-023`/`D-029`) logged only if step 1 changed.
 
+### Slice 7-pre — Golden page_ref Audit
+- **Goal:** Check every golden item's expected answer and `page_ref` against the RHP table that actually answers the question, not pages found by searching for the number (`D-039`). Wrong items are fixed, listed and re-scored in the manual verdicts.
+- **Files:** `eval/golden_set.json`, `docs/RESULTS.md`, `docs/DECISIONS.md`.
+- **Done gate:** every item checked; fixes listed with the page that answers the question; affected runs re-scored.
+
 ### Slice 7a — Hold-Out Eval
 - **Goal:** Run one final evaluation pass on the 20 `VERIFIED` `holdout` items using the winning flag combination and log in `docs/RESULTS.md`.
+- **Before running:** `holdout` mode still maps to `exp_base_` + dense; move it to the winning setup (`exp_hyb_`, hybrid, top 12, `QUERY_REWRITE` on) and show the change first.
 - **Req IDs:** `R-009` (`D-004`).
 - **Files:** `docs/RESULTS.md`.
 - **Command:** `.venv\Scripts\python -m eval.run_eval --mode holdout --local`
@@ -165,6 +179,7 @@
 | **R-005** | `RETRIEVAL_MODE` (`dense`/`hybrid`) on `exp_hyb_*`, keep rule, `v2_` rebuild/deploy | `tests/test_hybrid_retrieval.py`, `tests/test_v2_cutover.py` | Slice 4 (d), 7b |
 | **R-006** | `ENABLE_RERANKER` FlashRank + singletons (dropped, `D-037`), RSS < 1,500 MB, no `/diag`/`/bench` | `tests/test_reranker.py` | Slice 5 (e) |
 | **R-012** | `RETRIEVAL_TOP_K` hybrid limit, `hybrid12` Run 3, keep rule | `tests/test_hybrid_retrieval.py`, `tests/test_eval_harness.py` | Slice 5 (e) |
+| **R-013** | `QUERY_REWRITE` (own name dropped, `FYxx` expanded, retrieval query only), `rewrite` Run 8, keep rule | `tests/test_query_rewrite.py`, `tests/test_eval_harness.py` | Slice 5c |
 | **R-007** | All pages parsed (TOC path removed), table-structure chunks on `exp_tbl_*`, every table page reaches the table engine, borderless tables extracted, keep/Docling gate logged | `tests/test_parsing.py` | Slice 6 (f), 6g, 6h, 6j, 6k |
 | **R-008** | `--dry-run` default, junk/`*.pkl`/`exp_*` removed, `.venv` kept, `.gitignore` | `tests/test_cleanup.py` | Slice 7c |
 | **R-009** | Single-pass `holdout` eval logged in `docs/RESULTS.md` | `eval/run_eval.py --mode holdout` | Slice 7a |
