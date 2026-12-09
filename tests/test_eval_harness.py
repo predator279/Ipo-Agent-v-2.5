@@ -90,6 +90,57 @@ def test_build_payload_records_retrieval_mode(monkeypatch):
     assert payload["retrieval_mode"] == "hybrid"
 
 
+def test_mode_to_reranker_map():
+    # Slice 5 (D-036): only `--mode rerank` turns FlashRank on; `hybrid` stays plain RRF.
+    assert ev.reranker_for("rerank") is True
+    for mode in ("hybrid", "baseline", "full_parse", "table_parse", "ingest_fix", "header_fix", "holdout"):
+        assert ev.reranker_for(mode) is False
+    with pytest.raises(ValueError):
+        ev.reranker_for("dense_only")
+
+
+def test_build_payload_records_reranker(monkeypatch):
+    monkeypatch.setenv("ENABLE_RERANKER", "true")
+    payload = run_eval.build_payload("rerank", "exp_hyb_", "local", [], 1.0)
+    assert payload["reranker"] is True
+    monkeypatch.setenv("ENABLE_RERANKER", "false")
+    assert run_eval.build_payload("hybrid", "exp_hyb_", "local", [], 1.0)["reranker"] is False
+
+
+def test_hybrid12_mode_maps_to_hybrid_top_12():
+    # Slice 5b / R-012 (D-037): Run 3 = hybrid RRF top 12 on exp_hyb_, no reranker.
+    assert ev.prefix_for_mode("hybrid12") == "exp_hyb_"
+    assert ev.retrieval_mode_for("hybrid12") == "hybrid"
+    assert ev.reranker_for("hybrid12") is False
+    assert ev.top_k_for("hybrid12") == 12
+    for mode in ("hybrid", "rerank", "baseline", "ingest_fix", "header_fix", "holdout"):
+        assert ev.top_k_for(mode) == 8
+    with pytest.raises(ValueError):
+        ev.top_k_for("dense_only")
+
+
+def test_build_payload_records_retrieval_k(monkeypatch):
+    monkeypatch.setenv("RETRIEVAL_TOP_K", "12")
+    assert run_eval.build_payload("hybrid12", "exp_hyb_", "local", [], 1.0)["retrieval_k"] == 12
+    monkeypatch.delenv("RETRIEVAL_TOP_K")
+    assert run_eval.build_payload("hybrid", "exp_hyb_", "local", [], 1.0)["retrieval_k"] == 8
+
+
+def test_recall_at_8_stays_comparable_when_12_chunks_are_retrieved():
+    # recall@8 reads the first 8 chunks; recall over everything sent is stored apart.
+    from langchain_core.documents import Document
+    docs = [Document(page_content="x", metadata={"page": 500 + i}) for i in range(12)]
+    docs[10].metadata["page"] = 42
+    row = {}
+    run_eval.score_recall(row, {"page_ref": [42]}, docs)
+    assert row["recall"] == 0
+    assert row["recall_all"] == 1
+    agg = run_eval.build_payload("hybrid12", "exp_hyb_", "local",
+                                 [{"id": "X", "recall": 0, "recall_all": 1, "latency_ms": 1.0}], 1.0)["aggregate"]
+    assert agg["retrieval_recall@8"] == 0
+    assert agg["retrieval_recall@k"] == 1
+
+
 def test_unknown_mode_is_rejected():
     with pytest.raises(ValueError):
         ev.prefix_for_mode("dense_only")

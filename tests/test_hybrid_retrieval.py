@@ -112,6 +112,8 @@ def _use(retrieval, monkeypatch, client, emb, sparse=None, mode=None):
     monkeypatch.setattr(retrieval, "_get_embeddings", lambda: emb)
     if sparse is not None:
         monkeypatch.setattr(retrieval, "_get_sparse_embeddings", lambda: sparse)
+    monkeypatch.delenv("RETRIEVAL_TOP_K", raising=False)
+    monkeypatch.delenv("ENABLE_RERANKER", raising=False)
     if mode is None:
         monkeypatch.delenv("RETRIEVAL_MODE", raising=False)
     else:
@@ -217,6 +219,50 @@ class _CfgClient:
 
     def get_collection(self, name):
         return self.cfg
+
+
+# --- R-012: RETRIEVAL_TOP_K (D-037) ------------------------------------------------
+
+def _spy(monkeypatch, client):
+    calls = []
+    real = client.query_points
+    monkeypatch.setattr(client, "query_points", lambda *a, **kw: calls.append(kw) or real(*a, **kw))
+    return calls
+
+
+def test_retrieval_top_k_sets_the_hybrid_limit_not_the_prefetch(retrieval, monkeypatch, client, sparse):
+    emb = HashEmbeddings()
+    _hybrid_collection(client, "exp_hyb_Test", emb, sparse, retrieval)
+    _use(retrieval, monkeypatch, client, emb, sparse, mode="hybrid")
+    monkeypatch.setenv("RETRIEVAL_TOP_K", "12")
+    calls = _spy(monkeypatch, client)
+    docs = retrieval.search("Test", "EBITDA FY26", collection="exp_hyb_Test")
+    assert calls[0]["limit"] == 12
+    assert all(p.limit == 24 for p in calls[0]["prefetch"])
+    assert len(docs) == 12
+
+
+def test_retrieval_top_k_defaults_to_8(retrieval, monkeypatch):
+    monkeypatch.delenv("RETRIEVAL_TOP_K", raising=False)
+    assert retrieval._top_k() == 8
+    monkeypatch.setenv("RETRIEVAL_TOP_K", " 12 ")
+    assert retrieval._top_k() == 12
+
+
+@pytest.mark.parametrize("value", ["0", "-1", "25", "abc", "12.5"])
+def test_retrieval_top_k_refuses_invalid_values(retrieval, monkeypatch, value):
+    monkeypatch.setenv("RETRIEVAL_TOP_K", value)
+    with pytest.raises(ValueError, match="RETRIEVAL_TOP_K"):
+        retrieval._top_k()
+
+
+def test_dense_mode_ignores_retrieval_top_k(retrieval, monkeypatch, client):
+    emb = HashEmbeddings()
+    _unnamed_collection(client, "exp_hdr_Test", emb)
+    _use(retrieval, monkeypatch, client, emb, mode="dense")
+    monkeypatch.setenv("RETRIEVAL_TOP_K", "12")
+    docs = retrieval.search("Test", "EBITDA FY26", collection="exp_hdr_Test")
+    assert len(docs) == 8  # prod's dense MMR k=8 is unchanged (R-012)
 
 
 @pytest.mark.parametrize("vectors, sparse, expected", [

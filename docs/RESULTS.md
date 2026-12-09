@@ -516,6 +516,51 @@ Artifacts: `eval/runs/hybrid-20261209T125609.json`,
 `eval/runs/hybrid-20261209T131008.json`, their `manual_verdicts-*` files,
 `eval/runs/check_index-exp_hyb_-20261209T124040.json`.
 
+## Slice 5a — reranker trial, MMR screen, top-k (2026-12-09, R-006, D-036, D-037)
+
+All checks are D-027 step 2 only (figure in a chunk sent to the answer model,
+51 numeric tuning items), no answer model. Pool = hybrid RRF top 24 on
+`exp_hyb_*` (dense 24 + bm25 24 prefetch, D-035). Latency = added time per
+query on the dev PC (Azure CPU NEEDS VERIFICATION).
+
+| Candidate | Step 2 top 8 | Step 2 top 12 | Added latency mean / p95 | Peak memory |
+|---|---|---|---|---|
+| Hybrid RRF order (Run 2 setup) | 24 | **30** | — | ~510 MB (query path) |
+| FlashRank MiniLM-L-12, pool 24, one batch (as specified) | 28 | — | +2,620 / 2,736 ms | ~2,300 MB |
+| MiniLM-L-12, pool 24, length-sorted batches of 4 | 26 | — | +1,491 / 1,939 ms | ~900 MB |
+| MiniLM-L-12, pool 24, one chunk at a time | 26 | — | +1,563 / 1,950 ms | ~700 MB |
+| MiniLM-L-12, pool 24, max 256 tokens | 25 | — | +948 / 1,064 ms | ~720 MB |
+| MiniLM-L-12, pool 12 | 25 | — | +763 / 1,034 ms | ~890 MB |
+| TinyBERT-L-2, pool 24 | 26 | — | +60 / 103 ms | ~670 MB |
+| MultiBERT-L-12, pool 24 | 20 | — | +1,929 / 2,479 ms | ~1,090 MB |
+| Classic MMR on the pool (dense-cosine relevance), lambda 0.5–0.9 | 14–19 | 20–25 | — | — |
+| Rank-aware MMR (RRF rank as relevance), lambda 0.3–0.9 | 24–25 | 30–32 | — | — |
+| Exact-duplicate removal, then RRF order | 24 | 31 | — | — |
+| Hybrid top 16 / top 24 | — | 32 / 40 | — | — |
+
+- Reranker as built (one 24-chunk batch) peaks 2,013 MB in a fresh process
+  (models 563 MB; the batch adds ~730 MB per call, twice). Real chunks: median 224
+  tokens, p95 593, 11.6% over the 512 cap. Batching cuts memory but changes the
+  chosen top 8 in ~5 of 20 pools (quantized model, batch-dependent scales).
+- `eval.step2_3way --setups C,P24,R` (80 items): C 24, P24 40, R 28; R gained
+  BLSPOLY-02, CRYSTALCP-01/-05/-16, HGSINDIALT-01/-05/-13, MAHACOAL-04 and lost
+  BLSPOLY-04/-11, HGSINDIALT-17, MAHACOAL-12; page hit C 61 / P24 70 / R 55.
+- Crowding in the hybrid top 8: most queries have a chunk pair above 0.95
+  cosine (mean max 0.947); 13 exact duplicates, all header-only table fragments
+  (e.g. `| Crystal Crop Protection | Limited |`) → Later list.
+- Run 2 wrong numeric answers by stage x pool position: retrieval 21 (15 with the
+  figure at pool ranks 9–24, 6 not in the top 24), parsing 7 (mostly derived or
+  "Nil" figures), generation 2 (BLSPOLY-11, CRYSTALCP-11: wrong EBITDA basis).
+
+**Decision (D-037):** reranker dropped by R-006's own rule (latency over the
++1,000 ms budget); code stays behind `ENABLE_RERANKER` (default off). No MMR in
+hybrid. Run 3 tests hybrid top 12 (`--mode hybrid12`, `RETRIEVAL_TOP_K=12`, R-012).
+`/diag` and `/bench` removed from `api/function_app.py`.
+
+Artifacts: `eval/runs/step2_3way-20261209T081421Z.json` (C, P24, R).
+The variant, MMR and top-k screens ran from gitignored `scratch/` scripts
+(`dump_pools80.py`, `step2_variants.py`, `mmr_screen.py`, `topk_step2.py`).
+
 ## Reproduce
 
 ```bash
@@ -527,6 +572,7 @@ Artifacts: `eval/runs/hybrid-20261209T125609.json`,
 .venv/Scripts/python -m eval.check_index --prefix exp_hdr_
 .venv/Scripts/python scratch/fastembed_parity.py --compare scratch/parity_0.2.7.npz --with-bm25
 .venv/Scripts/python -m eval.step2_3way
+.venv/Scripts/python -m eval.step2_3way --setups C,P24,R
 .venv/Scripts/python -m eval.check_index --prefix exp_hyb_
 .venv/Scripts/python -m eval.run_eval --mode hybrid --local --no-judge
 ```

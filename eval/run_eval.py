@@ -388,11 +388,22 @@ def three_step_aggregate(rows):
     }
 
 
+def score_recall(row, item, docs):
+    """recall@8 on the first 8 chunks (comparable across runs) + recall over all sent."""
+    from eval import evaluators as ev
+
+    recall = ev.retrieval_recall_py(docs[:8], item["page_ref"], k=len(docs[:8]) or None)
+    row["recall"] = recall["score"]
+    row["recall_comment"] = recall["comment"]
+    row["recall_all"] = ev.retrieval_recall_py(docs, item["page_ref"], k=len(docs) or None)["score"]
+
+
 def build_payload(mode, prefix, backend, rows, elapsed_s, models=None):
     from eval import evaluators as ev
 
     models = models or {"generation": GEN_MODEL, "judge": JUDGE_MODEL}
     recalled = [r["recall"] for r in rows if r.get("recall") is not None]
+    recalled_all = [r.get("recall_all", r["recall"]) for r in rows if r.get("recall") is not None]
     numeric = [r["numeric"] for r in rows if r.get("numeric") is not None]
     judged = [r["judge"] for r in rows if r.get("judge") is not None]
     latencies = [r["latency_ms"] for r in rows if r.get("latency_ms")]
@@ -406,6 +417,8 @@ def build_payload(mode, prefix, backend, rows, elapsed_s, models=None):
         "split": "holdout" if mode == "holdout" else "tuning",
         "collection_prefix": prefix,
         "retrieval_mode": os.environ.get("RETRIEVAL_MODE", "dense"),
+        "reranker": os.environ.get("ENABLE_RERANKER", "").strip().lower() in ("true", "1", "yes"),
+        "retrieval_k": int(os.environ.get("RETRIEVAL_TOP_K", "").strip() or 8),
         "backend": backend,
         "models": models,
         "finished_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -415,6 +428,8 @@ def build_payload(mode, prefix, backend, rows, elapsed_s, models=None):
             "errors": len(errors),
             "error_ids": errors,
             "retrieval_recall@8": mean(recalled),
+            # over every chunk sent to the answer model (= @8 unless RETRIEVAL_TOP_K differs)
+            "retrieval_recall@k": mean(recalled_all),
             "recall_n": len(recalled),
             "numeric_pass": mean(numeric),
             "numeric_n": len(numeric),
@@ -443,6 +458,8 @@ def run(mode, local, limit=None, rpm=DEFAULT_RPM, out_dir=RUNS_DIR, models=None,
     prefix = ev.prefix_for_mode(mode)
     # The run mode decides how retrieval queries the index (no stale env value).
     os.environ["RETRIEVAL_MODE"] = ev.retrieval_mode_for(mode)
+    os.environ["ENABLE_RERANKER"] = "true" if ev.reranker_for(mode) else "false"
+    os.environ["RETRIEVAL_TOP_K"] = str(ev.top_k_for(mode))
     backend = resolve_backend(local)
     if backend == "local":
         os.environ["LANGSMITH_TRACING"] = "false"
@@ -452,6 +469,8 @@ def run(mode, local, limit=None, rpm=DEFAULT_RPM, out_dir=RUNS_DIR, models=None,
     print(f"Items           : {len(items)}")
     print(f"Collection      : {prefix}<ipo_name>")
     print(f"Retrieval mode  : {os.environ['RETRIEVAL_MODE']}")
+    print(f"Reranker        : {os.environ['ENABLE_RERANKER']}")
+    print(f"Top k to model  : {os.environ['RETRIEVAL_TOP_K']}")
     print(f"Generation model: {PRIMARY_MODEL} (fallback {FALLBACK_MODEL})")
     print(f"API keys        : {len(api_keys())}")
     print(
@@ -528,9 +547,7 @@ def run(mode, local, limit=None, rpm=DEFAULT_RPM, out_dir=RUNS_DIR, models=None,
         row["answer"] = result.get("answer", "")
         record_retrieval(row, item, docs)
 
-        recall = ev.retrieval_recall_py(docs, item["page_ref"], k=len(docs) or None)
-        row["recall"] = recall["score"]
-        row["recall_comment"] = recall["comment"]
+        score_recall(row, item, docs)
 
         if item["type"] == "numeric":
             numeric = ev.numeric_match_py(row["answer"], item["expected_answer"],
@@ -639,6 +656,7 @@ def run(mode, local, limit=None, rpm=DEFAULT_RPM, out_dir=RUNS_DIR, models=None,
     print(f"judge model     : {active_judge}")
     print(f"items           : {aggregate['items']}  (errors {aggregate['errors']})")
     print(f"retrieval_recall@8: {aggregate['retrieval_recall@8']}  (n={aggregate['recall_n']})")
+    print(f"retrieval_recall@k: {aggregate['retrieval_recall@k']}  (k={payload['retrieval_k']})")
     print(f"numeric_pass    : {aggregate['numeric_pass']}  (n={aggregate['numeric_n']})")
     print(f"judge_pass      : {aggregate['judge_pass']}  (n={aggregate['judge_n']})")
     print(f"three-step      : {aggregate['three_step']}")

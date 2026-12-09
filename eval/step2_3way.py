@@ -8,12 +8,15 @@ and whether a retrieved chunk comes from a `page_ref` page (page hit, all items)
   B  dense plain top-8 (no MMR)               on exp_hdr_*
   C  hybrid: dense top-24 + bm25 top-24, RRF, plain top-8, on exp_hyb_*
   A2 dense + MMR on exp_hyb_* (named `dense` vector) — sanity: must equal A
+  P24 hybrid RRF top 24, no rerank (Slice 5: the pool the reranker sees; ceiling)
+  R  hybrid RRF top 24 -> FlashRank MiniLM-L-12 -> top 8 (Slice 5, D-036)
 
-A vs B = MMR effect, B vs C = hybrid effect. Holdout stays sealed.
+A vs B = MMR effect, B vs C = hybrid effect, C vs R = reranker effect. Holdout stays sealed.
 Retrieval is what run_eval's chain does with an empty chat history (the
 history-aware retriever passes the question straight through).
 
     .venv\Scripts\python -m eval.step2_3way
+    .venv\Scripts\python -m eval.step2_3way --setups C,P24,R   (Slice 5)
 """
 
 import argparse
@@ -50,6 +53,12 @@ def _dense(collection, mmr):
     return store.as_retriever(search_type="similarity", search_kwargs={"k": retrieval.DEFAULT_K})
 
 
+def _hybrid_pool(collection):
+    r = retrieval._hybrid_retriever(collection)
+    r.k = retrieval.RERANK_POOL_K
+    return r
+
+
 SETUPS = {
     "A": ("exp_hdr_", lambda c: _dense(c, mmr=True)),
     "B": ("exp_hdr_", lambda c: _dense(c, mmr=False)),
@@ -57,7 +66,19 @@ SETUPS = {
     "A2": ("exp_hyb_", lambda c: _dense(c, mmr=True)),
     # diagnostic: today's retriever on the Run 6 index (exp_ing_), vs A on exp_hdr_
     "I": ("exp_ing_", lambda c: _dense(c, mmr=True)),
+    "P24": ("exp_hyb_", _hybrid_pool),
+    "R": ("exp_hyb_", lambda c: retrieval._hybrid_retriever(c, rerank=True)),
 }
+
+
+def _rerank_tokens(question, docs):
+    """Tokens FlashRank sees per (query, chunk) pair, before its 512 cap."""
+    tok = retrieval._get_ranker().tokenizer
+    tok.no_truncation()
+    try:
+        return [len(tok.encode(question, d.page_content).ids) for d in docs]
+    finally:
+        tok.enable_truncation(max_length=retrieval.RERANK_MAX_LENGTH)
 
 
 def score(item, docs):
@@ -96,6 +117,8 @@ def main(argv=None):
             docs = retrievers[(s, collection)].invoke(item["question"])
             latency[s].append((time.perf_counter() - t0) * 1000)
             row[s] = score(item, docs)
+            if s == "P24":
+                row[s]["rerank_tokens"] = _rerank_tokens(item["question"], docs)
         print(f"{item['id']:<14} " + " ".join(
             f"{s}:{'S' if row[s]['step2'] else ('-' if row[s]['step2'] is None else '.')}"
             f"{'P' if row[s]['page_hit'] else '.'}" for s in setups), flush=True)
@@ -118,6 +141,18 @@ def main(argv=None):
         lost = [i for i, r in rows.items() if r["type"] == "numeric" and r[a]["step2"] and not r[b]["step2"]]
         return {"gained": gained, "lost": lost}
 
+    if "P24" in setups:
+        toks = sorted(t for r in rows.values() for t in r["P24"]["rerank_tokens"])
+        summary["P24"]["rerank_tokens"] = {
+            "median": toks[len(toks) // 2], "p95": toks[int(0.95 * (len(toks) - 1))],
+            "over_512_share": round(sum(t > retrieval.RERANK_MAX_LENGTH for t in toks) / len(toks), 3)}
+    try:
+        import psutil
+        mi = psutil.Process().memory_info()
+        summary["process_peak_mb"] = round(getattr(mi, "peak_wset", mi.rss) / 1e6)
+    except ImportError:
+        pass
+
     comparisons = {}
     if {"A", "B"} <= set(setups):
         comparisons["A_to_B_mmr_effect"] = flips("A", "B")
@@ -125,6 +160,11 @@ def main(argv=None):
         comparisons["B_to_C_hybrid_effect"] = flips("B", "C")
     if {"A", "C"} <= set(setups):
         comparisons["A_to_C_total"] = flips("A", "C")
+    if {"C", "R"} <= set(setups):
+        comparisons["C_to_R_reranker_effect"] = flips("C", "R")
+    if {"P24", "R"} <= set(setups):
+        comparisons["in_pool_but_not_in_R_top8"] = [
+            i for i, r in rows.items() if r["type"] == "numeric" and r["P24"]["step2"] and not r["R"]["step2"]]
     if {"A", "A2"} <= set(setups):
         same = sum(rows[i]["A"]["text_keys"] == rows[i]["A2"]["text_keys"] for i in rows)
         comparisons["A_equals_A2_same_chunks"] = f"{same}/{len(rows)}"

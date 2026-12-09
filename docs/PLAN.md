@@ -54,7 +54,7 @@
 
 ## Stage 2 — Measure the Levers on `exp_*`, One Change at a Time
 
-**Execution order (`D-020`):** parsing was fixed before retrieval, so the measured chain is Run 1 baseline → Slice 6 (f) Run 4 → Slice 6g Run 5 → Slice 6h → Slice 6i → Slice 6j Run 6 → Slice 6k (step 1 only, Run 7 skipped, `D-033`) → Slice 4 (d) Run 2 → Slice 5 (e) Run 3. Parsing is finished before retrieval (`D-024`, `D-025`); every later slice builds on the final parsed chunks.
+**Execution order (`D-020`):** parsing was fixed before retrieval, so the measured chain is Run 1 baseline → Slice 6 (f) Run 4 → Slice 6g Run 5 → Slice 6h → Slice 6i → Slice 6j Run 6 → Slice 6k (step 1 only, Run 7 skipped, `D-033`) → Slice 4 (d) Run 2 → Slice 5 (e) Run 3 (hybrid top 12). Parsing is finished before retrieval (`D-024`, `D-025`); every later slice builds on the final parsed chunks.
 
 **Keep/drop metric (`D-023`):** every keep/drop rule below is read on `manual_judge` overall (scorable items, errored items excluded from both sides of the delta); `retrieval_recall@8` is a diagnostic; `unanswerable` must stay at 1.000.
 
@@ -66,14 +66,15 @@
 - **Command:** `.venv\Scripts\python -m pytest tests/test_hybrid_retrieval.py -v` then `.venv\Scripts\python -m eval.run_eval --mode hybrid --local`
 - **Done gate:** Tests pass; `docs/RESULTS.md` logs `hybrid` delta vs the Run 6/6b average (`D-029`; no `manual_judge` run exists on `exp_hdr_*`, `D-033`) plus D-027 step 2 vs `exp_hdr_*`, and keep/drop decision (`>= +10 pp` `manual_judge`, `<= +500 ms`).
 
-### Slice 5 (e) — FlashRank Reranker & Probe Cleanup
-- **Goal:** Add `ENABLE_RERANKER` flag using FlashRank `ms-marco-MiniLM-L-12-v2` + singletons in `api/retrieval.py`, remove `/diag` & `/bench` from `api/function_app.py`, and run **Run 3 (`--mode rerank`)** on `exp_hyb_*`.
-- **Req IDs:** `R-006` (`D-005`, `D-008`).
-- **Files:** `api/retrieval.py`, `api/function_app.py`, `tests/test_reranker.py`, `docs/RESULTS.md`.
-- **Tests first:** `tests/test_reranker.py` — test singleton reuse, `ENABLE_RERANKER=true` rerank ordering, RSS < 1,500 MB, and `/diag` & `/bench` 404.
-- **Command:** `.venv\Scripts\python -m pytest tests/test_reranker.py -v` then `.venv\Scripts\python -m eval.run_eval --mode rerank --local`
-- **Done gate:** Tests pass, `/diag` & `/bench` removed, `docs/RESULTS.md` logs `rerank` delta and keep/drop decision (`>= +5 pp`, `< 1,500 MB` RSS, `<= +1,000 ms`).
-- **Diversity step (`D-034`):** after Run 3, check whether near-duplicate chunks crowd the reranked top 8; if so, choose MMR on the reranked list or a per-table/section cap, tests-first.
+### Slice 5 (e) — Reranker Trial, Probe Cleanup & Hybrid Top 12
+- **Goal:** Try FlashRank `ms-marco-MiniLM-L-12-v2` behind `ENABLE_RERANKER`, remove `/diag` & `/bench` from `api/function_app.py`, then run **Run 3 (`--mode hybrid12`)**: hybrid RRF top 12 on `exp_hyb_*` (`D-037`).
+- **Req IDs:** `R-006`, `R-012` (`D-005`, `D-008`, `D-035`, `D-037`).
+- **Files:** `api/retrieval.py`, `api/function_app.py`, `eval/evaluators.py`, `eval/run_eval.py`, `eval/step2_3way.py`, `tests/test_reranker.py`, `tests/test_hybrid_retrieval.py`, `tests/test_eval_harness.py`, `docs/RESULTS.md`.
+- **5a — ✅ done:** reranker built and dropped (latency over budget, `D-037`), probes removed, all candidates screened at step 2 (reranker variants, MMR, top-k).
+- **5b — `RETRIEVAL_TOP_K` + Run 3:** tests first (`RETRIEVAL_TOP_K` sets the hybrid limit, invalid refused, dense unchanged, `hybrid12` mode), then Run 3/3b with manual judging.
+- **Command:** `.venv\Scripts\python -m pytest tests/test_reranker.py tests/test_hybrid_retrieval.py tests/test_eval_harness.py -v` then `.venv\Scripts\python -m eval.run_eval --mode hybrid12 --local --no-judge`
+- **Done gate:** Tests pass, `/diag` & `/bench` removed, `docs/RESULTS.md` logs the reranker drop and the `hybrid12` delta with keep/drop (`>= +5 pp` `manual_judge`, `<= +1,000 ms` p95, `unanswerable` 1.000).
+- **Diversity step (`D-034`):** screened in 5a, not added (classic MMR hurts hybrid; rank-aware MMR +1/+2 at most, `D-037`).
 
 ### Slice 6 (f) — Parsing Upgrade (`DROP_TOC_FILTER` on `exp_parse_`) — ✅ done (Run 4; flag superseded by `D-019`)
 - **Goal:** Add `DROP_TOC_FILTER` flag in `document_processor.py` for 100% PyMuPDF Pass 1 scan + pdfplumber Pass 2, ingest into frozen `exp_parse_*`, and run **Run 4 (`--mode full_parse`)**.
@@ -162,7 +163,8 @@
 | **R-003** | Shared `api/retrieval.py`, baseline on `exp_base_*`, LangSmith + `--local`, `RESULTS.md` | `tests/test_retrieval_contract.py`, `tests/test_eval_harness.py` | Slice 2b, 2c |
 | **R-004** | No partial cache/Supabase write, 30s timeout, `meta`, Gemini baseline | `tests/test_extraction_resilience.py` | Slice 3 (c) |
 | **R-005** | `RETRIEVAL_MODE` (`dense`/`hybrid`) on `exp_hyb_*`, keep rule, `v2_` rebuild/deploy | `tests/test_hybrid_retrieval.py`, `tests/test_v2_cutover.py` | Slice 4 (d), 7b |
-| **R-006** | `ENABLE_RERANKER` FlashRank + singletons, RSS < 1,500 MB, no `/diag`/`/bench`, keep rule | `tests/test_reranker.py` | Slice 5 (e) |
+| **R-006** | `ENABLE_RERANKER` FlashRank + singletons (dropped, `D-037`), RSS < 1,500 MB, no `/diag`/`/bench` | `tests/test_reranker.py` | Slice 5 (e) |
+| **R-012** | `RETRIEVAL_TOP_K` hybrid limit, `hybrid12` Run 3, keep rule | `tests/test_hybrid_retrieval.py`, `tests/test_eval_harness.py` | Slice 5 (e) |
 | **R-007** | All pages parsed (TOC path removed), table-structure chunks on `exp_tbl_*`, every table page reaches the table engine, borderless tables extracted, keep/Docling gate logged | `tests/test_parsing.py` | Slice 6 (f), 6g, 6h, 6j, 6k |
 | **R-008** | `--dry-run` default, junk/`*.pkl`/`exp_*` removed, `.venv` kept, `.gitignore` | `tests/test_cleanup.py` | Slice 7c |
 | **R-009** | Single-pass `holdout` eval logged in `docs/RESULTS.md` | `eval/run_eval.py --mode holdout` | Slice 7a |
