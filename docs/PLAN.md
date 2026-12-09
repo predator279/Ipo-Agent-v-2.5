@@ -73,6 +73,7 @@
 - **Tests first:** `tests/test_reranker.py` — test singleton reuse, `ENABLE_RERANKER=true` rerank ordering, RSS < 1,500 MB, and `/diag` & `/bench` 404.
 - **Command:** `.venv\Scripts\python -m pytest tests/test_reranker.py -v` then `.venv\Scripts\python -m eval.run_eval --mode rerank --local`
 - **Done gate:** Tests pass, `/diag` & `/bench` removed, `docs/RESULTS.md` logs `rerank` delta and keep/drop decision (`>= +5 pp`, `< 1,500 MB` RSS, `<= +1,000 ms`).
+- **Diversity step (`D-034`):** after Run 3, check whether near-duplicate chunks crowd the reranked top 8; if so, choose MMR on the reranked list or a per-table/section cap, tests-first.
 
 ### Slice 6 (f) — Parsing Upgrade (`DROP_TOC_FILTER` on `exp_parse_`) — ✅ done (Run 4; flag superseded by `D-019`)
 - **Goal:** Add `DROP_TOC_FILTER` flag in `document_processor.py` for 100% PyMuPDF Pass 1 scan + pdfplumber Pass 2, ingest into frozen `exp_parse_*`, and run **Run 4 (`--mode full_parse`)**.

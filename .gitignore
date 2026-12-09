@@ -60,3 +60,6 @@ desktop.ini
 # ── Logs ─────────────────────────────────────────────────────────────────────
 *.log
 logs/
+
+# ── Spike page renders (regenerable via spikes/table_gt/make_sample.py) ──────
+spikes/table_gt/pages/

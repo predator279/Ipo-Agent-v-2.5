@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table Page Labeller</title>
+<style>
+  :root { --bg:#f6f6f4; --panel:#fff; --ink:#1d1d1b; --muted:#6b6b66; --line:#ddd; --acc:#2b59c3; --fin:#1f7a4d; --txt:#8a5a00; --no:#7a7a7a; --uns:#b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161616; --panel:#202020; --ink:#eee; --muted:#9a9a9a; --line:#333; --acc:#7aa2ff; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.4 system-ui, sans-serif; background:var(--bg); color:var(--ink); display:flex; height:100vh; }
+  #view { flex:1; overflow:auto; display:flex; justify-content:center; align-items:flex-start; padding:12px; }
+  #view img { max-height:calc(100vh - 24px); max-width:100%; background:#fff; box-shadow:0 1px 6px rgba(0,0,0,.25); cursor:zoom-in; }
+  #view.zoom img { max-height:none; max-width:none; width:160%; cursor:zoom-out; }
+  #side { width:330px; background:var(--panel); border-left:1px solid var(--line); padding:14px; overflow:auto; display:flex; flex-direction:column; gap:12px; }
+  h1 { font-size:15px; margin:0; }
+  .muted { color:var(--muted); font-size:12px; }
+  .bar { height:6px; background:var(--line); border-radius:3px; overflow:hidden; }
+  .bar > div { height:100%; background:var(--acc); width:0; }
+  .grp { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  button { font:inherit; padding:8px; border:1px solid var(--line); border-radius:6px; background:transparent; color:var(--ink); cursor:pointer; text-align:left; }
+  button.on { border-color:var(--acc); box-shadow:inset 0 0 0 2px var(--acc); }
+  kbd { font:11px ui-monospace, monospace; border:1px solid var(--line); border-radius:3px; padding:0 4px; color:var(--muted); }
+  textarea { width:100%; min-height:48px; font:inherit; background:transparent; color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:6px; }
+  #state { font-weight:600; }
+  .row { display:flex; gap:6px; flex-wrap:wrap; }
+  .row button { flex:1; text-align:center; }
+</style>
+</head>
+<body>
+<div id="view"><img id="img" alt="page"></div>
+<div id="side">
+  <div>
+    <h1>Table page labeller</h1>
+    <div class="muted" id="pos"></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="muted" id="done"></div>
+  </div>
+  <div>
+    <div class="muted">1. What is on the page?</div>
+    <div class="grp">
+      <button data-label="financial_table"><kbd>F</kbd> Financial table</button>
+      <button data-label="text_table"><kbd>T</kbd> Text table</button>
+      <button data-label="no_table"><kbd>N</kbd> No table</button>
+      <button data-label="unsure"><kbd>U</kbd> Unsure</button>
+    </div>
+  </div>
+  <div>
+    <div class="muted">2. If a table: how is it drawn?</div>
+    <div class="grp">
+      <button data-ruled="ruled"><kbd>L</kbd> Ruled (lines)</button>
+      <button data-ruled="borderless"><kbd>B</kbd> Borderless</button>
+      <button data-ruled="mixed"><kbd>M</kbd> Mixed</button>
+    </div>
+  </div>
+  <div>
+    <div class="muted">Note (optional) <kbd>/</kbd> to type, <kbd>Esc</kbd> to leave</div>
+    <textarea id="note"></textarea>
+  </div>
+  <div id="state"></div>
+  <div class="row">
+    <button id="prev"><kbd>←</kbd> Prev</button>
+    <button id="next">Next <kbd>→</kbd></button>
+    <button id="jump"><kbd>J</kbd> Next unlabelled</button>
+  </div>
+  <div class="muted">Click the page or press <kbd>Z</kbd> to zoom. Labels auto-save in this browser.</div>
+  <div class="row">
+    <button id="csv">Export CSV</button>
+    <button id="json">Export JSON</button>
+    <button id="imp">Import JSON</button>
+  </div>
+  <input type="file" id="file" accept=".json" hidden>
+</div>
+<script>
+const ITEMS = [{"id": 1, "key": "CRYSTALCP_p393", "png": "pages/CRYSTALCP_p393.png"}, {"id": 2, "key": "BLS_p155", "png": "pages/BLS_p155.png"}, {"id": 3, "key": "CRYSTALCP_p125", "png": "pages/CRYSTALCP_p125.png"}, {"id": 4, "key": "BCSSL_p528", "png": "pages/BCSSL_p528.png"}, {"id": 5, "key": "MAHACOAL_p535", "png": "pages/MAHACOAL_p535.png"}, {"id": 6, "key": "CRYSTALCP_p034", "png": "pages/CRYSTALCP_p034.png"}, {"id": 7, "key": "HGS_p298", "png": "pages/HGS_p298.png"}, {"id": 8, "key": "MAHACOAL_p060", "png": "pages/MAHACOAL_p060.png"}, {"id": 9, "key": "BLS_p385", "png": "pages/BLS_p385.png"}, {"id": 10, "key": "BCSSL_p123", "png": "pages/BCSSL_p123.png"}, {"id": 11, "key": "HGS_p084", "png": "pages/HGS_p084.png"}, {"id": 12, "key": "CRYSTALCP_p450", "png": "pages/CRYSTALCP_p450.png"}, {"id": 13, "key": "BLS_p330", "png": "pages/BLS_p330.png"}, {"id": 14, "key": "CRYSTALCP_p399", "png": "pages/CRYSTALCP_p399.png"}, {"id": 15, "key": "HGS_p281", "png": "pages/HGS_p281.png"}, {"id": 16, "key": "BCSSL_p085", "png": "pages/BCSSL_p085.png"}, {"id": 17, "key": "BLS_p082", "png": "pages/BLS_p082.png"}, {"id": 18, "key": "HGS_p121", "png": "pages/HGS_p121.png"}, {"id": 19, "key": "BCSSL_p559", "png": "pages/BCSSL_p559.png"}, {"id": 20, "key": "HGS_p351", "png": "pages/HGS_p351.png"}, {"id": 21, "key": "CRYSTALCP_p057", "png": "pages/CRYSTALCP_p057.png"}, {"id": 22, "key": "HGS_p041", "png": "pages/HGS_p041.png"}, {"id": 23, "key": "HGS_p078", "png": "pages/HGS_p078.png"}, {"id": 24, "key": "BCSSL_p361", "png": "pages/BCSSL_p361.png"}, {"id": 25, "key": "CRYSTALCP_p394", "png": "pages/CRYSTALCP_p394.png"}, {"id": 26, "key": "MAHACOAL_p356", "png": "pages/MAHACOAL_p356.png"}, {"id": 27, "key": "BCSSL_p291", "png": "pages/BCSSL_p291.png"}, {"id": 28, "key": "MAHACOAL_p234", "png": "pages/MAHACOAL_p234.png"}, {"id": 29, "key": "BCSSL_p039", "png": "pages/BCSSL_p039.png"}, {"id": 30, "key": "HGS_p026", "png": "pages/HGS_p026.png"}, {"id": 31, "key": "BLS_p005", "png": "pages/BLS_p005.png"}, {"id": 32, "key": "CRYSTALCP_p600", "png": "pages/CRYSTALCP_p600.png"}, {"id": 33, "key": "MAHACOAL_p505", "png": "pages/MAHACOAL_p505.png"}, {"id": 34, "key": "CRYSTALCP_p443", "png": "pages/CRYSTALCP_p443.png"}, {"id": 35, "key": "CRYSTALCP_p351", "png": "pages/CRYSTALCP_p351.png"}, {"id": 36, "key": "BLS_p536", "png": "pages/BLS_p536.png"}, {"id": 37, "key": "MAHACOAL_p485", "png": "pages/MAHACOAL_p485.png"}, {"id": 38, "key": "CRYSTALCP_p556", "png": "pages/CRYSTALCP_p556.png"}, {"id": 39, "key": "CRYSTALCP_p011", "png": "pages/CRYSTALCP_p011.png"}, {"id": 40, "key": "BCSSL_p084", "png": "pages/BCSSL_p084.png"}, {"id": 41, "key": "BCSSL_p001", "png": "pages/BCSSL_p001.png"}, {"id": 42, "key": "HGS_p169", "png": "pages/HGS_p169.png"}, {"id": 43, "key": "BLS_p346", "png": "pages/BLS_p346.png"}, {"id": 44, "key": "HGS_p309", "png": "pages/HGS_p309.png"}, {"id": 45, "key": "BLS_p329", "png": "pages/BLS_p329.png"}, {"id": 46, "key": "HGS_p176", "png": "pages/HGS_p176.png"}, {"id": 47, "key": "CRYSTALCP_p445", "png": "pages/CRYSTALCP_p445.png"}, {"id": 48, "key": "BCSSL_p229", "png": "pages/BCSSL_p229.png"}, {"id": 49, "key": "BCSSL_p515", "png": "pages/BCSSL_p515.png"}, {"id": 50, "key": "BLS_p046", "png": "pages/BLS_p046.png"}, {"id": 51, "key": "MAHACOAL_p023", "png": "pages/MAHACOAL_p023.png"}, {"id": 52, "key": "HGS_p132", "png": "pages/HGS_p132.png"}, {"id": 53, "key": "BCSSL_p485", "png": "pages/BCSSL_p485.png"}, {"id": 54, "key": "BLS_p400", "png": "pages/BLS_p400.png"}, {"id": 55, "key": "MAHACOAL_p015", "png": "pages/MAHACOAL_p015.png"}, {"id": 56, "key": "MAHACOAL_p631", "png": "pages/MAHACOAL_p631.png"}, {"id": 57, "key": "BLS_p140", "png": "pages/BLS_p140.png"}, {"id": 58, "key": "BLS_p411", "png": "pages/BLS_p411.png"}, {"id": 59, "key": "BCSSL_p377", "png": "pages/BCSSL_p377.png"}, {"id": 60, "key": "BCSSL_p357", "png": "pages/BCSSL_p357.png"}, {"id": 61, "key": "BCSSL_p582", "png": "pages/BCSSL_p582.png"}, {"id": 62, "key": "CRYSTALCP_p557", "png": "pages/CRYSTALCP_p557.png"}, {"id": 63, "key": "CRYSTALCP_p009", "png": "pages/CRYSTALCP_p009.png"}, {"id": 64, "key": "MAHACOAL_p451", "png": "pages/MAHACOAL_p451.png"}, {"id": 65, "key": "HGS_p074", "png": "pages/HGS_p074.png"}, {"id": 66, "key": "CRYSTALCP_p124", "png": "pages/CRYSTALCP_p124.png"}, {"id": 67, "key": "BCSSL_p407", "png": "pages/BCSSL_p407.png"}, {"id": 68, "key": "CRYSTALCP_p312", "png": "pages/CRYSTALCP_p312.png"}, {"id": 69, "key": "HGS_p080", "png": "pages/HGS_p080.png"}, {"id": 70, "key": "HGS_p049", "png": "pages/HGS_p049.png"}, {"id": 71, "key": "MAHACOAL_p378", "png": "pages/MAHACOAL_p378.png"}, {"id": 72, "key": "MAHACOAL_p605", "png": "pages/MAHACOAL_p605.png"}, {"id": 73, "key": "HGS_p092", "png": "pages/HGS_p092.png"}, {"id": 74, "key": "CRYSTALCP_p525", "png": "pages/CRYSTALCP_p525.png"}, {"id": 75, "key": "HGS_p125", "png": "pages/HGS_p125.png"}, {"id": 76, "key": "BLS_p185", "png": "pages/BLS_p185.png"}, {"id": 77, "key": "BCSSL_p399", "png": "pages/BCSSL_p399.png"}, {"id": 78, "key": "BCSSL_p181", "png": "pages/BCSSL_p181.png"}, {"id": 79, "key": "BCSSL_p484", "png": "pages/BCSSL_p484.png"}, {"id": 80, "key": "CRYSTALCP_p612", "png": "pages/CRYSTALCP_p612.png"}, {"id": 81, "key": "HGS_p212", "png": "pages/HGS_p212.png"}, {"id": 82, "key": "CRYSTALCP_p343", "png": "pages/CRYSTALCP_p343.png"}, {"id": 83, "key": "MAHACOAL_p629", "png": "pages/MAHACOAL_p629.png"}, {"id": 84, "key": "HGS_p380", "png": "pages/HGS_p380.png"}, {"id": 85, "key": "BLS_p412", "png": "pages/BLS_p412.png"}, {"id": 86, "key": "BLS_p372", "png": "pages/BLS_p372.png"}, {"id": 87, "key": "BCSSL_p596", "png": "pages/BCSSL_p596.png"}, {"id": 88, "key": "MAHACOAL_p536", "png": "pages/MAHACOAL_p536.png"}, {"id": 89, "key": "CRYSTALCP_p066", "png": "pages/CRYSTALCP_p066.png"}, {"id": 90, "key": "MAHACOAL_p163", "png": "pages/MAHACOAL_p163.png"}, {"id": 91, "key": "BLS_p012", "png": "pages/BLS_p012.png"}, {"id": 92, "key": "CRYSTALCP_p506", "png": "pages/CRYSTALCP_p506.png"}, {"id": 93, "key": "BCSSL_p534", "png": "pages/BCSSL_p534.png"}, {"id": 94, "key": "CRYSTALCP_p410", "png": "pages/CRYSTALCP_p410.png"}, {"id": 95, "key": "BLS_p465", "png": "pages/BLS_p465.png"}, {"id": 96, "key": "CRYSTALCP_p364", "png": "pages/CRYSTALCP_p364.png"}, {"id": 97, "key": "BCSSL_p313", "png": "pages/BCSSL_p313.png"}, {"id": 98, "key": "CRYSTALCP_p068", "png": "pages/CRYSTALCP_p068.png"}, {"id": 99, "key": "BLS_p530", "png": "pages/BLS_p530.png"}, {"id": 100, "key": "BLS_p231", "png": "pages/BLS_p231.png"}, {"id": 101, "key": "BLS_p390", "png": "pages/BLS_p390.png"}, {"id": 102, "key": "HGS_p024", "png": "pages/HGS_p024.png"}, {"id": 103, "key": "CRYSTALCP_p217", "png": "pages/CRYSTALCP_p217.png"}, {"id": 104, "key": "BCSSL_p442", "png": "pages/BCSSL_p442.png"}, {"id": 105, "key": "BLS_p282", "png": "pages/BLS_p282.png"}, {"id": 106, "key": "MAHACOAL_p556", "png": "pages/MAHACOAL_p556.png"}, {"id": 107, "key": "MAHACOAL_p181", "png": "pages/MAHACOAL_p181.png"}, {"id": 108, "key": "BLS_p163", "png": "pages/BLS_p163.png"}, {"id": 109, "key": "BCSSL_p269", "png": "pages/BCSSL_p269.png"}, {"id": 110, "key": "BLS_p470", "png": "pages/BLS_p470.png"}, {"id": 111, "key": "BLS_p265", "png": "pages/BLS_p265.png"}, {"id": 112, "key": "BCSSL_p369", "png": "pages/BCSSL_p369.png"}, {"id": 113, "key": "BCSSL_p099", "png": "pages/BCSSL_p099.png"}, {"id": 114, "key": "MAHACOAL_p463", "png": "pages/MAHACOAL_p463.png"}, {"id": 115, "key": "CRYSTALCP_p050", "png": "pages/CRYSTALCP_p050.png"}, {"id": 116, "key": "MAHACOAL_p588", "png": "pages/MAHACOAL_p588.png"}, {"id": 117, "key": "BLS_p275", "png": "pages/BLS_p275.png"}, {"id": 118, "key": "BCSSL_p299", "png": "pages/BCSSL_p299.png"}, {"id": 119, "key": "BLS_p409", "png": "pages/BLS_p409.png"}, {"id": 120, "key": "BLS_p259", "png": "pages/BLS_p259.png"}, {"id": 121, "key": "MAHACOAL_p021", "png": "pages/MAHACOAL_p021.png"}, {"id": 122, "key": "MAHACOAL_p502", "png": "pages/MAHACOAL_p502.png"}, {"id": 123, "key": "BLS_p199", "png": "pages/BLS_p199.png"}, {"id": 124, "key": "HGS_p201", "png": "pages/HGS_p201.png"}, {"id": 125, "key": "HGS_p292", "png": "pages/HGS_p292.png"}, {"id": 126, "key": "BCSSL_p564", "png": "pages/BCSSL_p564.png"}, {"id": 127, "key": "HGS_p277", "png": "pages/HGS_p277.png"}, {"id": 128, "key": "MAHACOAL_p543", "png": "pages/MAHACOAL_p543.png"}, {"id": 129, "key": "BLS_p180", "png": "pages/BLS_p180.png"}, {"id": 130, "key": "HGS_p197", "png": "pages/HGS_p197.png"}, {"id": 131, "key": "BCSSL_p322", "png": "pages/BCSSL_p322.png"}, {"id": 132, "key": "BCSSL_p199", "png": "pages/BCSSL_p199.png"}, {"id": 133, "key": "MAHACOAL_p398", "png": "pages/MAHACOAL_p398.png"}, {"id": 134, "key": "HGS_p052", "png": "pages/HGS_p052.png"}, {"id": 135, "key": "MAHACOAL_p325", "png": "pages/MAHACOAL_p325.png"}, {"id": 136, "key": "HGS_p217", "png": "pages/HGS_p217.png"}, {"id": 137, "key": "MAHACOAL_p547", "png": "pages/MAHACOAL_p547.png"}, {"id": 138, "key": "MAHACOAL_p646", "png": "pages/MAHACOAL_p646.png"}, {"id": 139, "key": "MAHACOAL_p083", "png": "pages/MAHACOAL_p083.png"}, {"id": 140, "key": "MAHACOAL_p465", "png": "pages/MAHACOAL_p465.png"}, {"id": 141, "key": "MAHACOAL_p120", "png": "pages/MAHACOAL_p120.png"}, {"id": 142, "key": "CRYSTALCP_p571", "png": "pages/CRYSTALCP_p571.png"}, {"id": 143, "key": "CRYSTALCP_p309", "png": "pages/CRYSTALCP_p309.png"}, {"id": 144, "key": "HGS_p040", "png": "pages/HGS_p040.png"}, {"id": 145, "key": "CRYSTALCP_p081", "png": "pages/CRYSTALCP_p081.png"}, {"id": 146, "key": "BLS_p294", "png": "pages/BLS_p294.png"}, {"id": 147, "key": "HGS_p091", "png": "pages/HGS_p091.png"}, {"id": 148, "key": "HGS_p061", "png": "pages/HGS_p061.png"}, {"id": 149, "key": "HGS_p282", "png": "pages/HGS_p282.png"}, {"id": 150, "key": "MAHACOAL_p459", "png": "pages/MAHACOAL_p459.png"}];
+const KEY = "table_gt_labels_v1";
+let labels = {};
+try { labels = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { labels = {}; }
+let i = 0;
+const $ = s => document.querySelector(s);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(labels)); } catch (e) {} };
+const cur = () => labels[ITEMS[i].key] || (labels[ITEMS[i].key] = {});
+const complete = l => l && l.label && (l.label === "no_table" || l.label === "unsure" || l.ruled);
+
+function render() {
+  const it = ITEMS[i], l = labels[it.key] || {};
+  $("#img").src = it.png;
+  $("#pos").textContent = `Page ${i + 1} of ${ITEMS.length}  ·  ${it.key}`;
+  const n = ITEMS.filter(x => complete(labels[x.key])).length;
+  $("#prog").style.width = (100 * n / ITEMS.length) + "%";
+  $("#done").textContent = `${n} labelled, ${ITEMS.length - n} to go`;
+  document.querySelectorAll("[data-label]").forEach(b => b.classList.toggle("on", b.dataset.label === l.label));
+  document.querySelectorAll("[data-ruled]").forEach(b => b.classList.toggle("on", b.dataset.ruled === l.ruled));
+  $("#note").value = l.note || "";
+  $("#state").textContent = complete(l) ? "✓ labelled" : (l.label ? "pick how it is drawn" : "");
+  $("#view").classList.remove("zoom");
+  $("#view").scrollTo(0, 0);
+}
+function go(d) { i = Math.max(0, Math.min(ITEMS.length - 1, i + d)); render(); }
+function setLabel(v) {
+  const l = cur(); l.label = v;
+  if (v === "no_table" || v === "unsure") { delete l.ruled; save(); go(1); } else { save(); render(); }
+}
+function setRuled(v) {
+  const l = cur(); if (!l.label || l.label === "no_table" || l.label === "unsure") return;
+  l.ruled = v; save(); go(1);
+}
+function download(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click();
+}
+document.querySelectorAll("[data-label]").forEach(b => b.onclick = () => setLabel(b.dataset.label));
+document.querySelectorAll("[data-ruled]").forEach(b => b.onclick = () => setRuled(b.dataset.ruled));
+$("#prev").onclick = () => go(-1);
+$("#next").onclick = () => go(1);
+$("#jump").onclick = () => { const k = ITEMS.findIndex(x => !complete(labels[x.key])); if (k >= 0) { i = k; render(); } };
+$("#img").onclick = () => $("#view").classList.toggle("zoom");
+$("#note").oninput = e => { cur().note = e.target.value; save(); };
+$("#csv").onclick = () => {
+  const rows = [["id", "key", "label", "ruled", "note"]].concat(ITEMS.map(x => {
+    const l = labels[x.key] || {}; return [x.id, x.key, l.label || "", l.ruled || "", (l.note || "").replace(/"/g, '""')];
+  }));
+  download("table_gt_labels.csv", rows.map(r => r.map(c => `"${c}"`).join(",")).join("\n"), "text/csv");
+};
+$("#json").onclick = () => download("table_gt_labels.json", JSON.stringify(labels, null, 1), "application/json");
+$("#imp").onclick = () => $("#file").click();
+$("#file").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => { labels = Object.assign(labels, JSON.parse(t)); save(); render(); });
+};
+document.addEventListener("keydown", e => {
+  if (e.target === $("#note")) { if (e.key === "Escape") e.target.blur(); return; }
+  const k = e.key.toLowerCase();
+  const map = { f: () => setLabel("financial_table"), t: () => setLabel("text_table"), n: () => setLabel("no_table"),
+    u: () => setLabel("unsure"), l: () => setRuled("ruled"), b: () => setRuled("borderless"), m: () => setRuled("mixed"),
+    arrowleft: () => go(-1), arrowright: () => go(1), j: () => $("#jump").click(), z: () => $("#img").click(),
+    "/": () => $("#note").focus() };
+  if (map[k]) { e.preventDefault(); map[k](); }
+});
+render();
+</script>
+</body>
+</html>
