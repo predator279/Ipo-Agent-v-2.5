@@ -58,7 +58,7 @@
 
 **Keep/drop metric (`D-023`):** every keep/drop rule below is read on `manual_judge` overall (scorable items, errored items excluded from both sides of the delta); `retrieval_recall@8` is a diagnostic; `unanswerable` must stay at 1.000.
 
-### Slice 4 (d) — Hybrid Retrieval (`exp_hyb_`)
+### Slice 4 (d) — Hybrid Retrieval (`exp_hyb_`) — ✅ done (Run 2/2b, hybrid kept, +15.1 pp)
 - **Goal:** Index dense + `Qdrant/bm25` sparse vectors (`Modifier.IDF`) into frozen `exp_hyb_*` collections built from the final parsed chunks of Slice 6k (`parsed_chunks_cache_exp_hdr/`, the `exp_hdr_*` set) (`D-020`, `D-033`), support `RETRIEVAL_MODE=dense|hybrid` (`Fusion.RRF`) in `api/retrieval.py` (handling both unnamed and named dense vectors), and run **Run 2 (`--mode hybrid`)**. Includes the deferred `fastembed==0.9.1` bump with dense-parity and RSS checks (see `docs/STATE.md`).
 - **Req IDs:** `R-005` (`D-005`, `D-008`).
 - **Files:** `chatbot_agent.py`, `api/retrieval.py`, `tests/test_hybrid_retrieval.py`, `docs/RESULTS.md`.
