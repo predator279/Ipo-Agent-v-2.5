@@ -29,6 +29,8 @@ DENSE_VECTOR_NAME = "dense"
 SPARSE_VECTOR_NAME = "sparse"
 SPARSE_MODEL = "Qdrant/bm25"
 HYBRID_PREFETCH_K = 24
+# Chunks hybrid sends to the answer model: 12 since Run 3 (R-012 kept, D-037).
+HYBRID_TOP_K = 12
 RETRIEVAL_MODES = ("dense", "hybrid")
 # Slice 5 reranker (R-006, D-036): hybrid RRF top 24 -> FlashRank -> best 8.
 RERANK_MODEL = "ms-marco-MiniLM-L-12-v2"
@@ -218,12 +220,12 @@ def rerank_docs(query: str, docs, k: int = DEFAULT_K):
 def _top_k() -> int:
     """`RETRIEVAL_TOP_K`: chunks hybrid sends to the answer model (R-012, D-037).
 
-    Default 8; must be a whole number from 1 to the prefetch depth (24).
+    Default 12 (HYBRID_TOP_K); must be a whole number from 1 to the prefetch depth (24).
     Dense mode keeps prod's MMR k=8 and does not read it.
     """
     raw = os.environ.get("RETRIEVAL_TOP_K", "").strip()
     if not raw:
-        return DEFAULT_K
+        return HYBRID_TOP_K
     if not raw.isdigit() or not 1 <= int(raw) <= HYBRID_PREFETCH_K:
         raise ValueError(
             f"RETRIEVAL_TOP_K={raw!r} is not supported; use a whole number from 1 to {HYBRID_PREFETCH_K}."

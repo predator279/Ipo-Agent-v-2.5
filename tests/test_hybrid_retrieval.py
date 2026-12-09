@@ -137,7 +137,8 @@ def test_hybrid_constants_match_d035(retrieval):
     assert retrieval.SPARSE_VECTOR_NAME == "sparse"
     assert retrieval.SPARSE_MODEL == "Qdrant/bm25"
     assert retrieval.HYBRID_PREFETCH_K == 24
-    assert retrieval.DEFAULT_K == 8
+    assert retrieval.DEFAULT_K == 8          # dense MMR k (prod, unchanged)
+    assert retrieval.HYBRID_TOP_K == 12      # R-012 kept (Run 3, D-037)
 
 
 # --- dense on unnamed and named vectors ------------------------------------------
@@ -174,6 +175,7 @@ def test_hybrid_prefetches_24_each_fuses_rrf_returns_plain_top_8(
     emb = HashEmbeddings()
     _hybrid_collection(client, "exp_hyb_Test", emb, sparse, retrieval)
     _use(retrieval, monkeypatch, client, emb, sparse, mode="hybrid")
+    monkeypatch.setenv("RETRIEVAL_TOP_K", "8")  # the Run 2 setting (D-035)
 
     calls = []
     real = client.query_points
@@ -242,11 +244,12 @@ def test_retrieval_top_k_sets_the_hybrid_limit_not_the_prefetch(retrieval, monke
     assert len(docs) == 12
 
 
-def test_retrieval_top_k_defaults_to_8(retrieval, monkeypatch):
+def test_retrieval_top_k_defaults_to_12(retrieval, monkeypatch):
+    # R-012 keep rule passed in Run 3 (+8.8 pp), so hybrid's default is 12.
     monkeypatch.delenv("RETRIEVAL_TOP_K", raising=False)
-    assert retrieval._top_k() == 8
-    monkeypatch.setenv("RETRIEVAL_TOP_K", " 12 ")
     assert retrieval._top_k() == 12
+    monkeypatch.setenv("RETRIEVAL_TOP_K", " 8 ")
+    assert retrieval._top_k() == 8
 
 
 @pytest.mark.parametrize("value", ["0", "-1", "25", "abc", "12.5"])
@@ -316,7 +319,7 @@ def test_hybrid_retriever_works_inside_the_rag_chain(retrieval, monkeypatch, cli
 
     result = retrieval.get_rag_chain("Test", collection="exp_hyb_Test").invoke(
         {"input": "EBITDA FY26", "chat_history": []})
-    assert len(result["context"]) == 8
+    assert len(result["context"]) == 12  # hybrid default top 12 (R-012)
 
 
 # --- sparse vectors and the ingest layout -------------------------------------------

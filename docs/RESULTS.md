@@ -561,6 +561,47 @@ Artifacts: `eval/runs/step2_3way-20261209T081421Z.json` (C, P24, R).
 The variant, MMR and top-k screens ran from gitignored `scratch/` scripts
 (`dump_pools80.py`, `step2_variants.py`, `mmr_screen.py`, `topk_step2.py`).
 
+## Run 3 / 3b — `hybrid12` on `exp_hyb_*` (2026-12-09, Slice 5b, R-012, D-037)
+
+`--mode hybrid12 --local --no-judge` (hybrid RRF, dense 24 + bm25 24 prefetch,
+**top 12** to the answer model, reranker off), `gemini-3.5-flash-lite`, 80
+tuning items, 0 errors in both runs. Manual verdicts drafted by Claude, checked
+and accepted by the user.
+
+| Metric | Run 2 | Run 2b | Run 3 | Run 3b |
+|---|---|---|---|---|
+| `manual_judge` | 47/80 | 47/80 | **55/80 (0.6875)** | **53/80 (0.6625)** |
+| — numeric | 24/51 | 24/51 | 29/51 | 27/51 |
+| — qualitative | 13/19 | 13/19 | 16/19 | 16/19 |
+| — unanswerable | 10/10 | 10/10 | **10/10** | **10/10** |
+| `retrieval_recall@8` / `@k` (k=12) | 0.7625 | 0.7625 | 0.7625 / 0.80 | 0.7625 / 0.80 |
+| `numeric_match` | 0.4314 | 0.4510 | 0.5098 | 0.5098 |
+| D-027 step 2 retrieved / step 3 answered (51) | 24 / 22 | 24 / 23 | 30 / 26 | 30 / 26 |
+| Failure stages pass / retrieval / parsing / generation | 18/21/9/3 | 18/21/9/3 | 23/15/9/4 | 22/15/9/5 |
+| Citation accuracy | 100% | 100% | 99.1% (115/116) | 100% (123) |
+| Latency mean / p95 | 10.4 / 18.7 s | 10.2 / 16.1 s | 9.9 / 11.9 s | 9.9 / 12.3 s |
+
+**D-029 reading** (80 items scorable in all four runs): Run 2/2b average 47
+(58.75%); Run 3 55, Run 3b 53 (average 67.50%) → **+8.8 pp**.
+
+**Keep rule (R-012):** `manual_judge` >= +5 pp ✅ (+8.8); p95 latency delta
+<= +1,000 ms ✅ (lower); `unanswerable` 1.000 ✅. **Decision: keep top 12**
+(user-accepted verdicts, 2026-12-09).
+
+- Wrong in both Run 2 runs, now right: BCSSL-15 (Run 3 only), BCSSL-17, BCSSL-18,
+  BLSPOLY-06, HGSINDIALT-01, HGSINDIALT-05, HGSINDIALT-13, MAHACOAL-04, MAHACOAL-18.
+- Right in both Run 2 runs, now wrong: BLSPOLY-16 (gives FY24/FY26 revenue but no
+  CAGR), BCSSL-13 (Run 3b only: says PAT margin "NA").
+- Run 3 vs 3b differ on 2 items (BCSSL-13, BCSSL-15).
+- `numeric_match` misses (no change made; Debug later). Not caused by `**` bold
+  markup (stripping it changes no score): (1) the year check does not tie
+  "as at March 31, 2026", "Fiscal Year 2026" or "FY 2025-26" to FY26 —
+  MAHACOAL-15 (both runs), HGSINDIALT-17 (Run 3), CRYSTALCP-15 (Run 2);
+  (2) the expected figure for HGSINDIALT-05 is read as 10 (face value) instead of 13.64.
+
+Artifacts: `eval/runs/hybrid12-20261209T151532.json`,
+`eval/runs/hybrid12-20261209T152902.json` and their `manual_verdicts-*` files.
+
 ## Reproduce
 
 ```bash
@@ -575,6 +616,7 @@ The variant, MMR and top-k screens ran from gitignored `scratch/` scripts
 .venv/Scripts/python -m eval.step2_3way --setups C,P24,R
 .venv/Scripts/python -m eval.check_index --prefix exp_hyb_
 .venv/Scripts/python -m eval.run_eval --mode hybrid --local --no-judge
+.venv/Scripts/python -m eval.run_eval --mode hybrid12 --local --no-judge
 ```
 
 Add `--limit N` for a smoke run, `--rpm` to change pacing (each invoke spends

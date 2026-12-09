@@ -123,7 +123,11 @@ def test_build_payload_records_retrieval_k(monkeypatch):
     monkeypatch.setenv("RETRIEVAL_TOP_K", "12")
     assert run_eval.build_payload("hybrid12", "exp_hyb_", "local", [], 1.0)["retrieval_k"] == 12
     monkeypatch.delenv("RETRIEVAL_TOP_K")
-    assert run_eval.build_payload("hybrid", "exp_hyb_", "local", [], 1.0)["retrieval_k"] == 8
+    # unset: record what the retriever really uses (hybrid default 12, dense 8)
+    monkeypatch.setenv("RETRIEVAL_MODE", "hybrid")
+    assert run_eval.build_payload("hybrid", "exp_hyb_", "local", [], 1.0)["retrieval_k"] == 12
+    monkeypatch.setenv("RETRIEVAL_MODE", "dense")
+    assert run_eval.build_payload("header_fix", "exp_hdr_", "local", [], 1.0)["retrieval_k"] == 8
 
 
 def test_recall_at_8_stays_comparable_when_12_chunks_are_retrieved():
