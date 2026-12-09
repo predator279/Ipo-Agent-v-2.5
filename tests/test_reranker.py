@@ -95,6 +95,45 @@ def test_reranker_flag_is_off_by_default_and_strict(retrieval, monkeypatch):
         retrieval._reranker_enabled()
 
 
+def test_reranker_default_is_on_for_hybrid_and_off_for_dense(retrieval, monkeypatch):
+    # D-042: kept after Run 9/9b. Unset = on for hybrid; dense has no reranker path
+    # (D-005), so unset stays off there; an explicit value always wins.
+    monkeypatch.delenv("ENABLE_RERANKER", raising=False)
+    assert retrieval._reranker_for_mode("hybrid") is True
+    assert retrieval._reranker_for_mode("dense") is False
+    monkeypatch.setenv("ENABLE_RERANKER", "false")
+    assert retrieval._reranker_for_mode("hybrid") is False
+    monkeypatch.setenv("ENABLE_RERANKER", "true")
+    assert retrieval._reranker_for_mode("hybrid") is True
+    assert retrieval._reranker_for_mode("dense") is True  # explicit true; get_retriever refuses it
+
+
+def test_hybrid_reranks_by_default_when_flag_unset(retrieval, monkeypatch, client, sparse):
+    emb = HashEmbeddings()
+    _hybrid_collection(client, "exp_hyb_Test", emb, sparse, retrieval)
+    _use(retrieval, monkeypatch, client, emb, sparse, mode="hybrid")
+    monkeypatch.delenv("ENABLE_RERANKER", raising=False)
+    ranker = KeywordRanker()
+    monkeypatch.setattr(retrieval, "_get_ranker", lambda: ranker)
+    docs = retrieval.search("Test", "EBITDA FY26", collection="exp_hyb_Test")
+    assert ranker.calls and len(docs) == 12
+    assert all("rerank_score" in d.metadata for d in docs)
+
+
+def test_dense_default_is_unchanged_with_flag_unset(retrieval, monkeypatch, client):
+    _use(retrieval, monkeypatch, client, HashEmbeddings(), mode="dense")
+    monkeypatch.delenv("ENABLE_RERANKER", raising=False)
+    monkeypatch.setattr(retrieval, "_get_ranker",
+                        lambda: pytest.fail("dense must not load the ranker"))
+    class Store:
+        def as_retriever(self, **kwargs):
+            return kwargs
+
+    monkeypatch.setattr(retrieval, "_vectorstore", lambda *a, **kw: Store())
+    out = retrieval.get_retriever("Test", collection="exp_hdr_Test")  # builds, no refusal
+    assert out is not None
+
+
 def test_reranker_constants_match_d036(retrieval):
     assert retrieval.RERANK_MODEL == "ms-marco-MiniLM-L-12-v2"
     assert retrieval.RERANK_POOL_K == 24
@@ -176,7 +215,8 @@ def test_hybrid_with_reranker_fetches_24_and_returns_reranked_8(
     docs = retrieval.search("Test", "EBITDA FY26", collection="exp_hyb_Test")
 
     assert len(calls) == 1 and calls[0]["limit"] == 24
-    assert len(ranker.calls) == 1 and len(ranker.calls[0].passages) == 24
+    # Slice 5d (D-042): scored in length-sorted batches of 4 (24 -> 6 calls)
+    assert len(ranker.calls) == 6 and all(len(c.passages) == 4 for c in ranker.calls)
     assert len(docs) == 8
     assert docs[0].metadata["page"] == 147  # the only chunk with both query words
     scores = [d.metadata["rerank_score"] for d in docs]
@@ -200,7 +240,7 @@ def test_hybrid_without_reranker_is_unchanged(retrieval, monkeypatch, client, sp
     emb = HashEmbeddings()
     _hybrid_collection(client, "exp_hyb_Test", emb, sparse, retrieval)
     _use(retrieval, monkeypatch, client, emb, sparse, mode="hybrid")
-    monkeypatch.delenv("ENABLE_RERANKER", raising=False)
+    monkeypatch.setenv("ENABLE_RERANKER", "false")  # explicit off (the default is on, D-042)
     monkeypatch.setattr(retrieval, "_get_ranker",
                         lambda: pytest.fail("ranker must not load when ENABLE_RERANKER is off"))
     calls = []
@@ -275,3 +315,96 @@ def test_diag_and_bench_routes_are_removed():
     assert "diag" not in defs and "bench" not in defs
     # the real routes survive
     assert {"ipos", "ipos/{ipo_name}", "chat"} <= routes
+
+
+# --- Slice 5d: rewritten query, length-sorted batches of 4 (D-042) ----------------------
+
+def test_rerank_batch_size_is_4(retrieval):
+    assert retrieval.RERANK_BATCH_SIZE == 4
+
+
+def test_rerank_docs_scores_in_length_sorted_batches_of_4(retrieval, monkeypatch):
+    ranker = KeywordRanker()
+    monkeypatch.setattr(retrieval, "_get_ranker", lambda: ranker)
+    # 10 docs of strictly different lengths, shuffled
+    lengths = [50, 5, 90, 20, 70, 10, 60, 30, 80, 40]
+    docs = [Document(page_content="x" * n + " EBITDA", metadata={"n": n}) for n in lengths]
+    retrieval.rerank_docs("EBITDA", docs, k=10)
+    sizes = [len(c.passages) for c in ranker.calls]
+    assert sizes == [4, 4, 2]
+    seen = [len(p["text"]) for c in ranker.calls for p in c.passages]
+    assert seen == sorted(seen)  # shortest first, so batches pad little
+
+
+def test_rerank_docs_merges_batches_into_one_ranking(retrieval, monkeypatch):
+    monkeypatch.setattr(retrieval, "_get_ranker", lambda: KeywordRanker())
+    docs = [Document(page_content=f"{'filler ' * i}", metadata={"i": i}) for i in range(1, 10)]
+    docs.append(Document(page_content="EBITDA FY26 " + "pad " * 30, metadata={"i": 99}))  # longest, last batch
+    out = retrieval.rerank_docs("EBITDA FY26", docs, k=3)
+    assert out[0].metadata["i"] == 99  # a winner in the last batch still ranks first
+    scores = [d.metadata["rerank_score"] for d in out]
+    assert scores == sorted(scores, reverse=True)
+
+
+def test_rerank_docs_sends_ranker_the_query_it_is_given(retrieval, monkeypatch):
+    ranker = KeywordRanker()
+    monkeypatch.setattr(retrieval, "_get_ranker", lambda: ranker)
+    retrieval.rerank_docs("rewritten query", [Document(page_content="a", metadata={})], k=1)
+    assert {c.query for c in ranker.calls} == {"rewritten query"}
+
+
+def test_reranker_scores_the_rewritten_query_and_keeps_top_12(
+        retrieval, monkeypatch, client, sparse):
+    emb = HashEmbeddings()
+    _hybrid_collection(client, "exp_hyb_Test", emb, sparse, retrieval)
+    _use(retrieval, monkeypatch, client, emb, sparse, mode="hybrid")
+    monkeypatch.setenv("ENABLE_RERANKER", "true")
+    monkeypatch.setenv("QUERY_REWRITE", "true")
+    monkeypatch.setenv("RETRIEVAL_TOP_K", "12")
+    ranker = KeywordRanker()
+    monkeypatch.setattr(retrieval, "_get_ranker", lambda: ranker)
+
+    original = "What was Test Limited's EBITDA for FY26?"
+    docs = retrieval.search("Test", original, collection="exp_hyb_Test")
+
+    expected = retrieval.rewrite_query(original, "Test")
+    assert expected != original and "Test" not in expected
+    assert ranker.calls, "reranker did not run"
+    assert {c.query for c in ranker.calls} == {expected}  # never the original question
+    assert sum(len(c.passages) for c in ranker.calls) == 24  # pool 24
+    assert len(docs) == 12  # keep 12
+
+
+RSS_PROBE_RERANK = r"""
+import json, sys, psutil
+sys.path.insert(0, sys.argv[1])
+from api import retrieval
+from langchain_core.documents import Document
+emb = retrieval._get_embeddings()
+sp = retrieval._get_sparse_embeddings()
+passage = ("Restated consolidated statement of profit and loss | Fiscal 2026 | Fiscal 2025 | "
+           "Revenue from operations 34,942.83 | EBITDA 4,659.55 | PAT 2,701.12 | ") * 12
+query = retrieval.rewrite_query("What was Test Limited's EBITDA for FY26?", "Test")
+emb.embed_query(query); sp.embed_query(query)
+# 24 long (~600 token) chunks, the worst case for memory: 2 passes
+docs = [Document(page_content=passage + str(i), metadata={"i": i}) for i in range(24)]
+for _ in range(2):
+    retrieval.rerank_docs(query, docs, 12)
+mi = psutil.Process().memory_info()
+peak = getattr(mi, "peak_wset", None) or mi.rss
+print(json.dumps({"rss_mb": mi.rss / 1e6, "peak_mb": peak / 1e6}))
+"""
+
+
+def test_peak_rss_with_reranker_on_is_under_1500_mb(retrieval):
+    if not _model_cached(retrieval):
+        pytest.skip("FlashRank model not cached; run scratch/fetch_flashrank.py once")
+    import json
+    import subprocess
+    import sys
+    env = {**os.environ, "ENABLE_RERANKER": "true"}
+    out = subprocess.run([sys.executable, "-c", RSS_PROBE_RERANK, str(ROOT)],
+                         capture_output=True, text=True, timeout=600, env=env)
+    assert out.returncode == 0, out.stderr[-2000:]
+    mem = json.loads(out.stdout.strip().splitlines()[-1])
+    assert mem["peak_mb"] < 1500, f"peak {mem['peak_mb']:.0f} MB (RSS {mem['rss_mb']:.0f} MB)"

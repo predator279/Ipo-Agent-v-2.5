@@ -36,6 +36,7 @@ RETRIEVAL_MODES = ("dense", "hybrid")
 RERANK_MODEL = "ms-marco-MiniLM-L-12-v2"
 RERANK_POOL_K = 24
 RERANK_MAX_LENGTH = 512
+RERANK_BATCH_SIZE = 4  # D-042: length-sorted batches (memory); scores merged across batches
 
 # Lazy module-level singletons for embeddings & Qdrant client
 _EMBEDDINGS = None
@@ -185,6 +186,15 @@ def _reranker_enabled() -> bool:
     raise ValueError(f"ENABLE_RERANKER={value!r} is not supported; use true or false.")
 
 
+def _reranker_for_mode(mode: str) -> bool:
+    """Reranker switch for a retrieval mode (D-042): unset means on for hybrid
+    (kept after Run 9/9b) and off for dense, which has no reranker path (D-005);
+    an explicit true/false always wins, so `true` with dense is still refused."""
+    if not os.environ.get("ENABLE_RERANKER", "").strip():
+        return mode == "hybrid"
+    return _reranker_enabled()
+
+
 def _get_ranker():
     """FlashRank ranker, loaded once per process (R-006)."""
     global _RANKER
@@ -205,16 +215,24 @@ def rerank_docs(query: str, docs, k: int = DEFAULT_K):
     from flashrank import RerankRequest
     from langchain_core.documents import Document
 
+    # Length-sorted batches of RERANK_BATCH_SIZE (D-042): one 24-chunk batch pads
+    # every chunk to the longest and peaked ~2,000 MB; batches of 4 peak ~900 MB.
     passages = [{"id": i, "text": d.page_content} for i, d in enumerate(docs)]
-    ranked = _get_ranker().rerank(RerankRequest(query=query, passages=passages))
-    out = []
-    for r in ranked[:k]:
-        src = docs[r["id"]]
-        out.append(Document(
-            page_content=src.page_content,
-            metadata={**src.metadata, "rerank_score": float(r["score"])},
-        ))
-    return out
+    passages.sort(key=lambda p: len(p["text"]))
+    ranker = _get_ranker()
+    scores = {}
+    for j in range(0, len(passages), RERANK_BATCH_SIZE):
+        batch = passages[j:j + RERANK_BATCH_SIZE]
+        for r in ranker.rerank(RerankRequest(query=query, passages=batch)):
+            scores[r["id"]] = float(r["score"])
+    order = sorted(scores, key=lambda i: -scores[i])  # stable: ties keep batch order
+    return [
+        Document(
+            page_content=docs[i].page_content,
+            metadata={**docs[i].metadata, "rerank_score": scores[i]},
+        )
+        for i in order[:k]
+    ]
 
 
 def _top_k() -> int:
@@ -348,7 +366,7 @@ def _hybrid_retriever(collection: str, rerank: bool = False):
 def get_retriever(ipo_name: str, collection: str = None):
     """Dense MMR (prod's exact settings) or hybrid RRF, by RETRIEVAL_MODE."""
     mode = _retrieval_mode()
-    rerank = _reranker_enabled()
+    rerank = _reranker_for_mode(mode)
     name = collection_name(ipo_name, collection)
     if mode == "hybrid":
         return _with_rewrite(_hybrid_retriever(name, rerank=rerank), ipo_name)

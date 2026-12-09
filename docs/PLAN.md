@@ -84,6 +84,15 @@
 - **Command:** `.venv\Scripts\python -m pytest tests/test_query_rewrite.py tests/test_eval_harness.py -v` then `.venv\Scripts\python -m eval.run_eval --mode rewrite --local --no-judge`
 - **Done gate:** tests pass; `docs/RESULTS.md` logs the step 2 screen, the Run 8 delta and keep/drop (`>= +5 pp`, `<= +1,000 ms` p95, `unanswerable` 1.000).
 
+### Slice 5d — Reranker on today's path (Run 9) ✅ kept, default on (D-042)
+- **Goal:** re-enable FlashRank on hybrid + `QUERY_REWRITE`, pool 24 -> top 12, rewritten query, length-sorted batches of 4 (`D-042`); run **Run 9 / 9b (`--mode rerank12`)** on `exp_hyb_*` against Run 8/8b.
+- **Req IDs:** `R-006` (`D-005`, `D-036`, `D-037`, `D-040`, `D-042`).
+- **Files:** `api/retrieval.py`, `eval/evaluators.py`, `eval/run_eval.py`, `tests/test_reranker.py`, `tests/test_eval_harness.py`, `docs/RESULTS.md`.
+- **5d-1 (no answer model):** tests first, then batching + `rerank12` mode, then a no-LLM RSS and rerank-latency check.
+- **5d-2 (needs the user's OK and a token estimate, ~560k input tokens for the pair):** Run 9/9b, manual judging (Claude drafts, user checks).
+- **Command:** `.venv\Scripts\python -m pytest tests/test_reranker.py tests/test_eval_harness.py -v` then `.venv\Scripts\python -m eval.run_eval --mode rerank12 --local --no-judge`
+- **Done gate (keep rule, `D-042`):** tests pass; `manual_judge` >= +3 pp vs the Run 8/8b average (>= 73.4/80, D-029 reading), retrieval-only p95 rerank cost <= +1,000 ms (end-to-end p95 reported), `unanswerable` 1.000, peak RSS < 1,500 MB.
+
 ### Slice 6 (f) — Parsing Upgrade (`DROP_TOC_FILTER` on `exp_parse_`) — ✅ done (Run 4; flag superseded by `D-019`)
 - **Goal:** Add `DROP_TOC_FILTER` flag in `document_processor.py` for 100% PyMuPDF Pass 1 scan + pdfplumber Pass 2, ingest into frozen `exp_parse_*`, and run **Run 4 (`--mode full_parse`)**.
 - **Req IDs:** `R-007` (`D-006`, `D-008`).
@@ -177,7 +186,7 @@
 | **R-003** | Shared `api/retrieval.py`, baseline on `exp_base_*`, LangSmith + `--local`, `RESULTS.md` | `tests/test_retrieval_contract.py`, `tests/test_eval_harness.py` | Slice 2b, 2c |
 | **R-004** | No partial cache/Supabase write, 30s timeout, `meta`, Gemini baseline | `tests/test_extraction_resilience.py` | Slice 3 (c) |
 | **R-005** | `RETRIEVAL_MODE` (`dense`/`hybrid`) on `exp_hyb_*`, keep rule, `v2_` rebuild/deploy | `tests/test_hybrid_retrieval.py`, `tests/test_v2_cutover.py` | Slice 4 (d), 7b |
-| **R-006** | `ENABLE_RERANKER` FlashRank + singletons (dropped, `D-037`), RSS < 1,500 MB, no `/diag`/`/bench` | `tests/test_reranker.py` | Slice 5 (e) |
+| **R-006** | `ENABLE_RERANKER` FlashRank + singletons (first trial dropped, `D-037`; re-trial `D-042`), RSS < 1,500 MB, no `/diag`/`/bench` | `tests/test_reranker.py`, `tests/test_eval_harness.py` | Slice 5 (e), 5d |
 | **R-012** | `RETRIEVAL_TOP_K` hybrid limit, `hybrid12` Run 3, keep rule | `tests/test_hybrid_retrieval.py`, `tests/test_eval_harness.py` | Slice 5 (e) |
 | **R-013** | `QUERY_REWRITE` (own name dropped, `FYxx` expanded, retrieval query only), `rewrite` Run 8, keep rule | `tests/test_query_rewrite.py`, `tests/test_eval_harness.py` | Slice 5c |
 | **R-007** | All pages parsed (TOC path removed), table-structure chunks on `exp_tbl_*`, every table page reaches the table engine, borderless tables extracted, keep/Docling gate logged | `tests/test_parsing.py` | Slice 6 (f), 6g, 6h, 6j, 6k |
