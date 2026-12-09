@@ -650,6 +650,60 @@ rewrite anyway (D-040).
 
 **Decision:** kept. `QUERY_REWRITE` now defaults to on (D-040).
 
+## Slice 5d — reranker screen on today's path (2026-12-09, retrieval only, R-006)
+
+Slice 5d screen (retrieval only, tuning 80): on hybrid + rewrite top 12, FlashRank
+on a 24-chunk pool scored step 2 at 43/51 when it saw the rewritten query (BASE 40,
++3, no losses; gained BLSPOLY-02, CRYSTALCP-02, MAHACOAL-15) and 42/51 when it saw
+the original question (+3/−1). Keeping only 8 chunks fell to 39. The pool itself
+holds 45. Rerank time was about 0.7–0.8 s mean on CPU.
+
+## Run 9 / 9b — `rerank12` on `exp_hyb_*` (2026-12-09, Slice 5d, R-006, D-042)
+
+Setup: Run 8's setup (hybrid, `QUERY_REWRITE` on, top 12) plus the reranker: RRF
+pool 24, FlashRank MiniLM-L-12 with the rewritten query, length-sorted batches
+of 4, keep 12. `--mode rerank12 --local --no-judge`, `gemini-3.5-flash-lite`,
+80 tuning items, 0 errors. Run files: `eval/runs/rerank12-20261209T231816.json`
+and `rerank12-20261209T234644.json`. Manual verdicts drafted by Claude,
+**not yet checked by the user**.
+
+| Metric | Run 8 / 8b | Run 9 / 9b |
+|---|---|---|
+| manual_judge | 71 / 71 (88.75%) | **73 / 73 (91.25%)** |
+| unanswerable | 10 / 10 | 10 / 10 |
+| Step 2 retrieved (51) | 39 / 39 | **43 / 43** |
+| Step 3 answered (51) | 42 / 39 | 45 / 41 |
+| p50 latency | 10.0 / 9.9 s | 10.4 / 10.1 s |
+| p95 latency (end to end) | 12.4 / 14.2 s | 24.1 / 47.5 s |
+| max latency | 47 / 49 s | 64 / 173 s |
+
+**Rule A (D-042):**
+- `manual_judge`: average 73 vs 71 = +2.5 pp; the +3 pp line is 73.4/80, a miss
+  by 0.4 item, inside the +/-1 item tie band (D-029), so step 2/3 decide: step 2
+  +4 (39 -> 43), step 3 +2.5 (40.5 -> 43). Pass on that reading.
+- `unanswerable` 1.000: pass.
+- Peak RSS: 813 MB in the test probe (< 1,500 MB): pass.
+- Latency, retrieval only (80 saved pools, dev PC): rerank 863 ms mean, p95
+  1,193 ms on a quiet pass (limit +1,000 ms p95): **marginal fail**. Passes under
+  load were 1.8 s mean / 5.2 s p95; the PC has load bursts. Azure CPU NEEDS
+  VERIFICATION. End-to-end p95 (24 / 47 s) is dominated by answer-model
+  outliers (one 173 s call in 9b) and was run on a loaded PC; not a clean read.
+
+**Per-item changes vs Run 8/8b** (both runs agree):
+- Wrong -> right: BLSPOLY-02, CRYSTALCP-02, HGSINDIALT-16 (and HGSINDIALT-09,
+  CRYSTALCP-15 where one Run 8 run was wrong).
+- Right -> wrong: MAHACOAL-02 ("FY26 PAT not mentioned"), HGSINDIALT-15
+  (0.01 lakhs only as interest expense, no total).
+- Unchanged wrong: CRYSTALCP-05, CRYSTALCP-09, HGSINDIALT-04, HGSINDIALT-11,
+  MAHACOAL-15.
+- Borderline calls for user check: HGSINDIALT-02 (leads with 1,164.03 but lists
+  conflicting figures, scored 1), MAHACOAL-15 (scored 0).
+
+**Decision (user, 2026-12-10): kept, default on.** Quality passes on the D-029
+reading; the rerank p95 miss (~190 ms on a quiet dev PC) is accepted. Azure CPU
+latency and the FlashRank model cache at cold start NEED VERIFICATION before the
+Slice 7b cutover. `ENABLE_RERANKER` unset = on for hybrid, off for dense; D-042 final.
+
 ## Reproduce
 
 ```bash
