@@ -166,15 +166,18 @@ def _repair_table(table: list) -> Optional[dict]:
           a data row becomes three logical rows.
     """
     raw_rows: list = []
+    merged: list = []  # True where pdfplumber gave None (a merged-cell continuation)
     for row in (table or []):
         kept = [_clean_cell(cell) for cell in row]
         if any(kept):
             raw_rows.append(kept)
+            merged.append([cell is None for cell in row])
     if not raw_rows:
         return None
 
     width = max(len(row) for row in raw_rows)
     raw_rows = [row + [""] * (width - len(row)) for row in raw_rows]
+    merged = [row + [False] * (width - len(row)) for row in merged]
 
     header_rows = 0
     limit = min(len(raw_rows) - 1, TABLE_HEADER_MAX_ROWS)
@@ -218,9 +221,10 @@ def _repair_table(table: list) -> Optional[dict]:
                     if line and (not pieces or pieces[-1] != line):
                         pieces.append(line)
             columns.append(" ".join(pieces))
+        borrowed = _borrow_offset_headers(columns, body, raw_rows[0], merged[0])
         keep = [
             col for col in range(width)
-            if columns[col] or any(row[col] for row in body)
+            if col not in borrowed and (columns[col] or any(row[col] for row in body))
         ]
     else:
         keep = [col for col in range(width) if any(row[col] for row in body)]
@@ -234,9 +238,91 @@ def _repair_table(table: list) -> Optional[dict]:
             columns[index] = f"{name} #{seen[name]}"
 
     rows = [[row[col] for col in keep] for row in body]
+    columns, rows = _merge_serial_label(columns, rows)
     if not rows and not columns:
         return None
     return {"columns": columns, "rows": rows, "header_text": header_text}
+
+
+_SERIAL_RE = re.compile(r"^\(?(?:\d{1,2}|[ivxlc]{1,5}|[a-z])\)?\.?$", re.IGNORECASE)
+TABLE_HEADER_OFFSET = 2  # how far (grid columns) a header may sit from its figures
+
+
+def _mostly_numeric(values: list) -> bool:
+    values = [value for value in values if value]
+    return bool(values) and sum(_is_numeric_cell(v) for v in values) * 2 >= len(values)
+
+
+def _borrow_offset_headers(columns: list, body: list, top: list, top_merged: list) -> set:
+    """Name figure columns whose header pdfplumber put in a neighbouring column.
+
+    On unruled tables the header text ("31-03-2026") often sits one or two grid
+    columns away from the figures under it, so the figure column has no name and
+    the header column has no figures (HGS p28/p63, D-031). Each unnamed, mostly
+    numeric column takes the name of the nearest header-only column within
+    TABLE_HEADER_OFFSET (nearest first, right side on a tie, each header used
+    once). A top-row group header followed by merged (None) cells ("April 30,
+    2026" over Revenue / % of Revenue) is then prefixed to every column in its
+    span. Mutates `columns`; returns the header-only columns that were borrowed,
+    which the caller drops.
+    """
+    width = len(columns)
+    has_body = [any(row[col] for row in body) for col in range(width)]
+    header_only = [col for col in range(width) if columns[col] and not has_body[col]]
+    targets = [
+        col for col in range(width)
+        if not columns[col] and has_body[col] and _mostly_numeric([row[col] for row in body])
+    ]
+    pairs = sorted(
+        (abs(target - head), 0 if head > target else 1, target, head)
+        for target in targets for head in header_only
+        if abs(target - head) <= TABLE_HEADER_OFFSET
+    )
+    source = {col: col for col in range(width)}
+    used_targets, borrowed = set(), set()
+    for _, _, target, head in pairs:
+        if target in used_targets or head in borrowed:
+            continue
+        columns[target] = columns[head]
+        source[target] = head
+        used_targets.add(target)
+        borrowed.add(head)
+
+    group = [""] * width  # top-row header text spread over its merged span
+    for col in range(width):
+        if top[col] and not top_merged[col]:
+            end = col + 1
+            while end < width and top_merged[end]:
+                end += 1
+            if end > col + 1:
+                text = " ".join(_cell_lines(top[col]))
+                for spanned in range(col, end):
+                    group[spanned] = text
+    for col in range(width):
+        text = group[source[col]]
+        if text and columns[col] and not columns[col].startswith(text):
+            columns[col] = f"{text} {columns[col]}"
+    return borrowed
+
+
+def _merge_serial_label(columns: list, rows: list) -> tuple:
+    """Fold a leading serial-number column ("1", "(a)", "iv") into the text label
+    next to it, so a figure line reads `1 Revenue From Operations — FY26: …`
+    instead of `1 — col2: Revenue From Operations` (HGS p63, D-031)."""
+    if len(columns) < 2 or not rows:
+        return columns, rows
+    serials = [row[0] for row in rows if row[0]]
+    labels = [row[1] for row in rows if row[1]]
+    if not serials or not labels:
+        return columns, rows
+    serial_count = sum(1 for value in serials if _SERIAL_RE.match(value))
+    # a footer row ("Notes to Financial Statement") may sit in the serial column
+    if serial_count < 2 or serial_count * 4 < len(serials) * 3 or _mostly_numeric(labels):
+        return columns, rows
+    names = [name for name in columns[:2] if name and not name.startswith("col")]
+    name = " ".join(dict.fromkeys(names)) or columns[0]
+    merged_rows = [[" ".join(part for part in row[:2] if part)] + row[2:] for row in rows]
+    return [name] + columns[2:], merged_rows
 
 
 def _len_lines(cell: str) -> int:
@@ -304,10 +390,20 @@ def _table_parts(columns: list, rows: list, budget: int = TABLE_CHUNK_CHARS) -> 
     return _pack(rows, row_lengths, budget - header_len)
 
 
+# Rows/columns whose values are not in the table's money unit: percentages,
+# per-share figures, ratios, and rows marked "(₹)" (plain rupees) (D-031).
+_NO_MONEY_UNIT_RE = re.compile(
+    r"%|per\s*cent|EPS|per\s+(?:equity\s+)?share|\(\s*(?:₹|rs\.?|inr)\s*\)"
+    r"|ratio|times|days",
+    re.IGNORECASE,
+)
+
+
 def _longform_lines(columns: list, rows: list, unit: Optional[str]) -> list:
     """One self-contained line per figure: `Row label — Column: value (unit)`."""
     lines = []
     labelled = len(columns) > 1
+    marks_percent = any(value.endswith("%") for row in rows for value in row)
     for row in rows:
         label = row[0] if labelled and row else ""
         names = columns[1:] if labelled else columns
@@ -315,9 +411,12 @@ def _longform_lines(columns: list, rows: list, unit: Optional[str]) -> list:
         for name, value in zip(names, values):
             if not value:
                 continue
-            if unit == "%":
-                text = f"{value}%"
-            elif unit:
+            if value.endswith("%"):
+                text = value  # the table writes its own percent sign
+            elif unit == "%":
+                text = value if marks_percent else f"{value}%"
+            elif unit and not (_NO_MONEY_UNIT_RE.search(label)
+                               or _NO_MONEY_UNIT_RE.search(name)):
                 text = f"{value} ({unit})"
             else:
                 text = value

@@ -387,6 +387,33 @@ items.
 −2 pp line, a miss smaller than the ~1-item run-to-run spread; the process steps
 improved on every measure and the fixes remove real defects.
 
+## Slice 6k (small) — `header_fix` on `exp_hdr_*` (2026-12-09, D-031, D-032)
+
+Re-ingest with three fixes in `document_processor.py`: (1) a figure column with
+no header takes the header pdfplumber put 1–2 grid columns away, and a top-row
+group header ("April 30, 2026") covers its merged span; (2) a leading serial
+column ("1", "(a)") is folded into the row label; (3) no money unit on %, EPS,
+per-share or "(₹)" values, and no "%" added when the table writes its own.
+The 18 table pages the page check skips were inspected: all boxed prose with
+0 figures, no change. BCSSL-12 is a derived figure (open question), not parsing.
+
+| Table chunks (5 RHPs) | Run 6 `exp_ing_` | `exp_hdr_` |
+|---|---|---|
+| Table chunks | 9,681 | 9,673 |
+| With a `colN` column name | 2,049 (21%) | 1,525 (16%) |
+| % value stamped with ₹ unit or `%%` | 339 | 3 |
+| Row label is only a serial number | 533 | 193 |
+
+| D-027 step 1 (51 numeric items) | Run 6 | `exp_hdr_` |
+|---|---|---|
+| Indexed | 46 | 46 |
+| Readable | 41 | 42 (HGSINDIALT-05 now readable; no item lost) |
+
+Remaining `colN` chunks are mostly tables with no header row at all (nothing
+to borrow). Artifacts: `eval/runs/check_index-exp_hdr_-20261209T005903.json`.
+**Run 7 not run yet** — step 1 changed (+1), so per D-031 Run 7 is due, held
+for the user's OK.
+
 ## Reproduce
 
 ```bash
@@ -395,6 +422,7 @@ improved on every measure and the fixes remove real defects.
 .venv/Scripts/python -m eval.run_eval --mode table_parse --local --no-judge
 .venv/Scripts/python -m eval.check_index --prefix exp_ing_
 .venv/Scripts/python -m eval.run_eval --mode ingest_fix --local --no-judge
+.venv/Scripts/python -m eval.check_index --prefix exp_hdr_
 ```
 
 Add `--limit N` for a smoke run, `--rpm` to change pacing (each invoke spends

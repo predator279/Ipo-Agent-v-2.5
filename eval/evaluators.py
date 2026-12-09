@@ -26,6 +26,7 @@ MODE_PREFIX = {
     "full_parse": "exp_parse_",
     "table_parse": "exp_tbl_",
     "ingest_fix": "exp_ing_",
+    "header_fix": "exp_hdr_",
     "holdout": "exp_base_",
 }
 

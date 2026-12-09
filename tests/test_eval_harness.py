@@ -559,6 +559,10 @@ def test_ingest_fix_mode_maps_to_exp_ing():
     assert ev.prefix_for_mode("ingest_fix") == "exp_ing_"
 
 
+def test_header_fix_mode_maps_to_exp_hdr():
+    assert ev.prefix_for_mode("header_fix") == "exp_hdr_"
+
+
 class _LCDoc:
     def __init__(self, text, page, kind="text", _id="id-1"):
         self.page_content = text
