@@ -1,0 +1,802 @@
+{
+  "prefix": "exp_hyb_",
+  "finished_at": "2026-12-09T07:10:40+00:00",
+  "aggregate": {
+    "numeric_n": 51,
+    "indexed": 46,
+    "readable": 42
+  },
+  "items": {
+    "BLSPOLY-01": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        30,
+        39,
+        42,
+        45,
+        48,
+        60,
+        89,
+        145,
+        147,
+        252,
+        253,
+        254,
+        256,
+        332,
+        361,
+        362,
+        369,
+        370,
+        391,
+        392,
+        393,
+        405,
+        410,
+        412
+      ],
+      "chunks_scanned": 245
+    },
+    "BLSPOLY-02": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        89,
+        147,
+        256,
+        332,
+        333,
+        354,
+        366,
+        369,
+        405,
+        406,
+        407,
+        408,
+        411,
+        424
+      ],
+      "chunks_scanned": 127
+    },
+    "BLSPOLY-04": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        89,
+        332,
+        333,
+        354,
+        366,
+        369,
+        406,
+        407,
+        408,
+        410
+      ],
+      "chunks_scanned": 84
+    },
+    "BLSPOLY-05": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        27,
+        30,
+        31,
+        238,
+        269,
+        274,
+        275,
+        425
+      ],
+      "chunks_scanned": 75
+    },
+    "BLSPOLY-11": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        147,
+        256,
+        405,
+        426
+      ],
+      "chunks_scanned": 45
+    },
+    "BLSPOLY-12": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        147,
+        149,
+        242,
+        248,
+        256,
+        405
+      ],
+      "chunks_scanned": 66
+    },
+    "BLSPOLY-13": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        147,
+        149,
+        248,
+        257,
+        405,
+        411
+      ],
+      "chunks_scanned": 64
+    },
+    "BLSPOLY-15": {
+      "indexed": true,
+      "readable": false,
+      "pages_scanned": [
+        88,
+        371,
+        374,
+        417,
+        422
+      ],
+      "chunks_scanned": 51
+    },
+    "BLSPOLY-16": {
+      "indexed": true,
+      "readable": false,
+      "pages_scanned": [
+        51,
+        89,
+        137,
+        346,
+        355,
+        407
+      ],
+      "chunks_scanned": 52
+    },
+    "BLSPOLY-17": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        145,
+        147,
+        150,
+        257,
+        405,
+        407,
+        426
+      ],
+      "chunks_scanned": 84
+    },
+    "BCSSL-01": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        45,
+        47,
+        50,
+        70,
+        78,
+        91,
+        136,
+        137,
+        141,
+        248,
+        250,
+        254,
+        258,
+        325,
+        380,
+        401,
+        417,
+        419,
+        420,
+        422,
+        423,
+        449,
+        451
+      ],
+      "chunks_scanned": 192
+    },
+    "BCSSL-02": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        78,
+        91,
+        137,
+        141,
+        248,
+        325,
+        327,
+        358,
+        392,
+        401,
+        411,
+        417,
+        419,
+        421,
+        449,
+        452
+      ],
+      "chunks_scanned": 110
+    },
+    "BCSSL-04": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        78,
+        91,
+        137,
+        140,
+        248,
+        325,
+        327,
+        358,
+        392,
+        401,
+        411,
+        417,
+        419,
+        421,
+        422,
+        449,
+        450
+      ],
+      "chunks_scanned": 119
+    },
+    "BCSSL-05": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        41,
+        128,
+        272,
+        401,
+        402,
+        466
+      ],
+      "chunks_scanned": 53
+    },
+    "BCSSL-11": {
+      "indexed": false,
+      "readable": false,
+      "pages_scanned": [
+        91
+      ],
+      "chunks_scanned": 8
+    },
+    "BCSSL-12": {
+      "indexed": true,
+      "readable": false,
+      "pages_scanned": [
+        44,
+        69,
+        91,
+        251,
+        360,
+        390,
+        401,
+        420,
+        450,
+        452,
+        461
+      ],
+      "chunks_scanned": 80
+    },
+    "BCSSL-13": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        91,
+        137,
+        141,
+        242,
+        248,
+        343,
+        401,
+        402,
+        417,
+        420,
+        422,
+        423,
+        447,
+        449,
+        452
+      ],
+      "chunks_scanned": 120
+    },
+    "BCSSL-15": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        55,
+        71,
+        90,
+        342,
+        395,
+        397,
+        401,
+        422,
+        446,
+        461,
+        462
+      ],
+      "chunks_scanned": 83
+    },
+    "BCSSL-16": {
+      "indexed": false,
+      "readable": false,
+      "pages_scanned": [
+        91,
+        344
+      ],
+      "chunks_scanned": 23
+    },
+    "BCSSL-17": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        135,
+        136,
+        411
+      ],
+      "chunks_scanned": 29
+    },
+    "CRYSTALCP-01": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        82,
+        106,
+        190,
+        191,
+        196,
+        300,
+        315,
+        466,
+        468,
+        472,
+        499,
+        502
+      ],
+      "chunks_scanned": 118
+    },
+    "CRYSTALCP-02": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        106,
+        107,
+        191,
+        196,
+        303,
+        315,
+        467,
+        500,
+        506
+      ],
+      "chunks_scanned": 83
+    },
+    "CRYSTALCP-04": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        106,
+        107,
+        191,
+        195,
+        303,
+        315,
+        467,
+        500,
+        502
+      ],
+      "chunks_scanned": 77
+    },
+    "CRYSTALCP-05": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        82,
+        106,
+        191,
+        197,
+        300,
+        315,
+        466,
+        468,
+        471,
+        472,
+        499,
+        502,
+        506
+      ],
+      "chunks_scanned": 115
+    },
+    "CRYSTALCP-11": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        191,
+        196,
+        302,
+        315,
+        465,
+        466
+      ],
+      "chunks_scanned": 59
+    },
+    "CRYSTALCP-12": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        191,
+        196,
+        302,
+        315,
+        466
+      ],
+      "chunks_scanned": 50
+    },
+    "CRYSTALCP-13": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        40,
+        87,
+        104,
+        106,
+        191,
+        196,
+        303,
+        311,
+        315,
+        467,
+        470,
+        500,
+        505,
+        509
+      ],
+      "chunks_scanned": 145
+    },
+    "CRYSTALCP-15": {
+      "indexed": false,
+      "readable": false,
+      "pages_scanned": [
+        104,
+        105
+      ],
+      "chunks_scanned": 11
+    },
+    "CRYSTALCP-16": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        191,
+        300
+      ],
+      "chunks_scanned": 20
+    },
+    "CRYSTALCP-17": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        55,
+        72,
+        109,
+        189,
+        190,
+        465,
+        511,
+        512
+      ],
+      "chunks_scanned": 64
+    },
+    "HGSINDIALT-01": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        28,
+        31,
+        63,
+        150,
+        151,
+        154,
+        161,
+        215,
+        244,
+        251,
+        269
+      ],
+      "chunks_scanned": 91
+    },
+    "HGSINDIALT-02": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        63,
+        215,
+        226,
+        252,
+        253,
+        263,
+        264,
+        269
+      ],
+      "chunks_scanned": 52
+    },
+    "HGSINDIALT-04": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        63,
+        215,
+        226,
+        252,
+        253,
+        263,
+        264,
+        265,
+        269,
+        270,
+        273
+      ],
+      "chunks_scanned": 69
+    },
+    "HGSINDIALT-05": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        63,
+        117,
+        215,
+        253,
+        265
+      ],
+      "chunks_scanned": 30
+    },
+    "HGSINDIALT-06": {
+      "indexed": true,
+      "readable": false,
+      "pages_scanned": [
+        28,
+        151,
+        277
+      ],
+      "chunks_scanned": 25
+    },
+    "HGSINDIALT-11": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        119,
+        253,
+        265,
+        269
+      ],
+      "chunks_scanned": 21
+    },
+    "HGSINDIALT-12": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        119,
+        149,
+        269
+      ],
+      "chunks_scanned": 16
+    },
+    "HGSINDIALT-13": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        119,
+        149,
+        254,
+        269
+      ],
+      "chunks_scanned": 21
+    },
+    "HGSINDIALT-15": {
+      "indexed": false,
+      "readable": false,
+      "pages_scanned": [
+        62
+      ],
+      "chunks_scanned": 6
+    },
+    "HGSINDIALT-16": {
+      "indexed": false,
+      "readable": false,
+      "pages_scanned": [
+        119
+      ],
+      "chunks_scanned": 3
+    },
+    "HGSINDIALT-17": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        118,
+        119,
+        149,
+        224,
+        225,
+        253,
+        265,
+        269
+      ],
+      "chunks_scanned": 50
+    },
+    "MAHACOAL-01": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        33,
+        46,
+        92,
+        127,
+        128,
+        133,
+        198,
+        204,
+        211,
+        220,
+        221,
+        240,
+        485,
+        487,
+        489,
+        515
+      ],
+      "chunks_scanned": 135
+    },
+    "MAHACOAL-02": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        92,
+        128,
+        133,
+        198,
+        204,
+        213,
+        221,
+        240,
+        241,
+        489,
+        518
+      ],
+      "chunks_scanned": 95
+    },
+    "MAHACOAL-04": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        92,
+        128,
+        198,
+        213,
+        240,
+        325,
+        326,
+        489,
+        511,
+        515
+      ],
+      "chunks_scanned": 82
+    },
+    "MAHACOAL-05": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        30,
+        239,
+        265,
+        266,
+        529
+      ],
+      "chunks_scanned": 38
+    },
+    "MAHACOAL-11": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        128,
+        133,
+        198,
+        212,
+        240,
+        475,
+        488
+      ],
+      "chunks_scanned": 62
+    },
+    "MAHACOAL-12": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        128,
+        133,
+        198,
+        212,
+        240,
+        241,
+        488
+      ],
+      "chunks_scanned": 64
+    },
+    "MAHACOAL-13": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        128,
+        134,
+        191,
+        198,
+        204,
+        214,
+        240,
+        241,
+        489,
+        511
+      ],
+      "chunks_scanned": 86
+    },
+    "MAHACOAL-15": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        90,
+        91,
+        199,
+        334,
+        335,
+        367,
+        444,
+        445
+      ],
+      "chunks_scanned": 48
+    },
+    "MAHACOAL-16": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        25,
+        128,
+        133,
+        176,
+        198,
+        211,
+        221,
+        222,
+        231,
+        238,
+        240,
+        260,
+        263,
+        481,
+        512
+      ],
+      "chunks_scanned": 120
+    },
+    "MAHACOAL-17": {
+      "indexed": true,
+      "readable": true,
+      "pages_scanned": [
+        126,
+        127,
+        128,
+        134,
+        199,
+        215,
+        223,
+        240,
+        241,
+        475,
+        490
+      ],
+      "chunks_scanned": 95
+    }
+  }
+}
