@@ -30,11 +30,16 @@ SPARSE_VECTOR_NAME = "sparse"
 SPARSE_MODEL = "Qdrant/bm25"
 HYBRID_PREFETCH_K = 24
 RETRIEVAL_MODES = ("dense", "hybrid")
+# Slice 5 reranker (R-006, D-036): hybrid RRF top 24 -> FlashRank -> best 8.
+RERANK_MODEL = "ms-marco-MiniLM-L-12-v2"
+RERANK_POOL_K = 24
+RERANK_MAX_LENGTH = 512
 
 # Lazy module-level singletons for embeddings & Qdrant client
 _EMBEDDINGS = None
 _SPARSE_EMBEDDINGS = None
 _QDRANT_CLIENT = None
+_RANKER = None
 
 
 def _safe_name(ipo_name: str) -> str:
@@ -164,6 +169,68 @@ def _vectorstore(collection: str, embeddings, client):
     )
 
 
+def _flashrank_cache_dir() -> str:
+    return os.environ.get("FLASHRANK_CACHE_PATH", "/tmp/flashrank_cache")
+
+
+def _reranker_enabled() -> bool:
+    """`ENABLE_RERANKER`: off unless true/1/yes; anything unknown is refused."""
+    value = os.environ.get("ENABLE_RERANKER", "").strip().lower()
+    if value in ("", "false", "0", "no"):
+        return False
+    if value in ("true", "1", "yes"):
+        return True
+    raise ValueError(f"ENABLE_RERANKER={value!r} is not supported; use true or false.")
+
+
+def _get_ranker():
+    """FlashRank ranker, loaded once per process (R-006)."""
+    global _RANKER
+    if _RANKER is None:
+        import flashrank
+        cache = _flashrank_cache_dir()
+        os.makedirs(cache, exist_ok=True)
+        _RANKER = flashrank.Ranker(
+            model_name=RERANK_MODEL, cache_dir=cache, max_length=RERANK_MAX_LENGTH,
+        )
+    return _RANKER
+
+
+def rerank_docs(query: str, docs, k: int = DEFAULT_K):
+    """Reorder docs by FlashRank score and keep the best k (adds `rerank_score`)."""
+    if not docs:
+        return []
+    from flashrank import RerankRequest
+    from langchain_core.documents import Document
+
+    passages = [{"id": i, "text": d.page_content} for i, d in enumerate(docs)]
+    ranked = _get_ranker().rerank(RerankRequest(query=query, passages=passages))
+    out = []
+    for r in ranked[:k]:
+        src = docs[r["id"]]
+        out.append(Document(
+            page_content=src.page_content,
+            metadata={**src.metadata, "rerank_score": float(r["score"])},
+        ))
+    return out
+
+
+def _top_k() -> int:
+    """`RETRIEVAL_TOP_K`: chunks hybrid sends to the answer model (R-012, D-037).
+
+    Default 8; must be a whole number from 1 to the prefetch depth (24).
+    Dense mode keeps prod's MMR k=8 and does not read it.
+    """
+    raw = os.environ.get("RETRIEVAL_TOP_K", "").strip()
+    if not raw:
+        return DEFAULT_K
+    if not raw.isdigit() or not 1 <= int(raw) <= HYBRID_PREFETCH_K:
+        raise ValueError(
+            f"RETRIEVAL_TOP_K={raw!r} is not supported; use a whole number from 1 to {HYBRID_PREFETCH_K}."
+        )
+    return int(raw)
+
+
 def _retrieval_mode() -> str:
     """`dense` (default) or `hybrid`. Never fall back to dense silently (D-005)."""
     mode = os.environ.get("RETRIEVAL_MODE", "dense").strip().lower() or "dense"
@@ -174,7 +241,7 @@ def _retrieval_mode() -> str:
     return mode
 
 
-def _hybrid_retriever(collection: str):
+def _hybrid_retriever(collection: str, rerank: bool = False):
     from langchain_core.retrievers import BaseRetriever
     from langchain_qdrant import QdrantVectorStore
     from qdrant_client import models
@@ -191,10 +258,12 @@ def _hybrid_retriever(collection: str):
     sparse = _get_sparse_embeddings()
 
     class HybridRetriever(BaseRetriever):
-        """Dense top-24 + bm25 top-24, Fusion.RRF, plain top-k (D-034, D-035)."""
+        """Dense top-24 + bm25 top-24, Fusion.RRF, plain top-k (D-034, D-035, D-037)."""
 
         k: int = DEFAULT_K
         prefetch_k: int = HYBRID_PREFETCH_K
+        rerank: bool = False
+        pool_k: int = RERANK_POOL_K
 
         def _get_relevant_documents(self, query, *, run_manager=None):
             dense_q = embeddings.embed_query(query)
@@ -210,27 +279,34 @@ def _hybrid_retriever(collection: str):
                     ),
                 ],
                 query=models.FusionQuery(fusion=models.Fusion.RRF),
-                limit=self.k,
+                limit=self.pool_k if self.rerank else self.k,
                 with_payload=True,
             ).points
             # Same Document shape as the dense path (metadata incl. _id, _collection_name).
-            return [
+            docs = [
                 QdrantVectorStore._document_from_point(
                     p, collection,
                     QdrantVectorStore.CONTENT_KEY, QdrantVectorStore.METADATA_KEY,
                 )
                 for p in points
             ]
+            return rerank_docs(query, docs, self.k) if self.rerank else docs
 
-    return HybridRetriever()
+    return HybridRetriever(k=_top_k(), rerank=rerank)
 
 
 def get_retriever(ipo_name: str, collection: str = None):
     """Dense MMR (prod's exact settings) or hybrid RRF, by RETRIEVAL_MODE."""
     mode = _retrieval_mode()
+    rerank = _reranker_enabled()
     name = collection_name(ipo_name, collection)
     if mode == "hybrid":
-        return _hybrid_retriever(name)
+        return _hybrid_retriever(name, rerank=rerank)
+    if rerank:
+        raise ValueError(
+            "ENABLE_RERANKER=true needs RETRIEVAL_MODE=hybrid (the reranker runs after "
+            "hybrid, D-034/D-036; no silent dense path, D-005)"
+        )
     store = _vectorstore(name, _get_embeddings(), _get_qdrant_client())
     return store.as_retriever(
         search_type="mmr",
