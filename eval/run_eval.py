@@ -418,7 +418,9 @@ def build_payload(mode, prefix, backend, rows, elapsed_s, models=None):
         "collection_prefix": prefix,
         "retrieval_mode": os.environ.get("RETRIEVAL_MODE", "dense"),
         "reranker": os.environ.get("ENABLE_RERANKER", "").strip().lower() in ("true", "1", "yes"),
-        "retrieval_k": int(os.environ.get("RETRIEVAL_TOP_K", "").strip() or 8),
+        # unset: what the retriever really uses (hybrid default 12, dense MMR 8)
+        "retrieval_k": int(os.environ.get("RETRIEVAL_TOP_K", "").strip()
+                           or (12 if os.environ.get("RETRIEVAL_MODE", "dense") == "hybrid" else 8)),
         "backend": backend,
         "models": models,
         "finished_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),

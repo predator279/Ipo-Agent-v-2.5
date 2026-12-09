@@ -165,6 +165,7 @@ def test_hybrid_with_reranker_fetches_24_and_returns_reranked_8(
     _hybrid_collection(client, "exp_hyb_Test", emb, sparse, retrieval)
     _use(retrieval, monkeypatch, client, emb, sparse, mode="hybrid")
     monkeypatch.setenv("ENABLE_RERANKER", "true")
+    monkeypatch.setenv("RETRIEVAL_TOP_K", "8")
     ranker = KeywordRanker()
     monkeypatch.setattr(retrieval, "_get_ranker", lambda: ranker)
 
@@ -206,7 +207,7 @@ def test_hybrid_without_reranker_is_unchanged(retrieval, monkeypatch, client, sp
     real = client.query_points
     monkeypatch.setattr(client, "query_points", lambda *a, **kw: calls.append(kw) or real(*a, **kw))
     docs = retrieval.search("Test", "EBITDA FY26", collection="exp_hyb_Test")
-    assert calls[0]["limit"] == 8 and len(docs) == 8
+    assert calls[0]["limit"] == 12 and len(docs) == 12  # hybrid default top 12 (R-012)
     assert all("rerank_score" not in d.metadata for d in docs)
 
 
