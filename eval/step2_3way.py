@@ -68,6 +68,11 @@ SETUPS = {
     "I": ("exp_ing_", lambda c: _dense(c, mmr=True)),
     "P24": ("exp_hyb_", _hybrid_pool),
     "R": ("exp_hyb_", lambda c: retrieval._hybrid_retriever(c, rerank=True)),
+    # Slice 5d (D-042): today's path (rewrite, top 12) without / with the reranker
+    "W": ("exp_hyb_", lambda c: retrieval._with_rewrite(
+        retrieval._hybrid_retriever(c), c[len("exp_hyb_"):])),
+    "WR": ("exp_hyb_", lambda c: retrieval._with_rewrite(
+        retrieval._hybrid_retriever(c, rerank=True), c[len("exp_hyb_"):])),
 }
 
 

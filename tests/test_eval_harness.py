@@ -158,6 +158,31 @@ def test_rewrite_mode_maps_to_hybrid_top_12_with_query_rewrite():
         ev.query_rewrite_for("dense_only")
 
 
+def test_rerank12_mode_maps_to_hybrid_top_12_rewrite_and_reranker():
+    # Slice 5d / R-006 (D-042): Run 9 = Run 8's setup + the reranker.
+    assert ev.prefix_for_mode("rerank12") == "exp_hyb_"
+    assert ev.retrieval_mode_for("rerank12") == "hybrid"
+    assert ev.top_k_for("rerank12") == 12
+    assert ev.query_rewrite_for("rerank12") is True
+    assert ev.reranker_for("rerank12") is True
+    # the older modes are unchanged
+    assert ev.reranker_for("rewrite") is False
+    assert ev.reranker_for("rerank") is True
+    assert ev.query_rewrite_for("rerank") is False
+    assert ev.top_k_for("rerank") == 8
+
+
+def test_build_payload_records_rerank12_setup(monkeypatch):
+    monkeypatch.setenv("RETRIEVAL_MODE", "hybrid")
+    monkeypatch.setenv("ENABLE_RERANKER", "true")
+    monkeypatch.setenv("QUERY_REWRITE", "true")
+    monkeypatch.setenv("RETRIEVAL_TOP_K", "12")
+    payload = run_eval.build_payload("rerank12", "exp_hyb_", "local", [], 1.0)
+    assert payload["mode"] == "rerank12"
+    assert payload["reranker"] is True and payload["query_rewrite"] is True
+    assert payload["retrieval_k"] == 12 and payload["retrieval_mode"] == "hybrid"
+
+
 def test_build_payload_records_query_rewrite(monkeypatch):
     monkeypatch.setenv("QUERY_REWRITE", "true")
     assert run_eval.build_payload("rewrite", "exp_hyb_", "local", [], 1.0)["query_rewrite"] is True
