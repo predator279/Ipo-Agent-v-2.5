@@ -36,7 +36,6 @@ Last updated: 2026-12-09
 ## Open questions
 - Qdrant capacity (checked by user on the dashboard, 2026-12-08, before `exp_hdr_*` added 5 more, now ~35): 30 of 1,000 collections, 517 MiB of 4 GiB disk, 189 MiB of 1 GiB RAM. The earlier "~31 collections" budget was wrong; no frozen set needs retiring. RAM is the limit to watch (~30–45 MiB per 5-collection set, estimate).
 - 18 table pages the page check misses: inspected, all boxed prose with 0 figures (no fix). HGSINDIALT-05 fixed in 6k; HGSINDIALT-06 still not readable; BCSSL-12 is a derived figure (see next line).
-- PLAN.md Slice 4 still says `exp_hyb_*` is built from the Run 5 chunks; per D-020 it should be built from the final `exp_hdr_*` chunks — wording change needs user approval.
 - Derived-figure questions (CAGR, margins, EBITDA by formula): answer-layer approach not decided yet (see thread 2026-12-06).
 - Run 1 baseline: 3 numeric `manual_judge` verdicts (BLSPOLY-12, CRYSTALCP-12, MAHACOAL-02) were copied from the old evaluator, not set by hand, and look wrong; baseline left at 34/80 until the user decides whether to correct them.
 

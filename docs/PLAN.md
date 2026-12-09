@@ -54,17 +54,17 @@
 
 ## Stage 2 — Measure the Levers on `exp_*`, One Change at a Time
 
-**Execution order (`D-020`):** parsing was fixed before retrieval, so the measured chain is Run 1 baseline → Slice 6 (f) Run 4 → Slice 6g Run 5 → Slice 6h → Slice 6i → Slice 6j Run 6 → Slice 6k Run 7 → Slice 4 (d) Run 2 → Slice 5 (e) Run 3. Parsing is finished before retrieval (`D-024`, `D-025`); every later slice builds on the final parsed chunks.
+**Execution order (`D-020`):** parsing was fixed before retrieval, so the measured chain is Run 1 baseline → Slice 6 (f) Run 4 → Slice 6g Run 5 → Slice 6h → Slice 6i → Slice 6j Run 6 → Slice 6k (step 1 only, Run 7 skipped, `D-033`) → Slice 4 (d) Run 2 → Slice 5 (e) Run 3. Parsing is finished before retrieval (`D-024`, `D-025`); every later slice builds on the final parsed chunks.
 
 **Keep/drop metric (`D-023`):** every keep/drop rule below is read on `manual_judge` overall (scorable items, errored items excluded from both sides of the delta); `retrieval_recall@8` is a diagnostic; `unanswerable` must stay at 1.000.
 
 ### Slice 4 (d) — Hybrid Retrieval (`exp_hyb_`)
-- **Goal:** Index dense + `Qdrant/bm25` sparse vectors (`Modifier.IDF`) into frozen `exp_hyb_*` collections built from the Run 5 table-fixed, all-pages chunks (`D-020`), support `RETRIEVAL_MODE=dense|hybrid` (`Fusion.RRF`) in `api/retrieval.py` (handling both unnamed and named dense vectors), and run **Run 2 (`--mode hybrid`)**. Includes the deferred `fastembed==0.9.1` bump with dense-parity and RSS checks (see `docs/STATE.md`).
+- **Goal:** Index dense + `Qdrant/bm25` sparse vectors (`Modifier.IDF`) into frozen `exp_hyb_*` collections built from the final parsed chunks of Slice 6k (`parsed_chunks_cache_exp_hdr/`, the `exp_hdr_*` set) (`D-020`, `D-033`), support `RETRIEVAL_MODE=dense|hybrid` (`Fusion.RRF`) in `api/retrieval.py` (handling both unnamed and named dense vectors), and run **Run 2 (`--mode hybrid`)**. Includes the deferred `fastembed==0.9.1` bump with dense-parity and RSS checks (see `docs/STATE.md`).
 - **Req IDs:** `R-005` (`D-005`, `D-008`).
 - **Files:** `chatbot_agent.py`, `api/retrieval.py`, `tests/test_hybrid_retrieval.py`, `docs/RESULTS.md`.
 - **Tests first:** `tests/test_hybrid_retrieval.py` — test `RETRIEVAL_MODE=dense` (unnamed & named) vs `hybrid` (`Fusion.RRF`), sparse vector creation with `Qdrant/bm25`.
 - **Command:** `.venv\Scripts\python -m pytest tests/test_hybrid_retrieval.py -v` then `.venv\Scripts\python -m eval.run_eval --mode hybrid --local`
-- **Done gate:** Tests pass; `docs/RESULTS.md` logs `hybrid` delta vs Run 5 and keep/drop decision (`>= +10 pp` `manual_judge`, `<= +500 ms`).
+- **Done gate:** Tests pass; `docs/RESULTS.md` logs `hybrid` delta vs the Run 6/6b average (`D-029`; no `manual_judge` run exists on `exp_hdr_*`, `D-033`) plus D-027 step 2 vs `exp_hdr_*`, and keep/drop decision (`>= +10 pp` `manual_judge`, `<= +500 ms`).
 
 ### Slice 5 (e) — FlashRank Reranker & Probe Cleanup
 - **Goal:** Add `ENABLE_RERANKER` flag using FlashRank `ms-marco-MiniLM-L-12-v2` + singletons in `api/retrieval.py`, remove `/diag` & `/bench` from `api/function_app.py`, and run **Run 3 (`--mode rerank`)** on `exp_hyb_*`.
