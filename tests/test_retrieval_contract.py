@@ -130,9 +130,10 @@ def test_search_returns_top_k_chunks_for_the_query(retrieval, monkeypatch):
 
 
 def test_unknown_retrieval_mode_fails_loudly(retrieval, monkeypatch):
-    # D-005: no silent dense-only fallback. 'hybrid' arrives in Slice 4.
-    monkeypatch.setenv("RETRIEVAL_MODE", "hybrid")
-    with pytest.raises(ValueError, match="hybrid"):
+    # D-005: no silent dense-only fallback. 'hybrid' is valid since Slice 4
+    # (tests/test_hybrid_retrieval.py); any other mode is still refused.
+    monkeypatch.setenv("RETRIEVAL_MODE", "colbert")
+    with pytest.raises(ValueError, match="colbert"):
         retrieval.get_retriever("BLS Polymers Limited")
 
 

@@ -1,0 +1,5783 @@
+{
+  "summary": {
+    "I": {
+      "step2_retrieved": 19,
+      "numeric_n": 51,
+      "page_hit": 50,
+      "items_n": 80,
+      "latency_ms_mean": 564.3,
+      "latency_ms_p95": 578.2
+    },
+    "A": {
+      "step2_retrieved": 15,
+      "numeric_n": 51,
+      "page_hit": 48,
+      "items_n": 80,
+      "latency_ms_mean": 552.0,
+      "latency_ms_p95": 562.1
+    }
+  },
+  "comparisons": {},
+  "rows": {
+    "BLSPOLY-01": {
+      "type": "numeric",
+      "ipo": "BLS Polymers Limited",
+      "I": {
+        "ids": [
+          "8465f98d-e6c7-419a-9943-1e4a057d63d1",
+          "8180d9d4-0a77-4ca1-a606-e9a13acaa94b",
+          "593e1734-9b25-46bc-868f-6fcf0658d1fd",
+          "86565d20-57fd-4344-ad59-03ff983728b0",
+          "f5d894bb-a17c-47bc-8ea5-a9fbbec9f78b",
+          "334ddb8b-1405-4d58-86ca-f185d8156e1b",
+          "54842b97-4199-4989-b7b2-75ec57140fa7",
+          "eb74acb7-fc87-46ae-b855-fa43a4b22203"
+        ],
+        "text_keys": [
+          "d95ca0595b4f",
+          "b036603ef1be",
+          "244e7ad686cb",
+          "843b37825e3a",
+          "5b19f276264a",
+          "04890bfdcd99",
+          "200148168018",
+          "1d83a9ee9d47"
+        ],
+        "pages": [
+          332,
+          235,
+          44,
+          239,
+          391,
+          361,
+          386,
+          395
+        ],
+        "page_hit": true,
+        "step2": true
+      },
+      "A": {
+        "ids": [
+          "a27632e9-23cf-4e1c-91e6-5577ab12c85b",
+          "fb558dad-898f-420f-a55b-015d08688fe3",
+          "0c51e565-de3b-4e55-94b5-23856e4a4ca5",
+          "42b2ef3d-9687-4d27-9ac3-785255d36287",
+          "838727fc-3bc7-4e44-a6e6-4d675461a7f0",
+          "e73ca602-c603-4874-aca0-410fefa7069a",
+          "51af6ab6-6111-44ae-b967-9a15f6c35e23",
+          "b5e2c375-eded-4608-8bf9-3d7c7f381e9b"
+        ],
+        "text_keys": [
+          "d95ca0595b4f",
+          "b036603ef1be",
+          "244e7ad686cb",
+          "2d4a5c27defd",
+          "154ee1246367",
+          "5b19f276264a",
+          "04890bfdcd99",
+          "200148168018"
+        ],
+        "pages": [
+          332,
+          235,
+          44,
+          145,
+          239,
+          391,
+          361,
+          386
+        ],
+        "page_hit": true,
+        "step2": true
+      }
+    },
+    "BLSPOLY-02": {
+      "type": "numeric",
+      "ipo": "BLS Polymers Limited",
+      "I": {
+        "ids": [
+          "8465f98d-e6c7-419a-9943-1e4a057d63d1",
+          "8180d9d4-0a77-4ca1-a606-e9a13acaa94b",
+          "21178243-d751-45a4-8b09-cb7116bb8123",
+          "a0cffa83-e9e9-4356-b33f-b3f98faf7943",
+          "e28a4203-ee3d-477f-a7c2-754534529aec",
+          "d781687c-d85d-48a3-ad5a-4842fc7eaec8",
+          "86565d20-57fd-4344-ad59-03ff983728b0",
+          "1e85fba2-04f0-4696-a39b-9dacec9d5af1"
+        ],
+        "text_keys": [
+          "d95ca0595b4f",
+          "b036603ef1be",
+          "c00aa6a2a261",
+          "3340ee820c13",
+          "7b9080f1f530",
+          "72476d78b40c",
+          "843b37825e3a",
+          "b5ee0862a0a5"
+        ],
+        "pages": [
+          332,
+          235,
+          243,
+          246,
+          332,
+          245,
+          239,
+          236
+        ],
+        "page_hit": true,
+        "step2": true
+      },
+      "A": {
+        "ids": [
+          "a27632e9-23cf-4e1c-91e6-5577ab12c85b",
+          "fb558dad-898f-420f-a55b-015d08688fe3",
+          "6cc8718f-e487-433e-b811-db484db272f3",
+          "42b2ef3d-9687-4d27-9ac3-785255d36287",
+          "989c816f-3393-4915-b097-fb22d45cdbe4",
+          "838727fc-3bc7-4e44-a6e6-4d675461a7f0",
+          "f59ec91e-97ec-4e95-ae7c-db73987a3835",
+          "c3daf365-69a0-4e96-8364-9c9ef17bbe09"
+        ],
+        "text_keys": [
+          "d95ca0595b4f",
+          "b036603ef1be",
+          "c00aa6a2a261",
+          "2d4a5c27defd",
+          "72476d78b40c",
+          "154ee1246367",
+          "b5ee0862a0a5",
+          "9e10be31398f"
+        ],
+        "pages": [
+          332,
+          235,
+          243,
+          145,
+          245,
+          239,
+          236,
+          238
+        ],
+        "page_hit": true,
+        "step2": false
+      }
+    },
+    "BLSPOLY-04": {
+      "type": "numeric",
+      "ipo": "BLS Polymers Limited",
+      "I": {
+        "ids": [
+          "8465f98d-e6c7-419a-9943-1e4a057d63d1",
+          "8180d9d4-0a77-4ca1-a606-e9a13acaa94b",
+          "b2a4839e-d6c0-4ec1-86df-78d3f9eaa73f",
+          "55e2ae71-f59d-498d-8fe5-046f5272e260",
+          "593e1734-9b25-46bc-868f-6fcf0658d1fd",
+          "f8560361-ae96-4873-a158-1170d11b1f01",
+          "f5d894bb-a17c-47bc-8ea5-a9fbbec9f78b",
+          "54842b97-4199-4989-b7b2-75ec57140fa7"
+        ],
+        "text_keys": [
+          "d95ca0595b4f",
+          "b036603ef1be",
+          "15f4f1a21266",
+          "dda13997190b",
+          "244e7ad686cb",
+          "c03ec6f492fb",
+          "5b19f276264a",
+          "200148168018"
+        ],
+        "pages": [
+          332,
+          235,
+          252,
+          150,
+          44,
+          149,
+          391,
+          386
+        ],
+        "page_hit": true,
+        "step2": true
+      },
+      "A": {
+        "ids": [
+          "a27632e9-23cf-4e1c-91e6-5577ab12c85b",
+          "fb558dad-898f-420f-a55b-015d08688fe3",
+          "40fb24ce-41cd-4925-8d8f-55c0f0333242",
+          "c8005b07-0c15-411d-97ec-fe613a5f5ab9",
+          "0c51e565-de3b-4e55-94b5-23856e4a4ca5",
+          "e73ca602-c603-4874-aca0-410fefa7069a",
+          "838727fc-3bc7-4e44-a6e6-4d675461a7f0",
+          "b5e2c375-eded-4608-8bf9-3d7c7f381e9b"
+        ],
+        "text_keys": [
+          "d95ca0595b4f",
+          "b036603ef1be",
+          "15f4f1a21266",
+          "dda13997190b",
+          "244e7ad686cb",
+          "5b19f276264a",
+          "154ee1246367",
+          "200148168018"
+        ],
+        "pages": [
+          332,
+          235,
+          252,
+          150,
+          44,
+          391,
+          239,
+          386
+        ],
+        "page_hit": true,
+        "step2": false
+      }
+    },
+    "BLSPOLY-05": {
+      "type": "numeric",
+      "ipo": "BLS Polymers Limited",
+      "I": {
+        "ids": [
+          "8180d9d4-0a77-4ca1-a606-e9a13acaa94b",
+          "c2822a78-5963-44a2-bc67-6f7b56f0efdb",
+          "747af166-faa0-46e4-8402-4b58aee1656c",
+          "d53021fc-4ae3-49dc-ae89-baeddd3f2e99",
+          "593e1734-9b25-46bc-868f-6fcf0658d1fd",
+          "f5d894bb-a17c-47bc-8ea5-a9fbbec9f78b",
+          "21178243-d751-45a4-8b09-cb7116bb8123",
+          "bbc523d7-0997-4459-bfd0-9ff99e16e5d7"
+        ],
+        "text_keys": [
+          "b036603ef1be",
+          "b0b3d5ddcd2c",
+          "d73a257e41f7",
+          "ef478ad459d1",
+          "244e7ad686cb",
+          "5b19f276264a",
+          "c00aa6a2a261",
+          "a294ada79bfa"
+        ],
+        "pages": [
+          235,
+          253,
+          362,
+          269,
+          44,
+          391,
+          243,
+          238
+        ],
+        "page_hit": true,
+        "step2": true
+      },
+      "A": {
+        "ids": [
+          "fb558dad-898f-420f-a55b-015d08688fe3",
+          "0370bee3-f3b5-44f2-9c18-8f4eb98eadcc",
+          "e783f0b5-50bb-4c42-aace-cfcc1cb87adf",
+          "2638ef91-68e6-40e6-8363-9347c9efec8f",
+          "0c51e565-de3b-4e55-94b5-23856e4a4ca5",
+          "42b2ef3d-9687-4d27-9ac3-785255d36287",
+          "e73ca602-c603-4874-aca0-410fefa7069a",
+          "944f89da-c643-4817-a45e-c4c2725534bf"
+        ],
+        "text_keys": [
+          "b036603ef1be",
+          "b0b3d5ddcd2c",
+          "d73a257e41f7",
+          "ef478ad459d1",
+          "244e7ad686cb",
+          "2d4a5c27defd",
+          "5b19f276264a",
+          "a294ada79bfa"
+        ],
+        "pages": [
+          235,
+          253,
+          362,
+          269,
+          44,
+          145,
+          391,
+          238
+        ],
+        "page_hit": true,
+        "step2": true
+      }
+    },
+    "BLSPOLY-06": {
+      "type": "qualitative",
+      "ipo": "BLS Polymers Limited",
+      "I": {
+        "ids": [
+          "8180d9d4-0a77-4ca1-a606-e9a13acaa94b",
+          "e24e7764-af02-49fe-99a9-f65a6fbffe69",
+          "8bad44c2-0e73-408d-bdee-794168ecebf0",
+          "e1e9c3da-69e7-41dd-b468-193794b60f0b",
+          "d8e9e269-2689-4876-9607-33e1489e4d6b",
+          "f8d7484e-b83b-4fdb-a0d1-bfd9713a23f7",
+          "5dc6621e-8bd1-4c74-acd4-6ea1485eac1a",
+          "3f34f7c2-c7c0-4e9d-a73b-27549cfe6003"
+        ],
+        "text_keys": [
+          "b036603ef1be",
+          "989dda2dbb2d",
+          "4cccff0ecd71",
+          "2d4d84e05828",
+          "329776821564",
+          "389bf0b8503b",
+          "ed3fa4dbd5cd",
+          "a16842066479"
+        ],
+        "pages": [
+          235,
+          256,
+          314,
+          30,
+          1,
+          7,
+          237,
+          237
+        ],
+        "page_hit": true,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "fb558dad-898f-420f-a55b-015d08688fe3",
+          "fae767c3-18d6-429b-8814-2f42a0f8d80d",
+          "445b71ba-764d-4b5e-ba6e-30a1e6b17d0c",
+          "1e740db2-b900-494b-8ccd-3a9108a639ee",
+          "f02cf54c-0f8e-4fa0-a6ba-f53eade43940",
+          "cbc787c2-bfd4-458e-935f-e107eef9d231",
+          "2216cd74-42bb-43fe-9799-6781932a362a",
+          "e8606f17-5c41-4e6f-93b1-317321608daa"
+        ],
+        "text_keys": [
+          "b036603ef1be",
+          "989dda2dbb2d",
+          "4cccff0ecd71",
+          "2d4d84e05828",
+          "329776821564",
+          "389bf0b8503b",
+          "ed3fa4dbd5cd",
+          "a16842066479"
+        ],
+        "pages": [
+          235,
+          256,
+          314,
+          30,
+          1,
+          7,
+          237,
+          237
+        ],
+        "page_hit": true,
+        "step2": null
+      }
+    },
+    "BLSPOLY-07": {
+      "type": "qualitative",
+      "ipo": "BLS Polymers Limited",
+      "I": {
+        "ids": [
+          "8bad44c2-0e73-408d-bdee-794168ecebf0",
+          "553326a3-0af7-4af1-b5ce-04bda0e7d5b2",
+          "2050eb1b-0947-4c7c-86ee-3268d408a7a4",
+          "e406768e-af41-4abc-9652-6bc1946f0d84",
+          "8180d9d4-0a77-4ca1-a606-e9a13acaa94b",
+          "34c01cd6-58ea-4587-bdf5-9f17f1f9c82e",
+          "333a1d84-a517-41af-b6a5-ac05f7a27baf",
+          "c1b00f80-261c-4017-a6eb-a9786c614889"
+        ],
+        "text_keys": [
+          "4cccff0ecd71",
+          "5998f717f2f4",
+          "4765d09752df",
+          "1eac5a50c579",
+          "b036603ef1be",
+          "631481a973a9",
+          "69e894b75c82",
+          "cd3dd2973dcb"
+        ],
+        "pages": [
+          314,
+          7,
+          267,
+          2,
+          235,
+          294,
+          309,
+          313
+        ],
+        "page_hit": true,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "445b71ba-764d-4b5e-ba6e-30a1e6b17d0c",
+          "5d6bf3ee-b751-4b1d-ac48-94b4eb82ed6e",
+          "3c721678-1b3d-4813-9fda-3eadb6010b0b",
+          "5c6289c2-dda1-47a9-b27b-14ce47dd0eca",
+          "fb558dad-898f-420f-a55b-015d08688fe3",
+          "8eaad795-6c5d-4f4d-becd-485f2c3fd930",
+          "749852d7-c5c6-423f-bb63-9feaa63a77a7",
+          "ec3dfb90-6fe7-4881-9328-b26dc136a2ad"
+        ],
+        "text_keys": [
+          "4cccff0ecd71",
+          "5998f717f2f4",
+          "4765d09752df",
+          "1eac5a50c579",
+          "b036603ef1be",
+          "631481a973a9",
+          "69e894b75c82",
+          "cd3dd2973dcb"
+        ],
+        "pages": [
+          314,
+          7,
+          267,
+          2,
+          235,
+          294,
+          309,
+          313
+        ],
+        "page_hit": true,
+        "step2": null
+      }
+    },
+    "BLSPOLY-09": {
+      "type": "qualitative",
+      "ipo": "BLS Polymers Limited",
+      "I": {
+        "ids": [
+          "fb4d243a-eacc-4f94-9b25-9101136089c6",
+          "3d8c1279-4db3-49fa-9ac0-4c4c12c27c52",
+          "42d3c040-8f37-4824-aef6-1df60599aefe",
+          "fecd78f8-b7b3-4217-8b33-b994d10fa719",
+          "fd621ab3-b52f-44bf-9baa-0c7a485779a8",
+          "553326a3-0af7-4af1-b5ce-04bda0e7d5b2",
+          "1aa1c9e0-3d1f-4d68-a16f-dcc98ecdfaf1",
+          "26261b81-8709-495f-b5c4-f20750af9680"
+        ],
+        "text_keys": [
+          "899e938432a2",
+          "600382f78012",
+          "08e15e6dbd5f",
+          "b2d687da1178",
+          "e2ce9d624677",
+          "5998f717f2f4",
+          "94d004ab98ed",
+          "b9871dc22ef7"
+        ],
+        "pages": [
+          1,
+          37,
+          7,
+          154,
+          7,
+          7,
+          7,
+          7
+        ],
+        "page_hit": true,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "ab50231a-5608-4df2-92c1-a52a115552d2",
+          "5e03b791-abe2-43f3-bb33-405e65914e41",
+          "f805bcd9-2064-4f0b-aa1f-fc64e5e5146c",
+          "42b2ef3d-9687-4d27-9ac3-785255d36287",
+          "2ef1cccc-14fe-45e8-8d51-f2637e83d96d",
+          "ed6da856-ecd1-4108-80f8-2d096a317ed7",
+          "5d6bf3ee-b751-4b1d-ac48-94b4eb82ed6e",
+          "36e60f24-fb4c-4eba-ac15-a43cf85fe5f3"
+        ],
+        "text_keys": [
+          "899e938432a2",
+          "600382f78012",
+          "08e15e6dbd5f",
+          "2d4a5c27defd",
+          "b2d687da1178",
+          "e2ce9d624677",
+          "5998f717f2f4",
+          "94d004ab98ed"
+        ],
+        "pages": [
+          1,
+          37,
+          7,
+          145,
+          154,
+          7,
+          7,
+          7
+        ],
+        "page_hit": true,
+        "step2": null
+      }
+    },
+    "BLSPOLY-10": {
+      "type": "unanswerable",
+      "ipo": "BLS Polymers Limited",
+      "I": {
+        "ids": [
+          "e31a0ca9-a217-4e8f-92f5-726265ff0056",
+          "d8e9e269-2689-4876-9607-33e1489e4d6b",
+          "8180d9d4-0a77-4ca1-a606-e9a13acaa94b",
+          "fecd78f8-b7b3-4217-8b33-b994d10fa719",
+          "6f091ee4-9e28-47ae-b780-f6fcb7ca544b",
+          "68c4bda3-64ac-4ccd-b2e7-237dbf107f6f",
+          "48946218-1560-4390-bc14-28bfb219f5fb",
+          "eb74acb7-fc87-46ae-b855-fa43a4b22203"
+        ],
+        "text_keys": [
+          "e28271a85efc",
+          "329776821564",
+          "b036603ef1be",
+          "b2d687da1178",
+          "d108206fd35f",
+          "6a3b26b52f74",
+          "47be2120bea0",
+          "1d83a9ee9d47"
+        ],
+        "pages": [
+          145,
+          1,
+          235,
+          154,
+          366,
+          7,
+          385,
+          395
+        ],
+        "page_hit": false,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "42b2ef3d-9687-4d27-9ac3-785255d36287",
+          "f02cf54c-0f8e-4fa0-a6ba-f53eade43940",
+          "fb558dad-898f-420f-a55b-015d08688fe3",
+          "2ef1cccc-14fe-45e8-8d51-f2637e83d96d",
+          "bffd4c1c-62ef-493d-a233-d03c2a10703d",
+          "f81e93ae-c5a3-400a-8bfe-e423c593ffe2",
+          "e82b7c4b-01a8-4d7e-bae5-ca3037aec5fc",
+          "fe8930c8-b072-4963-88f3-c25397013c30"
+        ],
+        "text_keys": [
+          "2d4a5c27defd",
+          "329776821564",
+          "b036603ef1be",
+          "b2d687da1178",
+          "6a3b26b52f74",
+          "d108206fd35f",
+          "47be2120bea0",
+          "1d83a9ee9d47"
+        ],
+        "pages": [
+          145,
+          1,
+          235,
+          154,
+          7,
+          366,
+          385,
+          395
+        ],
+        "page_hit": false,
+        "step2": null
+      }
+    },
+    "BLSPOLY-11": {
+      "type": "numeric",
+      "ipo": "BLS Polymers Limited",
+      "I": {
+        "ids": [
+          "060bfa42-f19e-4980-915f-a77d4a4e77c9",
+          "d8e9e269-2689-4876-9607-33e1489e4d6b",
+          "b6f3037d-d2c4-4541-a50b-f9291d08a672",
+          "805a8a60-ce92-4fa3-b95a-b10e05f70eae",
+          "8465f98d-e6c7-419a-9943-1e4a057d63d1",
+          "92fcbbcd-62c0-4f3c-b539-4d179549c737",
+          "8705dced-bfe7-42ac-ac45-7cb3137c257d",
+          "117ad3e0-3201-4075-a29d-c4093dafbfa1"
+        ],
+        "text_keys": [
+          "730f55d47a60",
+          "329776821564",
+          "516707fe7ace",
+          "9e10be31398f",
+          "d95ca0595b4f",
+          "ee68efe61c77",
+          "99f2a97a4360",
+          "e860e87ac33c"
+        ],
+        "pages": [
+          247,
+          1,
+          195,
+          238,
+          332,
+          242,
+          245,
+          243
+        ],
+        "page_hit": false,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "63ac4767-78e7-497b-9e75-55b80f8a16aa",
+          "f02cf54c-0f8e-4fa0-a6ba-f53eade43940",
+          "485f411b-dcdb-4a2a-a193-aad984983179",
+          "c3daf365-69a0-4e96-8364-9c9ef17bbe09",
+          "a27632e9-23cf-4e1c-91e6-5577ab12c85b",
+          "21ac67e4-6052-4294-95fd-8ce1dc3900d7",
+          "a9c1a9f0-a7d1-44ec-b93b-867e11d2907c",
+          "fe8930c8-b072-4963-88f3-c25397013c30"
+        ],
+        "text_keys": [
+          "730f55d47a60",
+          "329776821564",
+          "516707fe7ace",
+          "9e10be31398f",
+          "d95ca0595b4f",
+          "ee68efe61c77",
+          "d930482f2282",
+          "1d83a9ee9d47"
+        ],
+        "pages": [
+          247,
+          1,
+          195,
+          238,
+          332,
+          242,
+          245,
+          395
+        ],
+        "page_hit": false,
+        "step2": false
+      }
+    },
+    "BLSPOLY-12": {
+      "type": "numeric",
+      "ipo": "BLS Polymers Limited",
+      "I": {
+        "ids": [
+          "060bfa42-f19e-4980-915f-a77d4a4e77c9",
+          "8465f98d-e6c7-419a-9943-1e4a057d63d1",
+          "2f806b86-77d2-4c42-ab69-7aa2781ca09d",
+          "117ad3e0-3201-4075-a29d-c4093dafbfa1",
+          "e28a4203-ee3d-477f-a7c2-754534529aec",
+          "9cc666c4-589c-4918-8429-c5e0dfcbefe2",
+          "9b9fc04a-c1b3-455a-b4e1-f6b51ddf0df1",
+          "06970949-eb2b-4996-9ff0-1528b7fc8a00"
+        ],
+        "text_keys": [
+          "730f55d47a60",
+          "d95ca0595b4f",
+          "84119c64525c",
+          "e860e87ac33c",
+          "7b9080f1f530",
+          "3cba54196fae",
+          "e244ea673d0e",
+          "70e53574b9ca"
+        ],
+        "pages": [
+          247,
+          332,
+          241,
+          243,
+          332,
+          249,
+          149,
+          247
+        ],
+        "page_hit": true,
+        "step2": true
+      },
+      "A": {
+        "ids": [
+          "63ac4767-78e7-497b-9e75-55b80f8a16aa",
+          "a27632e9-23cf-4e1c-91e6-5577ab12c85b",
+          "124a4737-8b98-4577-8a11-5e4355ac0022",
+          "a9c1a9f0-a7d1-44ec-b93b-867e11d2907c",
+          "8847364d-aa2d-4115-97b5-5ec644bbaf93",
+          "92b9acde-31f0-40ef-8d71-af4c91f5d6b1",
+          "a43f3d07-0efc-4ea6-8e27-6bd57d0cf3fe",
+          "42b2ef3d-9687-4d27-9ac3-785255d36287"
+        ],
+        "text_keys": [
+          "730f55d47a60",
+          "d95ca0595b4f",
+          "84119c64525c",
+          "d930482f2282",
+          "7b9080f1f530",
+          "e860e87ac33c",
+          "058d42de210f",
+          "2d4a5c27defd"
+        ],
+        "pages": [
+          247,
+          332,
+          241,
+          245,
+          332,
+          243,
+          247,
+          145
+        ],
+        "page_hit": false,
+        "step2": false
+      }
+    },
+    "BLSPOLY-13": {
+      "type": "numeric",
+      "ipo": "BLS Polymers Limited",
+      "I": {
+        "ids": [
+          "6fef394a-1507-4887-9c00-2d7a1e8c2541",
+          "bbc523d7-0997-4459-bfd0-9ff99e16e5d7",
+          "8465f98d-e6c7-419a-9943-1e4a057d63d1",
+          "92fcbbcd-62c0-4f3c-b539-4d179549c737",
+          "1e85fba2-04f0-4696-a39b-9dacec9d5af1",
+          "48946218-1560-4390-bc14-28bfb219f5fb",
+          "f8560361-ae96-4873-a158-1170d11b1f01",
+          "8180d9d4-0a77-4ca1-a606-e9a13acaa94b"
+        ],
+        "text_keys": [
+          "ed00d7621ccc",
+          "a294ada79bfa",
+          "d95ca0595b4f",
+          "ee68efe61c77",
+          "b5ee0862a0a5",
+          "47be2120bea0",
+          "c03ec6f492fb",
+          "b036603ef1be"
+        ],
+        "pages": [
+          248,
+          238,
+          332,
+          242,
+          236,
+          385,
+          149,
+          235
+        ],
+        "page_hit": true,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "7adbc661-5d24-4a70-a806-ee42293b8333",
+          "944f89da-c643-4817-a45e-c4c2725534bf",
+          "a27632e9-23cf-4e1c-91e6-5577ab12c85b",
+          "21ac67e4-6052-4294-95fd-8ce1dc3900d7",
+          "f59ec91e-97ec-4e95-ae7c-db73987a3835",
+          "e82b7c4b-01a8-4d7e-bae5-ca3037aec5fc",
+          "42b2ef3d-9687-4d27-9ac3-785255d36287",
+          "92b9acde-31f0-40ef-8d71-af4c91f5d6b1"
+        ],
+        "text_keys": [
+          "ed00d7621ccc",
+          "a294ada79bfa",
+          "d95ca0595b4f",
+          "ee68efe61c77",
+          "b5ee0862a0a5",
+          "47be2120bea0",
+          "2d4a5c27defd",
+          "e860e87ac33c"
+        ],
+        "pages": [
+          248,
+          238,
+          332,
+          242,
+          236,
+          385,
+          145,
+          243
+        ],
+        "page_hit": true,
+        "step2": false
+      }
+    },
+    "BLSPOLY-15": {
+      "type": "numeric",
+      "ipo": "BLS Polymers Limited",
+      "I": {
+        "ids": [
+          "0e1ed509-2c12-4b47-9c15-46513c35037b",
+          "9b6635c2-443f-4fa9-88be-5023be19d078",
+          "747af166-faa0-46e4-8402-4b58aee1656c",
+          "e2ccd66b-c732-489b-b0e4-14425de9918d",
+          "f5d894bb-a17c-47bc-8ea5-a9fbbec9f78b",
+          "43b21978-ec69-40a3-8185-4002e6dd7151",
+          "72603ad9-6894-4ce0-9cb7-93e745c5b422",
+          "717fb244-c457-45e6-8265-c54419cb5cbf"
+        ],
+        "text_keys": [
+          "d0240acfd812",
+          "95bdf61cdba1",
+          "d73a257e41f7",
+          "67ce0957a5f2",
+          "5b19f276264a",
+          "9b077cda0fee",
+          "a9f5cc9f3fbe",
+          "1890f65af38e"
+        ],
+        "pages": [
+          355,
+          337,
+          362,
+          371,
+          391,
+          347,
+          371,
+          350
+        ],
+        "page_hit": true,
+        "step2": true
+      },
+      "A": {
+        "ids": [
+          "6604dc46-6199-45f3-beda-a6d9617c692a",
+          "fe3a74ec-4639-45de-92be-b7530778953d",
+          "14b49b42-3b16-4aea-9991-43d71354a086",
+          "e783f0b5-50bb-4c42-aace-cfcc1cb87adf",
+          "74e4e92c-cfe2-4e19-b579-091c0395d8c9",
+          "e73ca602-c603-4874-aca0-410fefa7069a",
+          "846bd20d-89b4-4242-a7a8-4ab1bc37c044",
+          "650efe9c-a70a-4398-83e5-ecb5f4e9317d"
+        ],
+        "text_keys": [
+          "d0240acfd812",
+          "95bdf61cdba1",
+          "7fd4f385cac6",
+          "d73a257e41f7",
+          "67ce0957a5f2",
+          "5b19f276264a",
+          "9b077cda0fee",
+          "a9f5cc9f3fbe"
+        ],
+        "pages": [
+          355,
+          337,
+          362,
+          362,
+          371,
+          391,
+          347,
+          371
+        ],
+        "page_hit": true,
+        "step2": true
+      }
+    },
+    "BLSPOLY-16": {
+      "type": "numeric",
+      "ipo": "BLS Polymers Limited",
+      "I": {
+        "ids": [
+          "86565d20-57fd-4344-ad59-03ff983728b0",
+          "8180d9d4-0a77-4ca1-a606-e9a13acaa94b",
+          "e9d958dc-274a-4956-bd33-62ed218aa6c3",
+          "6f091ee4-9e28-47ae-b780-f6fcb7ca544b",
+          "e31a0ca9-a217-4e8f-92f5-726265ff0056",
+          "593e1734-9b25-46bc-868f-6fcf0658d1fd",
+          "aa450a71-dd2f-48c9-af4a-fd65aea2bab5",
+          "1e85fba2-04f0-4696-a39b-9dacec9d5af1"
+        ],
+        "text_keys": [
+          "843b37825e3a",
+          "b036603ef1be",
+          "247c432abe83",
+          "d108206fd35f",
+          "e28271a85efc",
+          "244e7ad686cb",
+          "6df881810db2",
+          "b5ee0862a0a5"
+        ],
+        "pages": [
+          239,
+          235,
+          235,
+          366,
+          145,
+          44,
+          246,
+          236
+        ],
+        "page_hit": false,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "838727fc-3bc7-4e44-a6e6-4d675461a7f0",
+          "fb558dad-898f-420f-a55b-015d08688fe3",
+          "7ffcae05-5f34-454a-9193-b7fccfb7a4bb",
+          "f81e93ae-c5a3-400a-8bfe-e423c593ffe2",
+          "62d99826-27e2-4114-a61f-04ec2815283c",
+          "f59ec91e-97ec-4e95-ae7c-db73987a3835",
+          "8e20e6a8-ad49-4604-87ce-e36eb5ff2cf9",
+          "a9c1a9f0-a7d1-44ec-b93b-867e11d2907c"
+        ],
+        "text_keys": [
+          "154ee1246367",
+          "b036603ef1be",
+          "247c432abe83",
+          "d108206fd35f",
+          "911830c3ec99",
+          "b5ee0862a0a5",
+          "6df881810db2",
+          "d930482f2282"
+        ],
+        "pages": [
+          239,
+          235,
+          235,
+          366,
+          149,
+          236,
+          246,
+          245
+        ],
+        "page_hit": false,
+        "step2": false
+      }
+    },
+    "BLSPOLY-17": {
+      "type": "numeric",
+      "ipo": "BLS Polymers Limited",
+      "I": {
+        "ids": [
+          "e31a0ca9-a217-4e8f-92f5-726265ff0056",
+          "1267f8fc-36bc-4635-bc1f-841f21aa2b81",
+          "8180d9d4-0a77-4ca1-a606-e9a13acaa94b",
+          "8465f98d-e6c7-419a-9943-1e4a057d63d1",
+          "86565d20-57fd-4344-ad59-03ff983728b0",
+          "a72c5514-9a8a-4546-b887-58a4101a5a5a",
+          "e28a4203-ee3d-477f-a7c2-754534529aec",
+          "eb74acb7-fc87-46ae-b855-fa43a4b22203"
+        ],
+        "text_keys": [
+          "e28271a85efc",
+          "2eda3dfded95",
+          "b036603ef1be",
+          "d95ca0595b4f",
+          "843b37825e3a",
+          "c0e269e75568",
+          "7b9080f1f530",
+          "1d83a9ee9d47"
+        ],
+        "pages": [
+          145,
+          145,
+          235,
+          332,
+          239,
+          250,
+          332,
+          395
+        ],
+        "page_hit": true,
+        "step2": true
+      },
+      "A": {
+        "ids": [
+          "42b2ef3d-9687-4d27-9ac3-785255d36287",
+          "b47e1d2e-3577-42d7-bc9c-dd18a2929c05",
+          "fb558dad-898f-420f-a55b-015d08688fe3",
+          "838727fc-3bc7-4e44-a6e6-4d675461a7f0",
+          "a27632e9-23cf-4e1c-91e6-5577ab12c85b",
+          "a47ccb94-0050-478e-ad21-1a384825330f",
+          "fe8930c8-b072-4963-88f3-c25397013c30",
+          "8e20e6a8-ad49-4604-87ce-e36eb5ff2cf9"
+        ],
+        "text_keys": [
+          "2d4a5c27defd",
+          "8e57504c98bf",
+          "b036603ef1be",
+          "154ee1246367",
+          "d95ca0595b4f",
+          "c0e269e75568",
+          "1d83a9ee9d47",
+          "6df881810db2"
+        ],
+        "pages": [
+          145,
+          145,
+          235,
+          239,
+          332,
+          250,
+          395,
+          246
+        ],
+        "page_hit": true,
+        "step2": true
+      }
+    },
+    "BLSPOLY-18": {
+      "type": "qualitative",
+      "ipo": "BLS Polymers Limited",
+      "I": {
+        "ids": [
+          "9b6635c2-443f-4fa9-88be-5023be19d078",
+          "0034457b-159c-4693-b46a-cc45025e4e06",
+          "b65256a6-daca-4efa-90aa-d270212b1a19",
+          "d8e9e269-2689-4876-9607-33e1489e4d6b",
+          "8f099b97-e66a-424e-9a2f-003af6793cd1",
+          "8bad44c2-0e73-408d-bdee-794168ecebf0",
+          "f8d7484e-b83b-4fdb-a0d1-bfd9713a23f7",
+          "b4d6531d-d070-43b1-b4b5-3d7474ead995"
+        ],
+        "text_keys": [
+          "95bdf61cdba1",
+          "23552ee2a16e",
+          "566a9e1b8ac2",
+          "329776821564",
+          "aa820fbd188d",
+          "4cccff0ecd71",
+          "389bf0b8503b",
+          "d63eda2f78e2"
+        ],
+        "pages": [
+          337,
+          3,
+          294,
+          1,
+          65,
+          314,
+          7,
+          6
+        ],
+        "page_hit": true,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "fe3a74ec-4639-45de-92be-b7530778953d",
+          "af397653-10a7-4907-b230-0a55d3632658",
+          "9aaae791-7de6-4b34-ac5b-eef715816832",
+          "f02cf54c-0f8e-4fa0-a6ba-f53eade43940",
+          "8f8d3cb1-be86-450c-820a-496abd761fa6",
+          "445b71ba-764d-4b5e-ba6e-30a1e6b17d0c",
+          "cbc787c2-bfd4-458e-935f-e107eef9d231",
+          "f35c6405-0ee6-49e8-b13b-efc0839ede7e"
+        ],
+        "text_keys": [
+          "95bdf61cdba1",
+          "67734ec1dd60",
+          "566a9e1b8ac2",
+          "329776821564",
+          "aa820fbd188d",
+          "4cccff0ecd71",
+          "389bf0b8503b",
+          "d63eda2f78e2"
+        ],
+        "pages": [
+          337,
+          3,
+          294,
+          1,
+          65,
+          314,
+          7,
+          6
+        ],
+        "page_hit": true,
+        "step2": null
+      }
+    },
+    "BLSPOLY-20": {
+      "type": "unanswerable",
+      "ipo": "BLS Polymers Limited",
+      "I": {
+        "ids": [
+          "e31a0ca9-a217-4e8f-92f5-726265ff0056",
+          "fb991d07-c4fb-4baf-9cb7-57689155e09c",
+          "e3c2868f-657d-48a4-9238-4e015792cd1f",
+          "8180d9d4-0a77-4ca1-a606-e9a13acaa94b",
+          "86565d20-57fd-4344-ad59-03ff983728b0",
+          "9cc666c4-589c-4918-8429-c5e0dfcbefe2",
+          "b086239e-554d-4f83-8446-95c7bc7ba0c0",
+          "1e85fba2-04f0-4696-a39b-9dacec9d5af1"
+        ],
+        "text_keys": [
+          "e28271a85efc",
+          "b51ae0602a37",
+          "821eb69ee3ac",
+          "b036603ef1be",
+          "843b37825e3a",
+          "3cba54196fae",
+          "4e89c723029b",
+          "b5ee0862a0a5"
+        ],
+        "pages": [
+          145,
+          144,
+          218,
+          235,
+          239,
+          249,
+          390,
+          236
+        ],
+        "page_hit": true,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "42b2ef3d-9687-4d27-9ac3-785255d36287",
+          "729227ed-004c-412b-bca5-e5843ede04b7",
+          "87f59968-47a3-4987-9c2e-b4ad76dd809e",
+          "fb558dad-898f-420f-a55b-015d08688fe3",
+          "838727fc-3bc7-4e44-a6e6-4d675461a7f0",
+          "70dd570e-e83b-4bbd-b265-13751bc32596",
+          "124a4737-8b98-4577-8a11-5e4355ac0022",
+          "f59ec91e-97ec-4e95-ae7c-db73987a3835"
+        ],
+        "text_keys": [
+          "2d4a5c27defd",
+          "b51ae0602a37",
+          "821eb69ee3ac",
+          "b036603ef1be",
+          "154ee1246367",
+          "10657b0cf6e5",
+          "84119c64525c",
+          "b5ee0862a0a5"
+        ],
+        "pages": [
+          145,
+          144,
+          218,
+          235,
+          239,
+          250,
+          241,
+          236
+        ],
+        "page_hit": true,
+        "step2": null
+      }
+    },
+    "BCSSL-01": {
+      "type": "numeric",
+      "ipo": "Bombay Coated and Special Steels Limited",
+      "I": {
+        "ids": [
+          "d878db4a-bb6f-4ee6-96c7-c396256ab35f",
+          "a818475b-1f6a-439c-baf9-f92765abeb12",
+          "8b5ad778-8950-4ecd-bf31-1f7987dd3692",
+          "d13d5cd4-29a1-45f3-9182-21ad97b9e82b",
+          "cb529a16-c343-4d10-b54d-4e5ede241c9a",
+          "dfd28883-ae6b-4ea8-aa49-92d044303b01",
+          "79f2ab00-c669-4ca9-a421-38af16b0e46c",
+          "2ca9b55f-31c0-41e4-afe4-73597d73763b"
+        ],
+        "text_keys": [
+          "93a7b3288e6b",
+          "c9eee131c466",
+          "aa571229ac78",
+          "8cfa279ba53c",
+          "bfc2be4cdde9",
+          "1d82f2475c4e",
+          "be0a043cf652",
+          "a0692707651b"
+        ],
+        "pages": [
+          328,
+          380,
+          142,
+          411,
+          407,
+          389,
+          344,
+          426
+        ],
+        "page_hit": true,
+        "step2": true
+      },
+      "A": {
+        "ids": [
+          "155d8bb8-541f-42b7-8286-b970a50f9667",
+          "918aa25f-16fb-4f7d-b332-3ee87646ae33",
+          "9ef38945-87fe-4805-a34c-4ab707a3f62b",
+          "2a1cb12a-15bc-443d-89f7-c39673a53112",
+          "5d0271bb-e08a-4a42-b191-10bdfdae0e60",
+          "287ad5d0-40a4-407a-94d2-91e8a6f22f21",
+          "6ee14e53-57cf-4af5-a4fc-497105a467cf",
+          "7ff713e3-7738-4c64-8d68-c46d49511d26"
+        ],
+        "text_keys": [
+          "93a7b3288e6b",
+          "c9eee131c466",
+          "2daa9cdb1123",
+          "8cfa279ba53c",
+          "016ccd715617",
+          "5aff00e8cd41",
+          "cde08cf02a34",
+          "d77c5697aae7"
+        ],
+        "pages": [
+          328,
+          380,
+          142,
+          411,
+          236,
+          384,
+          407,
+          394
+        ],
+        "page_hit": true,
+        "step2": true
+      }
+    },
+    "BCSSL-02": {
+      "type": "numeric",
+      "ipo": "Bombay Coated and Special Steels Limited",
+      "I": {
+        "ids": [
+          "1f26dfca-2efd-4542-b4c2-03031487cf24",
+          "4ee088fc-484d-4713-b99d-13a7e346930f",
+          "5c60f8ec-4839-46a6-9f66-fefca55b7435",
+          "b9d81dd4-ebc7-4719-a77a-cbaee1d8c5f9",
+          "acb0165f-981b-4adb-8eec-2188ccfce206",
+          "2ca9b55f-31c0-41e4-afe4-73597d73763b",
+          "14e77d7c-2a85-46b3-a571-f8edc17f6672",
+          "a818475b-1f6a-439c-baf9-f92765abeb12"
+        ],
+        "text_keys": [
+          "2c4483959b56",
+          "38d0a11cae66",
+          "ceb12cfeded2",
+          "2c43f7f21f2e",
+          "e47f7a8d3e0e",
+          "a0692707651b",
+          "4284b9735fb1",
+          "c9eee131c466"
+        ],
+        "pages": [
+          378,
+          401,
+          340,
+          146,
+          369,
+          426,
+          407,
+          380
+        ],
+        "page_hit": true,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "bdd93681-2bba-4a62-a443-82fce56a8e0d",
+          "8978fa2f-6aa9-4de6-9040-a3beda2d2abf",
+          "84402847-35eb-4558-b9f0-d0fe1160938f",
+          "807beb32-e559-40c9-a028-3eab793bb50b",
+          "b5077052-225e-459e-a6fd-08169e7ac77b",
+          "1075c8c3-cc39-42b3-a98b-803d0e26639f",
+          "dd8d2327-82d1-4cd7-9f6f-047622d517c7",
+          "918aa25f-16fb-4f7d-b332-3ee87646ae33"
+        ],
+        "text_keys": [
+          "8050547798e9",
+          "e47f7a8d3e0e",
+          "2c43f7f21f2e",
+          "38d0a11cae66",
+          "ceb12cfeded2",
+          "a0692707651b",
+          "9d664c0ab54a",
+          "c9eee131c466"
+        ],
+        "pages": [
+          407,
+          369,
+          146,
+          401,
+          340,
+          426,
+          390,
+          380
+        ],
+        "page_hit": true,
+        "step2": false
+      }
+    },
+    "BCSSL-04": {
+      "type": "numeric",
+      "ipo": "Bombay Coated and Special Steels Limited",
+      "I": {
+        "ids": [
+          "c617f177-f1f3-4878-a8e4-8df54fa843f1",
+          "4cad5c50-d4ff-45e8-8fa9-83208676ffdf",
+          "b3ea3be2-8c5b-42f6-a11b-01ebd7e0b471",
+          "386a8bff-01ee-4fdb-be2c-422287e8ecfe",
+          "b311f0a5-8394-4029-9038-08873a70d1ba",
+          "05ce39dc-fd24-4373-a4d1-c4e6e6f504e9",
+          "79840041-3016-4c5e-8a04-34fd37f622fd",
+          "5b0abab5-085e-4fce-bf42-08af1142d1ef"
+        ],
+        "text_keys": [
+          "5afee56c79d6",
+          "ff1a9c876670",
+          "eebb8c5e8f0b",
+          "3376491f879f",
+          "8dbb8fbbfef1",
+          "190b8370150c",
+          "843bf48314f7",
+          "7bd01a691c81"
+        ],
+        "pages": [
+          449,
+          327,
+          326,
+          45,
+          42,
+          454,
+          449,
+          128
+        ],
+        "page_hit": true,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "fdd0ca3f-eb33-46c9-af63-15803ff63fba",
+          "de06cc85-5fbe-46a6-90c6-48c398a6ab24",
+          "611c30c3-03ec-4e31-b283-5b83c97918c1",
+          "12ed2227-94e7-44a7-9b0b-bd9d103b75db",
+          "a0699e0b-a118-4bc7-93b5-c663c8a869bf",
+          "229736eb-a861-4fca-b48e-b8d5a40fdc33",
+          "033d05ae-fe1e-40b5-b46e-bbb10adb2b21",
+          "ee37c9e2-1f8e-4f45-9e84-5c9dc594a2f9"
+        ],
+        "text_keys": [
+          "5afee56c79d6",
+          "ff1a9c876670",
+          "eebb8c5e8f0b",
+          "3376491f879f",
+          "8dbb8fbbfef1",
+          "190b8370150c",
+          "e61968df335c",
+          "7bd01a691c81"
+        ],
+        "pages": [
+          449,
+          327,
+          326,
+          45,
+          42,
+          454,
+          420,
+          128
+        ],
+        "page_hit": true,
+        "step2": true
+      }
+    },
+    "BCSSL-05": {
+      "type": "numeric",
+      "ipo": "Bombay Coated and Special Steels Limited",
+      "I": {
+        "ids": [
+          "c3218d9d-43c2-4cae-a933-0638309f6aa4",
+          "386a8bff-01ee-4fdb-be2c-422287e8ecfe",
+          "fe941f69-ef95-4ebb-a27a-9fb7792a090b",
+          "b311f0a5-8394-4029-9038-08873a70d1ba",
+          "5b0abab5-085e-4fce-bf42-08af1142d1ef",
+          "de292264-467c-44f6-ba4c-0c8b8b160323",
+          "c617f177-f1f3-4878-a8e4-8df54fa843f1",
+          "cee94add-299c-4c76-8ac6-719653cdbefb"
+        ],
+        "text_keys": [
+          "0b17b3e8b190",
+          "3376491f879f",
+          "037688c4cee3",
+          "8dbb8fbbfef1",
+          "7bd01a691c81",
+          "d28817d537de",
+          "5afee56c79d6",
+          "3173cabf1265"
+        ],
+        "pages": [
+          251,
+          45,
+          380,
+          42,
+          128,
+          467,
+          449,
+          252
+        ],
+        "page_hit": true,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "40290c59-0a44-4e83-b5f5-54519490edcf",
+          "12ed2227-94e7-44a7-9b0b-bd9d103b75db",
+          "c0f8697e-8115-4dc6-8b84-6044fc8132e2",
+          "ee37c9e2-1f8e-4f45-9e84-5c9dc594a2f9",
+          "fdd0ca3f-eb33-46c9-af63-15803ff63fba",
+          "61244e3c-3d2b-44dc-9b05-ab1ddd185030",
+          "8ae353ed-1979-4db6-8da3-9a6d49979ddd",
+          "f35be246-41a3-4e0e-b871-12650c97eda8"
+        ],
+        "text_keys": [
+          "0b17b3e8b190",
+          "3376491f879f",
+          "037688c4cee3",
+          "7bd01a691c81",
+          "5afee56c79d6",
+          "c41713122b22",
+          "1c86e6bdd422",
+          "8632a3fd5257"
+        ],
+        "pages": [
+          251,
+          45,
+          380,
+          128,
+          449,
+          42,
+          252,
+          51
+        ],
+        "page_hit": true,
+        "step2": false
+      }
+    },
+    "BCSSL-06": {
+      "type": "qualitative",
+      "ipo": "Bombay Coated and Special Steels Limited",
+      "I": {
+        "ids": [
+          "d878db4a-bb6f-4ee6-96c7-c396256ab35f",
+          "55cbb4bd-7d3c-48f2-9528-cd80b0b58140",
+          "a5d2a8a8-d3e2-4ed4-93c8-32cb08f430dc",
+          "f79e19f0-7240-45c9-aa83-2850fcdb985c",
+          "8bdf9504-5661-47ac-a89c-81035b797a6e",
+          "2d07d24c-a580-4362-89f0-ff05b832b40e",
+          "74692536-9d1b-4449-ba72-2e531e65d8ce",
+          "c000d333-1046-4b5a-9567-c23f0f5f227c"
+        ],
+        "text_keys": [
+          "93a7b3288e6b",
+          "c3f19d6b1287",
+          "1d3049044c4e",
+          "a20eb4338c28",
+          "ddbb993736b2",
+          "42c56f7b549c",
+          "cb68ae6c92aa",
+          "04773d353978"
+        ],
+        "pages": [
+          328,
+          294,
+          140,
+          236,
+          288,
+          239,
+          405,
+          98
+        ],
+        "page_hit": false,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "5d0271bb-e08a-4a42-b191-10bdfdae0e60",
+          "19605b59-c172-4275-82df-f6e95fd958f1",
+          "797a84b4-35fc-484a-ba1f-2fc861952ed0",
+          "4440520e-ee59-4cf5-adcc-18962367dab4",
+          "dd39b2c2-fb68-4984-bf83-5a66930dabe2",
+          "189557f8-10ea-4907-a5ae-1ea6ee4aa3fa",
+          "26fec862-e36d-470a-99a9-c457a88e78fe",
+          "af1adaf7-2d1c-465d-b062-5affab600dd5"
+        ],
+        "text_keys": [
+          "016ccd715617",
+          "f465d1d4acb2",
+          "1d3049044c4e",
+          "28247941d6f4",
+          "42c56f7b549c",
+          "008a0996fe7f",
+          "ad21f675c651",
+          "83b12ee008f6"
+        ],
+        "pages": [
+          236,
+          1,
+          140,
+          3,
+          239,
+          288,
+          343,
+          319
+        ],
+        "page_hit": true,
+        "step2": null
+      }
+    },
+    "BCSSL-07": {
+      "type": "qualitative",
+      "ipo": "Bombay Coated and Special Steels Limited",
+      "I": {
+        "ids": [
+          "4fbf0f04-4674-4b11-be4e-1f689de229b4",
+          "050248ae-3fbc-4f9d-82cc-4e324c7fd8e1",
+          "f9f6e060-b4a4-4961-91a8-87753cdc41b6",
+          "e381873f-2e5a-433a-8da0-b03b3f3c279f",
+          "0c87b762-5423-49c9-a3fd-5804a82a1cf8",
+          "e73533c9-e685-4e4d-a20f-0f4a768e6f47",
+          "1dbb1b4e-e266-4c44-bf00-b01d5b4ec543",
+          "326459c5-c6c1-4330-ac12-51593aeb2f62"
+        ],
+        "text_keys": [
+          "c36199ffd6f1",
+          "9f072b96592e",
+          "1e882e60a699",
+          "177ed3e516d0",
+          "0e16ce5fb073",
+          "eecef4519585",
+          "79382e7d3ed5",
+          "a6189271ff7d"
+        ],
+        "pages": [
+          426,
+          100,
+          484,
+          323,
+          287,
+          22,
+          491,
+          1
+        ],
+        "page_hit": true,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "90b33205-7224-4e31-bb66-265b70fd5084",
+          "829c0599-7af2-42b3-91b0-d7480a4898ed",
+          "e1123e6d-e7f0-4e98-b2d3-c5f835009ec6",
+          "5c83a879-18b5-4d8f-8a49-45ad6974ab90",
+          "73b97aa2-62d8-4a3d-9e8d-6cb1b5f208af",
+          "01c9feba-d688-4d13-8120-1347d424a117",
+          "41408371-a432-475d-bb57-059e4fdd2474",
+          "19605b59-c172-4275-82df-f6e95fd958f1"
+        ],
+        "text_keys": [
+          "c36199ffd6f1",
+          "9f072b96592e",
+          "1e882e60a699",
+          "177ed3e516d0",
+          "0e16ce5fb073",
+          "eecef4519585",
+          "79382e7d3ed5",
+          "f465d1d4acb2"
+        ],
+        "pages": [
+          426,
+          100,
+          484,
+          323,
+          287,
+          22,
+          491,
+          1
+        ],
+        "page_hit": true,
+        "step2": null
+      }
+    },
+    "BCSSL-09": {
+      "type": "qualitative",
+      "ipo": "Bombay Coated and Special Steels Limited",
+      "I": {
+        "ids": [
+          "abba98b8-d546-4dd7-8961-ecb39508c807",
+          "02a7b6f7-48f9-4dd9-9b49-23e319271757",
+          "2ca1e1f3-47ba-471a-9b32-eb6c7b81c7cc",
+          "d4885930-03ba-495b-9380-6cbed5942558",
+          "202ecb76-ba90-4976-860b-9da78f012664",
+          "e83ddb39-3f3b-4d21-987c-bc0a36f5d14e",
+          "4730051e-2b12-49cd-80ee-48d8d6c14c87",
+          "fd5cab5b-4d96-4dbc-8041-97eb61fcc427"
+        ],
+        "text_keys": [
+          "c0fe6cf0d3a3",
+          "b1a85bc32a9e",
+          "acd72774dcf6",
+          "efdd567873b4",
+          "5786e4cb1cac",
+          "f449e44c492b",
+          "3b7c730adc80",
+          "fff6fa1c1d4c"
+        ],
+        "pages": [
+          14,
+          108,
+          478,
+          88,
+          129,
+          493,
+          113,
+          144
+        ],
+        "page_hit": true,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "ac386c6a-255d-46a3-9ff5-4194a6fbd2e6",
+          "abf70665-d004-492f-88ae-317064828dc2",
+          "6534958c-27ca-4970-8269-9247d0dc5e73",
+          "eed79ec1-cb17-4724-a5ce-35e20896bb72",
+          "a4369387-e619-4270-b1ac-5b9ae32c78c0",
+          "375367cb-5528-41aa-b502-7e9eced23d3b",
+          "455208c4-76ab-46d7-a684-221e262d5c51",
+          "56f7da2d-829c-4a39-b097-95f59df0196c"
+        ],
+        "text_keys": [
+          "c0fe6cf0d3a3",
+          "b1a85bc32a9e",
+          "acd72774dcf6",
+          "efdd567873b4",
+          "5786e4cb1cac",
+          "f449e44c492b",
+          "601da0481d83",
+          "3b7c730adc80"
+        ],
+        "pages": [
+          14,
+          108,
+          478,
+          88,
+          129,
+          493,
+          111,
+          113
+        ],
+        "page_hit": true,
+        "step2": null
+      }
+    },
+    "BCSSL-10": {
+      "type": "unanswerable",
+      "ipo": "Bombay Coated and Special Steels Limited",
+      "I": {
+        "ids": [
+          "8c92a8df-a8be-42a5-aefb-8a626828b7f3",
+          "a5d2a8a8-d3e2-4ed4-93c8-32cb08f430dc",
+          "5196239c-5bf0-424d-8131-176367387aa6",
+          "8c4f5283-e483-4285-bedf-48cc0dcd9e4a",
+          "fd5ab0ff-3b86-4049-9a6c-2a8e02889c41",
+          "d13d5cd4-29a1-45f3-9182-21ad97b9e82b",
+          "c0349da4-adce-49bf-a439-e51ac775ad2a",
+          "5f722994-a1a5-4c68-9c85-22d0c3a38d4e"
+        ],
+        "text_keys": [
+          "0d7b1414ddcb",
+          "1d3049044c4e",
+          "83b12ee008f6",
+          "bfcf389638af",
+          "9cc49825e87e",
+          "8cfa279ba53c",
+          "3b78643e178e",
+          "1bb357d8f4ce"
+        ],
+        "pages": [
+          3,
+          140,
+          319,
+          407,
+          7,
+          411,
+          355,
+          1
+        ],
+        "page_hit": true,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "6c70247d-e146-4964-98ef-c147145ccf40",
+          "797a84b4-35fc-484a-ba1f-2fc861952ed0",
+          "155d8bb8-541f-42b7-8286-b970a50f9667",
+          "8da5cee0-4cff-447a-b6ab-6ba741f0eb97",
+          "e2d868d5-4b24-4c38-bb8e-0573e44efc93",
+          "2a1cb12a-15bc-443d-89f7-c39673a53112",
+          "bcd56915-a40f-4729-a8f4-db24dce7b39a",
+          "7ff713e3-7738-4c64-8d68-c46d49511d26"
+        ],
+        "text_keys": [
+          "772801d6d50b",
+          "1d3049044c4e",
+          "93a7b3288e6b",
+          "dfb5b4869ccd",
+          "3b78643e178e",
+          "8cfa279ba53c",
+          "9cc49825e87e",
+          "d77c5697aae7"
+        ],
+        "pages": [
+          3,
+          140,
+          328,
+          407,
+          355,
+          411,
+          7,
+          394
+        ],
+        "page_hit": true,
+        "step2": null
+      }
+    },
+    "BCSSL-11": {
+      "type": "numeric",
+      "ipo": "Bombay Coated and Special Steels Limited",
+      "I": {
+        "ids": [
+          "acb0165f-981b-4adb-8eec-2188ccfce206",
+          "af8d82d5-31df-4a88-a6fa-fb87d4e4e71b",
+          "b9d81dd4-ebc7-4719-a77a-cbaee1d8c5f9",
+          "4ee088fc-484d-4713-b99d-13a7e346930f",
+          "9ccdd230-59ce-4542-938d-4d0e31fc51b1",
+          "41d35b2a-b2da-4636-bfd2-db4332e7dbe1",
+          "39dc970f-bf54-407d-b53f-d68a170f796d",
+          "2ca9b55f-31c0-41e4-afe4-73597d73763b"
+        ],
+        "text_keys": [
+          "e47f7a8d3e0e",
+          "eee3b42f8824",
+          "2c43f7f21f2e",
+          "38d0a11cae66",
+          "6ae623445d79",
+          "5c6cd54092bc",
+          "39b6b1dcd7ca",
+          "a0692707651b"
+        ],
+        "pages": [
+          369,
+          141,
+          146,
+          401,
+          407,
+          376,
+          381,
+          426
+        ],
+        "page_hit": false,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "8978fa2f-6aa9-4de6-9040-a3beda2d2abf",
+          "f65a40a5-4a64-4525-97b6-9b6c46d53430",
+          "84402847-35eb-4558-b9f0-d0fe1160938f",
+          "807beb32-e559-40c9-a028-3eab793bb50b",
+          "b97783e1-1fbd-4c1d-8c73-2decc4cf13bb",
+          "c6d44bf6-eeef-4a7b-82f7-f2c62962aef8",
+          "f7812d8a-b2b4-4e69-a8bb-18e888f0e558",
+          "1075c8c3-cc39-42b3-a98b-803d0e26639f"
+        ],
+        "text_keys": [
+          "e47f7a8d3e0e",
+          "eee3b42f8824",
+          "2c43f7f21f2e",
+          "38d0a11cae66",
+          "7fb0df134434",
+          "5c6cd54092bc",
+          "39b6b1dcd7ca",
+          "a0692707651b"
+        ],
+        "pages": [
+          369,
+          141,
+          146,
+          401,
+          407,
+          376,
+          381,
+          426
+        ],
+        "page_hit": false,
+        "step2": false
+      }
+    },
+    "BCSSL-12": {
+      "type": "numeric",
+      "ipo": "Bombay Coated and Special Steels Limited",
+      "I": {
+        "ids": [
+          "ae1d9072-5505-41da-b772-c87fb36bbc03",
+          "6d7ef748-5ebc-4b04-a0fe-3def4d16c3f4",
+          "5f1ad248-5791-4301-870d-9b9f24cd13d4",
+          "14e77d7c-2a85-46b3-a571-f8edc17f6672",
+          "4ee088fc-484d-4713-b99d-13a7e346930f",
+          "eb5ce98e-4957-4f70-8313-5a607ae93832",
+          "82d21f0d-841a-4076-8451-242379ed8e00",
+          "01939354-8f45-4c1e-93d0-402805dc9672"
+        ],
+        "text_keys": [
+          "fe2cb7fcff6c",
+          "ea7726baf683",
+          "095f815e9faf",
+          "4284b9735fb1",
+          "38d0a11cae66",
+          "780121655959",
+          "8cc3dcb7d6a0",
+          "2ca558bf031f"
+        ],
+        "pages": [
+          140,
+          242,
+          328,
+          407,
+          401,
+          410,
+          241,
+          142
+        ],
+        "page_hit": true,
+        "step2": true
+      },
+      "A": {
+        "ids": [
+          "36326248-addf-4c75-99ff-64cdf550905c",
+          "0c811783-da5e-42af-89ec-eb24c0fdedae",
+          "6ee14e53-57cf-4af5-a4fc-497105a467cf",
+          "9f37ae74-25f3-4e8b-8904-74d99426c6db",
+          "a4331f57-44c6-4187-82cb-578225ebffc3",
+          "d14cf292-dc7c-4e5a-b8c2-356d7fe7848d",
+          "2a1cb12a-15bc-443d-89f7-c39673a53112",
+          "7ff713e3-7738-4c64-8d68-c46d49511d26"
+        ],
+        "text_keys": [
+          "fe2cb7fcff6c",
+          "095f815e9faf",
+          "cde08cf02a34",
+          "436e1287afb8",
+          "8cc3dcb7d6a0",
+          "780121655959",
+          "8cfa279ba53c",
+          "d77c5697aae7"
+        ],
+        "pages": [
+          140,
+          328,
+          407,
+          141,
+          241,
+          410,
+          411,
+          394
+        ],
+        "page_hit": false,
+        "step2": false
+      }
+    },
+    "BCSSL-13": {
+      "type": "numeric",
+      "ipo": "Bombay Coated and Special Steels Limited",
+      "I": {
+        "ids": [
+          "d878db4a-bb6f-4ee6-96c7-c396256ab35f",
+          "bee609c8-a6df-41d2-9986-fb4f56328c85",
+          "a5d2a8a8-d3e2-4ed4-93c8-32cb08f430dc",
+          "4363167b-c2e9-41b1-bd5c-7fdd8cbac915",
+          "39ba4fdd-a29f-48fb-baa5-ff82b90a3c42",
+          "6db28b67-aac6-4c97-b049-7636520b02bf",
+          "f79e19f0-7240-45c9-aa83-2850fcdb985c",
+          "d13d5cd4-29a1-45f3-9182-21ad97b9e82b"
+        ],
+        "text_keys": [
+          "93a7b3288e6b",
+          "9db66c31e166",
+          "1d3049044c4e",
+          "532888867691",
+          "c26334636447",
+          "3d8a47a2d056",
+          "a20eb4338c28",
+          "8cfa279ba53c"
+        ],
+        "pages": [
+          328,
+          242,
+          140,
+          327,
+          243,
+          348,
+          236,
+          411
+        ],
+        "page_hit": true,
+        "step2": true
+      },
+      "A": {
+        "ids": [
+          "155d8bb8-541f-42b7-8286-b970a50f9667",
+          "26a778c9-787a-41a0-af1d-26e3c6dc8c5c",
+          "797a84b4-35fc-484a-ba1f-2fc861952ed0",
+          "0277bf6f-78d0-46ae-861b-f800f01c0061",
+          "3b884ca3-340e-4021-aac2-ddd448531acd",
+          "2a1cb12a-15bc-443d-89f7-c39673a53112",
+          "5d0271bb-e08a-4a42-b191-10bdfdae0e60",
+          "36326248-addf-4c75-99ff-64cdf550905c"
+        ],
+        "text_keys": [
+          "93a7b3288e6b",
+          "9db66c31e166",
+          "1d3049044c4e",
+          "532888867691",
+          "3d8a47a2d056",
+          "8cfa279ba53c",
+          "016ccd715617",
+          "fe2cb7fcff6c"
+        ],
+        "pages": [
+          328,
+          242,
+          140,
+          327,
+          348,
+          411,
+          236,
+          140
+        ],
+        "page_hit": true,
+        "step2": true
+      }
+    },
+    "BCSSL-15": {
+      "type": "numeric",
+      "ipo": "Bombay Coated and Special Steels Limited",
+      "I": {
+        "ids": [
+          "1f26dfca-2efd-4542-b4c2-03031487cf24",
+          "90fbd13c-8541-499a-b197-a21c6a4bca28",
+          "86aaf040-8d2c-425d-baaf-d1ac3e476659",
+          "acb0165f-981b-4adb-8eec-2188ccfce206",
+          "026797b7-33e4-4c15-8a50-c56d98a2483b",
+          "39dc970f-bf54-407d-b53f-d68a170f796d",
+          "41d35b2a-b2da-4636-bfd2-db4332e7dbe1",
+          "14ffb943-a0e7-4dcd-ba02-2d2f9e086ca6"
+        ],
+        "text_keys": [
+          "2c4483959b56",
+          "4177b9fa9bbe",
+          "15b9ff54f43e",
+          "e47f7a8d3e0e",
+          "43713979fefc",
+          "39b6b1dcd7ca",
+          "5c6cd54092bc",
+          "a02ab4e95121"
+        ],
+        "pages": [
+          378,
+          370,
+          345,
+          369,
+          351,
+          381,
+          376,
+          404
+        ],
+        "page_hit": false,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "3f6458fb-f20e-4479-abb2-4f805e1b1ea2",
+          "77b03f3f-2856-49fc-a98b-b86cb2fc6e78",
+          "f6edf2d6-4e80-4c30-b6e3-ea2ca30a936d",
+          "8978fa2f-6aa9-4de6-9040-a3beda2d2abf",
+          "15e6c8a8-9633-4a8a-a45b-7641af920815",
+          "f7812d8a-b2b4-4e69-a8bb-18e888f0e558",
+          "c6d44bf6-eeef-4a7b-82f7-f2c62962aef8",
+          "9001890c-685a-4156-849b-95bf3ace6ec8"
+        ],
+        "text_keys": [
+          "2c4483959b56",
+          "4177b9fa9bbe",
+          "15b9ff54f43e",
+          "e47f7a8d3e0e",
+          "43713979fefc",
+          "39b6b1dcd7ca",
+          "5c6cd54092bc",
+          "a02ab4e95121"
+        ],
+        "pages": [
+          378,
+          370,
+          345,
+          369,
+          351,
+          381,
+          376,
+          404
+        ],
+        "page_hit": false,
+        "step2": false
+      }
+    },
+    "BCSSL-16": {
+      "type": "numeric",
+      "ipo": "Bombay Coated and Special Steels Limited",
+      "I": {
+        "ids": [
+          "2af2dbcd-b1bb-4099-b7b3-c878963ab7bb",
+          "bfc4192a-9eeb-4e63-965e-161c39b2e551",
+          "2ca9b55f-31c0-41e4-afe4-73597d73763b",
+          "b06ccefd-2d9e-4875-8e5b-fc1c5347a059",
+          "a818475b-1f6a-439c-baf9-f92765abeb12",
+          "d13d5cd4-29a1-45f3-9182-21ad97b9e82b",
+          "1f26dfca-2efd-4542-b4c2-03031487cf24",
+          "d878db4a-bb6f-4ee6-96c7-c396256ab35f"
+        ],
+        "text_keys": [
+          "640244617369",
+          "2daa9cdb1123",
+          "a0692707651b",
+          "377022737c0c",
+          "c9eee131c466",
+          "8cfa279ba53c",
+          "2c4483959b56",
+          "93a7b3288e6b"
+        ],
+        "pages": [
+          407,
+          142,
+          426,
+          243,
+          380,
+          411,
+          378,
+          328
+        ],
+        "page_hit": false,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "b14130fc-da90-47a7-93fc-c0c2c4757d31",
+          "9ef38945-87fe-4805-a34c-4ab707a3f62b",
+          "1075c8c3-cc39-42b3-a98b-803d0e26639f",
+          "918aa25f-16fb-4f7d-b332-3ee87646ae33",
+          "2a1cb12a-15bc-443d-89f7-c39673a53112",
+          "155d8bb8-541f-42b7-8286-b970a50f9667",
+          "93035984-030a-4e66-8ccd-be296104c56d",
+          "7ff713e3-7738-4c64-8d68-c46d49511d26"
+        ],
+        "text_keys": [
+          "882ac5566b39",
+          "2daa9cdb1123",
+          "a0692707651b",
+          "c9eee131c466",
+          "8cfa279ba53c",
+          "93a7b3288e6b",
+          "83fe8bbb1420",
+          "d77c5697aae7"
+        ],
+        "pages": [
+          407,
+          142,
+          426,
+          380,
+          411,
+          328,
+          379,
+          394
+        ],
+        "page_hit": false,
+        "step2": false
+      }
+    },
+    "BCSSL-17": {
+      "type": "numeric",
+      "ipo": "Bombay Coated and Special Steels Limited",
+      "I": {
+        "ids": [
+          "d13d5cd4-29a1-45f3-9182-21ad97b9e82b",
+          "6dfac47e-c4c1-4990-b66b-02ca31a0d66e",
+          "01939354-8f45-4c1e-93d0-402805dc9672",
+          "39ba4fdd-a29f-48fb-baa5-ff82b90a3c42",
+          "ae1d9072-5505-41da-b772-c87fb36bbc03",
+          "cb529a16-c343-4d10-b54d-4e5ede241c9a",
+          "0f491553-036a-4566-8c91-6ad3760e2b28",
+          "1f26dfca-2efd-4542-b4c2-03031487cf24"
+        ],
+        "text_keys": [
+          "8cfa279ba53c",
+          "c0957418952d",
+          "2ca558bf031f",
+          "c26334636447",
+          "fe2cb7fcff6c",
+          "bfc2be4cdde9",
+          "d1a30fee8e9c",
+          "2c4483959b56"
+        ],
+        "pages": [
+          411,
+          242,
+          142,
+          243,
+          140,
+          407,
+          243,
+          378
+        ],
+        "page_hit": true,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "2a1cb12a-15bc-443d-89f7-c39673a53112",
+          "b9a628ed-49bf-4a44-900b-ca1fc668b340",
+          "9f37ae74-25f3-4e8b-8904-74d99426c6db",
+          "36326248-addf-4c75-99ff-64cdf550905c",
+          "3f6458fb-f20e-4479-abb2-4f805e1b1ea2",
+          "8da5cee0-4cff-447a-b6ab-6ba741f0eb97",
+          "377afbfe-baed-4777-91e6-547f96fb5416",
+          "7ff713e3-7738-4c64-8d68-c46d49511d26"
+        ],
+        "text_keys": [
+          "8cfa279ba53c",
+          "c0957418952d",
+          "436e1287afb8",
+          "fe2cb7fcff6c",
+          "2c4483959b56",
+          "dfb5b4869ccd",
+          "d1a30fee8e9c",
+          "d77c5697aae7"
+        ],
+        "pages": [
+          411,
+          242,
+          141,
+          140,
+          378,
+          407,
+          243,
+          394
+        ],
+        "page_hit": true,
+        "step2": false
+      }
+    },
+    "BCSSL-18": {
+      "type": "qualitative",
+      "ipo": "Bombay Coated and Special Steels Limited",
+      "I": {
+        "ids": [
+          "c000d333-1046-4b5a-9567-c23f0f5f227c",
+          "16f22a14-c992-46a9-b953-82b2db481752",
+          "5208054f-66e0-4759-88fd-9b2a44ee179a",
+          "5196239c-5bf0-424d-8131-176367387aa6",
+          "c284e107-ecea-4339-aff7-43c7003986f8",
+          "fd5ab0ff-3b86-4049-9a6c-2a8e02889c41",
+          "5f722994-a1a5-4c68-9c85-22d0c3a38d4e",
+          "5ed16439-df9e-4ba0-b58b-03c7822f37fc"
+        ],
+        "text_keys": [
+          "04773d353978",
+          "28247941d6f4",
+          "2741bc2c639b",
+          "83b12ee008f6",
+          "15ddb3fceed2",
+          "9cc49825e87e",
+          "1bb357d8f4ce",
+          "e0d410e71bc4"
+        ],
+        "pages": [
+          98,
+          3,
+          324,
+          319,
+          1,
+          7,
+          1,
+          3
+        ],
+        "page_hit": true,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "a4ba2bda-0d9c-43f3-a607-8ff489361a2b",
+          "4440520e-ee59-4cf5-adcc-18962367dab4",
+          "65d97306-a085-4ef6-addd-c30ac1f07baa",
+          "3bdd5cc5-cecf-4c2a-8138-5c59d7bb41e8",
+          "af1adaf7-2d1c-465d-b062-5affab600dd5",
+          "bcd56915-a40f-4729-a8f4-db24dce7b39a",
+          "617369a5-ecc0-42d8-8bea-2ee66971246a",
+          "a30136da-09f0-4e3b-8ede-975b5c062217"
+        ],
+        "text_keys": [
+          "04773d353978",
+          "28247941d6f4",
+          "2741bc2c639b",
+          "f116234eeec1",
+          "83b12ee008f6",
+          "9cc49825e87e",
+          "1bb357d8f4ce",
+          "28d6db7bc080"
+        ],
+        "pages": [
+          98,
+          3,
+          324,
+          1,
+          319,
+          7,
+          1,
+          3
+        ],
+        "page_hit": true,
+        "step2": null
+      }
+    },
+    "BCSSL-20": {
+      "type": "unanswerable",
+      "ipo": "Bombay Coated and Special Steels Limited",
+      "I": {
+        "ids": [
+          "ae1d9072-5505-41da-b772-c87fb36bbc03",
+          "a5d2a8a8-d3e2-4ed4-93c8-32cb08f430dc",
+          "8c4f5283-e483-4285-bedf-48cc0dcd9e4a",
+          "d13d5cd4-29a1-45f3-9182-21ad97b9e82b",
+          "13fb422e-98d5-406d-b9c6-be95df611a28",
+          "eb5ce98e-4957-4f70-8313-5a607ae93832",
+          "10601637-a2f6-484b-a79b-18b838e1b022",
+          "0f9f7ab0-80c4-4c2f-8bcc-6c5d123cfc12"
+        ],
+        "text_keys": [
+          "fe2cb7fcff6c",
+          "1d3049044c4e",
+          "bfcf389638af",
+          "8cfa279ba53c",
+          "82f9a905f9be",
+          "780121655959",
+          "d77c5697aae7",
+          "74b95f1dc294"
+        ],
+        "pages": [
+          140,
+          140,
+          407,
+          411,
+          242,
+          410,
+          394,
+          408
+        ],
+        "page_hit": false,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "36326248-addf-4c75-99ff-64cdf550905c",
+          "2a1cb12a-15bc-443d-89f7-c39673a53112",
+          "d14cf292-dc7c-4e5a-b8c2-356d7fe7848d",
+          "97bb3a03-1035-4ed2-9dd3-b7ba35a8cae1",
+          "ad93de92-fc64-4d23-a3ac-cab43d6a826d",
+          "7ff713e3-7738-4c64-8d68-c46d49511d26",
+          "b14130fc-da90-47a7-93fc-c0c2c4757d31",
+          "03583801-716d-451a-9925-ad6494b37603"
+        ],
+        "text_keys": [
+          "fe2cb7fcff6c",
+          "8cfa279ba53c",
+          "780121655959",
+          "82f9a905f9be",
+          "e3e30c720834",
+          "d77c5697aae7",
+          "882ac5566b39",
+          "5f2d7ba083f2"
+        ],
+        "pages": [
+          140,
+          411,
+          410,
+          242,
+          409,
+          394,
+          407,
+          392
+        ],
+        "page_hit": false,
+        "step2": null
+      }
+    },
+    "CRYSTALCP-01": {
+      "type": "numeric",
+      "ipo": "Crystal Crop Protection Limited",
+      "I": {
+        "ids": [
+          "720e6323-b363-43ec-9f5d-c46fa7d64e44",
+          "af5b2ba4-e890-40d0-8361-b6d087cfbfb3",
+          "14a05b0a-1423-46b6-ad66-5f5ba6a0a407",
+          "5c42e566-ea95-4126-a69a-c4c3dfc4af0d",
+          "71df869b-5b9e-4745-be51-14638eb3bb15",
+          "be7305a2-b064-4e4a-9d63-af5e0361faf0",
+          "a90a9899-29ac-456b-880c-5b37728dc0eb",
+          "657f52bc-bbae-4f5e-be82-4dbff719584f"
+        ],
+        "text_keys": [
+          "54e5f9e7d97e",
+          "274c5887a7dd",
+          "5a37ba2f726f",
+          "482649745d1a",
+          "0b76c52d18ba",
+          "f9e2e5193245",
+          "d8835b6408d1",
+          "2d1c7875ebf9"
+        ],
+        "pages": [
+          168,
+          327,
+          194,
+          404,
+          300,
+          322,
+          43,
+          21
+        ],
+        "page_hit": true,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "e0820207-d585-414d-b3a1-c373dfa0b578",
+          "31719d6e-8cab-45f2-afad-b4047a036bc9",
+          "25c43ea5-bd53-498e-85ab-28a655246e16",
+          "2443c5f7-37fe-43fb-af36-018f08224e81",
+          "cafa7473-6277-4122-b430-f2d6b71dc52d",
+          "f49f7fb8-db73-4117-ac1a-482336e61a26",
+          "f1d1a8e6-6887-468e-9fbd-561a446f99bf",
+          "63b6c169-48d7-4104-a30f-e1be95d2e379"
+        ],
+        "text_keys": [
+          "54e5f9e7d97e",
+          "274c5887a7dd",
+          "5a37ba2f726f",
+          "482649745d1a",
+          "0b76c52d18ba",
+          "f9e2e5193245",
+          "2d1c7875ebf9",
+          "b1710eca3351"
+        ],
+        "pages": [
+          168,
+          327,
+          194,
+          404,
+          300,
+          322,
+          21,
+          323
+        ],
+        "page_hit": true,
+        "step2": false
+      }
+    },
+    "CRYSTALCP-02": {
+      "type": "numeric",
+      "ipo": "Crystal Crop Protection Limited",
+      "I": {
+        "ids": [
+          "82c2814f-7471-4164-95bb-168b7085a7c5",
+          "d4340cad-8491-463c-a60f-81ac31a0426b",
+          "657f52bc-bbae-4f5e-be82-4dbff719584f",
+          "5c42e566-ea95-4126-a69a-c4c3dfc4af0d",
+          "71df869b-5b9e-4745-be51-14638eb3bb15",
+          "be7305a2-b064-4e4a-9d63-af5e0361faf0",
+          "a3ae4125-3537-4acf-8cee-5f310114d557",
+          "8dce62dd-467c-440e-b06b-99f65060fad4"
+        ],
+        "text_keys": [
+          "54e5f9e7d97e",
+          "38cd74729903",
+          "2d1c7875ebf9",
+          "482649745d1a",
+          "0b76c52d18ba",
+          "f9e2e5193245",
+          "c06460b1c2d1",
+          "d560e21c963e"
+        ],
+        "pages": [
+          168,
+          253,
+          21,
+          404,
+          300,
+          322,
+          296,
+          404
+        ],
+        "page_hit": false,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "10a72c88-f7a8-4bb3-a980-6728c4140ae0",
+          "216f761b-e9e2-4a74-867e-397a2b8dd55b",
+          "f1d1a8e6-6887-468e-9fbd-561a446f99bf",
+          "2443c5f7-37fe-43fb-af36-018f08224e81",
+          "cafa7473-6277-4122-b430-f2d6b71dc52d",
+          "f49f7fb8-db73-4117-ac1a-482336e61a26",
+          "75e3a6c7-1929-4fa1-a9dc-911afae2ba1e",
+          "1ec7cdf2-7e8e-443a-8249-fa7f4425734b"
+        ],
+        "text_keys": [
+          "54e5f9e7d97e",
+          "38cd74729903",
+          "2d1c7875ebf9",
+          "482649745d1a",
+          "0b76c52d18ba",
+          "f9e2e5193245",
+          "52cda8a50164",
+          "01c01cf35779"
+        ],
+        "pages": [
+          168,
+          253,
+          21,
+          404,
+          300,
+          322,
+          296,
+          198
+        ],
+        "page_hit": false,
+        "step2": false
+      }
+    },
+    "CRYSTALCP-04": {
+      "type": "numeric",
+      "ipo": "Crystal Crop Protection Limited",
+      "I": {
+        "ids": [
+          "5e0e7f26-7ed1-4552-ac23-19bf9029d24c",
+          "71df869b-5b9e-4745-be51-14638eb3bb15",
+          "a13f106f-fcf2-4f96-ad9d-ea1378b5d822",
+          "412047a0-1c3d-4a1a-831f-1d0576fc29f2",
+          "11aba4ec-bcef-43f5-b705-6ff8225d9a7d",
+          "a6686082-545e-428d-b975-193a87f43a9b",
+          "d45f2988-b100-4039-8135-b644af0e8948",
+          "b4e85445-7880-4d54-89dd-a6a844c6e3a0"
+        ],
+        "text_keys": [
+          "91d2963aabff",
+          "0b76c52d18ba",
+          "7c0cc539f1df",
+          "152c55add495",
+          "b5547847488f",
+          "1340488a3bd6",
+          "b6986fb11000",
+          "c065d3d1715e"
+        ],
+        "pages": [
+          63,
+          300,
+          311,
+          192,
+          170,
+          43,
+          191,
+          43
+        ],
+        "page_hit": true,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "62302e1e-0640-42ee-922a-f483bb88eefa",
+          "cafa7473-6277-4122-b430-f2d6b71dc52d",
+          "63e693d0-b34e-4e30-afe3-4cdcc4a4768c",
+          "3f79186a-74f6-4af8-a553-434cb230c0bc",
+          "0929c658-e7bd-4b69-8c37-367ef5db17d8",
+          "d3048540-5bcf-4b51-b155-0f95439ad85a",
+          "617be1cf-55e2-4863-ae48-d01caa53f856",
+          "a61dfc65-56be-4e97-9834-ae099d8d9325"
+        ],
+        "text_keys": [
+          "b95b3ec14d86",
+          "0b76c52d18ba",
+          "cad3f74cda09",
+          "b5547847488f",
+          "1340488a3bd6",
+          "152c55add495",
+          "b33da30b744d",
+          "d733e0ee450e"
+        ],
+        "pages": [
+          63,
+          300,
+          337,
+          170,
+          43,
+          192,
+          338,
+          315
+        ],
+        "page_hit": true,
+        "step2": false
+      }
+    },
+    "CRYSTALCP-05": {
+      "type": "numeric",
+      "ipo": "Crystal Crop Protection Limited",
+      "I": {
+        "ids": [
+          "d6469c4e-0882-4beb-9ab2-5e91b8d5f20c",
+          "45d8bc4f-1ce5-4aa9-98eb-4719c6206fa4",
+          "64ce7612-646c-443a-9383-5f81ba6550af",
+          "1b7c4924-d9dc-4ba0-96fe-cc4cd3a7a86d",
+          "9a65db14-d72a-4699-94af-768dad81e18c",
+          "30b754f6-20eb-43ff-b592-ff55c77f7ee3",
+          "547eb683-6a5e-4101-8174-c68eb01c6a31",
+          "fece26fb-2512-4da3-aa15-adca54ff630f"
+        ],
+        "text_keys": [
+          "bdd028d41062",
+          "e7f1f92f5cf5",
+          "d4c8ca042cdc",
+          "0168ca7a4d6f",
+          "5421436b00ec",
+          "d5820b05b1cd",
+          "657ddde3042c",
+          "a9b4c80b7d8a"
+        ],
+        "pages": [
+          337,
+          497,
+          409,
+          22,
+          82,
+          21,
+          306,
+          192
+        ],
+        "page_hit": true,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "fa2cdc8a-32fc-4aab-bde3-d5e9146bbbb4",
+          "e6b3425a-8cc3-45e0-b448-6ab293b4a127",
+          "828365b7-344e-45b2-9f64-1700a46fa069",
+          "f6dcccda-0f52-41b9-a853-ef41f47633ff",
+          "95660cca-b502-48fe-9856-500cd0892152",
+          "199509c5-6dd1-4489-a646-31ee1fa66551",
+          "55cc395d-1306-412f-98cd-d95b124aa875",
+          "0b1b1427-1f2a-4705-920a-44e50d73853f"
+        ],
+        "text_keys": [
+          "bdd028d41062",
+          "e7f1f92f5cf5",
+          "d4c8ca042cdc",
+          "0168ca7a4d6f",
+          "b820233d3874",
+          "657ddde3042c",
+          "d46b374e4463",
+          "a9b4c80b7d8a"
+        ],
+        "pages": [
+          337,
+          497,
+          409,
+          22,
+          57,
+          306,
+          336,
+          192
+        ],
+        "page_hit": false,
+        "step2": false
+      }
+    },
+    "CRYSTALCP-06": {
+      "type": "qualitative",
+      "ipo": "Crystal Crop Protection Limited",
+      "I": {
+        "ids": [
+          "720e6323-b363-43ec-9f5d-c46fa7d64e44",
+          "dfc60b63-32fe-4205-97c8-0cd69798d542",
+          "2bbb5fb3-6c44-4ed8-866e-3c3a538d1cc9",
+          "107a1ee9-a93b-48e9-a29c-cba853704005",
+          "b7f4fb38-a9b8-4e6b-b795-6e2709ca6cf1",
+          "607cb2e7-c08a-4ce1-ad67-d0640b0a2978",
+          "64661e1f-863b-4214-9690-9f0325eba023",
+          "38abedd7-d004-4615-8a27-7f70db40cc89"
+        ],
+        "text_keys": [
+          "54e5f9e7d97e",
+          "26ac34e0f2d0",
+          "c2272687cf5d",
+          "5d5892f7eadd",
+          "86bc6dcb54f8",
+          "8a08a3d04441",
+          "1ca13cda82f3",
+          "d97eda82d5c3"
+        ],
+        "pages": [
+          168,
+          7,
+          294,
+          287,
+          249,
+          278,
+          192,
+          307
+        ],
+        "page_hit": false,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "e0820207-d585-414d-b3a1-c373dfa0b578",
+          "3d8eb7e8-c0f2-4d8d-bf83-85d4797b33d6",
+          "f5f7c5f8-0ae9-4daa-a321-d4b66b6e40cc",
+          "a95af5db-a2d2-4027-b7af-d27d323fceb2",
+          "e7bcdd39-640a-4dfc-93bb-9e192ffa2966",
+          "d5cf9283-de42-487e-8168-0840267135b2",
+          "c1656c8a-b856-4bdc-8aff-772e8b1301dd",
+          "d05836b6-396e-4dbb-8bcd-e75327ac6352"
+        ],
+        "text_keys": [
+          "54e5f9e7d97e",
+          "26ac34e0f2d0",
+          "c2272687cf5d",
+          "5d5892f7eadd",
+          "86bc6dcb54f8",
+          "8a08a3d04441",
+          "1ca13cda82f3",
+          "d97eda82d5c3"
+        ],
+        "pages": [
+          168,
+          7,
+          294,
+          287,
+          249,
+          278,
+          192,
+          307
+        ],
+        "page_hit": false,
+        "step2": null
+      }
+    },
+    "CRYSTALCP-07": {
+      "type": "qualitative",
+      "ipo": "Crystal Crop Protection Limited",
+      "I": {
+        "ids": [
+          "dfc60b63-32fe-4205-97c8-0cd69798d542",
+          "82c2814f-7471-4164-95bb-168b7085a7c5",
+          "3713dfbe-d3f8-46c7-9788-96b419eb5a17",
+          "6e5852ba-316c-4df2-bdb5-eb2d87f770fa",
+          "414fb4b7-8f67-498f-a01b-e87ce97e1cf6",
+          "71df869b-5b9e-4745-be51-14638eb3bb15",
+          "5c42e566-ea95-4126-a69a-c4c3dfc4af0d",
+          "d8217ed4-7920-4f5b-aad3-046e124ec40d"
+        ],
+        "text_keys": [
+          "26ac34e0f2d0",
+          "54e5f9e7d97e",
+          "54c253582e60",
+          "70b1eee343a0",
+          "2eb0702809f9",
+          "0b76c52d18ba",
+          "482649745d1a",
+          "70584edf91c1"
+        ],
+        "pages": [
+          7,
+          168,
+          543,
+          537,
+          537,
+          300,
+          404,
+          118
+        ],
+        "page_hit": true,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "3d8eb7e8-c0f2-4d8d-bf83-85d4797b33d6",
+          "10a72c88-f7a8-4bb3-a980-6728c4140ae0",
+          "ffbf3141-830c-4db9-b9d5-0e06d29d24a7",
+          "88966213-2977-4c92-ae27-4376c9198eb9",
+          "fc23b8f8-4dbb-4e58-9a49-cf8e709f514d",
+          "cafa7473-6277-4122-b430-f2d6b71dc52d",
+          "2443c5f7-37fe-43fb-af36-018f08224e81",
+          "5cfb8db0-2c32-4c9a-81d5-2970ff1cd01e"
+        ],
+        "text_keys": [
+          "26ac34e0f2d0",
+          "54e5f9e7d97e",
+          "54c253582e60",
+          "70b1eee343a0",
+          "2eb0702809f9",
+          "0b76c52d18ba",
+          "482649745d1a",
+          "70584edf91c1"
+        ],
+        "pages": [
+          7,
+          168,
+          543,
+          537,
+          537,
+          300,
+          404,
+          118
+        ],
+        "page_hit": true,
+        "step2": null
+      }
+    },
+    "CRYSTALCP-09": {
+      "type": "qualitative",
+      "ipo": "Crystal Crop Protection Limited",
+      "I": {
+        "ids": [
+          "81e0cef8-46d4-4ed0-b7e4-005affc05847",
+          "14a05b0a-1423-46b6-ad66-5f5ba6a0a407",
+          "e9b6c9e7-11e5-4795-956d-4385c204c4be",
+          "7aab4f09-19e5-45d1-b706-f77bcb7f3cf5",
+          "b1a13667-38b2-4ef6-aa4c-ad13d31ffbe2",
+          "c826e85b-2f52-42cd-9953-49d63a41710f",
+          "be7305a2-b064-4e4a-9d63-af5e0361faf0",
+          "5c42e566-ea95-4126-a69a-c4c3dfc4af0d"
+        ],
+        "text_keys": [
+          "b5fc7fd25944",
+          "5a37ba2f726f",
+          "2cf18758e861",
+          "745a08b3442f",
+          "6800412ad58b",
+          "f231aa7f80c0",
+          "f9e2e5193245",
+          "482649745d1a"
+        ],
+        "pages": [
+          172,
+          194,
+          1,
+          323,
+          3,
+          204,
+          322,
+          404
+        ],
+        "page_hit": true,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "0c05d180-1db2-4285-a9e2-3179fa27e208",
+          "25c43ea5-bd53-498e-85ab-28a655246e16",
+          "2d54744e-8878-4a3f-bc6f-b98c2b6d1a70",
+          "f49f7fb8-db73-4117-ac1a-482336e61a26",
+          "21c7bcc2-17db-42c4-b757-0a777d73c9db",
+          "9720a59b-0c00-469e-b681-3000bcad4302",
+          "2443c5f7-37fe-43fb-af36-018f08224e81",
+          "6eaa5c86-f942-46f9-8fbb-d73ad029229c"
+        ],
+        "text_keys": [
+          "b5fc7fd25944",
+          "5a37ba2f726f",
+          "2cf18758e861",
+          "f9e2e5193245",
+          "f231aa7f80c0",
+          "6d930f989d77",
+          "482649745d1a",
+          "a49d49c8dd1f"
+        ],
+        "pages": [
+          172,
+          194,
+          1,
+          322,
+          204,
+          537,
+          404,
+          3
+        ],
+        "page_hit": true,
+        "step2": null
+      }
+    },
+    "CRYSTALCP-10": {
+      "type": "unanswerable",
+      "ipo": "Crystal Crop Protection Limited",
+      "I": {
+        "ids": [
+          "7b5664de-e81e-492e-9bf6-50eba6cc5841",
+          "a6686082-545e-428d-b975-193a87f43a9b",
+          "5c42e566-ea95-4126-a69a-c4c3dfc4af0d",
+          "c9d079ab-13cf-442a-8cd4-26301a81716b",
+          "ae882b11-e14b-4642-acc7-e08fe45ea331",
+          "71df869b-5b9e-4745-be51-14638eb3bb15",
+          "e543be46-50bf-485e-bc9f-571aedd86ad0",
+          "cb0efb5c-d49d-44a7-af47-1595339662f1"
+        ],
+        "text_keys": [
+          "c3b795835884",
+          "1340488a3bd6",
+          "482649745d1a",
+          "4a017de85a72",
+          "a49d49c8dd1f",
+          "0b76c52d18ba",
+          "ad8a3f96db5d",
+          "55d60750484e"
+        ],
+        "pages": [
+          217,
+          43,
+          404,
+          171,
+          3,
+          300,
+          21,
+          190
+        ],
+        "page_hit": true,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "5c8d0f85-95a7-4f7e-a58c-4e7967dacf13",
+          "0929c658-e7bd-4b69-8c37-367ef5db17d8",
+          "2443c5f7-37fe-43fb-af36-018f08224e81",
+          "5d3b97c0-3c4e-426f-887e-91de26c60189",
+          "6eaa5c86-f942-46f9-8fbb-d73ad029229c",
+          "cafa7473-6277-4122-b430-f2d6b71dc52d",
+          "597b166b-23b0-4b9a-a81a-6d1ed36be204",
+          "54c1f905-00dc-46d8-8d37-7f690d47ea2e"
+        ],
+        "text_keys": [
+          "c3b795835884",
+          "1340488a3bd6",
+          "482649745d1a",
+          "4a017de85a72",
+          "a49d49c8dd1f",
+          "0b76c52d18ba",
+          "7f340cb34894",
+          "69fbced27497"
+        ],
+        "pages": [
+          217,
+          43,
+          404,
+          171,
+          3,
+          300,
+          190,
+          3
+        ],
+        "page_hit": true,
+        "step2": null
+      }
+    },
+    "CRYSTALCP-11": {
+      "type": "numeric",
+      "ipo": "Crystal Crop Protection Limited",
+      "I": {
+        "ids": [
+          "d4340cad-8491-463c-a60f-81ac31a0426b",
+          "5c42e566-ea95-4126-a69a-c4c3dfc4af0d",
+          "63a14c36-185d-4a58-b6ab-7135809609ad",
+          "a90a9899-29ac-456b-880c-5b37728dc0eb",
+          "71df869b-5b9e-4745-be51-14638eb3bb15",
+          "7b5664de-e81e-492e-9bf6-50eba6cc5841",
+          "6ccb400a-76ad-42d7-9629-827292f70872",
+          "64661e1f-863b-4214-9690-9f0325eba023"
+        ],
+        "text_keys": [
+          "38cd74729903",
+          "482649745d1a",
+          "86c8aba4a7d9",
+          "d8835b6408d1",
+          "0b76c52d18ba",
+          "c3b795835884",
+          "6d930f989d77",
+          "1ca13cda82f3"
+        ],
+        "pages": [
+          253,
+          404,
+          302,
+          43,
+          300,
+          217,
+          537,
+          192
+        ],
+        "page_hit": true,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "216f761b-e9e2-4a74-867e-397a2b8dd55b",
+          "2443c5f7-37fe-43fb-af36-018f08224e81",
+          "e3e5cd51-ed7a-4f5e-9026-c840d77f8103",
+          "6930aef2-3d41-4cdb-a498-cacfd0d0318d",
+          "5377aaee-d843-4a8f-a2e0-d17e879da712",
+          "e0820207-d585-414d-b3a1-c373dfa0b578",
+          "cafa7473-6277-4122-b430-f2d6b71dc52d",
+          "5c8d0f85-95a7-4f7e-a58c-4e7967dacf13"
+        ],
+        "text_keys": [
+          "38cd74729903",
+          "482649745d1a",
+          "86c8aba4a7d9",
+          "9a409e8c308d",
+          "e7ed9db12f24",
+          "54e5f9e7d97e",
+          "0b76c52d18ba",
+          "c3b795835884"
+        ],
+        "pages": [
+          253,
+          404,
+          302,
+          43,
+          537,
+          168,
+          300,
+          217
+        ],
+        "page_hit": true,
+        "step2": false
+      }
+    },
+    "CRYSTALCP-12": {
+      "type": "numeric",
+      "ipo": "Crystal Crop Protection Limited",
+      "I": {
+        "ids": [
+          "9eaea98c-0ca1-45f2-a991-cd23773c322f",
+          "d4340cad-8491-463c-a60f-81ac31a0426b",
+          "e543be46-50bf-485e-bc9f-571aedd86ad0",
+          "7b5664de-e81e-492e-9bf6-50eba6cc5841",
+          "c9d079ab-13cf-442a-8cd4-26301a81716b",
+          "6d3afd54-046b-4e8a-b9db-5c4eb31eb3da",
+          "bbecbb6a-4f8b-4fcb-945d-b625d734c70b",
+          "cb0efb5c-d49d-44a7-af47-1595339662f1"
+        ],
+        "text_keys": [
+          "177d2885ed12",
+          "38cd74729903",
+          "ad8a3f96db5d",
+          "c3b795835884",
+          "4a017de85a72",
+          "ddca6373f35e",
+          "88ac9f643c7d",
+          "55d60750484e"
+        ],
+        "pages": [
+          303,
+          253,
+          21,
+          217,
+          171,
+          20,
+          196,
+          190
+        ],
+        "page_hit": true,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "94e6f0f3-01d2-4c29-839e-22893a39bf0a",
+          "216f761b-e9e2-4a74-867e-397a2b8dd55b",
+          "76ab571b-83ba-4142-8de2-87ccb7490c98",
+          "10a72c88-f7a8-4bb3-a980-6728c4140ae0",
+          "21c7bcc2-17db-42c4-b757-0a777d73c9db",
+          "9f414d3e-e4a4-49a5-a586-10ae695b0c75",
+          "1ec7cdf2-7e8e-443a-8249-fa7f4425734b",
+          "597b166b-23b0-4b9a-a81a-6d1ed36be204"
+        ],
+        "text_keys": [
+          "177d2885ed12",
+          "38cd74729903",
+          "ad8a3f96db5d",
+          "54e5f9e7d97e",
+          "f231aa7f80c0",
+          "ddca6373f35e",
+          "01c01cf35779",
+          "7f340cb34894"
+        ],
+        "pages": [
+          303,
+          253,
+          21,
+          168,
+          204,
+          20,
+          198,
+          190
+        ],
+        "page_hit": false,
+        "step2": false
+      }
+    },
+    "CRYSTALCP-13": {
+      "type": "numeric",
+      "ipo": "Crystal Crop Protection Limited",
+      "I": {
+        "ids": [
+          "11aba4ec-bcef-43f5-b705-6ff8225d9a7d",
+          "e543be46-50bf-485e-bc9f-571aedd86ad0",
+          "6e5852ba-316c-4df2-bdb5-eb2d87f770fa",
+          "eb93c14f-40f8-4108-ab76-58593750a3ef",
+          "7f3485d9-02f6-4c19-8f14-928f5494c8ac",
+          "38abedd7-d004-4615-8a27-7f70db40cc89",
+          "a90a9899-29ac-456b-880c-5b37728dc0eb",
+          "c064b3cd-3417-4249-a17f-a87994f561d9"
+        ],
+        "text_keys": [
+          "b5547847488f",
+          "ad8a3f96db5d",
+          "70b1eee343a0",
+          "624a1047e7d8",
+          "7062f4be84da",
+          "d97eda82d5c3",
+          "d8835b6408d1",
+          "e5eb9f6e32d6"
+        ],
+        "pages": [
+          170,
+          21,
+          537,
+          36,
+          263,
+          307,
+          43,
+          480
+        ],
+        "page_hit": false,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "3f79186a-74f6-4af8-a553-434cb230c0bc",
+          "76ab571b-83ba-4142-8de2-87ccb7490c98",
+          "88966213-2977-4c92-ae27-4376c9198eb9",
+          "f1de487f-4c41-4f4f-9a46-b381bf01a1c0",
+          "64c8ef00-ca74-4a19-98c9-6686e3b860c2",
+          "d05836b6-396e-4dbb-8bcd-e75327ac6352",
+          "6805197d-2e4a-4d6e-9cf1-bea320c64a2a",
+          "cafa7473-6277-4122-b430-f2d6b71dc52d"
+        ],
+        "text_keys": [
+          "b5547847488f",
+          "ad8a3f96db5d",
+          "70b1eee343a0",
+          "624a1047e7d8",
+          "7062f4be84da",
+          "d97eda82d5c3",
+          "e5eb9f6e32d6",
+          "0b76c52d18ba"
+        ],
+        "pages": [
+          170,
+          21,
+          537,
+          36,
+          263,
+          307,
+          480,
+          300
+        ],
+        "page_hit": false,
+        "step2": false
+      }
+    },
+    "CRYSTALCP-15": {
+      "type": "numeric",
+      "ipo": "Crystal Crop Protection Limited",
+      "I": {
+        "ids": [
+          "a90a9899-29ac-456b-880c-5b37728dc0eb",
+          "1ee646f7-0048-441d-b34e-089ab67d1631",
+          "12b595e3-9c42-4192-83f3-82dc0c1893ff",
+          "81e0cef8-46d4-4ed0-b7e4-005affc05847",
+          "ee92ed67-4aec-4dc3-86bc-e605aae20053",
+          "ce386d0a-498b-4fae-8af3-76cd97b19feb",
+          "7b5664de-e81e-492e-9bf6-50eba6cc5841",
+          "cfb00c26-ff1d-4293-8525-449d152e10ea"
+        ],
+        "text_keys": [
+          "d8835b6408d1",
+          "3040cafad347",
+          "de9bcdeed234",
+          "b5fc7fd25944",
+          "809e9c77c984",
+          "9a409e8c308d",
+          "c3b795835884",
+          "8c5ab37bc0f2"
+        ],
+        "pages": [
+          43,
+          170,
+          217,
+          172,
+          171,
+          43,
+          217,
+          452
+        ],
+        "page_hit": false,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "66571241-79c4-4971-bc54-d7fc3a365650",
+          "410cd145-758e-4e8e-b9d8-e4ea2eb77593",
+          "5c8d0f85-95a7-4f7e-a58c-4e7967dacf13",
+          "0c05d180-1db2-4285-a9e2-3179fa27e208",
+          "0929c658-e7bd-4b69-8c37-367ef5db17d8",
+          "81df0f1f-f036-471d-8a99-675c3fd3898c",
+          "1ec7cdf2-7e8e-443a-8249-fa7f4425734b",
+          "c70e65d2-196c-4a2a-ac20-e1c2a7f9aad5"
+        ],
+        "text_keys": [
+          "5d11af9e220b",
+          "3040cafad347",
+          "c3b795835884",
+          "b5fc7fd25944",
+          "1340488a3bd6",
+          "809e9c77c984",
+          "01c01cf35779",
+          "8c5ab37bc0f2"
+        ],
+        "pages": [
+          43,
+          170,
+          217,
+          172,
+          43,
+          171,
+          198,
+          452
+        ],
+        "page_hit": false,
+        "step2": false
+      }
+    },
+    "CRYSTALCP-16": {
+      "type": "numeric",
+      "ipo": "Crystal Crop Protection Limited",
+      "I": {
+        "ids": [
+          "71df869b-5b9e-4745-be51-14638eb3bb15",
+          "a90a9899-29ac-456b-880c-5b37728dc0eb",
+          "5c42e566-ea95-4126-a69a-c4c3dfc4af0d",
+          "30b754f6-20eb-43ff-b592-ff55c77f7ee3",
+          "a6686082-545e-428d-b975-193a87f43a9b",
+          "720e6323-b363-43ec-9f5d-c46fa7d64e44",
+          "6a3bf832-c772-4b99-99a9-3068182cbc67",
+          "47c9602c-efab-4aac-9385-3a6091256cb3"
+        ],
+        "text_keys": [
+          "0b76c52d18ba",
+          "d8835b6408d1",
+          "482649745d1a",
+          "d5820b05b1cd",
+          "1340488a3bd6",
+          "54e5f9e7d97e",
+          "fc08c30a86fc",
+          "f895cf98adb8"
+        ],
+        "pages": [
+          300,
+          43,
+          404,
+          21,
+          43,
+          168,
+          307,
+          315
+        ],
+        "page_hit": true,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "cafa7473-6277-4122-b430-f2d6b71dc52d",
+          "2443c5f7-37fe-43fb-af36-018f08224e81",
+          "0929c658-e7bd-4b69-8c37-367ef5db17d8",
+          "e0820207-d585-414d-b3a1-c373dfa0b578",
+          "1ec7cdf2-7e8e-443a-8249-fa7f4425734b",
+          "e2c7bea4-cc97-4477-8fff-c9ede3985f61",
+          "511cfb8c-062f-4473-bca0-75a2ccc26e0b",
+          "103c8a1b-1f6c-48cb-bdfa-859fe0ef25d4"
+        ],
+        "text_keys": [
+          "0b76c52d18ba",
+          "482649745d1a",
+          "1340488a3bd6",
+          "54e5f9e7d97e",
+          "01c01cf35779",
+          "d5820b05b1cd",
+          "fc08c30a86fc",
+          "f895cf98adb8"
+        ],
+        "pages": [
+          300,
+          404,
+          43,
+          168,
+          198,
+          21,
+          307,
+          315
+        ],
+        "page_hit": true,
+        "step2": false
+      }
+    },
+    "CRYSTALCP-17": {
+      "type": "numeric",
+      "ipo": "Crystal Crop Protection Limited",
+      "I": {
+        "ids": [
+          "d4340cad-8491-463c-a60f-81ac31a0426b",
+          "82c2814f-7471-4164-95bb-168b7085a7c5",
+          "92fada20-d574-4cc0-b2be-fab8fdae67ff",
+          "71df869b-5b9e-4745-be51-14638eb3bb15",
+          "ce386d0a-498b-4fae-8af3-76cd97b19feb",
+          "5b1025fa-2912-4fb2-b1c6-92d05723407b",
+          "e543be46-50bf-485e-bc9f-571aedd86ad0",
+          "657f52bc-bbae-4f5e-be82-4dbff719584f"
+        ],
+        "text_keys": [
+          "38cd74729903",
+          "54e5f9e7d97e",
+          "1c416ff073ad",
+          "0b76c52d18ba",
+          "9a409e8c308d",
+          "a5dee22e21f6",
+          "ad8a3f96db5d",
+          "2d1c7875ebf9"
+        ],
+        "pages": [
+          253,
+          168,
+          21,
+          300,
+          43,
+          192,
+          21,
+          21
+        ],
+        "page_hit": false,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "1ec7cdf2-7e8e-443a-8249-fa7f4425734b",
+          "216f761b-e9e2-4a74-867e-397a2b8dd55b",
+          "e0820207-d585-414d-b3a1-c373dfa0b578",
+          "cafa7473-6277-4122-b430-f2d6b71dc52d",
+          "8038e1d4-d717-4dc1-be9c-04464bec76c1",
+          "6930aef2-3d41-4cdb-a498-cacfd0d0318d",
+          "76ab571b-83ba-4142-8de2-87ccb7490c98",
+          "926c353e-5a10-4764-a9b5-fc4157c11cd7"
+        ],
+        "text_keys": [
+          "01c01cf35779",
+          "38cd74729903",
+          "54e5f9e7d97e",
+          "0b76c52d18ba",
+          "a5dee22e21f6",
+          "9a409e8c308d",
+          "ad8a3f96db5d",
+          "ae48541d9143"
+        ],
+        "pages": [
+          198,
+          253,
+          168,
+          300,
+          192,
+          43,
+          21,
+          197
+        ],
+        "page_hit": false,
+        "step2": false
+      }
+    },
+    "CRYSTALCP-18": {
+      "type": "qualitative",
+      "ipo": "Crystal Crop Protection Limited",
+      "I": {
+        "ids": [
+          "dfc60b63-32fe-4205-97c8-0cd69798d542",
+          "82c2814f-7471-4164-95bb-168b7085a7c5",
+          "aa3cc60a-823f-444c-88a2-d01838d7f47f",
+          "6cfe1d8e-613e-4699-b92e-1c5a0e2767b3",
+          "347b2e5b-1397-447a-9a7a-b5d0aef2a0af",
+          "6c3edd29-6297-461f-b2ed-997b22de1543",
+          "6e5852ba-316c-4df2-bdb5-eb2d87f770fa",
+          "eb93c14f-40f8-4108-ab76-58593750a3ef"
+        ],
+        "text_keys": [
+          "26ac34e0f2d0",
+          "54e5f9e7d97e",
+          "682c8c98095f",
+          "69fbced27497",
+          "d944ccf88c71",
+          "0b29af8e2f09",
+          "70b1eee343a0",
+          "624a1047e7d8"
+        ],
+        "pages": [
+          7,
+          168,
+          212,
+          3,
+          389,
+          460,
+          537,
+          36
+        ],
+        "page_hit": true,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "3d8eb7e8-c0f2-4d8d-bf83-85d4797b33d6",
+          "10a72c88-f7a8-4bb3-a980-6728c4140ae0",
+          "ff008e0b-eda3-4d78-a352-3a777e4c39a4",
+          "54c1f905-00dc-46d8-8d37-7f690d47ea2e",
+          "ddce80ff-ebad-47f8-8d0a-37787e730ff4",
+          "c1afcca9-e4b1-4714-a3b8-889b8faef1c3",
+          "88966213-2977-4c92-ae27-4376c9198eb9",
+          "f1de487f-4c41-4f4f-9a46-b381bf01a1c0"
+        ],
+        "text_keys": [
+          "26ac34e0f2d0",
+          "54e5f9e7d97e",
+          "682c8c98095f",
+          "69fbced27497",
+          "d944ccf88c71",
+          "0b29af8e2f09",
+          "70b1eee343a0",
+          "624a1047e7d8"
+        ],
+        "pages": [
+          7,
+          168,
+          212,
+          3,
+          389,
+          460,
+          537,
+          36
+        ],
+        "page_hit": true,
+        "step2": null
+      }
+    },
+    "CRYSTALCP-20": {
+      "type": "unanswerable",
+      "ipo": "Crystal Crop Protection Limited",
+      "I": {
+        "ids": [
+          "cb0efb5c-d49d-44a7-af47-1595339662f1",
+          "81e0cef8-46d4-4ed0-b7e4-005affc05847",
+          "b289db43-a026-4065-923b-8039049c7c92",
+          "47c9602c-efab-4aac-9385-3a6091256cb3",
+          "414fb4b7-8f67-498f-a01b-e87ce97e1cf6",
+          "a3ae4125-3537-4acf-8cee-5f310114d557",
+          "7b5664de-e81e-492e-9bf6-50eba6cc5841",
+          "c1e29a25-7d25-4b0b-9efa-66a941bee663"
+        ],
+        "text_keys": [
+          "55d60750484e",
+          "b5fc7fd25944",
+          "12d96c74b8aa",
+          "f895cf98adb8",
+          "2eb0702809f9",
+          "c06460b1c2d1",
+          "c3b795835884",
+          "37c0773b1fe1"
+        ],
+        "pages": [
+          190,
+          172,
+          262,
+          315,
+          537,
+          296,
+          217,
+          315
+        ],
+        "page_hit": false,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "597b166b-23b0-4b9a-a81a-6d1ed36be204",
+          "3f79186a-74f6-4af8-a553-434cb230c0bc",
+          "103c8a1b-1f6c-48cb-bdfa-859fe0ef25d4",
+          "75e3a6c7-1929-4fa1-a9dc-911afae2ba1e",
+          "9720a59b-0c00-469e-b681-3000bcad4302",
+          "21c7bcc2-17db-42c4-b757-0a777d73c9db",
+          "a61dfc65-56be-4e97-9834-ae099d8d9325",
+          "87c34daf-8c5b-476d-8413-fd0d5fd93d20"
+        ],
+        "text_keys": [
+          "7f340cb34894",
+          "b5547847488f",
+          "f895cf98adb8",
+          "52cda8a50164",
+          "6d930f989d77",
+          "f231aa7f80c0",
+          "d733e0ee450e",
+          "0e9c95478245"
+        ],
+        "pages": [
+          190,
+          170,
+          315,
+          296,
+          537,
+          204,
+          315,
+          262
+        ],
+        "page_hit": false,
+        "step2": null
+      }
+    },
+    "HGSINDIALT-01": {
+      "type": "numeric",
+      "ipo": "HGS India Limited",
+      "I": {
+        "ids": [
+          "a401b740-e845-4774-98ac-3b83e29fcbb3",
+          "5cc735e5-5310-4750-9c49-b840c5850b69",
+          "f866f457-e107-42a5-8022-70e17d84dc04",
+          "1a7da9c2-465f-4696-b4c9-9fce575ac690",
+          "d0295110-0036-41a8-9b7a-cb6bedf19c21",
+          "2596b768-a205-4f15-a018-3cc0f57c6838",
+          "08f7de1b-0c66-4b84-9e4a-f74aa9c1bfe8",
+          "76b68fdc-ac10-4697-80c8-2d0800a95c85"
+        ],
+        "text_keys": [
+          "32310b40fa15",
+          "91dc243a0e34",
+          "8502ed1b13c2",
+          "42e52f50a100",
+          "15755dbe37c0",
+          "b67b0bd92c02",
+          "cf830cfa9aad",
+          "06d3828a663a"
+        ],
+        "pages": [
+          218,
+          198,
+          129,
+          272,
+          273,
+          270,
+          3,
+          276
+        ],
+        "page_hit": false,
+        "step2": true
+      },
+      "A": {
+        "ids": [
+          "77c88912-33ec-41a3-9c8a-4a3a57c09319",
+          "9cddfd4b-a29a-4f1c-9bb2-8e35068d9535",
+          "1d1b8e26-7d19-4d61-a682-a1df4555fd0a",
+          "3d700d89-c0c2-405a-a100-9e6627cc1bc1",
+          "8ecd8b6b-2d62-4848-ab36-bd0c80c908de",
+          "dde05991-995a-478f-b432-e3b893167d23",
+          "0094774a-d040-4db6-b35d-36eb25559250",
+          "cbc53706-5e6a-4a2c-8c07-89a7195af5c0"
+        ],
+        "text_keys": [
+          "32310b40fa15",
+          "91dc243a0e34",
+          "8502ed1b13c2",
+          "42e52f50a100",
+          "6172c005cd7c",
+          "6ae21088f36f",
+          "06d3828a663a",
+          "895f2ec2898e"
+        ],
+        "pages": [
+          218,
+          198,
+          129,
+          272,
+          49,
+          244,
+          276,
+          181
+        ],
+        "page_hit": true,
+        "step2": true
+      }
+    },
+    "HGSINDIALT-02": {
+      "type": "numeric",
+      "ipo": "HGS India Limited",
+      "I": {
+        "ids": [
+          "a401b740-e845-4774-98ac-3b83e29fcbb3",
+          "bc2ff56e-360c-457a-98ec-b1303c879188",
+          "76b68fdc-ac10-4697-80c8-2d0800a95c85",
+          "d0295110-0036-41a8-9b7a-cb6bedf19c21",
+          "08f7de1b-0c66-4b84-9e4a-f74aa9c1bfe8",
+          "5cc735e5-5310-4750-9c49-b840c5850b69",
+          "5f178854-12a9-4ee1-b362-6ed8ef9ad164",
+          "af243518-4d50-4946-bfee-be7bc02d49c0"
+        ],
+        "text_keys": [
+          "32310b40fa15",
+          "782968d7b22d",
+          "06d3828a663a",
+          "15755dbe37c0",
+          "cf830cfa9aad",
+          "91dc243a0e34",
+          "14f6855b11d5",
+          "3c21a5aaef86"
+        ],
+        "pages": [
+          218,
+          234,
+          276,
+          273,
+          3,
+          198,
+          217,
+          63
+        ],
+        "page_hit": true,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "77c88912-33ec-41a3-9c8a-4a3a57c09319",
+          "9cddfd4b-a29a-4f1c-9bb2-8e35068d9535",
+          "ac9c8d8f-988a-4dbc-ac8c-8553d3f8410c",
+          "0094774a-d040-4db6-b35d-36eb25559250",
+          "f9223d3e-6612-431e-9f50-0ed5f34230a3",
+          "95dafdf9-2a3b-4d35-a714-98449a1ead63",
+          "e97ec5a2-cae5-4383-a029-0e787325e203",
+          "cbc53706-5e6a-4a2c-8c07-89a7195af5c0"
+        ],
+        "text_keys": [
+          "32310b40fa15",
+          "91dc243a0e34",
+          "15755dbe37c0",
+          "06d3828a663a",
+          "cf830cfa9aad",
+          "085a95ffd414",
+          "14f6855b11d5",
+          "895f2ec2898e"
+        ],
+        "pages": [
+          218,
+          198,
+          273,
+          276,
+          3,
+          257,
+          217,
+          181
+        ],
+        "page_hit": false,
+        "step2": false
+      }
+    },
+    "HGSINDIALT-04": {
+      "type": "numeric",
+      "ipo": "HGS India Limited",
+      "I": {
+        "ids": [
+          "1a7da9c2-465f-4696-b4c9-9fce575ac690",
+          "3f8fd522-5038-4bb0-8aa2-3d92814f2379",
+          "5b4c9590-ac78-4537-8f1e-71382ac49b23",
+          "d3a89c95-ad85-43ce-8e24-170fa38195e7",
+          "2815ece0-f7d8-4c11-a4b2-6c5fbf4f5f00",
+          "3f0a3f9d-3c15-4301-817c-3f182266c619",
+          "a75b45fd-2680-4286-88f4-6fb7a718eebf",
+          "2ebc7e37-7611-437e-a983-efafe024f3f8"
+        ],
+        "text_keys": [
+          "42e52f50a100",
+          "f40c9ac72640",
+          "0278a1e82d48",
+          "ed6f891f7203",
+          "b6e465a486ad",
+          "bdc97f19f45c",
+          "bf49ce364656",
+          "562d231fa820"
+        ],
+        "pages": [
+          272,
+          207,
+          209,
+          43,
+          278,
+          266,
+          49,
+          277
+        ],
+        "page_hit": false,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "3d700d89-c0c2-405a-a100-9e6627cc1bc1",
+          "74b07f80-e461-483d-8c7f-17afbda057a6",
+          "890b853d-324a-4684-8e2d-a26b700f13de",
+          "09c065f2-1ec3-42fb-b8d0-fb8031b31547",
+          "ecd27470-5cb7-43af-9964-815205099bbb",
+          "c00b7941-ff5b-49f8-a1aa-f4d7ae6a31b3",
+          "211c8cff-05ef-4498-9016-b2a4470bfa49",
+          "d7c56130-8aab-406d-bd44-8a3db7b4be7f"
+        ],
+        "text_keys": [
+          "42e52f50a100",
+          "f40c9ac72640",
+          "0278a1e82d48",
+          "ed6f891f7203",
+          "b6e465a486ad",
+          "2c3e1b8da9f1",
+          "bdc97f19f45c",
+          "562d231fa820"
+        ],
+        "pages": [
+          272,
+          207,
+          209,
+          43,
+          278,
+          66,
+          266,
+          277
+        ],
+        "page_hit": false,
+        "step2": false
+      }
+    },
+    "HGSINDIALT-05": {
+      "type": "numeric",
+      "ipo": "HGS India Limited",
+      "I": {
+        "ids": [
+          "6751f853-972b-41e2-bd70-87dae051e96c",
+          "bc2ff56e-360c-457a-98ec-b1303c879188",
+          "04b66038-9c21-49e6-8342-00b55ed96923",
+          "aebbfc49-dfde-4ad9-9519-a57b19f8232a",
+          "5cc735e5-5310-4750-9c49-b840c5850b69",
+          "a8eaf2e2-3937-4aba-a182-16bee37c7aa8",
+          "ef27c3cd-a364-423d-8ef6-12b51abf11cf",
+          "056b8efa-6a13-4690-b6ae-3fbda51da86e"
+        ],
+        "text_keys": [
+          "5c6464336afc",
+          "782968d7b22d",
+          "8698264acf76",
+          "945d6f78055c",
+          "91dc243a0e34",
+          "d732fabe6eed",
+          "9e6908bb3561",
+          "fcf21963c0c2"
+        ],
+        "pages": [
+          265,
+          234,
+          222,
+          224,
+          198,
+          273,
+          117,
+          253
+        ],
+        "page_hit": true,
+        "step2": true
+      },
+      "A": {
+        "ids": [
+          "83ad5199-2edd-4687-986d-21ea6e3afcf3",
+          "075f39a3-73c1-4e80-b4f0-611b98d1c17e",
+          "8fa92882-2523-4782-b79a-fd618767fe01",
+          "b1fefe2f-6537-44c0-971b-6fd58163a6b7",
+          "7eebc9f7-08ba-41b9-a630-abdd7a0641b5",
+          "3ae66fbd-c3de-4afc-ac3e-3ba9297e6429",
+          "9cddfd4b-a29a-4f1c-9bb2-8e35068d9535",
+          "9ee7e65f-4783-4872-af10-4f4f679bfa99"
+        ],
+        "text_keys": [
+          "782968d7b22d",
+          "8698264acf76",
+          "d732fabe6eed",
+          "6da9a758dbab",
+          "aeb4c50df503",
+          "73434502b803",
+          "91dc243a0e34",
+          "2a94f3d92363"
+        ],
+        "pages": [
+          234,
+          222,
+          273,
+          293,
+          118,
+          224,
+          198,
+          252
+        ],
+        "page_hit": false,
+        "step2": false
+      }
+    },
+    "HGSINDIALT-06": {
+      "type": "numeric",
+      "ipo": "HGS India Limited",
+      "I": {
+        "ids": [
+          "ab86427c-201f-45b8-b289-edce55f77fc9",
+          "14694ca0-c675-4e32-9870-b297275fe3bc",
+          "d3bb9573-d12d-42d9-8ac6-a6e3a0761528",
+          "bdac3bb2-29e6-4ca2-b7a4-610bf7e8d897",
+          "f77003fd-5894-4134-ba6c-86141a937450",
+          "78df6c4d-4454-469b-8cf9-803793df14f5",
+          "b940e56c-aabc-4fe8-b3ba-7523d28fbc05",
+          "148e22cc-3abf-4b28-a822-2a9060b3220d"
+        ],
+        "text_keys": [
+          "25f36706fae9",
+          "19c7b6b7151d",
+          "e17cb182b864",
+          "309bf18e1e5d",
+          "eaf1a5d68d40",
+          "138e67c253ed",
+          "27736679fed0",
+          "dddd43d44325"
+        ],
+        "pages": [
+          151,
+          236,
+          290,
+          28,
+          275,
+          27,
+          154,
+          34
+        ],
+        "page_hit": true,
+        "step2": true
+      },
+      "A": {
+        "ids": [
+          "d25d1ea8-af30-4e5f-ad87-5c2f2ddb6da3",
+          "169a736b-b6d8-471f-ae57-92d596594903",
+          "e54d33c7-d774-4bb3-b001-f788526ca669",
+          "2e64f8be-f849-4f08-8ed6-36562158fa43",
+          "55997434-414c-4be2-92f5-782ad4245731",
+          "495315da-1a10-4bbe-828f-7a5d303c7ceb",
+          "dd0f876a-6b5e-435e-8615-9cf6d0429dfa",
+          "71131fc9-a73d-49c5-91f6-707e16e87626"
+        ],
+        "text_keys": [
+          "25f36706fae9",
+          "19c7b6b7151d",
+          "e17cb182b864",
+          "be56c99b0c6d",
+          "eaf1a5d68d40",
+          "138e67c253ed",
+          "654190630090",
+          "dddd43d44325"
+        ],
+        "pages": [
+          151,
+          236,
+          290,
+          153,
+          275,
+          27,
+          28,
+          34
+        ],
+        "page_hit": true,
+        "step2": true
+      }
+    },
+    "HGSINDIALT-07": {
+      "type": "qualitative",
+      "ipo": "HGS India Limited",
+      "I": {
+        "ids": [
+          "f8c2dc9d-e823-4d23-9b1c-e66cd4a2a8d9",
+          "d85554a8-dc84-4e4e-afb4-e8087b84b725",
+          "885468ac-a853-4150-993e-7f28851bd411",
+          "3cc49f7b-d6dc-490a-b959-12d239a56bbd",
+          "583691fa-2ecb-4491-94cf-a9aca3947d77",
+          "38d95e7a-9a38-46be-b425-373d99e91485",
+          "99a3ad66-26cf-4881-964a-45e83b22fd38",
+          "835014c8-762d-4f40-abdb-d7e6a6c40994"
+        ],
+        "text_keys": [
+          "f5c6741b81e7",
+          "3529ce009959",
+          "d2f59b162b56",
+          "c0249c3d85e8",
+          "e4563204b0b5",
+          "3854d96536a4",
+          "83162c7b1d8d",
+          "3d324b9539cc"
+        ],
+        "pages": [
+          256,
+          3,
+          148,
+          269,
+          122,
+          1,
+          214,
+          6
+        ],
+        "page_hit": true,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "a4371d6d-556c-41d3-9992-c9ad95ac24db",
+          "72f46432-5c68-484a-9e5c-1fe6e81db5cc",
+          "f08904cc-178c-425d-812f-eda7d7a0b630",
+          "f5ce3411-ac46-4438-99b8-60107435b23e",
+          "67a667a4-97f0-434d-995c-0db94b88e151",
+          "c929479e-f6d9-4696-840c-2eb46d4b6f74",
+          "a843349f-3d8c-4136-b6d1-10d85bcb8ea0",
+          "ddda193c-c3db-4b47-8519-3de665829fb6"
+        ],
+        "text_keys": [
+          "f5c6741b81e7",
+          "3529ce009959",
+          "d2f59b162b56",
+          "c0249c3d85e8",
+          "e4563204b0b5",
+          "3854d96536a4",
+          "83162c7b1d8d",
+          "3d324b9539cc"
+        ],
+        "pages": [
+          67,
+          3,
+          148,
+          269,
+          122,
+          1,
+          214,
+          6
+        ],
+        "page_hit": true,
+        "step2": null
+      }
+    },
+    "HGSINDIALT-09": {
+      "type": "qualitative",
+      "ipo": "HGS India Limited",
+      "I": {
+        "ids": [
+          "08f7de1b-0c66-4b84-9e4a-f74aa9c1bfe8",
+          "f1538bf5-03ee-4ecc-8878-a3b8bde77903",
+          "1ed99824-482c-4ae6-8eab-36e58d4b10b3",
+          "eadbd421-a865-4247-bf3e-20693110c9f2",
+          "1c7b745a-aed1-427e-b321-8fc85f09e9d0",
+          "99c3d025-bcfa-47b6-89da-ba711136694a",
+          "4c47480a-c3fb-41dc-8df4-87d93606d95d",
+          "062ba592-8ed6-49fa-be0d-234cf4924de5"
+        ],
+        "text_keys": [
+          "cf830cfa9aad",
+          "490fdc5dc6a1",
+          "0b88bf153055",
+          "4ae8b2984378",
+          "ddc51189bdc8",
+          "5f4e68daa61c",
+          "4bc6e2d671b5",
+          "de2ca6bca779"
+        ],
+        "pages": [
+          3,
+          293,
+          302,
+          106,
+          237,
+          85,
+          121,
+          14
+        ],
+        "page_hit": true,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "f9223d3e-6612-431e-9f50-0ed5f34230a3",
+          "851b8cfa-e0cd-46cc-b2d0-f41c58b9ea0b",
+          "b45f7baa-2cab-413f-9063-8025899523ed",
+          "d91a8c06-1138-42c7-ba45-8e08c29b95e4",
+          "2c9c8535-6609-4660-bc10-d30a759a7fa8",
+          "3877cb23-6a4c-4332-9bf2-92e6a784df43",
+          "61683b11-5af7-4939-afc0-df7e905939fa",
+          "e09ac20a-e91b-4dc5-9950-6dc32fc12631"
+        ],
+        "text_keys": [
+          "cf830cfa9aad",
+          "0b88bf153055",
+          "4ae8b2984378",
+          "ddc51189bdc8",
+          "fb006710515e",
+          "4bc6e2d671b5",
+          "de2ca6bca779",
+          "c33554e9a459"
+        ],
+        "pages": [
+          3,
+          302,
+          106,
+          237,
+          85,
+          121,
+          14,
+          1
+        ],
+        "page_hit": true,
+        "step2": null
+      }
+    },
+    "HGSINDIALT-10": {
+      "type": "unanswerable",
+      "ipo": "HGS India Limited",
+      "I": {
+        "ids": [
+          "08f7de1b-0c66-4b84-9e4a-f74aa9c1bfe8",
+          "bb11700a-5608-4bc6-987e-1d03a0633c09",
+          "835014c8-762d-4f40-abdb-d7e6a6c40994",
+          "4c47480a-c3fb-41dc-8df4-87d93606d95d",
+          "50996f51-df98-4ed8-bbb0-f463f6c9c47d",
+          "fcabd0a5-72e9-41be-a0e2-d90245b017e3",
+          "2b22bdfa-1182-4332-ae46-a21ffcebeee0",
+          "a401b740-e845-4774-98ac-3b83e29fcbb3"
+        ],
+        "text_keys": [
+          "cf830cfa9aad",
+          "63f9e2b827a3",
+          "3d324b9539cc",
+          "4bc6e2d671b5",
+          "92e709a5e333",
+          "c49ec66158cf",
+          "56076cc088c8",
+          "32310b40fa15"
+        ],
+        "pages": [
+          3,
+          1,
+          6,
+          121,
+          266,
+          14,
+          305,
+          218
+        ],
+        "page_hit": true,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "f9223d3e-6612-431e-9f50-0ed5f34230a3",
+          "23d3e1b0-b911-44cc-8215-73d877c9454a",
+          "ddda193c-c3db-4b47-8519-3de665829fb6",
+          "3877cb23-6a4c-4332-9bf2-92e6a784df43",
+          "de62aad9-dc8d-4aac-b70f-a1faef6eb99b",
+          "c33675ac-6e36-403f-8b27-25e3f7fc9232",
+          "c9618fb9-b354-4b66-b934-236171f9cafa",
+          "77c88912-33ec-41a3-9c8a-4a3a57c09319"
+        ],
+        "text_keys": [
+          "cf830cfa9aad",
+          "63f9e2b827a3",
+          "3d324b9539cc",
+          "4bc6e2d671b5",
+          "92e709a5e333",
+          "c49ec66158cf",
+          "56076cc088c8",
+          "32310b40fa15"
+        ],
+        "pages": [
+          3,
+          1,
+          6,
+          121,
+          266,
+          14,
+          305,
+          218
+        ],
+        "page_hit": true,
+        "step2": null
+      }
+    },
+    "HGSINDIALT-11": {
+      "type": "numeric",
+      "ipo": "HGS India Limited",
+      "I": {
+        "ids": [
+          "7fb27d6d-cfbb-4abc-a07b-3282e850343d",
+          "4b729302-73e4-4318-bbdf-23c35f19d76e",
+          "d17c7b8e-6c7f-4962-ab06-dd065a22f630",
+          "ee3e739f-55b9-4bd4-8929-7286f38bff91",
+          "08f7de1b-0c66-4b84-9e4a-f74aa9c1bfe8",
+          "5f178854-12a9-4ee1-b362-6ed8ef9ad164",
+          "1ed99824-482c-4ae6-8eab-36e58d4b10b3",
+          "d381a075-a548-4731-9b6b-7dd86fc737fc"
+        ],
+        "text_keys": [
+          "43b9963f58c6",
+          "c81f1a7bf1d6",
+          "ab021491085f",
+          "7867abe1f500",
+          "cf830cfa9aad",
+          "14f6855b11d5",
+          "0b88bf153055",
+          "9490e9e7859b"
+        ],
+        "pages": [
+          268,
+          67,
+          282,
+          267,
+          3,
+          217,
+          302,
+          284
+        ],
+        "page_hit": false,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "10ad05fb-9f35-412f-b58b-f780ef1e8116",
+          "e2f6e14e-b747-4f21-9b7d-550107a0927e",
+          "1644737f-faf4-4e78-8ac0-e7ffe7622f3d",
+          "f9223d3e-6612-431e-9f50-0ed5f34230a3",
+          "891e9f8c-48d7-45f0-9f76-b2a5bbf1c7ca",
+          "e97ec5a2-cae5-4383-a029-0e787325e203",
+          "851b8cfa-e0cd-46cc-b2d0-f41c58b9ea0b",
+          "dab8217a-a9b3-4c66-a8ff-780cb30c1f96"
+        ],
+        "text_keys": [
+          "43b9963f58c6",
+          "9d5070df466c",
+          "ab021491085f",
+          "cf830cfa9aad",
+          "7867abe1f500",
+          "14f6855b11d5",
+          "0b88bf153055",
+          "9490e9e7859b"
+        ],
+        "pages": [
+          268,
+          256,
+          282,
+          3,
+          267,
+          217,
+          302,
+          284
+        ],
+        "page_hit": false,
+        "step2": false
+      }
+    },
+    "HGSINDIALT-12": {
+      "type": "numeric",
+      "ipo": "HGS India Limited",
+      "I": {
+        "ids": [
+          "50996f51-df98-4ed8-bbb0-f463f6c9c47d",
+          "d17c7b8e-6c7f-4962-ab06-dd065a22f630",
+          "b6f2edbf-d059-4ac0-a9ed-35da986a7795",
+          "dd2f6a3f-c2ac-4057-a8f1-16f63eb2ce2c",
+          "7fb27d6d-cfbb-4abc-a07b-3282e850343d",
+          "d381a075-a548-4731-9b6b-7dd86fc737fc",
+          "9edfd4b6-2531-48e2-bcf9-cb111c3a489f",
+          "08f7de1b-0c66-4b84-9e4a-f74aa9c1bfe8"
+        ],
+        "text_keys": [
+          "92e709a5e333",
+          "ab021491085f",
+          "f4daa02d9af2",
+          "6ac12774cbf3",
+          "43b9963f58c6",
+          "9490e9e7859b",
+          "ce500d170710",
+          "cf830cfa9aad"
+        ],
+        "pages": [
+          266,
+          282,
+          149,
+          224,
+          268,
+          284,
+          256,
+          3
+        ],
+        "page_hit": true,
+        "step2": true
+      },
+      "A": {
+        "ids": [
+          "de62aad9-dc8d-4aac-b70f-a1faef6eb99b",
+          "1644737f-faf4-4e78-8ac0-e7ffe7622f3d",
+          "cecc6da7-86af-49c6-92ba-4eae8075ecf5",
+          "6a8c9694-2610-4e9b-ba57-d9d56718a85b",
+          "10ad05fb-9f35-412f-b58b-f780ef1e8116",
+          "dab8217a-a9b3-4c66-a8ff-780cb30c1f96",
+          "f9223d3e-6612-431e-9f50-0ed5f34230a3",
+          "851b8cfa-e0cd-46cc-b2d0-f41c58b9ea0b"
+        ],
+        "text_keys": [
+          "92e709a5e333",
+          "ab021491085f",
+          "f4daa02d9af2",
+          "6ac12774cbf3",
+          "43b9963f58c6",
+          "9490e9e7859b",
+          "cf830cfa9aad",
+          "0b88bf153055"
+        ],
+        "pages": [
+          266,
+          282,
+          149,
+          224,
+          268,
+          284,
+          3,
+          302
+        ],
+        "page_hit": true,
+        "step2": true
+      }
+    },
+    "HGSINDIALT-13": {
+      "type": "numeric",
+      "ipo": "HGS India Limited",
+      "I": {
+        "ids": [
+          "50996f51-df98-4ed8-bbb0-f463f6c9c47d",
+          "5cc735e5-5310-4750-9c49-b840c5850b69",
+          "b6f2edbf-d059-4ac0-a9ed-35da986a7795",
+          "14694ca0-c675-4e32-9870-b297275fe3bc",
+          "fc1cf94f-993b-4c0b-a6e1-3dbd8976b918",
+          "dd2f6a3f-c2ac-4057-a8f1-16f63eb2ce2c",
+          "d381a075-a548-4731-9b6b-7dd86fc737fc",
+          "7fb27d6d-cfbb-4abc-a07b-3282e850343d"
+        ],
+        "text_keys": [
+          "92e709a5e333",
+          "91dc243a0e34",
+          "f4daa02d9af2",
+          "19c7b6b7151d",
+          "89bb7e81c58e",
+          "6ac12774cbf3",
+          "9490e9e7859b",
+          "43b9963f58c6"
+        ],
+        "pages": [
+          266,
+          198,
+          149,
+          236,
+          266,
+          224,
+          284,
+          268
+        ],
+        "page_hit": true,
+        "step2": true
+      },
+      "A": {
+        "ids": [
+          "de62aad9-dc8d-4aac-b70f-a1faef6eb99b",
+          "9cddfd4b-a29a-4f1c-9bb2-8e35068d9535",
+          "cecc6da7-86af-49c6-92ba-4eae8075ecf5",
+          "169a736b-b6d8-471f-ae57-92d596594903",
+          "7e85fc5b-d9e2-4a31-abc7-0fbf12ae210b",
+          "6a8c9694-2610-4e9b-ba57-d9d56718a85b",
+          "dab8217a-a9b3-4c66-a8ff-780cb30c1f96",
+          "10ad05fb-9f35-412f-b58b-f780ef1e8116"
+        ],
+        "text_keys": [
+          "92e709a5e333",
+          "91dc243a0e34",
+          "f4daa02d9af2",
+          "19c7b6b7151d",
+          "89bb7e81c58e",
+          "6ac12774cbf3",
+          "9490e9e7859b",
+          "43b9963f58c6"
+        ],
+        "pages": [
+          266,
+          198,
+          149,
+          236,
+          266,
+          224,
+          284,
+          268
+        ],
+        "page_hit": true,
+        "step2": true
+      }
+    },
+    "HGSINDIALT-15": {
+      "type": "numeric",
+      "ipo": "HGS India Limited",
+      "I": {
+        "ids": [
+          "d381a075-a548-4731-9b6b-7dd86fc737fc",
+          "d3a89c95-ad85-43ce-8e24-170fa38195e7",
+          "5e12b1a4-9bf9-406f-9c9f-c16758267a2e",
+          "98f1e0ea-b2f6-4d37-9472-bd3a7b2db999",
+          "e08c3c67-e07e-4b33-8712-925178910e29",
+          "a401b740-e845-4774-98ac-3b83e29fcbb3",
+          "822f66e6-819f-4a66-b730-8bef9b7bbcb7",
+          "63084ac1-6b79-4774-a32b-cd9468c863f7"
+        ],
+        "text_keys": [
+          "9490e9e7859b",
+          "ed6f891f7203",
+          "895f2ec2898e",
+          "45daf8ff383a",
+          "a2c90b781592",
+          "32310b40fa15",
+          "d24c51c43635",
+          "0c6a44040127"
+        ],
+        "pages": [
+          284,
+          43,
+          181,
+          66,
+          237,
+          218,
+          224,
+          49
+        ],
+        "page_hit": false,
+        "step2": true
+      },
+      "A": {
+        "ids": [
+          "dab8217a-a9b3-4c66-a8ff-780cb30c1f96",
+          "cbc53706-5e6a-4a2c-8c07-89a7195af5c0",
+          "d67ded8a-d184-4b5b-bcd3-26a9309efec8",
+          "30c09471-c532-4474-8efe-c0a9816bcefc",
+          "8ecd8b6b-2d62-4848-ab36-bd0c80c908de",
+          "77c88912-33ec-41a3-9c8a-4a3a57c09319",
+          "7c9fd672-7cd3-4366-8529-c2742e463524",
+          "7eb11c36-bbb4-43eb-a15a-e03236bdb8c3"
+        ],
+        "text_keys": [
+          "9490e9e7859b",
+          "895f2ec2898e",
+          "aa842cd2eaf0",
+          "84cf1f6a8ffe",
+          "6172c005cd7c",
+          "32310b40fa15",
+          "5f69fc444949",
+          "6d580640db0a"
+        ],
+        "pages": [
+          284,
+          181,
+          293,
+          237,
+          49,
+          218,
+          229,
+          31
+        ],
+        "page_hit": false,
+        "step2": false
+      }
+    },
+    "HGSINDIALT-16": {
+      "type": "numeric",
+      "ipo": "HGS India Limited",
+      "I": {
+        "ids": [
+          "a401b740-e845-4774-98ac-3b83e29fcbb3",
+          "5cc735e5-5310-4750-9c49-b840c5850b69",
+          "d0295110-0036-41a8-9b7a-cb6bedf19c21",
+          "76b68fdc-ac10-4697-80c8-2d0800a95c85",
+          "9edfd4b6-2531-48e2-bcf9-cb111c3a489f",
+          "08f7de1b-0c66-4b84-9e4a-f74aa9c1bfe8",
+          "5f178854-12a9-4ee1-b362-6ed8ef9ad164",
+          "5e12b1a4-9bf9-406f-9c9f-c16758267a2e"
+        ],
+        "text_keys": [
+          "32310b40fa15",
+          "91dc243a0e34",
+          "15755dbe37c0",
+          "06d3828a663a",
+          "ce500d170710",
+          "cf830cfa9aad",
+          "14f6855b11d5",
+          "895f2ec2898e"
+        ],
+        "pages": [
+          218,
+          198,
+          273,
+          276,
+          256,
+          3,
+          217,
+          181
+        ],
+        "page_hit": false,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "77c88912-33ec-41a3-9c8a-4a3a57c09319",
+          "7eb11c36-bbb4-43eb-a15a-e03236bdb8c3",
+          "09666f36-8629-47f2-95d2-c7db193841a5",
+          "d0385207-02bc-4409-b49c-de5014315973",
+          "7e85fc5b-d9e2-4a31-abc7-0fbf12ae210b",
+          "06841d7f-1e1c-45fd-ba2e-fac28e22b3e1",
+          "e97ec5a2-cae5-4383-a029-0e787325e203",
+          "f9223d3e-6612-431e-9f50-0ed5f34230a3"
+        ],
+        "text_keys": [
+          "32310b40fa15",
+          "6d580640db0a",
+          "58d3d5db1b07",
+          "11eab8af7e4e",
+          "89bb7e81c58e",
+          "4c5eb2b4a959",
+          "14f6855b11d5",
+          "cf830cfa9aad"
+        ],
+        "pages": [
+          218,
+          31,
+          273,
+          68,
+          266,
+          67,
+          217,
+          3
+        ],
+        "page_hit": false,
+        "step2": false
+      }
+    },
+    "HGSINDIALT-17": {
+      "type": "numeric",
+      "ipo": "HGS India Limited",
+      "I": {
+        "ids": [
+          "fdc9e01f-8bd6-48da-aec0-8dd038fc0862",
+          "bc2ff56e-360c-457a-98ec-b1303c879188",
+          "6c499a57-b34b-47df-b441-a7509c401d84",
+          "1fec891c-f5a7-403c-b8cb-f54271e90b27",
+          "c24c1b04-2c81-4d56-a7fb-736043ab1781",
+          "d381a075-a548-4731-9b6b-7dd86fc737fc",
+          "5cc735e5-5310-4750-9c49-b840c5850b69",
+          "d220f779-646f-46a8-97b0-2703acd37b44"
+        ],
+        "text_keys": [
+          "f5d6ef788b90",
+          "782968d7b22d",
+          "24d977e7e6c6",
+          "34b12d31df55",
+          "962a7b21b4b1",
+          "9490e9e7859b",
+          "91dc243a0e34",
+          "e054d11dd1c2"
+        ],
+        "pages": [
+          3,
+          234,
+          118,
+          275,
+          119,
+          284,
+          198,
+          293
+        ],
+        "page_hit": true,
+        "step2": true
+      },
+      "A": {
+        "ids": [
+          "5f0882cd-da65-4cee-a592-27af065e5c43",
+          "83ad5199-2edd-4687-986d-21ea6e3afcf3",
+          "26a2afb1-6389-479c-9f92-fe1196c35a81",
+          "cecc6da7-86af-49c6-92ba-4eae8075ecf5",
+          "dab8217a-a9b3-4c66-a8ff-780cb30c1f96",
+          "9cddfd4b-a29a-4f1c-9bb2-8e35068d9535",
+          "abb5cea5-e3e4-4d7b-975d-9ad0ff2c74f3",
+          "a843349f-3d8c-4136-b6d1-10d85bcb8ea0"
+        ],
+        "text_keys": [
+          "f5d6ef788b90",
+          "782968d7b22d",
+          "34b12d31df55",
+          "f4daa02d9af2",
+          "9490e9e7859b",
+          "91dc243a0e34",
+          "2841fc085b99",
+          "83162c7b1d8d"
+        ],
+        "pages": [
+          3,
+          234,
+          275,
+          149,
+          284,
+          198,
+          118,
+          214
+        ],
+        "page_hit": true,
+        "step2": true
+      }
+    },
+    "HGSINDIALT-18": {
+      "type": "qualitative",
+      "ipo": "HGS India Limited",
+      "I": {
+        "ids": [
+          "1ed99824-482c-4ae6-8eab-36e58d4b10b3",
+          "f8c2dc9d-e823-4d23-9b1c-e66cd4a2a8d9",
+          "c90e57c7-f574-4318-a818-a9fcb296c7c3",
+          "583691fa-2ecb-4491-94cf-a9aca3947d77",
+          "4c47480a-c3fb-41dc-8df4-87d93606d95d",
+          "835014c8-762d-4f40-abdb-d7e6a6c40994",
+          "99a3ad66-26cf-4881-964a-45e83b22fd38",
+          "5a44257e-7ef8-49c8-b6d9-28ed4ff49468"
+        ],
+        "text_keys": [
+          "0b88bf153055",
+          "f5c6741b81e7",
+          "5d15c6b24a28",
+          "e4563204b0b5",
+          "4bc6e2d671b5",
+          "3d324b9539cc",
+          "83162c7b1d8d",
+          "fa34121bcc4b"
+        ],
+        "pages": [
+          302,
+          256,
+          3,
+          122,
+          121,
+          6,
+          214,
+          70
+        ],
+        "page_hit": true,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "851b8cfa-e0cd-46cc-b2d0-f41c58b9ea0b",
+          "63f92f47-3a43-4832-b815-0d4d2ef4b4f9",
+          "c0423cdd-409b-4f76-a897-ba048398a2d9",
+          "67a667a4-97f0-434d-995c-0db94b88e151",
+          "3877cb23-6a4c-4332-9bf2-92e6a784df43",
+          "ddda193c-c3db-4b47-8519-3de665829fb6",
+          "a843349f-3d8c-4136-b6d1-10d85bcb8ea0",
+          "1abe1bdc-4fb8-4468-b18e-85d6e289098c"
+        ],
+        "text_keys": [
+          "0b88bf153055",
+          "f5c6741b81e7",
+          "5d15c6b24a28",
+          "e4563204b0b5",
+          "4bc6e2d671b5",
+          "3d324b9539cc",
+          "83162c7b1d8d",
+          "fa34121bcc4b"
+        ],
+        "pages": [
+          302,
+          256,
+          3,
+          122,
+          121,
+          6,
+          214,
+          70
+        ],
+        "page_hit": true,
+        "step2": null
+      }
+    },
+    "HGSINDIALT-20": {
+      "type": "unanswerable",
+      "ipo": "HGS India Limited",
+      "I": {
+        "ids": [
+          "8ce6fecf-c46d-425a-a3f9-a828f83f9f01",
+          "885468ac-a853-4150-993e-7f28851bd411",
+          "99a3ad66-26cf-4881-964a-45e83b22fd38",
+          "4c47480a-c3fb-41dc-8df4-87d93606d95d",
+          "9561a543-af8f-4374-9483-6f0e3342ee82",
+          "e08c3c67-e07e-4b33-8712-925178910e29",
+          "91bf6716-d218-47e2-bcd4-116dda42834d",
+          "1f072e95-e936-46b8-a384-c8b3c2e6f7d0"
+        ],
+        "text_keys": [
+          "caa5201c2bc0",
+          "d2f59b162b56",
+          "83162c7b1d8d",
+          "4bc6e2d671b5",
+          "de6f890feb85",
+          "a2c90b781592",
+          "e91d5e119f21",
+          "2807bebba0a6"
+        ],
+        "pages": [
+          118,
+          148,
+          214,
+          121,
+          181,
+          237,
+          79,
+          269
+        ],
+        "page_hit": true,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "f5d6ca93-b0b4-4221-9ed5-961c8d0400e0",
+          "f08904cc-178c-425d-812f-eda7d7a0b630",
+          "a843349f-3d8c-4136-b6d1-10d85bcb8ea0",
+          "3877cb23-6a4c-4332-9bf2-92e6a784df43",
+          "30c09471-c532-4474-8efe-c0a9816bcefc",
+          "9635b9f7-1630-4953-b88e-00bbd45b213d",
+          "8a474159-5699-4789-ada6-88d9442a8953",
+          "60a94a09-8ac8-459a-8caa-fa0042dc2fb3"
+        ],
+        "text_keys": [
+          "caa5201c2bc0",
+          "d2f59b162b56",
+          "83162c7b1d8d",
+          "4bc6e2d671b5",
+          "84cf1f6a8ffe",
+          "de6f890feb85",
+          "2807bebba0a6",
+          "6ef1a23b8759"
+        ],
+        "pages": [
+          118,
+          148,
+          214,
+          121,
+          237,
+          181,
+          269,
+          267
+        ],
+        "page_hit": true,
+        "step2": null
+      }
+    },
+    "MAHACOAL-01": {
+      "type": "numeric",
+      "ipo": "Mahanadi Coalfields Limited",
+      "I": {
+        "ids": [
+          "08aafcb9-f902-4c79-b23b-992f9322082d",
+          "eb0083ee-128b-4585-b90a-26202aaffe79",
+          "ae4d96b2-f606-475d-8323-416deadcfa0e",
+          "62a702f2-2042-41b9-b5fb-2f1e863741e1",
+          "2310953b-eac5-4d10-883f-bad9ecbd63e6",
+          "d39836b7-e846-4acb-b01d-cb0370711c50",
+          "35ade7c0-185e-44e8-bf5c-41076b8855de",
+          "ad368a20-db9f-4c3a-873b-9dd3398532cd"
+        ],
+        "text_keys": [
+          "ea20f7924403",
+          "547413072e19",
+          "e9b180415464",
+          "896ff4a2b78f",
+          "75977e2f07ff",
+          "af5b22775e37",
+          "9ee0780cc9a0",
+          "3b72e6baf4a6"
+        ],
+        "pages": [
+          285,
+          332,
+          3,
+          419,
+          324,
+          377,
+          325,
+          333
+        ],
+        "page_hit": false,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "9db44d47-6215-4603-a50c-eb197cb2457c",
+          "51b04932-1359-4438-ad69-5c32add63e21",
+          "b2d175a7-87d1-4f32-8424-3244be05d092",
+          "7cbd20d4-0f4f-4a24-b5ab-d44aa88872f1",
+          "201a76cc-540b-476b-825a-64699d9ed72a",
+          "369788d3-6518-413e-832c-0dcc00c9d7fb",
+          "4dfa554a-5008-4471-9d77-5eff83f08322",
+          "e304834a-f751-449b-9718-c39623ee420a"
+        ],
+        "text_keys": [
+          "ea20f7924403",
+          "547413072e19",
+          "e9b180415464",
+          "896ff4a2b78f",
+          "75977e2f07ff",
+          "af5b22775e37",
+          "9ee0780cc9a0",
+          "3b72e6baf4a6"
+        ],
+        "pages": [
+          285,
+          332,
+          3,
+          419,
+          324,
+          377,
+          325,
+          333
+        ],
+        "page_hit": false,
+        "step2": false
+      }
+    },
+    "MAHACOAL-02": {
+      "type": "numeric",
+      "ipo": "Mahanadi Coalfields Limited",
+      "I": {
+        "ids": [
+          "35ade7c0-185e-44e8-bf5c-41076b8855de",
+          "08aafcb9-f902-4c79-b23b-992f9322082d",
+          "cc0cfa45-b9d2-4162-aa6b-542c384c3aa1",
+          "fb06d6d6-daca-4eec-b190-da599c598a3f",
+          "297c42a2-3745-4944-b5fa-15534617c2a9",
+          "d39836b7-e846-4acb-b01d-cb0370711c50",
+          "1203ba54-e724-4034-b23d-0cd0c9055044",
+          "9cb918d8-fcfb-48c8-99e2-754715291f88"
+        ],
+        "text_keys": [
+          "9ee0780cc9a0",
+          "ea20f7924403",
+          "42f1058ece3d",
+          "da8648ec6fdf",
+          "74ee78e5437e",
+          "af5b22775e37",
+          "d52275cb51b2",
+          "f363bfc8ad3e"
+        ],
+        "pages": [
+          325,
+          285,
+          3,
+          442,
+          337,
+          377,
+          327,
+          402
+        ],
+        "page_hit": false,
+        "step2": true
+      },
+      "A": {
+        "ids": [
+          "4dfa554a-5008-4471-9d77-5eff83f08322",
+          "9db44d47-6215-4603-a50c-eb197cb2457c",
+          "e5a0d710-bacc-458d-8468-dfe2430e0b4e",
+          "f2962213-c93b-4d59-abc1-0b73b6e303a9",
+          "9f13655c-c4fe-4744-a7b1-b99e5187a520",
+          "369788d3-6518-413e-832c-0dcc00c9d7fb",
+          "abacc5d2-c248-45a7-b1d3-6fc25918bc16",
+          "16dcc077-48f8-4bd2-aa33-212832a5a55d"
+        ],
+        "text_keys": [
+          "9ee0780cc9a0",
+          "ea20f7924403",
+          "42f1058ece3d",
+          "11cf7c263df6",
+          "74ee78e5437e",
+          "af5b22775e37",
+          "d52275cb51b2",
+          "f363bfc8ad3e"
+        ],
+        "pages": [
+          325,
+          285,
+          3,
+          135,
+          337,
+          377,
+          327,
+          402
+        ],
+        "page_hit": false,
+        "step2": true
+      }
+    },
+    "MAHACOAL-04": {
+      "type": "numeric",
+      "ipo": "Mahanadi Coalfields Limited",
+      "I": {
+        "ids": [
+          "16e09561-759d-41f9-bf58-afe5ac631c23",
+          "d03b1570-4247-4145-a3be-32c776c5117e",
+          "1d10e0af-dc6c-4c3c-9714-ea72dbb1999f",
+          "9f117744-83ce-4320-b4a0-57f973041461",
+          "47e93e20-1dd9-4ab5-b450-a887a774d24d",
+          "df15fb07-df0f-4dd2-90a2-7b646b6840ac",
+          "07e817fe-e532-4af4-bbd9-8a721e27d2af",
+          "3dcf94a7-4caf-4428-b487-281019afaefa"
+        ],
+        "text_keys": [
+          "f7f9fb193f31",
+          "59c9ac2ad637",
+          "637b4f9f4274",
+          "04cd98693da8",
+          "2f2165f8f2f8",
+          "9ab47065668a",
+          "e15876ed4f05",
+          "31a1551d5073"
+        ],
+        "pages": [
+          511,
+          512,
+          523,
+          261,
+          515,
+          511,
+          514,
+          486
+        ],
+        "page_hit": true,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "ef025518-78d3-49b6-859a-15c66c7b8206",
+          "7bf4cb9a-bff6-4e48-a6f8-575ed222be32",
+          "64c1f2fc-c35d-4ce7-bf10-bf1732f4ca65",
+          "83a89338-0d1e-432c-ace1-b7366fa4d532",
+          "4818532d-e9c6-4819-ac28-9b13e2b9af99",
+          "634f6492-c7de-4c31-8ee4-344f1945ad0c",
+          "82557af1-4683-4b62-bdc7-9adf94eb4268",
+          "a1e7c3cd-ebb7-4799-9a29-3596d3990d97"
+        ],
+        "text_keys": [
+          "f7f9fb193f31",
+          "59c9ac2ad637",
+          "637b4f9f4274",
+          "04cd98693da8",
+          "2f2165f8f2f8",
+          "ab922c76f8dd",
+          "e15876ed4f05",
+          "31a1551d5073"
+        ],
+        "pages": [
+          511,
+          512,
+          523,
+          261,
+          515,
+          511,
+          514,
+          486
+        ],
+        "page_hit": true,
+        "step2": false
+      }
+    },
+    "MAHACOAL-05": {
+      "type": "numeric",
+      "ipo": "Mahanadi Coalfields Limited",
+      "I": {
+        "ids": [
+          "799efd2e-f8a5-4c04-a5ad-5e322683215f",
+          "9edc400c-9c60-4093-87c7-2e1c553e671d",
+          "d9f46879-e568-4f9f-a088-e71444bcf6c7",
+          "0c973a82-5d15-4bc0-984e-48f97f6022ea",
+          "64300bcf-434b-46a2-b16d-724e1cfdca34",
+          "07e817fe-e532-4af4-bbd9-8a721e27d2af",
+          "16e09561-759d-41f9-bf58-afe5ac631c23",
+          "9f117744-83ce-4320-b4a0-57f973041461"
+        ],
+        "text_keys": [
+          "6afd27f2ef9b",
+          "18162ddf618a",
+          "46fa0c0fd87e",
+          "ab750485155e",
+          "2d5c00a69d99",
+          "e15876ed4f05",
+          "f7f9fb193f31",
+          "04cd98693da8"
+        ],
+        "pages": [
+          529,
+          261,
+          30,
+          260,
+          30,
+          514,
+          511,
+          261
+        ],
+        "page_hit": true,
+        "step2": true
+      },
+      "A": {
+        "ids": [
+          "6c5a34de-fe4f-44f7-822e-6c67f0a6354e",
+          "3c748e31-d1d9-4583-98cf-052ae7ac86b4",
+          "a56b0dc1-af01-4e42-bd17-31582cf11291",
+          "d8d51247-5d0a-4117-9c8e-95d61de04c09",
+          "82557af1-4683-4b62-bdc7-9adf94eb4268",
+          "ab43ac40-f14f-4e13-a704-82ab6818f50d",
+          "ef025518-78d3-49b6-859a-15c66c7b8206",
+          "83a89338-0d1e-432c-ace1-b7366fa4d532"
+        ],
+        "text_keys": [
+          "6afd27f2ef9b",
+          "18162ddf618a",
+          "46fa0c0fd87e",
+          "ab750485155e",
+          "e15876ed4f05",
+          "6afa32cc17ca",
+          "f7f9fb193f31",
+          "04cd98693da8"
+        ],
+        "pages": [
+          529,
+          261,
+          30,
+          260,
+          514,
+          30,
+          511,
+          261
+        ],
+        "page_hit": true,
+        "step2": true
+      }
+    },
+    "MAHACOAL-06": {
+      "type": "qualitative",
+      "ipo": "Mahanadi Coalfields Limited",
+      "I": {
+        "ids": [
+          "cc0cfa45-b9d2-4162-aa6b-542c384c3aa1",
+          "e5fd7ac6-c1e8-4184-bd88-cd81617b6bca",
+          "08aafcb9-f902-4c79-b23b-992f9322082d",
+          "d2410d7d-cc40-495b-8206-19f3e36c922c",
+          "f7c93aab-bfb0-443d-8dba-bd16462fb97f",
+          "8422c1d7-5033-4c1a-b6f6-0fdfcdce13c7",
+          "b581c8ac-46c0-4df3-ae53-673b537caecd",
+          "60b42329-87e4-4f79-ab27-adf919a7e1df"
+        ],
+        "text_keys": [
+          "42f1058ece3d",
+          "3ea070681138",
+          "ea20f7924403",
+          "0f127635cc8b",
+          "c786c6bdee2d",
+          "704abec4cc67",
+          "147f08a6c17b",
+          "e6f8a0f2a62c"
+        ],
+        "pages": [
+          3,
+          337,
+          285,
+          281,
+          209,
+          430,
+          284,
+          327
+        ],
+        "page_hit": false,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "e5a0d710-bacc-458d-8468-dfe2430e0b4e",
+          "19c9db03-cdeb-4bc4-94d0-a516bc2472e7",
+          "9db44d47-6215-4603-a50c-eb197cb2457c",
+          "40123e94-818d-434b-a662-27c80eef17c9",
+          "e41396a3-fc18-47df-a52a-71e118081ec3",
+          "164c3c24-f0d3-4510-96cd-a94455c24e99",
+          "3317028e-02b3-4ce5-a653-52eadd685a60",
+          "d5207178-107e-4e08-b619-18d376b800fe"
+        ],
+        "text_keys": [
+          "42f1058ece3d",
+          "3ea070681138",
+          "ea20f7924403",
+          "0f127635cc8b",
+          "c786c6bdee2d",
+          "704abec4cc67",
+          "147f08a6c17b",
+          "e6f8a0f2a62c"
+        ],
+        "pages": [
+          3,
+          337,
+          285,
+          281,
+          209,
+          430,
+          284,
+          327
+        ],
+        "page_hit": false,
+        "step2": null
+      }
+    },
+    "MAHACOAL-07": {
+      "type": "qualitative",
+      "ipo": "Mahanadi Coalfields Limited",
+      "I": {
+        "ids": [
+          "a0a37d0f-80f9-41a9-bf85-4b18a561b84f",
+          "d39836b7-e846-4acb-b01d-cb0370711c50",
+          "f7c93aab-bfb0-443d-8dba-bd16462fb97f",
+          "0c86ce80-1cc3-4fe2-afe3-9c0b1a9d9a8f",
+          "08aafcb9-f902-4c79-b23b-992f9322082d",
+          "b581c8ac-46c0-4df3-ae53-673b537caecd",
+          "ce2e90a2-3ce0-44bd-8a28-96c102a614d4",
+          "297c42a2-3745-4944-b5fa-15534617c2a9"
+        ],
+        "text_keys": [
+          "7857da377e50",
+          "af5b22775e37",
+          "c786c6bdee2d",
+          "7cae7d4a62f9",
+          "ea20f7924403",
+          "147f08a6c17b",
+          "549214989753",
+          "74ee78e5437e"
+        ],
+        "pages": [
+          428,
+          377,
+          209,
+          1,
+          285,
+          284,
+          336,
+          337
+        ],
+        "page_hit": false,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "390c4fcc-2d62-40b1-874a-34b3fbcb8b12",
+          "369788d3-6518-413e-832c-0dcc00c9d7fb",
+          "e41396a3-fc18-47df-a52a-71e118081ec3",
+          "1c71bb03-559b-40cb-be41-cbc8a0c973c6",
+          "9db44d47-6215-4603-a50c-eb197cb2457c",
+          "3317028e-02b3-4ce5-a653-52eadd685a60",
+          "8e55cf79-1af2-4929-8049-22da2839673c",
+          "9f13655c-c4fe-4744-a7b1-b99e5187a520"
+        ],
+        "text_keys": [
+          "7857da377e50",
+          "af5b22775e37",
+          "c786c6bdee2d",
+          "7cae7d4a62f9",
+          "ea20f7924403",
+          "147f08a6c17b",
+          "549214989753",
+          "74ee78e5437e"
+        ],
+        "pages": [
+          428,
+          377,
+          209,
+          1,
+          285,
+          284,
+          336,
+          337
+        ],
+        "page_hit": false,
+        "step2": null
+      }
+    },
+    "MAHACOAL-09": {
+      "type": "qualitative",
+      "ipo": "Mahanadi Coalfields Limited",
+      "I": {
+        "ids": [
+          "cc0cfa45-b9d2-4162-aa6b-542c384c3aa1",
+          "f97c3fa6-d72d-4de9-b3f3-9b20c535a269",
+          "08aafcb9-f902-4c79-b23b-992f9322082d",
+          "72b207a1-5d6f-4468-8388-4923748792a9",
+          "297c42a2-3745-4944-b5fa-15534617c2a9",
+          "d39836b7-e846-4acb-b01d-cb0370711c50",
+          "1398a7e6-a189-4146-b879-308431c081db",
+          "a0a37d0f-80f9-41a9-bf85-4b18a561b84f"
+        ],
+        "text_keys": [
+          "42f1058ece3d",
+          "0bd972e3d75f",
+          "ea20f7924403",
+          "73b4c03f1647",
+          "74ee78e5437e",
+          "af5b22775e37",
+          "3a6514e678e6",
+          "7857da377e50"
+        ],
+        "pages": [
+          3,
+          444,
+          285,
+          328,
+          337,
+          377,
+          285,
+          428
+        ],
+        "page_hit": true,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "e5a0d710-bacc-458d-8468-dfe2430e0b4e",
+          "9db44d47-6215-4603-a50c-eb197cb2457c",
+          "369788d3-6518-413e-832c-0dcc00c9d7fb",
+          "940085d1-a203-4b43-9821-2c570b82e3db",
+          "9f13655c-c4fe-4744-a7b1-b99e5187a520",
+          "0fa90f52-59cd-4e09-9512-8fa8809f2c13",
+          "57b34e15-c1dd-4173-94b3-075b2cc8a76e",
+          "faec577f-b6f5-4c0e-a106-a216ac1a5119"
+        ],
+        "text_keys": [
+          "42f1058ece3d",
+          "ea20f7924403",
+          "af5b22775e37",
+          "4ba3c3dd4fb2",
+          "74ee78e5437e",
+          "73a8f1d50550",
+          "73b4c03f1647",
+          "6b21160e46a3"
+        ],
+        "pages": [
+          3,
+          285,
+          377,
+          285,
+          337,
+          135,
+          328,
+          284
+        ],
+        "page_hit": true,
+        "step2": null
+      }
+    },
+    "MAHACOAL-10": {
+      "type": "unanswerable",
+      "ipo": "Mahanadi Coalfields Limited",
+      "I": {
+        "ids": [
+          "d39836b7-e846-4acb-b01d-cb0370711c50",
+          "cc0cfa45-b9d2-4162-aa6b-542c384c3aa1",
+          "08aafcb9-f902-4c79-b23b-992f9322082d",
+          "12a5f794-af6b-47b4-8ed6-3648a5fd2944",
+          "72b207a1-5d6f-4468-8388-4923748792a9",
+          "297c42a2-3745-4944-b5fa-15534617c2a9",
+          "bf138d0b-f100-4daf-ae20-f5b826f3e8c1",
+          "d6bc9e84-a340-4299-bac1-48696cb6afac"
+        ],
+        "text_keys": [
+          "af5b22775e37",
+          "42f1058ece3d",
+          "ea20f7924403",
+          "a7248f81fc30",
+          "73b4c03f1647",
+          "74ee78e5437e",
+          "53959455717d",
+          "792b96dec84b"
+        ],
+        "pages": [
+          377,
+          3,
+          285,
+          284,
+          328,
+          337,
+          135,
+          10
+        ],
+        "page_hit": true,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "369788d3-6518-413e-832c-0dcc00c9d7fb",
+          "e5a0d710-bacc-458d-8468-dfe2430e0b4e",
+          "9db44d47-6215-4603-a50c-eb197cb2457c",
+          "57b34e15-c1dd-4173-94b3-075b2cc8a76e",
+          "1b9f8c5c-d4b3-49dc-b464-6e780c4583a2",
+          "9f13655c-c4fe-4744-a7b1-b99e5187a520",
+          "72ab52ee-ebe4-43ef-b991-40d8b39df50b",
+          "4c3b7b60-2f00-47b9-a8cf-f23af3ed712c"
+        ],
+        "text_keys": [
+          "af5b22775e37",
+          "42f1058ece3d",
+          "ea20f7924403",
+          "73b4c03f1647",
+          "a2d05a82bbf0",
+          "74ee78e5437e",
+          "c39b30e74985",
+          "a117258b0755"
+        ],
+        "pages": [
+          377,
+          3,
+          285,
+          328,
+          127,
+          337,
+          10,
+          333
+        ],
+        "page_hit": true,
+        "step2": null
+      }
+    },
+    "MAHACOAL-11": {
+      "type": "numeric",
+      "ipo": "Mahanadi Coalfields Limited",
+      "I": {
+        "ids": [
+          "08aafcb9-f902-4c79-b23b-992f9322082d",
+          "e948e370-2496-4356-968d-5133a36f2802",
+          "54fc3dd8-4c97-4580-8994-7d4fd4dd78ef",
+          "e18f85be-02c5-4296-b067-07cf0875e2c9",
+          "35ade7c0-185e-44e8-bf5c-41076b8855de",
+          "d39836b7-e846-4acb-b01d-cb0370711c50",
+          "ad368a20-db9f-4c3a-873b-9dd3398532cd",
+          "d2823a2b-454d-411e-86e7-81a8e8d591d2"
+        ],
+        "text_keys": [
+          "ea20f7924403",
+          "3c1edd3b8c8f",
+          "e22f0f59e136",
+          "785a149b9da2",
+          "9ee0780cc9a0",
+          "af5b22775e37",
+          "3b72e6baf4a6",
+          "31f5d842b5be"
+        ],
+        "pages": [
+          285,
+          406,
+          100,
+          10,
+          325,
+          377,
+          333,
+          389
+        ],
+        "page_hit": false,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "9db44d47-6215-4603-a50c-eb197cb2457c",
+          "dddbadef-e483-40ae-9b32-71cd13953321",
+          "2b95c3cb-f0f9-48bc-b379-dc5808d5aa95",
+          "bceb4981-69fe-4091-90ff-6c49edfaa04a",
+          "4dfa554a-5008-4471-9d77-5eff83f08322",
+          "369788d3-6518-413e-832c-0dcc00c9d7fb",
+          "e304834a-f751-449b-9718-c39623ee420a",
+          "ed5808a7-ae79-4c56-847d-24dbe7d48505"
+        ],
+        "text_keys": [
+          "ea20f7924403",
+          "3c1edd3b8c8f",
+          "e22f0f59e136",
+          "785a149b9da2",
+          "9ee0780cc9a0",
+          "af5b22775e37",
+          "3b72e6baf4a6",
+          "2b2432d62eb1"
+        ],
+        "pages": [
+          285,
+          406,
+          100,
+          10,
+          325,
+          377,
+          333,
+          134
+        ],
+        "page_hit": false,
+        "step2": false
+      }
+    },
+    "MAHACOAL-12": {
+      "type": "numeric",
+      "ipo": "Mahanadi Coalfields Limited",
+      "I": {
+        "ids": [
+          "d39836b7-e846-4acb-b01d-cb0370711c50",
+          "38a43b81-41be-4947-acb7-4a4df0542d94",
+          "1b167efe-106e-4300-af32-a3f6ef8f78bb",
+          "08aafcb9-f902-4c79-b23b-992f9322082d",
+          "e948e370-2496-4356-968d-5133a36f2802",
+          "35ade7c0-185e-44e8-bf5c-41076b8855de",
+          "8d1ea9cd-dc0e-40e6-a098-ec93f66820b6",
+          "ad368a20-db9f-4c3a-873b-9dd3398532cd"
+        ],
+        "text_keys": [
+          "af5b22775e37",
+          "8342466ed97d",
+          "d4e17c0496cb",
+          "ea20f7924403",
+          "3c1edd3b8c8f",
+          "9ee0780cc9a0",
+          "1a48843c6b76",
+          "3b72e6baf4a6"
+        ],
+        "pages": [
+          377,
+          134,
+          331,
+          285,
+          406,
+          325,
+          10,
+          333
+        ],
+        "page_hit": false,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "369788d3-6518-413e-832c-0dcc00c9d7fb",
+          "0d25d4e0-6b16-42fa-801e-49947f887851",
+          "e28bf680-a92b-4b09-a0ec-66b7ad2469c9",
+          "9db44d47-6215-4603-a50c-eb197cb2457c",
+          "4dfa554a-5008-4471-9d77-5eff83f08322",
+          "ed5808a7-ae79-4c56-847d-24dbe7d48505",
+          "e09e172d-f64c-4991-b61c-c8f2ddfb2b28",
+          "abacc5d2-c248-45a7-b1d3-6fc25918bc16"
+        ],
+        "text_keys": [
+          "af5b22775e37",
+          "8342466ed97d",
+          "d4e17c0496cb",
+          "ea20f7924403",
+          "9ee0780cc9a0",
+          "2b2432d62eb1",
+          "34e796443073",
+          "d52275cb51b2"
+        ],
+        "pages": [
+          377,
+          134,
+          331,
+          285,
+          325,
+          134,
+          384,
+          327
+        ],
+        "page_hit": false,
+        "step2": false
+      }
+    },
+    "MAHACOAL-13": {
+      "type": "numeric",
+      "ipo": "Mahanadi Coalfields Limited",
+      "I": {
+        "ids": [
+          "08aafcb9-f902-4c79-b23b-992f9322082d",
+          "ae33ece6-936c-4e59-a649-12ee4464adfe",
+          "f7c93aab-bfb0-443d-8dba-bd16462fb97f",
+          "54fc3dd8-4c97-4580-8994-7d4fd4dd78ef",
+          "1b167efe-106e-4300-af32-a3f6ef8f78bb",
+          "d4f14cd6-058d-443f-978e-f3f9d47fcea3",
+          "ed1b75dd-2645-4201-83a3-e01ac0e0cc6e",
+          "cc0cfa45-b9d2-4162-aa6b-542c384c3aa1"
+        ],
+        "text_keys": [
+          "ea20f7924403",
+          "71730a3df8cf",
+          "c786c6bdee2d",
+          "e22f0f59e136",
+          "d4e17c0496cb",
+          "6b21160e46a3",
+          "f9c31d1bf8ac",
+          "42f1058ece3d"
+        ],
+        "pages": [
+          285,
+          371,
+          209,
+          100,
+          331,
+          284,
+          323,
+          3
+        ],
+        "page_hit": false,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "9db44d47-6215-4603-a50c-eb197cb2457c",
+          "5566547d-f943-4fd4-a480-c0b51ff0cec3",
+          "e41396a3-fc18-47df-a52a-71e118081ec3",
+          "2b95c3cb-f0f9-48bc-b379-dc5808d5aa95",
+          "e28bf680-a92b-4b09-a0ec-66b7ad2469c9",
+          "faec577f-b6f5-4c0e-a106-a216ac1a5119",
+          "3bd4a9e6-4693-4e9f-b45e-f166db552c06",
+          "ed5808a7-ae79-4c56-847d-24dbe7d48505"
+        ],
+        "text_keys": [
+          "ea20f7924403",
+          "71730a3df8cf",
+          "c786c6bdee2d",
+          "e22f0f59e136",
+          "d4e17c0496cb",
+          "6b21160e46a3",
+          "f9c31d1bf8ac",
+          "2b2432d62eb1"
+        ],
+        "pages": [
+          285,
+          371,
+          209,
+          100,
+          331,
+          284,
+          323,
+          134
+        ],
+        "page_hit": true,
+        "step2": false
+      }
+    },
+    "MAHACOAL-15": {
+      "type": "numeric",
+      "ipo": "Mahanadi Coalfields Limited",
+      "I": {
+        "ids": [
+          "63abf761-0704-42f6-a2ec-0bcba1dffc17",
+          "8a1b06e9-89d9-4f51-bdcd-54c9bdfb782e",
+          "af008e2d-cdc2-46f5-9711-5107d607a215",
+          "66579c0a-3149-4e50-ab28-03a86ecbd9af",
+          "afd0b884-f328-47aa-8676-89d1b2557ea1",
+          "d2823a2b-454d-411e-86e7-81a8e8d591d2",
+          "ed1b75dd-2645-4201-83a3-e01ac0e0cc6e",
+          "fcbfd57b-af4a-45be-97bc-ffdb2b5e3929"
+        ],
+        "text_keys": [
+          "af2feffd9581",
+          "61f282aa06bb",
+          "422bf2f0b4a2",
+          "f18a36973614",
+          "9f403002f75b",
+          "31f5d842b5be",
+          "f9c31d1bf8ac",
+          "d10fb81087f3"
+        ],
+        "pages": [
+          333,
+          374,
+          322,
+          368,
+          135,
+          389,
+          323,
+          416
+        ],
+        "page_hit": false,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "3a41d5cb-7796-4b1d-81c2-dbdfc8f77cc9",
+          "eb3a5c60-cd87-48e7-b160-aebf106292a2",
+          "9ebcc74c-e5d2-4c09-ac8d-1c7469bc7584",
+          "2df46e60-5d85-4467-89e1-0f8d35040c48",
+          "68d6a179-82cf-4011-962e-72d7e63c3029",
+          "0d977805-36fc-40fd-a107-14d7562aead8",
+          "3bd4a9e6-4693-4e9f-b45e-f166db552c06",
+          "5848a424-aea4-438d-a2f9-fec77d8f414a"
+        ],
+        "text_keys": [
+          "af2feffd9581",
+          "61f282aa06bb",
+          "422bf2f0b4a2",
+          "f18a36973614",
+          "edca2efd9dd8",
+          "31f5d842b5be",
+          "f9c31d1bf8ac",
+          "d10fb81087f3"
+        ],
+        "pages": [
+          333,
+          374,
+          322,
+          368,
+          336,
+          389,
+          323,
+          416
+        ],
+        "page_hit": false,
+        "step2": false
+      }
+    },
+    "MAHACOAL-16": {
+      "type": "numeric",
+      "ipo": "Mahanadi Coalfields Limited",
+      "I": {
+        "ids": [
+          "08aafcb9-f902-4c79-b23b-992f9322082d",
+          "66579c0a-3149-4e50-ab28-03a86ecbd9af",
+          "297c42a2-3745-4944-b5fa-15534617c2a9",
+          "eb0083ee-128b-4585-b90a-26202aaffe79",
+          "fb06d6d6-daca-4eec-b190-da599c598a3f",
+          "d39836b7-e846-4acb-b01d-cb0370711c50",
+          "0871890e-7eb0-4a95-a44b-e2b858bf8a92",
+          "35ade7c0-185e-44e8-bf5c-41076b8855de"
+        ],
+        "text_keys": [
+          "ea20f7924403",
+          "f18a36973614",
+          "74ee78e5437e",
+          "547413072e19",
+          "da8648ec6fdf",
+          "af5b22775e37",
+          "2efb0f8e6cd6",
+          "9ee0780cc9a0"
+        ],
+        "pages": [
+          285,
+          368,
+          337,
+          332,
+          442,
+          377,
+          333,
+          325
+        ],
+        "page_hit": false,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "9db44d47-6215-4603-a50c-eb197cb2457c",
+          "2df46e60-5d85-4467-89e1-0f8d35040c48",
+          "9f13655c-c4fe-4744-a7b1-b99e5187a520",
+          "51b04932-1359-4438-ad69-5c32add63e21",
+          "369788d3-6518-413e-832c-0dcc00c9d7fb",
+          "abacc5d2-c248-45a7-b1d3-6fc25918bc16",
+          "4dfa554a-5008-4471-9d77-5eff83f08322",
+          "201a76cc-540b-476b-825a-64699d9ed72a"
+        ],
+        "text_keys": [
+          "ea20f7924403",
+          "f18a36973614",
+          "74ee78e5437e",
+          "547413072e19",
+          "af5b22775e37",
+          "d52275cb51b2",
+          "9ee0780cc9a0",
+          "75977e2f07ff"
+        ],
+        "pages": [
+          285,
+          368,
+          337,
+          332,
+          377,
+          327,
+          325,
+          324
+        ],
+        "page_hit": false,
+        "step2": false
+      }
+    },
+    "MAHACOAL-17": {
+      "type": "numeric",
+      "ipo": "Mahanadi Coalfields Limited",
+      "I": {
+        "ids": [
+          "08aafcb9-f902-4c79-b23b-992f9322082d",
+          "8f61b774-789f-4abc-b891-9fe089489e4a",
+          "35ade7c0-185e-44e8-bf5c-41076b8855de",
+          "cc0cfa45-b9d2-4162-aa6b-542c384c3aa1",
+          "d39836b7-e846-4acb-b01d-cb0370711c50",
+          "ce2e90a2-3ce0-44bd-8a28-96c102a614d4",
+          "297c42a2-3745-4944-b5fa-15534617c2a9",
+          "1203ba54-e724-4034-b23d-0cd0c9055044"
+        ],
+        "text_keys": [
+          "ea20f7924403",
+          "a46463583d65",
+          "9ee0780cc9a0",
+          "42f1058ece3d",
+          "af5b22775e37",
+          "549214989753",
+          "74ee78e5437e",
+          "d52275cb51b2"
+        ],
+        "pages": [
+          285,
+          138,
+          325,
+          3,
+          377,
+          336,
+          337,
+          327
+        ],
+        "page_hit": false,
+        "step2": false
+      },
+      "A": {
+        "ids": [
+          "9db44d47-6215-4603-a50c-eb197cb2457c",
+          "743609df-28ce-4029-bbff-c9ce5f546878",
+          "4dfa554a-5008-4471-9d77-5eff83f08322",
+          "e5a0d710-bacc-458d-8468-dfe2430e0b4e",
+          "369788d3-6518-413e-832c-0dcc00c9d7fb",
+          "8e55cf79-1af2-4929-8049-22da2839673c",
+          "9f13655c-c4fe-4744-a7b1-b99e5187a520",
+          "ed5808a7-ae79-4c56-847d-24dbe7d48505"
+        ],
+        "text_keys": [
+          "ea20f7924403",
+          "a46463583d65",
+          "9ee0780cc9a0",
+          "42f1058ece3d",
+          "af5b22775e37",
+          "549214989753",
+          "74ee78e5437e",
+          "2b2432d62eb1"
+        ],
+        "pages": [
+          285,
+          138,
+          325,
+          3,
+          377,
+          336,
+          337,
+          134
+        ],
+        "page_hit": true,
+        "step2": true
+      }
+    },
+    "MAHACOAL-18": {
+      "type": "qualitative",
+      "ipo": "Mahanadi Coalfields Limited",
+      "I": {
+        "ids": [
+          "e5de9559-42a0-48ee-abb9-e09e3d8694de",
+          "0c86ce80-1cc3-4fe2-afe3-9c0b1a9d9a8f",
+          "08aafcb9-f902-4c79-b23b-992f9322082d",
+          "60a61ded-0198-456f-a408-dc04bd4b20fb",
+          "297c42a2-3745-4944-b5fa-15534617c2a9",
+          "60b42329-87e4-4f79-ab27-adf919a7e1df",
+          "b581c8ac-46c0-4df3-ae53-673b537caecd",
+          "54fc3dd8-4c97-4580-8994-7d4fd4dd78ef"
+        ],
+        "text_keys": [
+          "937cdd94da0b",
+          "7cae7d4a62f9",
+          "ea20f7924403",
+          "36b3b3e60a65",
+          "74ee78e5437e",
+          "e6f8a0f2a62c",
+          "147f08a6c17b",
+          "e22f0f59e136"
+        ],
+        "pages": [
+          427,
+          1,
+          285,
+          545,
+          337,
+          327,
+          284,
+          100
+        ],
+        "page_hit": false,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "ab95b51a-b453-490a-b615-a6045a895706",
+          "1c71bb03-559b-40cb-be41-cbc8a0c973c6",
+          "9db44d47-6215-4603-a50c-eb197cb2457c",
+          "d1bfa669-47d1-4f76-b203-9539cc0f6046",
+          "9f13655c-c4fe-4744-a7b1-b99e5187a520",
+          "d5207178-107e-4e08-b619-18d376b800fe",
+          "3317028e-02b3-4ce5-a653-52eadd685a60",
+          "2b95c3cb-f0f9-48bc-b379-dc5808d5aa95"
+        ],
+        "text_keys": [
+          "937cdd94da0b",
+          "7cae7d4a62f9",
+          "ea20f7924403",
+          "36b3b3e60a65",
+          "74ee78e5437e",
+          "e6f8a0f2a62c",
+          "147f08a6c17b",
+          "e22f0f59e136"
+        ],
+        "pages": [
+          427,
+          1,
+          285,
+          545,
+          337,
+          327,
+          284,
+          100
+        ],
+        "page_hit": false,
+        "step2": null
+      }
+    },
+    "MAHACOAL-20": {
+      "type": "unanswerable",
+      "ipo": "Mahanadi Coalfields Limited",
+      "I": {
+        "ids": [
+          "bf138d0b-f100-4daf-ae20-f5b826f3e8c1",
+          "08aafcb9-f902-4c79-b23b-992f9322082d",
+          "eb0083ee-128b-4585-b90a-26202aaffe79",
+          "084e7a3c-ad6d-46e4-b753-a563c70d9308",
+          "fb06d6d6-daca-4eec-b190-da599c598a3f",
+          "cc0cfa45-b9d2-4162-aa6b-542c384c3aa1",
+          "d39836b7-e846-4acb-b01d-cb0370711c50",
+          "e6839153-7e9a-47dd-867d-5de5a0c81c44"
+        ],
+        "text_keys": [
+          "53959455717d",
+          "ea20f7924403",
+          "547413072e19",
+          "1c8f39e5213d",
+          "da8648ec6fdf",
+          "42f1058ece3d",
+          "af5b22775e37",
+          "df9b70ef115e"
+        ],
+        "pages": [
+          135,
+          285,
+          332,
+          127,
+          442,
+          3,
+          377,
+          127
+        ],
+        "page_hit": true,
+        "step2": null
+      },
+      "A": {
+        "ids": [
+          "b8029cfc-b4a5-4b0b-906f-2da14e03d40b",
+          "9db44d47-6215-4603-a50c-eb197cb2457c",
+          "51b04932-1359-4438-ad69-5c32add63e21",
+          "c4ecee5a-76f0-49d7-b544-14dcaeeb6e4b",
+          "e5a0d710-bacc-458d-8468-dfe2430e0b4e",
+          "369788d3-6518-413e-832c-0dcc00c9d7fb",
+          "73f3eca9-6073-4b4d-90d8-72065444c7af",
+          "9f13655c-c4fe-4744-a7b1-b99e5187a520"
+        ],
+        "text_keys": [
+          "53959455717d",
+          "ea20f7924403",
+          "547413072e19",
+          "1c8f39e5213d",
+          "42f1058ece3d",
+          "af5b22775e37",
+          "df9b70ef115e",
+          "74ee78e5437e"
+        ],
+        "pages": [
+          135,
+          285,
+          332,
+          127,
+          3,
+          377,
+          127,
+          337
+        ],
+        "page_hit": true,
+        "step2": null
+      }
+    }
+  }
+}

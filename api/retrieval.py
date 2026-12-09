@@ -23,8 +23,17 @@ DEFAULT_K = 8
 DEFAULT_FETCH_K = 24
 DEFAULT_LAMBDA_MULT = 0.6
 
+# Hybrid layout and search (R-005, D-034, D-035): named vectors, bm25 with
+# server-side IDF, dense top-24 + bm25 top-24 fused by RRF, plain top 8.
+DENSE_VECTOR_NAME = "dense"
+SPARSE_VECTOR_NAME = "sparse"
+SPARSE_MODEL = "Qdrant/bm25"
+HYBRID_PREFETCH_K = 24
+RETRIEVAL_MODES = ("dense", "hybrid")
+
 # Lazy module-level singletons for embeddings & Qdrant client
 _EMBEDDINGS = None
+_SPARSE_EMBEDDINGS = None
 _QDRANT_CLIENT = None
 
 
@@ -76,35 +85,153 @@ def _get_qdrant_client():
     return _QDRANT_CLIENT
 
 
+def _get_sparse_embeddings():
+    global _SPARSE_EMBEDDINGS
+    if _SPARSE_EMBEDDINGS is None:
+        import time
+        from langchain_qdrant import FastEmbedSparse
+        rss_before = _get_rss_mb()
+        t0 = time.perf_counter()
+        _SPARSE_EMBEDDINGS = FastEmbedSparse(model_name=SPARSE_MODEL)
+        elapsed = round(time.perf_counter() - t0, 3)
+        logging.info(
+            f"[singleton] Loaded FastEmbedSparse({SPARSE_MODEL}) in {elapsed}s | "
+            f"RSS: {rss_before} MB -> {_get_rss_mb()} MB"
+        )
+    return _SPARSE_EMBEDDINGS
+
+
+def hybrid_store_kwargs(sparse_embedding) -> dict:
+    """QdrantVectorStore kwargs for the hybrid layout (ingest and tests)."""
+    from langchain_qdrant import RetrievalMode
+    from qdrant_client import models
+    return {
+        "retrieval_mode": RetrievalMode.HYBRID,
+        "sparse_embedding": sparse_embedding,
+        "vector_name": DENSE_VECTOR_NAME,
+        "sparse_vector_name": SPARSE_VECTOR_NAME,
+        "sparse_vector_params": {"modifier": models.Modifier.IDF},
+    }
+
+
+_LAYOUT_CACHE = {}
+
+
+def _vector_layout(client, collection: str):
+    """(dense vector name, has sparse vector) read from the collection config.
+
+    Cached per (client, collection) so each chat request does not pay an extra
+    get_collection round trip.
+    """
+    key = (id(client), collection)
+    cached = _LAYOUT_CACHE.get(key)
+    if cached is None or cached[0] is not client:  # the entry holds the client, so its id is not reused
+        cached = _LAYOUT_CACHE[key] = (client, _read_vector_layout(client, collection))
+    return cached[1]
+
+
+def _read_vector_layout(client, collection: str):
+    params = client.get_collection(collection).config.params
+    vectors = params.vectors
+    if isinstance(vectors, dict):
+        if DENSE_VECTOR_NAME in vectors:
+            dense_name = DENSE_VECTOR_NAME
+        elif "" in vectors:  # the unnamed vector, reported in dict form
+            dense_name = ""
+        else:
+            raise ValueError(
+                f"collection {collection!r} has named vectors {sorted(vectors)} "
+                f"but no {DENSE_VECTOR_NAME!r} dense vector"
+            )
+    else:
+        dense_name = ""  # legacy / prod / exp_* before Slice 4: one unnamed vector
+    sparse = params.sparse_vectors or {}
+    return dense_name, SPARSE_VECTOR_NAME in sparse
+
+
 def _vectorstore(collection: str, embeddings, client):
-    """Seam for tests: the only place that builds a QdrantVectorStore."""
+    """Seam for tests: the only place that builds a dense QdrantVectorStore.
+
+    Uses the unnamed vector on legacy collections and `dense` on named ones.
+    """
     from langchain_qdrant import QdrantVectorStore
+    dense_name, _ = _vector_layout(client, collection)
     return QdrantVectorStore(
         client=client,
         collection_name=collection,
         embedding=embeddings,
+        vector_name=dense_name,
     )
 
 
 def _retrieval_mode() -> str:
-    """Dense today; Slice 4 adds `hybrid`. Never fall back to dense silently."""
+    """`dense` (default) or `hybrid`. Never fall back to dense silently (D-005)."""
     mode = os.environ.get("RETRIEVAL_MODE", "dense").strip().lower() or "dense"
-    if mode != "dense":
+    if mode not in RETRIEVAL_MODES:
         raise ValueError(
-            f"RETRIEVAL_MODE={mode!r} is not implemented yet (Slice 4 adds 'hybrid'); "
-            "use RETRIEVAL_MODE=dense or unset it."
+            f"RETRIEVAL_MODE={mode!r} is not supported; use one of {RETRIEVAL_MODES} or unset it."
         )
     return mode
 
 
+def _hybrid_retriever(collection: str):
+    from langchain_core.retrievers import BaseRetriever
+    from langchain_qdrant import QdrantVectorStore
+    from qdrant_client import models
+
+    client = _get_qdrant_client()
+    dense_name, has_sparse = _vector_layout(client, collection)
+    if not has_sparse or dense_name != DENSE_VECTOR_NAME:
+        raise ValueError(
+            f"RETRIEVAL_MODE=hybrid needs named {DENSE_VECTOR_NAME!r} and {SPARSE_VECTOR_NAME!r} "
+            f"vectors; collection {collection!r} has no {SPARSE_VECTOR_NAME!r} vector "
+            "(re-index it in the hybrid layout; no dense fallback, D-005)"
+        )
+    embeddings = _get_embeddings()
+    sparse = _get_sparse_embeddings()
+
+    class HybridRetriever(BaseRetriever):
+        """Dense top-24 + bm25 top-24, Fusion.RRF, plain top-k (D-034, D-035)."""
+
+        k: int = DEFAULT_K
+        prefetch_k: int = HYBRID_PREFETCH_K
+
+        def _get_relevant_documents(self, query, *, run_manager=None):
+            dense_q = embeddings.embed_query(query)
+            sparse_q = sparse.embed_query(query)
+            points = client.query_points(
+                collection_name=collection,
+                prefetch=[
+                    models.Prefetch(using=DENSE_VECTOR_NAME, query=dense_q, limit=self.prefetch_k),
+                    models.Prefetch(
+                        using=SPARSE_VECTOR_NAME,
+                        query=models.SparseVector(indices=sparse_q.indices, values=sparse_q.values),
+                        limit=self.prefetch_k,
+                    ),
+                ],
+                query=models.FusionQuery(fusion=models.Fusion.RRF),
+                limit=self.k,
+                with_payload=True,
+            ).points
+            # Same Document shape as the dense path (metadata incl. _id, _collection_name).
+            return [
+                QdrantVectorStore._document_from_point(
+                    p, collection,
+                    QdrantVectorStore.CONTENT_KEY, QdrantVectorStore.METADATA_KEY,
+                )
+                for p in points
+            ]
+
+    return HybridRetriever()
+
+
 def get_retriever(ipo_name: str, collection: str = None):
-    """Dense MMR retriever with prod's exact settings."""
-    _retrieval_mode()
-    store = _vectorstore(
-        collection_name(ipo_name, collection),
-        _get_embeddings(),
-        _get_qdrant_client(),
-    )
+    """Dense MMR (prod's exact settings) or hybrid RRF, by RETRIEVAL_MODE."""
+    mode = _retrieval_mode()
+    name = collection_name(ipo_name, collection)
+    if mode == "hybrid":
+        return _hybrid_retriever(name)
+    store = _vectorstore(name, _get_embeddings(), _get_qdrant_client())
     return store.as_retriever(
         search_type="mmr",
         search_kwargs={"k": DEFAULT_K, "fetch_k": DEFAULT_FETCH_K, "lambda_mult": DEFAULT_LAMBDA_MULT},
