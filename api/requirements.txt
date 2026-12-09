@@ -7,7 +7,7 @@ langchain-qdrant
 langchain-core
 langchain-classic
 python-dotenv
-fastembed>=0.2.7
+fastembed==0.9.1
 langchain-community
 psutil
 flashrank==0.2.10
