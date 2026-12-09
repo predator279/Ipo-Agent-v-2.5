@@ -114,6 +114,7 @@ def _use(retrieval, monkeypatch, client, emb, sparse=None, mode=None):
         monkeypatch.setattr(retrieval, "_get_sparse_embeddings", lambda: sparse)
     monkeypatch.delenv("RETRIEVAL_TOP_K", raising=False)
     monkeypatch.delenv("ENABLE_RERANKER", raising=False)
+    monkeypatch.setenv("QUERY_REWRITE", "false")  # these tests pin the raw retriever; rewrite has its own tests
     if mode is None:
         monkeypatch.delenv("RETRIEVAL_MODE", raising=False)
     else:

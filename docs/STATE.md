@@ -1,6 +1,6 @@
 # STATE
 
-Phase: Stage 2 — Slice 4 (hybrid) complete: hybrid kept (+15.1 pp `manual_judge`, Run 2/2b); next per PLAN.md: Slice 5 (reranker, Run 3)
+Phase: Stage 2 — Slice 5c (query rewrite) complete: rewrite kept, `manual_judge` 68.75% -> 88.75% (Run 8/8b, D-040); next: Slice 7-pre (golden page_ref audit), then Slice 7a (hold-out)
 Last updated: 2026-12-09
 
 ## Decided (one line each, with ID)
@@ -34,13 +34,19 @@ Last updated: 2026-12-09
 - D-033: Run 7 skipped (1-item step 1 gain is inside run-to-run noise); 6k fixes kept; Slice 6k closed.
 - D-034: pipeline is hybrid → reranker → diversity step; hybrid returns plain top-k after RRF, no MMR; dense keeps its MMR.
 - D-035: hybrid = dense top-24 + bm25 top-24, RRF, top-8 (own `query_points`); `exp_hyb_` (and `v2_`) use named `dense` + `sparse` (IDF) vectors.
+- D-036/D-037: reranker tried and dropped (latency); hybrid returns top 12, no MMR.
+- D-038: retrieval query rewrite (own name dropped, FYxx expanded; the answer model keeps the original question).
+- D-039: golden fix BCSSL-12 (6.80%) and HGSINDIALT-15 (0.01 lakh, p229); BCSSL-12 re-scored in Runs 2 and 3; full page_ref audit before 7a.
+- D-040: rewrite kept, `QUERY_REWRITE` defaults to on; p95 +1.2 s accepted as answer-model noise.
 
 ## Open questions
 - `exp_hdr_` step 2 drop (D-033 revisit trigger): today's dense+MMR retrieves 19/51 on `exp_ing_` but 15/51 on `exp_hdr_`; hybrid recovers 2 of the 6 lost, BLSPOLY-02, BLSPOLY-12, HGSINDIALT-05, HGSINDIALT-15 stay unretrieved. Does not change the Slice 4 keep decision.
-- `numeric_match` misses: CRYSTALCP-15 (Run 2, ₹8,200.39 million) and HGSINDIALT-17 ("13.04% for FY 2025-26") scored wrong; small Debug task.
+- `numeric_match` misses: CRYSTALCP-15 (Run 2, ₹8,200.39 million) and HGSINDIALT-17 ("13.04% for FY 2025-26") scored wrong; also HGSINDIALT-05 (face-value 10 read as the EPS) and MAHACOAL-16 8b ("(1.73)%"); year wording ("March 31, 2026", "FY 2025-26") not linked to FY26; small Debug task.
 - Qdrant capacity (checked by user on the dashboard, 2026-12-08, before `exp_hdr_*` added 5 more, now ~35): 30 of 1,000 collections, 517 MiB of 4 GiB disk, 189 MiB of 1 GiB RAM. The earlier "~31 collections" budget was wrong; no frozen set needs retiring. RAM is the limit to watch (~30–45 MiB per 5-collection set, estimate).
-- 18 table pages the page check misses: inspected, all boxed prose with 0 figures (no fix). HGSINDIALT-05 fixed in 6k; HGSINDIALT-06 still not readable; BCSSL-12 is a derived figure (see next line).
-- Derived-figure questions (CAGR, margins, EBITDA by formula): answer-layer approach not decided yet (see thread 2026-12-06).
+- 18 table pages the page check misses: inspected, all boxed prose with 0 figures (no fix). HGSINDIALT-05 fixed in 6k; HGSINDIALT-06 still not readable.
+- `holdout` mode still maps to `exp_base_` + dense; must move to `exp_hyb_`, hybrid, k=12, rewrite on before Slice 7a.
+- Entity confusion (CRYSTALCP-02/-05, BCSSL-13): SPEC Later.
+- DECISIONS.md has two rows numbered D-038 (lines 59 and 61); user to say which keeps the number.
 - Run 1 baseline: 3 numeric `manual_judge` verdicts (BLSPOLY-12, CRYSTALCP-12, MAHACOAL-02) were copied from the old evaluator, not set by hand, and look wrong; baseline left at 34/80 until the user decides whether to correct them.
 
 ## Golden set — the 5 IPOs (decided 2026-12-02)

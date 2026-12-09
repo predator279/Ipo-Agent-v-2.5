@@ -602,6 +602,54 @@ and accepted by the user.
 Artifacts: `eval/runs/hybrid12-20261209T151532.json`,
 `eval/runs/hybrid12-20261209T152902.json` and their `manual_verdicts-*` files.
 
+## Run 8 / 8b — `rewrite` on `exp_hyb_*` (2026-12-09, Slice 5c, R-013, D-038, D-039, D-040)
+
+Setup: Run 3's setup (hybrid, top 12, reranker off) plus `QUERY_REWRITE=true`.
+The search query drops the IPO's own name and expands `FYxx`; the answer
+model still gets the original question. Run files:
+`eval/runs/rewrite-20261209T164535.json` and `rewrite-20261209T170036.json`.
+Manual verdicts: drafted by Claude, checked by the user.
+
+Step 2 (figure in the retrieved chunks, no answer model): 30 -> **39 / 51**
+numeric (+11, -2: BCSSL-16, BLSPOLY-02). Page hit 64 -> 67 / 80.
+
+| Metric | Run 3 / 3b | Run 8 / 8b |
+|---|---|---|
+| manual_judge (80, corrected golden set) | 56 / 54 (68.75%) | **71 / 71 (88.75%)** |
+| unanswerable | 10 / 10 | 10 / 10 |
+| numeric_match (automatic) | — | 82.4% / 76.5% |
+| p50 latency | ~10 s | 10.0 / 9.9 s |
+| p95 latency | 11.9 / 12.3 s | 12.4 / 14.2 s |
+
+**Golden set fix (D-039):** while checking Run 8, the user found two wrong
+references. BCSSL-12 is now 6.80% (Adjusted EBITDA 860.90 / revenue 12,668.18)
+and HGSINDIALT-15 is now Rs 0.01 lakhs (p229). BCSSL-12 was re-scored to 1 in
+Runs 2/2b and 3/3b, which all answered 6.80% (Run 2: 47 -> 48 / 48;
+Run 3: 55 / 53 -> 56 / 54). The automatic metrics in older run files still use
+the old references. A full page_ref audit is planned before Slice 7a.
+
+**Right in Run 3, wrong in Run 8:**
+- CRYSTALCP-09 (both runs): gives the OFS size as [●] instead of 3,702,694 shares.
+- MAHACOAL-15 (both runs): lists 31.60 and 8.10 but states no total.
+- HGSINDIALT-09 (Run 8 only): total 2,88,000 shares, ten times too small.
+- CRYSTALCP-15 (Run 8b only): takes the FY24 current borrowings (2,356.92).
+
+The last two are answer-model slips; the other run got them right.
+
+**Still wrong in both runs:**
+- Entity confusion, parked on the SPEC Later list: CRYSTALCP-02 and -05 report
+  a subsidiary's or LLP's figures. With the name dropped from the query, Saffire
+  LLP chunks rank higher.
+- HGSINDIALT-04, -11, -16 and BLSPOLY-02: "not present", or the subsidiary's
+  revenue.
+
+**Latency:** the rewrite costs 27 µs per question, and retrieval p95 is the same
+with it on or off. The p95 rise comes from three one-off 33–49 s answer-model
+calls in 8b. It misses the +1 s gate by 0.2 s; the user approved keeping the
+rewrite anyway (D-040).
+
+**Decision:** kept. `QUERY_REWRITE` now defaults to on (D-040).
+
 ## Reproduce
 
 ```bash
@@ -617,6 +665,8 @@ Artifacts: `eval/runs/hybrid12-20261209T151532.json`,
 .venv/Scripts/python -m eval.check_index --prefix exp_hyb_
 .venv/Scripts/python -m eval.run_eval --mode hybrid --local --no-judge
 .venv/Scripts/python -m eval.run_eval --mode hybrid12 --local --no-judge
+.venv/Scripts/python scratch/rewrite_screen.py
+.venv/Scripts/python -m eval.run_eval --mode rewrite --local --no-judge
 ```
 
 Add `--limit N` for a smoke run, `--rpm` to change pacing (each invoke spends

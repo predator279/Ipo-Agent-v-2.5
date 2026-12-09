@@ -1,0 +1,322 @@
+{
+ "BLSPOLY-01": [
+  1,
+  "34,942.83 lakhs"
+ ],
+ "BLSPOLY-02": [
+  0,
+  "says FY26 PAT not in excerpts (lost in step 2 screen too)"
+ ],
+ "BLSPOLY-04": [
+  1,
+  "1,022.97 / 1,022.98 lakhs, both cited"
+ ],
+ "BLSPOLY-05": [
+  1,
+  "61.34%"
+ ],
+ "BLSPOLY-06": [
+  1,
+  "all five promoters"
+ ],
+ "BLSPOLY-07": [
+  1,
+  "Unistone Capital"
+ ],
+ "BLSPOLY-09": [
+  1,
+  "OFS not applicable; fresh 1,70,00,000 shares"
+ ],
+ "BLSPOLY-10": [
+  1,
+  "price band Rs [●]"
+ ],
+ "BLSPOLY-11": [
+  1,
+  "4,659.55 lakhs (was wrong EBITDA basis in Run 3)"
+ ],
+ "BLSPOLY-12": [
+  1,
+  "13.33% (matches reference; Run 3 gave 13.42%)"
+ ],
+ "BLSPOLY-13": [
+  1,
+  "7.73%"
+ ],
+ "BLSPOLY-15": [
+  1,
+  "5,171.89 lakhs (284.49 + 4,887.40)"
+ ],
+ "BLSPOLY-16": [
+  1,
+  "8b: 8.58% vs 8.59% (rounding); 8: 8.59%"
+ ],
+ "BLSPOLY-17": [
+  1,
+  "28.45%"
+ ],
+ "BLSPOLY-18": [
+  1,
+  "KFin Technologies"
+ ],
+ "BLSPOLY-20": [
+  1,
+  "P/E [●]"
+ ],
+ "BCSSL-01": [
+  1,
+  "12,668.18 million"
+ ],
+ "BCSSL-02": [
+  1,
+  "305.39 million"
+ ],
+ "BCSSL-04": [
+  1,
+  "150.75 million (also notes 150.76 table figure)"
+ ],
+ "BCSSL-05": [
+  1,
+  "Amber Enterprises, 19.97%"
+ ],
+ "BCSSL-06": [
+  1,
+  "all three promoters"
+ ],
+ "BCSSL-07": [
+  1,
+  "CIN and full registered office address"
+ ],
+ "BCSSL-09": [
+  1,
+  "fresh 1,830.57 million; no OFS"
+ ],
+ "BCSSL-10": [
+  1,
+  "price band [●]"
+ ],
+ "BCSSL-11": [
+  1,
+  "890.97 million (407.88 + 357.08 + 126.01)"
+ ],
+ "BCSSL-12": [
+  1,
+  "6.80% adjusted EBITDA margin (860.90 / 12,668.18); user checked: golden reference 7.03% is wrong, fix pending"
+ ],
+ "BCSSL-13": [
+  1,
+  "gives 2.41% as the company's FY26 KPI, but opens with 'not available' (treats the p142 peer row as another company)"
+ ],
+ "BCSSL-15": [
+  1,
+  "3,384.54 million"
+ ],
+ "BCSSL-16": [
+  1,
+  "29.51% vs 29.50% (rounding)"
+ ],
+ "BCSSL-17": [
+  1,
+  "25.12%"
+ ],
+ "BCSSL-18": [
+  1,
+  "KFin Technologies"
+ ],
+ "BCSSL-20": [
+  1,
+  "P/E [●]"
+ ],
+ "CRYSTALCP-01": [
+  1,
+  "31,519.68 million"
+ ],
+ "CRYSTALCP-02": [
+  0,
+  "8: 225.58 million (wrong entity figure); 8b: says not present"
+ ],
+ "CRYSTALCP-04": [
+  1,
+  "1,357.83 million"
+ ],
+ "CRYSTALCP-05": [
+  0,
+  "says FY25 total not stated; segment/LLP figures only"
+ ],
+ "CRYSTALCP-06": [
+  1,
+  "all four promoters incl. the trust"
+ ],
+ "CRYSTALCP-07": [
+  1,
+  "CIN and full address"
+ ],
+ "CRYSTALCP-09": [
+  0,
+  "fresh 3,550.03 million right, but says OFS size is [●]; expected 3,702,694 shares (Run 3 had it)"
+ ],
+ "CRYSTALCP-10": [
+  1,
+  "price band [●]"
+ ],
+ "CRYSTALCP-11": [
+  1,
+  "4,562.29 million (adjusted 4,771.69 labelled separately)"
+ ],
+ "CRYSTALCP-12": [
+  1,
+  "14.47%"
+ ],
+ "CRYSTALCP-13": [
+  1,
+  "4.56%"
+ ],
+ "CRYSTALCP-15": [
+  1,
+  "8: 8,200.39 million; 8b: current 2,356.92 (wrong) -> 4,999.10"
+ ],
+ "CRYSTALCP-16": [
+  1,
+  "18.89% (Run 3 gave the seeds-segment 28.49%)"
+ ],
+ "CRYSTALCP-17": [
+  1,
+  "7.14%"
+ ],
+ "CRYSTALCP-18": [
+  1,
+  "MUFG Intime (formerly Link Intime)"
+ ],
+ "CRYSTALCP-20": [
+  1,
+  "P/E [●]"
+ ],
+ "HGSINDIALT-01": [
+  1,
+  "4,516.41 lakhs (also mentions subsidiary total revenue, labelled)"
+ ],
+ "HGSINDIALT-02": [
+  1,
+  "1,164.03 lakhs"
+ ],
+ "HGSINDIALT-04": [
+  0,
+  "says April 2026 PAT not mentioned"
+ ],
+ "HGSINDIALT-05": [
+  1,
+  "13.64 FY26; numeric_match missed it (face-value bug)"
+ ],
+ "HGSINDIALT-06": [
+  1,
+  "72.58%"
+ ],
+ "HGSINDIALT-07": [
+  1,
+  "all four promoters"
+ ],
+ "HGSINDIALT-09": [
+  0,
+  "8: total 2,88,000 shares (10x too small) though fresh 23,26,000 and OFS 5,54,000 right; 8b: 28,80,000"
+ ],
+ "HGSINDIALT-10": [
+  1,
+  "offer price Rs [●]"
+ ],
+ "HGSINDIALT-11": [
+  0,
+  "says FY26 EBITDA not present"
+ ],
+ "HGSINDIALT-12": [
+  1,
+  "37.40%"
+ ],
+ "HGSINDIALT-13": [
+  1,
+  "25.77%"
+ ],
+ "HGSINDIALT-15": [
+  1,
+  "0.01 lakh Canara cash credit per restated short-term borrowings p229; user checked: golden 'Nil' (p62 only) is incomplete, fix pending"
+ ],
+ "HGSINDIALT-16": [
+  0,
+  "uses subsidiary HGS Products B.V. revenue; no CAGR"
+ ],
+ "HGSINDIALT-17": [
+  1,
+  "13.04%"
+ ],
+ "HGSINDIALT-18": [
+  1,
+  "KFin Technologies"
+ ],
+ "HGSINDIALT-20": [
+  1,
+  "P/E [●]"
+ ],
+ "MAHACOAL-01": [
+  1,
+  "305,495.90 million"
+ ],
+ "MAHACOAL-02": [
+  1,
+  "106,981.20 million"
+ ],
+ "MAHACOAL-04": [
+  1,
+  "48,806.60 million"
+ ],
+ "MAHACOAL-05": [
+  1,
+  "51.95%"
+ ],
+ "MAHACOAL-06": [
+  1,
+  "President of India via MoC and Coal India"
+ ],
+ "MAHACOAL-07": [
+  1,
+  "all five BRLMs"
+ ],
+ "MAHACOAL-09": [
+  1,
+  "661,836,300 shares, OFS by Coal India"
+ ],
+ "MAHACOAL-10": [
+  1,
+  "price band [●]"
+ ],
+ "MAHACOAL-11": [
+  1,
+  "160,849.30 million"
+ ],
+ "MAHACOAL-12": [
+  1,
+  "47.45%"
+ ],
+ "MAHACOAL-13": [
+  1,
+  "31.56%"
+ ],
+ "MAHACOAL-15": [
+  0,
+  "calls 31.60 'non-current' and adds current 8.10 separately; no total stated (Run 3 had 31.60 total)"
+ ],
+ "MAHACOAL-16": [
+  1,
+  "(1.73)%; numeric_match missed 8b"
+ ],
+ "MAHACOAL-17": [
+  1,
+  "53.77%"
+ ],
+ "MAHACOAL-18": [
+  1,
+  "KFin Technologies"
+ ],
+ "MAHACOAL-20": [
+  1,
+  "P/E [●]"
+ ]
+}
