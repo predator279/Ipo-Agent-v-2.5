@@ -118,13 +118,13 @@
 - **Done gate:** Tests pass; the page check's recall on `spikes/table_gt/` labels is logged; the 17 Run 5 misread items are re-checked (target: all correctly labelled, minimum 14 of 17); steps 1–3 and citation accuracy logged for Run 5 (where computable) and Run 6; Run 6 keep/drop on `manual_judge` (`>= -2 pp` vs Run 5) logged in `docs/RESULTS.md`, with verdicts stored in the artifact via `eval/apply_manual_judge.py`.
 - **Status:** done 2026-12-08 — Run 6/6b kept (D-029); step 1 readable 24→41/51, citations 46%→100%, manual_judge −2.05 pp avg (tie within noise). See RESULTS.md.
 
-### Slice 6k — Borderless Table Extraction
-- **Goal:** Extract borderless/mixed financial tables that the pdfplumber lines engine misses (~47% found today, ~12% of all pages) (`D-025`, `D-017`). First label figures by hand (row label + year column) on the borderless/mixed pages; then spike a tuned pdfplumber text strategy vs docling in `/spikes`, used only where the lines engine finds nothing but the page has aligned rows >= 3; wire in the winner, ingest into a new frozen `exp_*` prefix, and run **Run 7**.
-- **Req IDs:** `R-007` (`D-017`, `D-025`).
-- **Files:** `spikes/` (throwaway), `document_processor.py`, `eval/evaluators.py`, `tests/test_parsing.py`, `docs/RESULTS.md`.
-- **Tests first:** `tests/test_parsing.py` — a borderless financial table fixture yields a table chunk where each figure carries its row label and fiscal-year column; ruled tables keep the Slice 6g/6j behaviour.
-- **Command:** `.venv\Scripts\python -m pytest tests/test_parsing.py -v` then `.venv\Scripts\python -m eval.run_eval --mode <new mode> --local --no-judge`
-- **Done gate:** Spike numbers on the figure-level labels logged; any new dependency approved first; Run 7 keep/drop on `manual_judge` (`>= -2 pp` vs Run 6) logged in `docs/RESULTS.md`.
+### Slice 6k — Small Parsing Fixes (`D-031`)
+- **Goal:** Fix the cheap, clear parsing causes left after Run 6: (1) year headers that pdfplumber puts one grid column away from their figures (values stored as `colN`, ~13% of table chunks; HGSINDIALT-05/-06), (2) the money unit stamped on % and per-share values. The 18 table pages the page check skips were inspected: all are boxed prose with no figures, so no change. Re-ingest into a new frozen prefix (`exp_hdr_`, `D-032`) and measure on `D-027` step 1; run **Run 7** only if step 1 changes. The full borderless extractor (hand labels, pdfplumber text strategy vs docling) is parked in SPEC Later.
+- **Req IDs:** `R-007` (`D-017`, `D-025`, `D-031`).
+- **Files:** `document_processor.py`, `tests/test_parsing.py`, `eval/evaluators.py` (new mode/prefix), `docs/RESULTS.md`.
+- **Tests first:** `tests/test_parsing.py` — fixtures from the real HGS p28/p63 rows: each figure gets its year header, not `colN`; % and per-share values carry no money unit; ruled tables keep the Slice 6g/6j behaviour.
+- **Command:** `.venv\Scripts\python -m pytest tests/test_parsing.py -v` then `.venv\Scripts\python -m eval.check_index --prefix exp_hdr_`
+- **Done gate:** Tests pass; `colN` chunk count and step 1 readable logged before/after; Run 7 keep/drop on `manual_judge` (`D-023`/`D-029`) logged only if step 1 changed.
 
 ### Slice 7a — Hold-Out Eval
 - **Goal:** Run one final evaluation pass on the 20 `VERIFIED` `holdout` items using the winning flag combination and log in `docs/RESULTS.md`.

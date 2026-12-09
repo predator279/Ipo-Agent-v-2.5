@@ -650,3 +650,126 @@ def test_every_chunk_page_is_the_pdf_index_plus_one(tmp_path):
 def test_table_chunk_page_is_one_based(tmp_path):
     docs = dp.process_pdf_with_pdfplumber(_make_table_pdf(str(tmp_path / "t.pdf")))
     assert [d.metadata["page"] for d in docs if d.metadata["type"] == "table"] == [1]
+
+
+# --- Slice 6k (small, D-031): headers one grid column away, serial labels, units ---
+
+HGS_P63_RAW = [
+    ['PARTICULARS', None, '', 'For the Period', '', '', 'For the Year', '', '', 'For the Year', '', '', 'For the Year', ''],
+    [None, None, None, 'ended', None, None, 'ended', None, None, 'ended', None, None, 'ended', None],
+    [None, None, '', '30-04-2026', '', '', '31-03-2026', '', '', '31-03-2025', '', '', '31-03-2024', ''],
+    ['1', 'Revenue From Operations', '310.59', None, None, '4,516.41', None, None, '4,907.98', None, None, '3,547.74', None, None],
+    ['2', 'Other Income', '68.01', None, None, '375.05', None, None, '437.24', None, None, '244.93', None, None],
+    ['(a)', 'Cost of Material Consumed', '56.15', None, None, '897.32', None, None, '1,495.07', None, None, '639.23', None, None],
+    ['', 'Goods and WIP', '', None, None, '', None, None, '', None, None, '', None, None],
+    ['3', 'Total Income (1+2)', '378.60', None, None, '4,891.46', None, None, '5,345.22', None, None, '3,792.67', None, None],
+    ['Notes to Financial Statement', '', '', None, None, '', None, None, '', None, None, '', None, None],
+]
+
+HGS_P28_RAW = [
+    ['Particulars', '', 'April 30, 2026', None, None, None, '', '', 'FY 25-26', None, None, None, '', '', 'FY 24-25', None, None, None, '', '', 'FY 23-24', None, None, None, ''],
+    [None, '', 'Revenue', '', '', '% of', '', '', 'Revenue', '', '', '% of', '', '', 'Revenue', '', '', '% of', '', '', 'Revenue', '', '', '% of', ''],
+    [None, None, '', None, None, 'Revenue', None, None, '', None, None, 'Revenue', None, None, '', None, None, 'Revenue', None, None, '', None, None, 'Revenue', None],
+    ['Top 1 customer', '73.77', None, None, '23.75%', None, None, '984.03', None, None, '21.79%', None, None, '489.07', None, None, '9.96%', None, None, '421.91', None, None, '11.89%', None, None],
+    ['Total', '310.59', None, None, '100.00%', None, None, '4,516.41', None, None, '100.00%', None, None, '4907.98', None, None, '100.00%', None, None, '3547.74', None, None, '100.00%', None, None],
+]
+
+
+def test_values_take_the_year_header_one_grid_column_away_p63():
+    repaired = dp._repair_table(HGS_P63_RAW)
+
+    assert repaired["columns"] == [
+        "PARTICULARS",
+        "For the Period ended 30-04-2026",
+        "For the Year ended 31-03-2026",
+        "For the Year ended 31-03-2025",
+        "For the Year ended 31-03-2024",
+    ]
+    assert repaired["rows"][0] == [
+        "1 Revenue From Operations", "310.59", "4,516.41", "4,907.98", "3,547.74",
+    ]
+    assert repaired["rows"][2][0] == "(a) Cost of Material Consumed"
+    assert repaired["rows"][3][0] == "Goods and WIP"
+    assert repaired["rows"][5][0] == "Notes to Financial Statement"
+    assert not any(name.startswith("col") for name in repaired["columns"])
+
+
+def test_group_header_spans_its_merged_columns_p28():
+    repaired = dp._repair_table(HGS_P28_RAW)
+
+    assert repaired["columns"] == [
+        "Particulars",
+        "April 30, 2026 Revenue", "April 30, 2026 % of Revenue",
+        "FY 25-26 Revenue", "FY 25-26 % of Revenue",
+        "FY 24-25 Revenue", "FY 24-25 % of Revenue",
+        "FY 23-24 Revenue", "FY 23-24 % of Revenue",
+    ]
+    assert repaired["rows"][0] == [
+        "Top 1 customer", "73.77", "23.75%", "984.03", "21.79%",
+        "489.07", "9.96%", "421.91", "11.89%",
+    ]
+
+
+def test_longform_line_carries_row_label_and_year_p63():
+    repaired = dp._repair_table(HGS_P63_RAW)
+    lines = dp._longform_lines(repaired["columns"], repaired["rows"], "₹ lakh")
+
+    assert "1 Revenue From Operations — For the Year ended 31-03-2026: 4,516.41 (₹ lakh)" in lines
+    assert not any("col" in line.split("—")[-1].split(":")[0] for line in lines)
+
+
+def test_table_that_writes_its_own_percent_signs_gets_no_percent_unit():
+    lines = dp._longform_lines(
+        ["Particulars", "FY26 Revenue", "FY26 % of Revenue"],
+        [["Top 1 customer", "984.03", "21.79%"]],
+        "%",
+    )
+
+    assert lines == [
+        "Top 1 customer — FY26 Revenue: 984.03",
+        "Top 1 customer — FY26 % of Revenue: 21.79%",
+    ]
+
+
+def test_money_unit_is_not_stamped_on_percent_or_per_share_values():
+    lines = dp._longform_lines(
+        ["Particulars", "FY26"],
+        [
+            ["EBITDA", "2,090.61"],
+            ["Basic EPS (₹)", "13.64"],
+            ["Earnings per equity share", "4.10"],
+            ["EBITDA Margin (%)", "12.50"],
+            ["Share of revenue", "72.58%"],
+        ],
+        "₹ lakh",
+    )
+
+    assert lines == [
+        "EBITDA — FY26: 2,090.61 (₹ lakh)",
+        "Basic EPS (₹) — FY26: 13.64",
+        "Earnings per equity share — FY26: 4.10",
+        "EBITDA Margin (%) — FY26: 12.50",
+        "Share of revenue — FY26: 72.58%",
+    ]
+
+
+def test_ruled_table_with_aligned_headers_is_unchanged():
+    repaired = dp._repair_table([
+        ["Particulars", "FY26", "FY25"],
+        ["EBITDA", "2,090.61", "1,800.00"],
+        ["PAT", "900.00", "800.00"],
+    ])
+
+    assert repaired["columns"] == ["Particulars", "FY26", "FY25"]
+    assert repaired["rows"] == [["EBITDA", "2,090.61", "1,800.00"], ["PAT", "900.00", "800.00"]]
+
+
+def test_a_two_digit_value_column_is_not_merged_into_the_label():
+    repaired = dp._repair_table([
+        ["Particulars", "FY26", "FY25"],
+        ["Number of branches", "12", "10"],
+        ["Number of employees", "45", "40"],
+    ])
+
+    assert repaired["columns"] == ["Particulars", "FY26", "FY25"]
+    assert repaired["rows"][0] == ["Number of branches", "12", "10"]

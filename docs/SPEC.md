@@ -44,7 +44,7 @@
 - **Security (cross-cutting):** No API keys in repo/docs/`RESULTS.md`; unanswerable/trap items do not hallucinate figures.
 
 ## 5. Later List & Open Questions
-- **Later:** Docling Pass 2 (`R-011`, if table Recall@k < 85%), LangSmith Threads & Online Eval, Pydantic + async extraction queue.
+- **Later:** Docling Pass 2 (`R-011`, if table Recall@k < 85%), LangSmith Threads & Online Eval, Pydantic + async extraction queue, Full borderless table extraction (figure-level hand labels on borderless/mixed pages, pdfplumber text strategy vs docling spike, Run 7) — optional optimisation, revisit per `D-031`.
 - **Open Questions:**
   1. Confirm the 5 golden-set IPOs during Slice 1/2a.
   2. Verify `gemini-3.5-flash-lite` model ID against Google AI API in Slice 0.
