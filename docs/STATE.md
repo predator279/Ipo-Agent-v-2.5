@@ -38,6 +38,7 @@ Last updated: 2026-12-09
 - D-038: retrieval query rewrite (own name dropped, FYxx expanded; the answer model keeps the original question).
 - D-039: golden fix BCSSL-12 (6.80%) and HGSINDIALT-15 (0.01 lakh, p229); BCSSL-12 re-scored in Runs 2 and 3; full page_ref audit before 7a.
 - D-040: rewrite kept, `QUERY_REWRITE` defaults to on; p95 +1.2 s accepted as answer-model noise.
+- D-041: fix the Run 3 failures one change at a time, each measured on all 80 items with regressions listed before keep/drop (renumbered from a duplicate D-038).
 
 ## Open questions
 - `exp_hdr_` step 2 drop (D-033 revisit trigger): today's dense+MMR retrieves 19/51 on `exp_ing_` but 15/51 on `exp_hdr_`; hybrid recovers 2 of the 6 lost, BLSPOLY-02, BLSPOLY-12, HGSINDIALT-05, HGSINDIALT-15 stay unretrieved. Does not change the Slice 4 keep decision.
@@ -46,7 +47,6 @@ Last updated: 2026-12-09
 - 18 table pages the page check misses: inspected, all boxed prose with 0 figures (no fix). HGSINDIALT-05 fixed in 6k; HGSINDIALT-06 still not readable.
 - `holdout` mode still maps to `exp_base_` + dense; must move to `exp_hyb_`, hybrid, k=12, rewrite on before Slice 7a.
 - Entity confusion (CRYSTALCP-02/-05, BCSSL-13): SPEC Later.
-- DECISIONS.md has two rows numbered D-038 (lines 59 and 61); user to say which keeps the number.
 - Run 1 baseline: 3 numeric `manual_judge` verdicts (BLSPOLY-12, CRYSTALCP-12, MAHACOAL-02) were copied from the old evaluator, not set by hand, and look wrong; baseline left at 34/80 until the user decides whether to correct them.
 
 ## Golden set — the 5 IPOs (decided 2026-12-02)
