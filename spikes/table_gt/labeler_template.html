@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table Page Labeller</title>
+<style>
+  :root { --bg:#f6f6f4; --panel:#fff; --ink:#1d1d1b; --muted:#6b6b66; --line:#ddd; --acc:#2b59c3; --fin:#1f7a4d; --txt:#8a5a00; --no:#7a7a7a; --uns:#b3261e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161616; --panel:#202020; --ink:#eee; --muted:#9a9a9a; --line:#333; --acc:#7aa2ff; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.4 system-ui, sans-serif; background:var(--bg); color:var(--ink); display:flex; height:100vh; }
+  #view { flex:1; overflow:auto; display:flex; justify-content:center; align-items:flex-start; padding:12px; }
+  #view img { max-height:calc(100vh - 24px); max-width:100%; background:#fff; box-shadow:0 1px 6px rgba(0,0,0,.25); cursor:zoom-in; }
+  #view.zoom img { max-height:none; max-width:none; width:160%; cursor:zoom-out; }
+  #side { width:330px; background:var(--panel); border-left:1px solid var(--line); padding:14px; overflow:auto; display:flex; flex-direction:column; gap:12px; }
+  h1 { font-size:15px; margin:0; }
+  .muted { color:var(--muted); font-size:12px; }
+  .bar { height:6px; background:var(--line); border-radius:3px; overflow:hidden; }
+  .bar > div { height:100%; background:var(--acc); width:0; }
+  .grp { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  button { font:inherit; padding:8px; border:1px solid var(--line); border-radius:6px; background:transparent; color:var(--ink); cursor:pointer; text-align:left; }
+  button.on { border-color:var(--acc); box-shadow:inset 0 0 0 2px var(--acc); }
+  kbd { font:11px ui-monospace, monospace; border:1px solid var(--line); border-radius:3px; padding:0 4px; color:var(--muted); }
+  textarea { width:100%; min-height:48px; font:inherit; background:transparent; color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:6px; }
+  #state { font-weight:600; }
+  .row { display:flex; gap:6px; flex-wrap:wrap; }
+  .row button { flex:1; text-align:center; }
+</style>
+</head>
+<body>
+<div id="view"><img id="img" alt="page"></div>
+<div id="side">
+  <div>
+    <h1>Table page labeller</h1>
+    <div class="muted" id="pos"></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div class="muted" id="done"></div>
+  </div>
+  <div>
+    <div class="muted">1. What is on the page?</div>
+    <div class="grp">
+      <button data-label="financial_table"><kbd>F</kbd> Financial table</button>
+      <button data-label="text_table"><kbd>T</kbd> Text table</button>
+      <button data-label="no_table"><kbd>N</kbd> No table</button>
+      <button data-label="unsure"><kbd>U</kbd> Unsure</button>
+    </div>
+  </div>
+  <div>
+    <div class="muted">2. If a table: how is it drawn?</div>
+    <div class="grp">
+      <button data-ruled="ruled"><kbd>L</kbd> Ruled (lines)</button>
+      <button data-ruled="borderless"><kbd>B</kbd> Borderless</button>
+      <button data-ruled="mixed"><kbd>M</kbd> Mixed</button>
+    </div>
+  </div>
+  <div>
+    <div class="muted">Note (optional) <kbd>/</kbd> to type, <kbd>Esc</kbd> to leave</div>
+    <textarea id="note"></textarea>
+  </div>
+  <div id="state"></div>
+  <div class="row">
+    <button id="prev"><kbd>←</kbd> Prev</button>
+    <button id="next">Next <kbd>→</kbd></button>
+    <button id="jump"><kbd>J</kbd> Next unlabelled</button>
+  </div>
+  <div class="muted">Click the page or press <kbd>Z</kbd> to zoom. Labels auto-save in this browser.</div>
+  <div class="row">
+    <button id="csv">Export CSV</button>
+    <button id="json">Export JSON</button>
+    <button id="imp">Import JSON</button>
+  </div>
+  <input type="file" id="file" accept=".json" hidden>
+</div>
+<script>
+const ITEMS = /*__ITEMS__*/[];
+const KEY = "table_gt_labels_v1";
+let labels = {};
+try { labels = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { labels = {}; }
+let i = 0;
+const $ = s => document.querySelector(s);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(labels)); } catch (e) {} };
+const cur = () => labels[ITEMS[i].key] || (labels[ITEMS[i].key] = {});
+const complete = l => l && l.label && (l.label === "no_table" || l.label === "unsure" || l.ruled);
+
+function render() {
+  const it = ITEMS[i], l = labels[it.key] || {};
+  $("#img").src = it.png;
+  $("#pos").textContent = `Page ${i + 1} of ${ITEMS.length}  ·  ${it.key}`;
+  const n = ITEMS.filter(x => complete(labels[x.key])).length;
+  $("#prog").style.width = (100 * n / ITEMS.length) + "%";
+  $("#done").textContent = `${n} labelled, ${ITEMS.length - n} to go`;
+  document.querySelectorAll("[data-label]").forEach(b => b.classList.toggle("on", b.dataset.label === l.label));
+  document.querySelectorAll("[data-ruled]").forEach(b => b.classList.toggle("on", b.dataset.ruled === l.ruled));
+  $("#note").value = l.note || "";
+  $("#state").textContent = complete(l) ? "✓ labelled" : (l.label ? "pick how it is drawn" : "");
+  $("#view").classList.remove("zoom");
+  $("#view").scrollTo(0, 0);
+}
+function go(d) { i = Math.max(0, Math.min(ITEMS.length - 1, i + d)); render(); }
+function setLabel(v) {
+  const l = cur(); l.label = v;
+  if (v === "no_table" || v === "unsure") { delete l.ruled; save(); go(1); } else { save(); render(); }
+}
+function setRuled(v) {
+  const l = cur(); if (!l.label || l.label === "no_table" || l.label === "unsure") return;
+  l.ruled = v; save(); go(1);
+}
+function download(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click();
+}
+document.querySelectorAll("[data-label]").forEach(b => b.onclick = () => setLabel(b.dataset.label));
+document.querySelectorAll("[data-ruled]").forEach(b => b.onclick = () => setRuled(b.dataset.ruled));
+$("#prev").onclick = () => go(-1);
+$("#next").onclick = () => go(1);
+$("#jump").onclick = () => { const k = ITEMS.findIndex(x => !complete(labels[x.key])); if (k >= 0) { i = k; render(); } };
+$("#img").onclick = () => $("#view").classList.toggle("zoom");
+$("#note").oninput = e => { cur().note = e.target.value; save(); };
+$("#csv").onclick = () => {
+  const rows = [["id", "key", "label", "ruled", "note"]].concat(ITEMS.map(x => {
+    const l = labels[x.key] || {}; return [x.id, x.key, l.label || "", l.ruled || "", (l.note || "").replace(/"/g, '""')];
+  }));
+  download("table_gt_labels.csv", rows.map(r => r.map(c => `"${c}"`).join(",")).join("\n"), "text/csv");
+};
+$("#json").onclick = () => download("table_gt_labels.json", JSON.stringify(labels, null, 1), "application/json");
+$("#imp").onclick = () => $("#file").click();
+$("#file").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => { labels = Object.assign(labels, JSON.parse(t)); save(); render(); });
+};
+document.addEventListener("keydown", e => {
+  if (e.target === $("#note")) { if (e.key === "Escape") e.target.blur(); return; }
+  const k = e.key.toLowerCase();
+  const map = { f: () => setLabel("financial_table"), t: () => setLabel("text_table"), n: () => setLabel("no_table"),
+    u: () => setLabel("unsure"), l: () => setRuled("ruled"), b: () => setRuled("borderless"), m: () => setRuled("mixed"),
+    arrowleft: () => go(-1), arrowright: () => go(1), j: () => $("#jump").click(), z: () => $("#img").click(),
+    "/": () => $("#note").focus() };
+  if (map[k]) { e.preventDefault(); map[k](); }
+});
+render();
+</script>
+</body>
+</html>

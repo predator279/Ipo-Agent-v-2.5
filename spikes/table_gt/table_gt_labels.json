@@ -1,0 +1,531 @@
+{
+ "CRYSTALCP_p393": {
+  "label": "no_table"
+ },
+ "BLS_p155": {
+  "label": "no_table"
+ },
+ "CRYSTALCP_p125": {
+  "label": "no_table"
+ },
+ "BCSSL_p528": {
+  "label": "no_table"
+ },
+ "MAHACOAL_p535": {
+  "label": "no_table"
+ },
+ "CRYSTALCP_p034": {
+  "label": "no_table"
+ },
+ "HGS_p298": {
+  "label": "no_table"
+ },
+ "MAHACOAL_p060": {
+  "label": "text_table",
+  "ruled": "ruled"
+ },
+ "BLS_p385": {
+  "label": "text_table",
+  "ruled": "borderless"
+ },
+ "BCSSL_p123": {
+  "label": "financial_table",
+  "ruled": "ruled"
+ },
+ "HGS_p084": {
+  "label": "financial_table",
+  "ruled": "ruled"
+ },
+ "CRYSTALCP_p450": {
+  "label": "no_table"
+ },
+ "BLS_p330": {
+  "label": "no_table"
+ },
+ "CRYSTALCP_p399": {
+  "label": "no_table"
+ },
+ "HGS_p281": {
+  "label": "no_table"
+ },
+ "BCSSL_p085": {
+  "label": "no_table"
+ },
+ "BLS_p082": {
+  "label": "no_table"
+ },
+ "HGS_p121": {
+  "label": "financial_table",
+  "ruled": "ruled"
+ },
+ "BCSSL_p559": {
+  "label": "no_table"
+ },
+ "HGS_p351": {
+  "label": "no_table"
+ },
+ "CRYSTALCP_p057": {
+  "label": "financial_table",
+  "ruled": "ruled"
+ },
+ "HGS_p041": {
+  "label": "financial_table",
+  "ruled": "ruled"
+ },
+ "HGS_p078": {
+  "label": "no_table"
+ },
+ "BCSSL_p361": {
+  "label": "financial_table",
+  "ruled": "mixed"
+ },
+ "CRYSTALCP_p394": {
+  "label": "no_table"
+ },
+ "MAHACOAL_p356": {
+  "label": "text_table",
+  "ruled": "ruled"
+ },
+ "BCSSL_p291": {
+  "label": "text_table",
+  "ruled": "ruled"
+ },
+ "MAHACOAL_p234": {
+  "label": "no_table"
+ },
+ "BCSSL_p039": {
+  "label": "text_table",
+  "ruled": "ruled"
+ },
+ "HGS_p026": {
+  "label": "no_table"
+ },
+ "BLS_p005": {
+  "label": "text_table",
+  "ruled": "borderless",
+  "note": "This is Table of contents"
+ },
+ "CRYSTALCP_p600": {
+  "label": "no_table"
+ },
+ "MAHACOAL_p505": {
+  "label": "no_table"
+ },
+ "CRYSTALCP_p443": {
+  "label": "unsure",
+  "note": "It looks like a table, borderless with text in one column and images in another"
+ },
+ "CRYSTALCP_p351": {
+  "label": "no_table"
+ },
+ "BLS_p536": {
+  "label": "no_table"
+ },
+ "MAHACOAL_p485": {
+  "label": "financial_table",
+  "ruled": "ruled"
+ },
+ "CRYSTALCP_p556": {
+  "label": "financial_table",
+  "ruled": "ruled"
+ },
+ "CRYSTALCP_p011": {
+  "label": "text_table",
+  "ruled": "ruled"
+ },
+ "BCSSL_p084": {
+  "label": "no_table"
+ },
+ "BCSSL_p001": {
+  "label": "text_table",
+  "ruled": "ruled",
+  "note": "It is the first page with most info about ipo. company info, logo, qr, issue info"
+ },
+ "HGS_p169": {
+  "label": "no_table"
+ },
+ "BLS_p346": {
+  "label": "financial_table",
+  "ruled": "mixed"
+ },
+ "HGS_p309": {
+  "label": "no_table"
+ },
+ "BLS_p329": {
+  "label": "no_table"
+ },
+ "HGS_p176": {
+  "label": "no_table"
+ },
+ "CRYSTALCP_p445": {
+  "label": "no_table"
+ },
+ "BCSSL_p229": {
+  "label": "no_table"
+ },
+ "BCSSL_p515": {
+  "label": "no_table"
+ },
+ "BLS_p046": {
+  "label": "text_table",
+  "ruled": "ruled"
+ },
+ "MAHACOAL_p023": {
+  "label": "no_table"
+ },
+ "HGS_p132": {
+  "label": "text_table",
+  "ruled": "ruled",
+  "note": "this page also contains an image"
+ },
+ "BCSSL_p485": {
+  "label": "no_table"
+ },
+ "BLS_p400": {
+  "label": "text_table",
+  "ruled": "ruled"
+ },
+ "MAHACOAL_p015": {
+  "label": "text_table",
+  "ruled": "ruled"
+ },
+ "MAHACOAL_p631": {
+  "label": "no_table"
+ },
+ "BLS_p140": {
+  "label": "financial_table",
+  "ruled": "ruled",
+  "note": "first table although financial does not show any numbers, second table is also also financial but it is mostly text"
+ },
+ "BLS_p411": {
+  "label": "no_table"
+ },
+ "BCSSL_p377": {
+  "label": "financial_table",
+  "ruled": "mixed"
+ },
+ "BCSSL_p357": {
+  "label": "financial_table",
+  "ruled": "mixed"
+ },
+ "BCSSL_p582": {
+  "label": "no_table"
+ },
+ "CRYSTALCP_p557": {
+  "label": "financial_table",
+  "ruled": "ruled"
+ },
+ "CRYSTALCP_p009": {
+  "label": "text_table",
+  "ruled": "ruled"
+ },
+ "MAHACOAL_p451": {
+  "label": "no_table"
+ },
+ "HGS_p074": {
+  "label": "no_table"
+ },
+ "CRYSTALCP_p124": {
+  "label": "no_table"
+ },
+ "BCSSL_p407": {
+  "label": "financial_table",
+  "ruled": "borderless"
+ },
+ "CRYSTALCP_p312": {
+  "label": "no_table"
+ },
+ "HGS_p080": {
+  "label": "financial_table",
+  "ruled": "ruled"
+ },
+ "HGS_p049": {
+  "label": "financial_table",
+  "ruled": "ruled"
+ },
+ "MAHACOAL_p378": {
+  "label": "financial_table",
+  "ruled": "mixed"
+ },
+ "MAHACOAL_p605": {
+  "label": "no_table"
+ },
+ "HGS_p092": {
+  "label": "no_table"
+ },
+ "CRYSTALCP_p525": {
+  "label": "no_table"
+ },
+ "HGS_p125": {
+  "note": "there is an image in this page depicting \"growth forecasts\" and \"Inflation forecasts\" of year 2025 and 2026 - total 2 + 2 = 4 tables",
+  "label": "no_table"
+ },
+ "BLS_p185": {
+  "note": "there is a pie chart - depicting demand percentage/share across sectors",
+  "label": "no_table"
+ },
+ "BCSSL_p399": {
+  "label": "financial_table",
+  "ruled": "mixed"
+ },
+ "BCSSL_p181": {
+  "label": "financial_table",
+  "ruled": "ruled"
+ },
+ "BCSSL_p484": {
+  "label": "text_table",
+  "note": "This is a table including an logo/image of company",
+  "ruled": "ruled"
+ },
+ "CRYSTALCP_p612": {
+  "label": "no_table"
+ },
+ "HGS_p212": {
+  "label": "no_table"
+ },
+ "CRYSTALCP_p343": {
+  "label": "text_table",
+  "ruled": "ruled"
+ },
+ "MAHACOAL_p629": {
+  "label": "no_table"
+ },
+ "HGS_p380": {
+  "label": "text_table",
+  "ruled": "ruled"
+ },
+ "BLS_p412": {
+  "label": "financial_table",
+  "ruled": "ruled"
+ },
+ "BLS_p372": {
+  "label": "financial_table",
+  "ruled": "ruled"
+ },
+ "BCSSL_p596": {
+  "label": "no_table"
+ },
+ "MAHACOAL_p536": {
+  "label": "no_table"
+ },
+ "CRYSTALCP_p066": {
+  "label": "financial_table",
+  "ruled": "ruled"
+ },
+ "MAHACOAL_p163": {
+  "label": "no_table"
+ },
+ "BLS_p012": {
+  "label": "text_table",
+  "ruled": "ruled"
+ },
+ "CRYSTALCP_p506": {
+  "label": "no_table"
+ },
+ "BCSSL_p534": {
+  "label": "no_table"
+ },
+ "CRYSTALCP_p410": {
+  "label": "financial_table",
+  "ruled": "ruled"
+ },
+ "BLS_p465": {
+  "label": "no_table"
+ },
+ "CRYSTALCP_p364": {
+  "label": "unsure",
+  "note": "It has both financial and text only tables, one each"
+ },
+ "BCSSL_p313": {
+  "label": "no_table"
+ },
+ "CRYSTALCP_p068": {
+  "label": "text_table",
+  "ruled": "ruled"
+ },
+ "BLS_p530": {
+  "label": "no_table"
+ },
+ "BLS_p231": {
+  "label": "text_table",
+  "ruled": "ruled"
+ },
+ "BLS_p390": {
+  "label": "unsure",
+  "note": "first table is about financials , later one is text only - it is about promoters. tables are mixed with lines and without too"
+ },
+ "HGS_p024": {
+  "label": "no_table"
+ },
+ "CRYSTALCP_p217": {
+  "label": "no_table"
+ },
+ "BCSSL_p442": {
+  "label": "no_table"
+ },
+ "BLS_p282": {
+  "label": "no_table"
+ },
+ "MAHACOAL_p556": {
+  "label": "no_table"
+ },
+ "MAHACOAL_p181": {
+  "label": "text_table",
+  "ruled": "ruled"
+ },
+ "BLS_p163": {
+  "label": "no_table"
+ },
+ "BCSSL_p269": {
+  "label": "financial_table",
+  "ruled": "ruled"
+ },
+ "BLS_p470": {
+  "label": "no_table"
+ },
+ "BLS_p265": {
+  "label": "text_table",
+  "ruled": "borderless",
+  "note": "Table is text only and, imersed in as an image"
+ },
+ "BCSSL_p369": {
+  "label": "financial_table",
+  "ruled": "mixed"
+ },
+ "BCSSL_p099": {
+  "label": "no_table"
+ },
+ "MAHACOAL_p463": {
+  "label": "financial_table",
+  "ruled": "borderless"
+ },
+ "CRYSTALCP_p050": {
+  "label": "text_table",
+  "ruled": "ruled"
+ },
+ "MAHACOAL_p588": {
+  "label": "no_table"
+ },
+ "BLS_p275": {
+  "label": "no_table"
+ },
+ "BCSSL_p299": {
+  "label": "text_table",
+  "ruled": "ruled"
+ },
+ "BLS_p409": {
+  "label": "no_table"
+ },
+ "BLS_p259": {
+  "label": "no_table"
+ },
+ "MAHACOAL_p021": {
+  "label": "no_table"
+ },
+ "MAHACOAL_p502": {
+  "label": "text_table",
+  "ruled": "ruled"
+ },
+ "BLS_p199": {
+  "label": "no_table"
+ },
+ "HGS_p201": {
+  "label": "text_table",
+  "ruled": "ruled",
+  "note": "This table is text plus one column have images of people"
+ },
+ "HGS_p292": {
+  "label": "no_table"
+ },
+ "BCSSL_p564": {
+  "label": "no_table"
+ },
+ "HGS_p277": {
+  "label": "no_table"
+ },
+ "MAHACOAL_p543": {
+  "label": "financial_table",
+  "ruled": "ruled"
+ },
+ "BLS_p180": {
+  "label": "unsure",
+  "note": "IT has no table but an image of pie chart depicting \"global polymer compounding market by region, USD 75,526 million, CY2025\", but i am still unsuare as the text and numbers in that figure are able to select using mouse"
+ },
+ "HGS_p197": {
+  "label": "text_table",
+  "ruled": "ruled"
+ },
+ "BCSSL_p322": {
+  "label": "no_table"
+ },
+ "BCSSL_p199": {
+  "label": "unsure",
+  "note": "there is a figure/graph showing CAGR (2020-25) and CAGR(2026-30) across columns - DIstribution, Fabrication, Construction, Manufacturing, Others. with a table depscting the same included in the figure's box."
+ },
+ "MAHACOAL_p398": {
+  "label": "financial_table",
+  "ruled": "mixed"
+ },
+ "HGS_p052": {
+  "label": "no_table"
+ },
+ "MAHACOAL_p325": {
+  "label": "financial_table",
+  "ruled": "mixed"
+ },
+ "HGS_p217": {
+  "label": "financial_table",
+  "ruled": "ruled"
+ },
+ "MAHACOAL_p547": {
+  "label": "text_table",
+  "ruled": "ruled"
+ },
+ "MAHACOAL_p646": {
+  "label": "no_table"
+ },
+ "MAHACOAL_p083": {
+  "label": "no_table"
+ },
+ "MAHACOAL_p465": {
+  "label": "financial_table",
+  "ruled": "borderless"
+ },
+ "MAHACOAL_p120": {
+  "label": "financial_table",
+  "ruled": "ruled"
+ },
+ "CRYSTALCP_p571": {
+  "label": "financial_table",
+  "ruled": "ruled"
+ },
+ "CRYSTALCP_p309": {
+  "label": "no_table"
+ },
+ "HGS_p040": {
+  "label": "financial_table",
+  "ruled": "ruled"
+ },
+ "CRYSTALCP_p081": {
+  "label": "no_table"
+ },
+ "BLS_p294": {
+  "label": "unsure",
+  "note": "A two row, three columned table - mostly text"
+ },
+ "HGS_p091": {
+  "label": "financial_table",
+  "ruled": "ruled",
+  "note": "Table depicting no. of shares hold by respective person"
+ },
+ "HGS_p061": {
+  "label": "no_table"
+ },
+ "HGS_p282": {
+  "label": "no_table"
+ },
+ "MAHACOAL_p459": {
+  "label": "financial_table",
+  "ruled": "borderless"
+ }
+}
