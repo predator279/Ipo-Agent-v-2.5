@@ -71,6 +71,32 @@ EXP_MODE = os.getenv("EXP_MODE", "false").lower() == "true"
 # ─────────────────────────────────────────────────────────────────────────────
 
 
+def chunk_ids(collection_name: str, start: int, n: int) -> list:
+    """Deterministic point ids (uuid5 of collection + chunk position).
+
+    A batch retried after a disconnect that had in fact landed overwrites the
+    same points instead of adding duplicates (Slice 4b, exp_hyb_BLS +25).
+    """
+    import uuid
+    return [str(uuid.uuid5(uuid.NAMESPACE_URL, f"{collection_name}#{start + i}")) for i in range(n)]
+
+
+def _index_kwargs() -> dict:
+    """Extra QdrantVectorStore kwargs for the index layout (R-005, D-035).
+
+    INDEX_MODE=dense (default) keeps the legacy single unnamed vector;
+    INDEX_MODE=hybrid writes named `dense` + bm25 `sparse` (Modifier.IDF).
+    Read at call time so an ingest runner can set it before ingesting.
+    """
+    mode = os.getenv("INDEX_MODE", "dense").strip().lower() or "dense"
+    if mode == "dense":
+        return {}
+    if mode == "hybrid":
+        from api.retrieval import _get_sparse_embeddings, hybrid_store_kwargs
+        return hybrid_store_kwargs(_get_sparse_embeddings())
+    raise ValueError(f"INDEX_MODE={mode!r} is not supported; use 'dense' or 'hybrid'")
+
+
 def _safe_name(ipo_name: str) -> str:
     return "".join(c for c in ipo_name if c.isalnum() or c in " -_").rstrip()
 
@@ -91,7 +117,7 @@ def _collection_name(ipo_name: str) -> str:
 
 # ── Qdrant/ChromaDB unified vectorstore helper ──────────────────────────────
 
-def _get_vectorstore(collection_name: str, embeddings, create: bool = False, docs=None):
+def _get_vectorstore(collection_name: str, embeddings, create: bool = False, docs=None, ids=None):
     """
     Returns either a ChromaDB (local dev) or Qdrant Cloud (production) vectorstore.
     Controlled by the USE_QDRANT environment flag.
@@ -101,18 +127,22 @@ def _get_vectorstore(collection_name: str, embeddings, create: bool = False, doc
             from langchain_qdrant import QdrantVectorStore
             from qdrant_client import QdrantClient
             client = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY, timeout=60)
+            layout = _index_kwargs()
             if create and docs:
                 return QdrantVectorStore.from_documents(
                     docs, embeddings,
                     url=QDRANT_URL, api_key=QDRANT_API_KEY,
                     collection_name=collection_name,
                     timeout=60,
+                    ids=ids,
+                    **layout,
                 )
             else:
                 return QdrantVectorStore(
                     client=client,
                     collection_name=collection_name,
                     embedding=embeddings,
+                    **{k: v for k, v in layout.items() if k != "sparse_vector_params"},
                 )
         except Exception as e:
             if os.getenv("STRICT_QDRANT", "false").lower() == "true":
@@ -265,16 +295,17 @@ def process_and_store_document(
 
     for i in range(0, total_chunks, batch_size):
         batch = all_docs[i : i + batch_size]
+        batch_ids = chunk_ids(collection_name, i, len(batch))
         success = False
         last_err = None
         for attempt in range(3):
             try:
                 if vectorstore is None:
                     vectorstore = _get_vectorstore(
-                        collection_name, embeddings, create=True, docs=batch
+                        collection_name, embeddings, create=True, docs=batch, ids=batch_ids
                     )
                 else:
-                    vectorstore.add_documents(documents=batch)
+                    vectorstore.add_documents(documents=batch, ids=batch_ids)
                 success = True
                 break
             except Exception as e:

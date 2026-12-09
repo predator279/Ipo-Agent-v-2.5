@@ -414,6 +414,64 @@ to borrow). Artifacts: `eval/runs/check_index-exp_hdr_-20261209T005903.json`.
 **Run 7 not run yet** — step 1 changed (+1), so per D-031 Run 7 is due, held
 for the user's OK.
 
+## Slice 4a — fastembed 0.2.7 → 0.9.1 (2026-12-09)
+
+`scratch/fastembed_parity.py` embeds 200 `exp_hdr_` chunks (40 per RHP, evenly
+spaced) and the 80 tuning questions with `BAAI/bge-small-en-v1.5`, on 0.2.7 and
+then 0.9.1 (`onnxruntime` 1.23.2 unchanged; only `py_rust_stemmers` added).
+
+| Check | 0.2.7 | 0.9.1 | Rule |
+|---|---|---|---|
+| Dense cosine vs 0.2.7 (min, docs and queries) | — | 1.000000, max \|diff\| 0.00e+00 | ≥ 0.9999 ✅ |
+| Peak RSS, query path (one query at a time) | 312.5 MB | 325 MB; 354 MB with `Qdrant/bm25` loaded | < 1,500 MB ✅ |
+| Peak RSS, ingest path (batches of 25, local only) | 1,442 MB | 1,488 MB | info |
+
+`Qdrant/bm25` does not exist in 0.2.7, so the bump was required for hybrid.
+Embedding 200 chunks in one call (LangChain's default batch 256) peaked at
+4,254 MB on 0.2.7 — keep ingest batches at 25.
+
+## Slice 4b — `exp_hyb_*` and the 3-way D-027 step 2 check (2026-12-09, D-034, D-035)
+
+`exp_hyb_*` holds the `exp_hdr_` chunks (D-020, D-033) with named vectors
+`dense` (same vectors as `exp_hdr_`) and `sparse` (`Qdrant/bm25`, `Modifier.IDF`).
+Point counts equal `exp_hdr_` for all 5 RHPs (5,408 / 4,656 / 5,612 / 3,138 /
+5,346). The first BLS build had 25 duplicate points (an upload that landed but
+reported a disconnect was retried with new random ids); fixed with
+deterministic `uuid5` point ids (`chatbot_agent.chunk_ids`, regression test) and
+BLS rebuilt.
+
+Retrieval only, no answer model (`eval/step2_3way.py`), 80 tuning items, top 8:
+
+| Setup | Index | Step 2: figure retrieved (51 numeric) | Page hit (80) | Latency mean / p95 |
+|---|---|---|---|---|
+| A dense + MMR (today) | `exp_hdr_` | 15 | 48 | 565 / 571 ms |
+| B dense plain top-8 | `exp_hdr_` | 13 | 44 | 280 / 285 ms |
+| **C hybrid (24+24, RRF, top-8)** | `exp_hyb_` | **24** | **61** | 282 / 286 ms |
+| A2 dense + MMR | `exp_hyb_` (named `dense`) | 15 | 48 | 562 / 576 ms |
+| I dense + MMR (diagnostic) | `exp_ing_` (Run 6) | 19 | 50 | — |
+
+- **MMR effect (A → B):** −2 net (gained BLSPOLY-02, BCSSL-05, BCSSL-12,
+  CRYSTALCP-12; lost BLSPOLY-05, BLSPOLY-15, BCSSL-13, HGSINDIALT-01,
+  HGSINDIALT-13, MAHACOAL-17).
+- **Hybrid effect (B → C):** +11 net (gained 12, lost BLSPOLY-02).
+- **Total (A → C):** +9 net, 15 → 24/51 (gained 12, lost BLSPOLY-15,
+  HGSINDIALT-01, HGSINDIALT-13); page hit 48 → 61/80; latency −283 ms mean
+  (MMR's extra fetch and re-ranking gone).
+- **A2 = A** on 78/80 items (2 qualitative items differ by one chunk: HNSW is
+  approximate and each collection builds its own graph). Named-vector dense
+  works on a real collection.
+- **`exp_hdr_` vs `exp_ing_` with today's retriever: step 2 19 → 15** (lost
+  BLSPOLY-02, -04, -12, BCSSL-12, HGSINDIALT-05, -15; gained BCSSL-04,
+  MAHACOAL-17). Setup I reproduces Run 6's replay value (19/51) exactly. Hybrid
+  on `exp_hdr_` recovers BLSPOLY-04 and BCSSL-12; BLSPOLY-02, BLSPOLY-12,
+  HGSINDIALT-05, HGSINDIALT-15 stay unretrieved. This is D-033's revisit
+  trigger (a Slice 4 finding traced to the `exp_hdr_` changes) — open for the
+  user.
+
+`manual_judge` keep/drop (Run 2) not run yet. Artifacts:
+`eval/runs/step2_3way-20261209T062923Z.json` (A, B, C, A2),
+`eval/runs/step2_3way-20261209T063123Z.json` (I, A).
+
 ## Reproduce
 
 ```bash
@@ -423,6 +481,8 @@ for the user's OK.
 .venv/Scripts/python -m eval.check_index --prefix exp_ing_
 .venv/Scripts/python -m eval.run_eval --mode ingest_fix --local --no-judge
 .venv/Scripts/python -m eval.check_index --prefix exp_hdr_
+.venv/Scripts/python scratch/fastembed_parity.py --compare scratch/parity_0.2.7.npz --with-bm25
+.venv/Scripts/python -m eval.step2_3way
 ```
 
 Add `--limit N` for a smoke run, `--rpm` to change pacing (each invoke spends
