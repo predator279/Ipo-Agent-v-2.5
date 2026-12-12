@@ -185,6 +185,12 @@
 - **Command:** `.venv\Scripts\python -m pytest tests/test_v2_cutover.py -v`
 - **Done gate:** Every active prod IPO's `v2_*` collection verified (`points_count > 0`), `api/` deployed, prod smoke test green, rollback verified.
 
+**Split (approved 2026-12-12):**
+- **7b-1 — code, no prod effect — ✅ done (2026-12-12):** `api/retrieval.py` reads `COLLECTION_PREFIX` per call (it ignored it before, so the App Setting switch would not have worked) and gains `health_info()`; `api/function_app.py` adds `GET /api/health`; `scripts/reindex_v2.py` (dry run by default, `--apply` indexes registry IPOs into `v2_*` hybrid, never deletes, skips filled collections, verifies points); `chatbot_agent.collection_candidates()` so nightly eviction also deletes `v2_` names; `api/requirements.txt` pinned. Tests: `tests/test_v2_cutover.py`.
+- **7b-2 — build `v2_` in Qdrant (prod cannot see it yet):** read-only Qdrant capacity check, `reindex_v2.py --apply` for the 10 registry IPOs, local smoke questions against `v2_*`.
+- **7b-3 — production, each command with the user's OK:** merge `rag-rebuild` into `main` (deploys with old settings), smoke `/chat` + `/health`, switch App Settings (`COLLECTION_PREFIX=v2_`, `RETRIEVAL_MODE=hybrid`) and the nightly workflow (`COLLECTION_PREFIX=v2_`, `INDEX_MODE=hybrid`) together, measure reranker latency and cold start on Azure, test rollback once.
+- Re-extracting broken `ipo_profiles` moves out of 7b to its own small slice after 7b-3 (profile pipeline, R-004).
+
 ### Slice 7c — Dry-Run & Cleanup
 - **Goal:** Build `scripts/cleanup_local.py` (default `--dry-run`), preview deletions, and with user OK run `--apply` to remove `BAD_PAT` junk, stale `*.pkl`, `exp_*` collections, and (after `v2_` prod is verified healthy) legacy unprefixed collections; verify `.gitignore` and `.venv`.
 - **Req IDs:** `R-008` (`D-007`, `D-008`).

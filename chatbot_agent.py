@@ -101,6 +101,15 @@ def _safe_name(ipo_name: str) -> str:
     return "".join(c for c in ipo_name if c.isalnum() or c in " -_").rstrip()
 
 
+def collection_candidates(ipo_name: str, registry_col: str = None) -> list:
+    """Every name an IPO's Qdrant collection may have, for eviction: the registry
+    column, legacy unprefixed, the `v2_` cutover name (Slice 7b), and two old
+    formats. Ordered, no duplicates."""
+    safe = _safe_name(ipo_name)
+    names = [registry_col, safe, f"v2_{safe}", ipo_name.replace(" ", "_"), ipo_name]
+    return list(dict.fromkeys(n for n in names if n))
+
+
 def _collection_name(ipo_name: str) -> str:
     """Qdrant collection name, guarded so experiments can never touch prod.
 
