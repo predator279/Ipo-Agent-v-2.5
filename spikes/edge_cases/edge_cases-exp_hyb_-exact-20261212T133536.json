@@ -1,0 +1,1602 @@
+{
+  "summary": {
+    "prefix": "exp_hyb_",
+    "match": "exact",
+    "tuning_items": 80,
+    "numeric_tuning_items": 51,
+    "figure_found_anywhere": 47,
+    "figure_found_on_ref_page": 46,
+    "#5_items_with_merge_label_suspect": 3,
+    "#5_items_where_only_suspect_holds_figure": 0,
+    "items_with_ref_page_lacking_figure": 18,
+    "ref_pages_lacking_figure_total": 44,
+    "ref_pages_with_no_chunk_total": 0,
+    "#15_items_with_off_ref_hits": 14,
+    "#15_off_ref_chunk_hits_total": 72,
+    "#15_off_ref_hits_from_ambiguous_figures": 23,
+    "#15_items_with_off_ref_hits_unambiguous": 13,
+    "#13_items_needing_loose_match_on_ref": 1,
+    "#14_items_with_unit_variant_hits": 6,
+    "readable_items_on_ref": 44,
+    "#1-3_table_captions_on_ref_pages": {
+      "empty": 242,
+      "cut_start": 92,
+      "ok": 244,
+      "capped": 15
+    }
+  },
+  "caption_examples": {
+    "empty": [
+      {
+        "ipo": "BLS Polymers Limited",
+        "page": 457,
+        "caption": ""
+      },
+      {
+        "ipo": "BLS Polymers Limited",
+        "page": 7,
+        "caption": ""
+      },
+      {
+        "ipo": "BLS Polymers Limited",
+        "page": 393,
+        "caption": ""
+      },
+      {
+        "ipo": "BLS Polymers Limited",
+        "page": 15,
+        "caption": ""
+      },
+      {
+        "ipo": "BLS Polymers Limited",
+        "page": 456,
+        "caption": ""
+      },
+      {
+        "ipo": "BLS Polymers Limited",
+        "page": 30,
+        "caption": ""
+      },
+      {
+        "ipo": "BLS Polymers Limited",
+        "page": 252,
+        "caption": ""
+      },
+      {
+        "ipo": "BLS Polymers Limited",
+        "page": 457,
+        "caption": ""
+      }
+    ],
+    "cut_start": [
+      {
+        "ipo": "BLS Polymers Limited",
+        "page": 407,
+        "caption": "are also expressed as a percentage of total income for such period and financial years (₹ in lakhs)"
+      },
+      {
+        "ipo": "BLS Polymers Limited",
+        "page": 466,
+        "caption": "of our Company. The face value of the Equity Shares is ₹ 10/- each. The Issue is being made through the Book Building Pr"
+      },
+      {
+        "ipo": "BLS Polymers Limited",
+        "page": 145,
+        "caption": "significant differences in nature, size and market of their business. The following peer group has been determined based"
+      },
+      {
+        "ipo": "BLS Polymers Limited",
+        "page": 370,
+        "caption": "i) The secondary Segment is based on geographical demarcation i.e. India and Rest of the world ii) Information about sec"
+      },
+      {
+        "ipo": "BLS Polymers Limited",
+        "page": 252,
+        "caption": "wise break up of our revenue from operations during the three months period ended June 30, 2026 and preceding three Fisc"
+      },
+      {
+        "ipo": "BLS Polymers Limited",
+        "page": 392,
+        "caption": "segments. The bouquet of products offered by us serve various end-user industries including but not limited to railways,"
+      },
+      {
+        "ipo": "BLS Polymers Limited",
+        "page": 144,
+        "caption": "basis for computing the Issue price are as follows: 1. Basic and Diluted Earnings per Share (EPS), as adjusted for chang"
+      },
+      {
+        "ipo": "BLS Polymers Limited",
+        "page": 371,
+        "caption": "its financing strategies to achieve an optimal maturity profile and financing cost June 30, 2026"
+      }
+    ],
+    "capped": [
+      {
+        "ipo": "BLS Polymers Limited",
+        "page": 405,
+        "caption": "a) As certified by M/s Nangia & Co. LLP, Chartered Accountants pursuant to their certificate dated October 16, 2026. The"
+      },
+      {
+        "ipo": "BLS Polymers Limited",
+        "page": 13,
+        "caption": "Bank(s), which are clearing members and registered with SEBI as a banker to an issue under the SEBI BTI Regulations and "
+      },
+      {
+        "ipo": "BLS Polymers Limited",
+        "page": 369,
+        "caption": "i) The Company has two reportable segment Viz. Polymer and Trading, which have been identified in line with the Indian A"
+      },
+      {
+        "ipo": "BLS Polymers Limited",
+        "page": 371,
+        "caption": "Thefollowingtabledemonstratesthesensitivitytoareasonablypossiblechangeininterestratesonthatportionofloansandborrowingsaf"
+      },
+      {
+        "ipo": "Bombay Coated and Special Steels Limited",
+        "page": 8,
+        "caption": "Industry report titled ‘Indian Steel Service Industry’ dated September 25, 2026 prepared by CARE Analytics and Advisory "
+      },
+      {
+        "ipo": "Crystal Crop Protection Limited",
+        "page": 17,
+        "caption": "The agreement dated December 17, 2025 read with the amendment to the offer agreement dated September 3, 2026, entered in"
+      },
+      {
+        "ipo": "Crystal Crop Protection Limited",
+        "page": 15,
+        "caption": "to time. NSE. The draft red herring prospectus dated December 17, 2025, read with the Addendum, filed with SEBI and Stoc"
+      },
+      {
+        "ipo": "Crystal Crop Protection Limited",
+        "page": 16,
+        "caption": "Prospectus. Our Company has appropriately intimated the subscribers to the Pre-IPO Placement, prior to allotment pursuan"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "BLSPOLY-01",
+      "page_ref": [
+        30,
+        39,
+        42,
+        45,
+        48,
+        60,
+        89,
+        145,
+        147,
+        252,
+        253,
+        254,
+        256,
+        332,
+        361,
+        362,
+        369,
+        370,
+        391,
+        392,
+        393,
+        405,
+        410,
+        412
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [
+        361
+      ],
+      "strict_on_ref": 33,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 23,
+      "unit_variant_pages": [
+        235,
+        246
+      ],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "BLSPOLY-02",
+      "page_ref": [
+        89,
+        147,
+        256,
+        332,
+        333,
+        354,
+        366,
+        369,
+        405,
+        406,
+        407,
+        408,
+        411,
+        424
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 15,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 9,
+      "unit_variant_pages": [
+        248,
+        434
+      ],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "BLSPOLY-04",
+      "page_ref": [
+        89,
+        332,
+        333,
+        354,
+        366,
+        369,
+        406,
+        407,
+        408,
+        410
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 11,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 9,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "BLSPOLY-05",
+      "page_ref": [
+        27,
+        30,
+        31,
+        274,
+        275,
+        425
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 7,
+      "strict_off_ref": 2,
+      "strict_off_ref_pages": [
+        238,
+        269
+      ],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 7,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "BLSPOLY-11",
+      "page_ref": [
+        147,
+        256,
+        405,
+        426
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 5,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 4,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "BLSPOLY-12",
+      "page_ref": [
+        147,
+        149,
+        256,
+        405
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 4,
+      "strict_off_ref": 2,
+      "strict_off_ref_pages": [
+        242,
+        248
+      ],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 3,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "BLSPOLY-13",
+      "page_ref": [
+        147,
+        149,
+        248,
+        257,
+        405,
+        411
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 6,
+      "strict_off_ref": 1,
+      "strict_off_ref_pages": [
+        412
+      ],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 4,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "BLSPOLY-15",
+      "page_ref": [
+        88,
+        371,
+        374,
+        417,
+        422
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [
+        88
+      ],
+      "strict_on_ref": 4,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 0,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "BLSPOLY-16",
+      "page_ref": [
+        89,
+        147,
+        256,
+        405
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [
+        89,
+        147,
+        256,
+        405
+      ],
+      "strict_on_ref": 0,
+      "strict_off_ref": 1,
+      "strict_off_ref_pages": [
+        355
+      ],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 0,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": false
+    },
+    {
+      "id": "BLSPOLY-17",
+      "page_ref": [
+        145,
+        147,
+        150,
+        257,
+        405,
+        407,
+        426
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [
+        407
+      ],
+      "strict_on_ref": 7,
+      "strict_off_ref": 1,
+      "strict_off_ref_pages": [
+        406
+      ],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 4,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [
+        406
+      ],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "BCSSL-01",
+      "page_ref": [
+        45,
+        47,
+        50,
+        70,
+        78,
+        91,
+        136,
+        137,
+        141,
+        248,
+        250,
+        254,
+        258,
+        325,
+        380,
+        401,
+        417,
+        419,
+        420,
+        422,
+        423,
+        449,
+        451
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [
+        449
+      ],
+      "strict_on_ref": 23,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 8,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "BCSSL-02",
+      "page_ref": [
+        78,
+        91,
+        137,
+        141,
+        248,
+        325,
+        327,
+        358,
+        392,
+        401,
+        411,
+        417,
+        419,
+        421,
+        449,
+        452
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [
+        327,
+        358,
+        449
+      ],
+      "strict_on_ref": 15,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 8,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "BCSSL-04",
+      "page_ref": [
+        78,
+        91,
+        137,
+        140,
+        248,
+        325,
+        327,
+        358,
+        392,
+        401,
+        411,
+        417,
+        419,
+        421,
+        422,
+        449,
+        450
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [
+        327,
+        358,
+        449
+      ],
+      "strict_on_ref": 16,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 15,
+      "unit_variant_pages": [
+        401,
+        402
+      ],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "BCSSL-05",
+      "page_ref": [
+        41,
+        272,
+        466
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 4,
+      "strict_off_ref": 2,
+      "strict_off_ref_pages": [
+        401,
+        402
+      ],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 4,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "BCSSL-11",
+      "page_ref": [
+        91
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [
+        91
+      ],
+      "strict_on_ref": 0,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 0,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": false,
+      "found_on_ref": false
+    },
+    {
+      "id": "BCSSL-12",
+      "page_ref": [
+        137,
+        141,
+        248,
+        417,
+        419
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 6,
+      "strict_off_ref": 10,
+      "strict_off_ref_pages": [
+        40,
+        93,
+        153,
+        158,
+        241,
+        326,
+        458,
+        459
+      ],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 3,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "BCSSL-13",
+      "page_ref": [
+        91,
+        137,
+        141,
+        242,
+        248,
+        401,
+        402,
+        417,
+        420,
+        449,
+        452
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [
+        91
+      ],
+      "strict_on_ref": 12,
+      "strict_off_ref": 17,
+      "strict_off_ref_pages": [
+        343,
+        422,
+        423,
+        447
+      ],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 5,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "BCSSL-15",
+      "page_ref": [
+        55,
+        71,
+        90,
+        342,
+        395,
+        397,
+        401,
+        422,
+        446,
+        461,
+        462
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [
+        90
+      ],
+      "strict_on_ref": 11,
+      "strict_off_ref": 1,
+      "strict_off_ref_pages": [
+        445
+      ],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 7,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [
+        445
+      ],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "BCSSL-16",
+      "page_ref": [
+        70,
+        91,
+        137,
+        241,
+        248,
+        417,
+        420
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [
+        70,
+        91,
+        137,
+        241,
+        248,
+        417,
+        420
+      ],
+      "strict_on_ref": 0,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 0,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": false,
+      "found_on_ref": false
+    },
+    {
+      "id": "BCSSL-17",
+      "page_ref": [
+        135,
+        136,
+        411
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 3,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 2,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "CRYSTALCP-01",
+      "page_ref": [
+        82,
+        106,
+        190,
+        191,
+        196,
+        300,
+        315,
+        466,
+        468,
+        472,
+        499,
+        502
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 20,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 6,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "CRYSTALCP-02",
+      "page_ref": [
+        106,
+        107,
+        191,
+        196,
+        303,
+        315,
+        467,
+        500,
+        506
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 10,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 4,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "CRYSTALCP-04",
+      "page_ref": [
+        106,
+        107,
+        191,
+        195,
+        303,
+        315,
+        467,
+        500,
+        502
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 10,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 10,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "CRYSTALCP-05",
+      "page_ref": [
+        82,
+        106,
+        191,
+        197,
+        300,
+        315,
+        466,
+        468,
+        471,
+        472,
+        499,
+        502,
+        506
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 21,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 5,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "CRYSTALCP-11",
+      "page_ref": [
+        191,
+        196,
+        302,
+        315,
+        465,
+        466
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 6,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 3,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "CRYSTALCP-12",
+      "page_ref": [
+        191,
+        196,
+        302,
+        315,
+        466
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 5,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 2,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "CRYSTALCP-13",
+      "page_ref": [
+        191,
+        196,
+        303,
+        315,
+        467,
+        500
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 6,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 2,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "CRYSTALCP-15",
+      "page_ref": [
+        104,
+        105,
+        467,
+        468
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [
+        104,
+        105,
+        467,
+        468
+      ],
+      "strict_on_ref": 0,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 0,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": false,
+      "found_on_ref": false
+    },
+    {
+      "id": "CRYSTALCP-16",
+      "page_ref": [
+        191,
+        300
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [
+        191
+      ],
+      "strict_on_ref": 1,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 1,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "CRYSTALCP-17",
+      "page_ref": [
+        189,
+        190,
+        465
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 3,
+      "strict_off_ref": 1,
+      "strict_off_ref_pages": [
+        72
+      ],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 3,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "HGSINDIALT-01",
+      "page_ref": [
+        28,
+        31,
+        63,
+        119,
+        149,
+        150,
+        151,
+        154,
+        161,
+        215,
+        244,
+        251,
+        269,
+        270,
+        273
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 17,
+      "strict_off_ref": 1,
+      "strict_off_ref_pages": [
+        153
+      ],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 7,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [
+        153
+      ],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "HGSINDIALT-02",
+      "page_ref": [
+        63,
+        119,
+        149,
+        215,
+        226,
+        252,
+        253,
+        263,
+        264,
+        265,
+        269,
+        270,
+        275
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [
+        264
+      ],
+      "strict_on_ref": 14,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 8,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "HGSINDIALT-04",
+      "page_ref": [
+        63,
+        215,
+        226,
+        252,
+        253,
+        263,
+        264,
+        265,
+        269,
+        270,
+        273
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [
+        264
+      ],
+      "strict_on_ref": 12,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 10,
+      "unit_variant_pages": [
+        258
+      ],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "HGSINDIALT-05",
+      "page_ref": [
+        63,
+        117,
+        215,
+        253,
+        265
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [
+        117,
+        265
+      ],
+      "strict_on_ref": 3,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 10,
+      "readable_on_ref": 3,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": true,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "HGSINDIALT-06",
+      "page_ref": [
+        28,
+        151,
+        277
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 3,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 0,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "HGSINDIALT-11",
+      "page_ref": [
+        119,
+        149,
+        253,
+        265,
+        269,
+        293
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 6,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 6,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "HGSINDIALT-12",
+      "page_ref": [
+        119,
+        149,
+        269
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 3,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 3,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "HGSINDIALT-13",
+      "page_ref": [
+        119,
+        149,
+        254,
+        269
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 4,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 4,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "HGSINDIALT-15",
+      "page_ref": [
+        62,
+        229
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 3,
+      "strict_off_ref": 23,
+      "strict_off_ref_pages": [
+        64,
+        68,
+        95,
+        96,
+        213,
+        216,
+        233,
+        237,
+        247,
+        248,
+        257,
+        264,
+        272,
+        273,
+        274,
+        294
+      ],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 1,
+      "unit_variant_pages": [
+        36,
+        49,
+        65,
+        80,
+        81,
+        113,
+        217,
+        242,
+        247,
+        254,
+        255,
+        266,
+        270,
+        274,
+        283
+      ],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": true,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "HGSINDIALT-16",
+      "page_ref": [
+        63,
+        119,
+        149,
+        215,
+        269
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [
+        63,
+        119,
+        149,
+        215,
+        269
+      ],
+      "strict_on_ref": 0,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 0,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": false,
+      "found_on_ref": false
+    },
+    {
+      "id": "HGSINDIALT-17",
+      "page_ref": [
+        118,
+        119,
+        149,
+        253,
+        265,
+        269
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 6,
+      "strict_off_ref": 2,
+      "strict_off_ref_pages": [
+        224,
+        225
+      ],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 5,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "MAHACOAL-01",
+      "page_ref": [
+        33,
+        46,
+        92,
+        127,
+        128,
+        133,
+        198,
+        204,
+        211,
+        220,
+        221,
+        240,
+        325,
+        410,
+        485,
+        487,
+        489,
+        515
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 20,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 11,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "MAHACOAL-02",
+      "page_ref": [
+        92,
+        128,
+        133,
+        198,
+        204,
+        213,
+        221,
+        240,
+        241,
+        325,
+        326,
+        489,
+        518
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 17,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 8,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "MAHACOAL-04",
+      "page_ref": [
+        92,
+        128,
+        198,
+        213,
+        240,
+        325,
+        326,
+        489,
+        511,
+        515
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 11,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 9,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "MAHACOAL-05",
+      "page_ref": [
+        30,
+        239,
+        265,
+        266,
+        529
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 9,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 9,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "MAHACOAL-11",
+      "page_ref": [
+        128,
+        133,
+        198,
+        212,
+        240,
+        475,
+        488
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 8,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 5,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "MAHACOAL-12",
+      "page_ref": [
+        128,
+        133,
+        198,
+        212,
+        240,
+        241,
+        488
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 8,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 4,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "MAHACOAL-13",
+      "page_ref": [
+        128,
+        134,
+        191,
+        198,
+        204,
+        214,
+        240,
+        241,
+        489,
+        511
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 13,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 7,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "MAHACOAL-15",
+      "page_ref": [
+        90,
+        91,
+        199,
+        334,
+        335,
+        444,
+        445
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [
+        90,
+        91,
+        334,
+        335,
+        444,
+        445
+      ],
+      "strict_on_ref": 1,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 1,
+      "unit_variant_pages": [
+        202
+      ],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "MAHACOAL-16",
+      "page_ref": [
+        128,
+        133,
+        198,
+        211,
+        221,
+        240
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 7,
+      "strict_off_ref": 8,
+      "strict_off_ref_pages": [
+        25,
+        222,
+        231,
+        260,
+        263,
+        481,
+        512
+      ],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 4,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    },
+    {
+      "id": "MAHACOAL-17",
+      "page_ref": [
+        126,
+        127,
+        128,
+        134,
+        199,
+        215,
+        223,
+        240,
+        241,
+        475,
+        490
+      ],
+      "ref_pages_without_chunks": [],
+      "ref_pages_without_figure": [],
+      "strict_on_ref": 14,
+      "strict_off_ref": 0,
+      "strict_off_ref_pages": [],
+      "loose_only_on_ref": 0,
+      "readable_on_ref": 9,
+      "unit_variant_pages": [],
+      "merge_label_suspect_pages": [],
+      "ambiguous_figure": false,
+      "found_anywhere": true,
+      "found_on_ref": true
+    }
+  ]
+}
