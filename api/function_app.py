@@ -12,6 +12,17 @@ def get_supabase() -> Client:
     key = os.environ.get("SUPABASE_KEY")
     return create_client(url, key)
 
+@app.route(route="health", methods=["GET"])
+def health(req: func.HttpRequest) -> func.HttpResponse:
+    """Liveness + cutover flags (Slice 7b); touches no Qdrant, LLM or Supabase."""
+    try:
+        from retrieval import health_info
+    except ImportError:  # tests import api/ as a namespace package
+        from api.retrieval import health_info
+    info = health_info()
+    return func.HttpResponse(json.dumps(info), mimetype="application/json",
+                             status_code=200 if info["status"] == "ok" else 500)
+
 @app.route(route="ipos")
 def get_ipos(req: func.HttpRequest) -> func.HttpResponse:
     logging.info('Python HTTP trigger function processed a request for IPOs.')

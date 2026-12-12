@@ -50,8 +50,25 @@ def _safe_name(ipo_name: str) -> str:
 
 
 def collection_name(ipo_name: str, collection: str = None) -> str:
-    """Prod uses the sanitised IPO name; eval passes a frozen `exp_*` collection."""
-    return collection or _safe_name(ipo_name)
+    """Prod: `COLLECTION_PREFIX` + sanitised IPO name (prefix read per call, default
+    "", so the `v2_` cutover and its rollback are one App Setting, D-008).
+    Eval passes a frozen `exp_*` collection, which the prefix never rewrites."""
+    if collection:
+        return collection
+    return os.environ.get("COLLECTION_PREFIX", "") + _safe_name(ipo_name)
+
+
+def health_info() -> dict:
+    """Body for `GET /api/health`: liveness plus the cutover flags. No Qdrant,
+    LLM or Supabase contact, and no secret values."""
+    info = {"status": "ok", "collection_prefix": os.environ.get("COLLECTION_PREFIX", "")}
+    try:
+        mode = _retrieval_mode()
+        info.update(retrieval_mode=mode, reranker=_reranker_for_mode(mode),
+                    query_rewrite=_query_rewrite_enabled())
+    except ValueError as exc:
+        info.update(status="misconfigured", error=str(exc))
+    return info
 
 
 def _get_rss_mb() -> float:
@@ -387,18 +404,23 @@ def search(ipo_name: str, query: str, collection: str = None):
     return get_retriever(ipo_name, collection).invoke(query)
 
 
-def _get_llm():
-    # Init LLM (Try Groq, fallback to Gemini)
-    groq_key = os.environ.get("GROQ_API_KEY")
-    if groq_key:
-        from langchain_groq import ChatGroq
-        return ChatGroq(temperature=0, model_name="openai/gpt-oss-120b", groq_api_key=groq_key)
+CHAT_MODEL = "gemini-3.1-flash-lite"           # D-053: chatbot primary
+CHAT_FALLBACK_MODEL = "gemini-3.5-flash-lite"  # D-053: the extraction model, as fallback
 
+
+def _get_llm():
+    """Chat model (D-053): gemini-3.1-flash-lite, falling back to 3.5-flash-lite.
+    No Groq or other providers for the chatbot."""
     from langchain_google_genai import ChatGoogleGenerativeAI
     gemini_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
     if not gemini_key:
-        raise ValueError("Missing LLM API Key: Please set GROQ_API_KEY or GEMINI_API_KEY in Azure App Settings (Environment Variables).")
-    return ChatGoogleGenerativeAI(model="gemini-2.0-flash", temperature=0, api_key=gemini_key)
+        raise ValueError("Missing LLM API Key: set GEMINI_API_KEY in Azure App Settings (Environment Variables).")
+
+    def make(model):
+        # few retries per model, so a 429 moves to the fallback instead of waiting
+        return ChatGoogleGenerativeAI(model=model, temperature=0, api_key=gemini_key, max_retries=2)
+
+    return make(CHAT_MODEL).with_fallbacks([make(CHAT_FALLBACK_MODEL)])
 
 
 def get_rag_chain(ipo_name: str, collection: str = None):

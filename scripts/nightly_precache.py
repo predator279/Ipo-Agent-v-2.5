@@ -222,14 +222,9 @@ def evict_old_ipos(sb, limit=10):
             col = ipo.get("qdrant_collection")
             print(f"Evicting [{name}]...")
             if client:
-                from chatbot_agent import _safe_name
-                # Try all plausible collection name formats (safe_name, DB column, underscores, raw name)
-                candidates = list(dict.fromkeys(filter(None, [
-                    col,
-                    _safe_name(name),
-                    name.replace(" ", "_"),
-                    name
-                ])))
+                from chatbot_agent import collection_candidates
+                # Every plausible name: DB column, legacy safe_name, v2_ (Slice 7b), old formats
+                candidates = collection_candidates(name, registry_col=col)
                 for c in candidates:
                     try:
                         client.delete_collection(c)
