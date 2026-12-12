@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden set review — page refs</title>
+<style>
+  :root{
+    --bg:#f4f4f1; --panel:#fff; --ink:#1b1b19; --muted:#6d6d66; --line:#dcdcd6;
+    --acc:#2b59c3; --ok:#1f7a4d; --fix:#b26a00; --bad:#b3261e;
+    --hl:#ffe23d; --soft:#f7f7f4;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141414; --panel:#1e1e1e; --ink:#ececec; --muted:#9b9b9b; --line:#333;
+           --acc:#7aa2ff; --ok:#5cbf8b; --fix:#e0a242; --bad:#ff7b72; --soft:#242424; }
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);
+       display:flex;flex-direction:column;overflow:hidden}
+  header{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 136px;background:var(--panel);
+         border-bottom:1px solid var(--line);flex-wrap:wrap}
+  header h1{font-size:14px;margin:0;font-weight:650}
+  .pill{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .pill.ok{color:var(--ok);border-color:var(--ok)}
+  .pill.fix{color:var(--fix);border-color:var(--fix)}
+  .pill.bad{color:var(--bad);border-color:var(--bad)}
+  .spacer{flex:1}
+  button,select,input{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);
+    border-radius:6px;padding:5px 9px;cursor:pointer}
+  button:hover{border-color:var(--acc)}
+  button:disabled{opacity:.4;cursor:default}
+  select{max-width:210px}
+  main{flex:1;display:flex;min-height:0}
+  /* ---------- pdf pane ---------- */
+  #pdfPane{flex:1 1 58%;display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--line);
+           background:#5c5c58}
+  .toolbar{display:flex;align-items:center;gap:6px;padding:7px 10px;background:var(--panel);
+           border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .toolbar .muted{font-size:12px;color:var(--muted)}
+  #pageWrap{flex:1;overflow:auto;padding:10px;display:block}
+  #pageWrap img{display:block;margin:0 auto;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.45);
+                width:100%;height:auto;cursor:zoom-in}
+  #zoomLabel{min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+  /* ---------- side ---------- */
+  #side{flex:1 1 42%;min-width:340px;max-width:640px;overflow:auto;padding:14px;background:var(--panel);
+        display:flex;flex-direction:column;gap:12px}
+  .card{border:1px solid var(--line);border-radius:9px;padding:11px 12px;background:var(--soft)}
+  .card h2{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;font-weight:600}
+  .q{font-size:16px;line-height:1.35;margin:0;font-weight:500}
+  .ans{font-size:22px;font-weight:650;margin:0;line-height:1.25;word-break:break-word}
+  .tokline{font-size:12px;color:var(--muted);margin-top:8px}
+  .tok{font:12px ui-monospace,monospace;background:var(--hl);color:#222;border-radius:4px;padding:1px 5px;margin:0 3px 3px 0;
+       display:inline-block}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{position:relative;font:13px ui-monospace,monospace;padding:5px 9px;border:1px solid var(--line);
+        border-radius:6px;background:var(--panel);cursor:pointer;min-width:46px;text-align:center}
+  .chip:hover{border-color:var(--acc)}
+  .chip.cur{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+  .chip .n{position:absolute;top:-7px;right:-6px;font:10px ui-monospace,monospace;background:var(--ok);color:#fff;
+           border-radius:9px;padding:0 5px;line-height:14px}
+  .chip.gone{color:var(--bad);text-decoration:line-through;opacity:.75}
+  .chip.added{border-color:var(--ok)}
+  .legend{font-size:11.5px;color:var(--muted);margin-top:7px;display:flex;gap:12px;flex-wrap:wrap}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:1px}
+  ul.ev{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+  ul.ev code{font:12px ui-monospace,monospace;background:rgba(127,127,127,.15);padding:0 3px;border-radius:3px}
+  .empty{color:var(--muted);font-size:13px}
+  details summary{cursor:pointer;font-size:12px;color:var(--muted);user-select:none}
+  details[open] summary{margin-bottom:8px}
+  .md{font-size:13px;white-space:pre-wrap;font-family:inherit}
+  .md b{font-weight:650}
+  .kbdhint{font-size:11.5px;color:var(--muted);line-height:1.7}
+  kbd{font:11px ui-monospace,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;
+      padding:0 4px;color:var(--muted);background:var(--panel)}
+  #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#222;color:#fff;font-size:12px;
+         padding:6px 12px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .pageTag{font-size:12px;color:var(--muted)}
+  a{color:var(--acc)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Golden set review</h1>
+  <span class="pill" id="itemId">—</span>
+  <span class="pill" id="verdict">—</span>
+  <span class="pill" id="co">—</span>
+  <span class="spacer"></span>
+  <select id="filter" title="Which items to step through">
+    <option value="all">All items</option>
+    <option value="fix">Only FIX</option>
+    <option value="FIX PAGE_REF">Only FIX PAGE_REF</option>
+    <option value="FIX EXPECTED">Only FIX EXPECTED</option>
+    <option value="OK">Only OK</option>
+  </select>
+  <select id="jump" title="Jump to an item"></select>
+  <button id="prevItem" title="Previous item (P)">‹ Item</button>
+  <button id="nextItem" title="Next item (N)">Item ›</button>
+  <span class="pill" id="progress">—</span>
+</header>
+
+<main>
+  <section id="pdfPane">
+    <div class="toolbar">
+      <button id="prevPage" title="Previous ref page (←)">‹ Page</button>
+      <button id="nextPage" title="Next ref page (→)">Page ›</button>
+      <span class="pageTag" id="pageTag">no page</span>
+      <span class="spacer"></span>
+      <button id="zoomOut" title="Zoom out (−)">−</button>
+      <span id="zoomLabel">100%</span>
+      <button id="zoomIn" title="Zoom in (+)">+</button>
+      <button id="zoomFit" title="Fit width (0)">Fit</button>
+      <button id="nextHit" title="Jump to next match (H)">Next match</button>
+    </div>
+    <div id="pageWrap"><img id="pageImg" alt="PDF page" hidden></div>
+  </section>
+
+  <aside id="side">
+    <div class="card">
+      <h2>Question</h2>
+      <p class="q" id="question">Loading…</p>
+    </div>
+    <div class="card">
+      <h2>Expected answer</h2>
+      <p class="ans" id="answer">—</p>
+      <div class="tokline" id="tokline"></div>
+    </div>
+    <div class="card">
+      <h2>Ref pages</h2>
+      <div class="chips" id="refs"></div>
+      <div class="empty" id="warn" hidden></div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--hl)"></span>value found on page</span>
+        <span><span style="color:var(--bad)">struck</span> = ref the audit says to remove</span>
+        <span><span style="color:var(--ok)">+</span> = ref the audit says to add</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Evidence on this page <span id="evPage" class="pageTag"></span></h2>
+      <ul class="ev" id="evidence"></ul>
+      <div class="empty" id="evEmpty" hidden>No quoted line in the audit for this page.</div>
+    </div>
+    <div class="card">
+      <h2>Audit</h2>
+      <div class="md" id="auditBody"></div>
+    </div>
+    <div class="kbdhint">
+      <kbd>N</kbd>/<kbd>P</kbd> next / previous item · <kbd>←</kbd>/<kbd>→</kbd> page ·
+      <kbd>+</kbd>/<kbd>−</kbd> zoom · <kbd>0</kbd> fit · <kbd>H</kbd> next match ·
+      <kbd>F</kbd> FIX-only · <kbd>1</kbd>–<kbd>9</kbd> jump to ref page
+    </div>
+  </aside>
+</main>
+<div id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+let ITEMS = [], seq = [], si = 0, cur = null, pageIdx = 0, curPage = null, zoom = 1, hitsByPage = {};
+let hitList = [], hitAt = -1, imgMeta = null, filterMode = 'all';
+
+const VERDICT_CLASS = v => v === 'OK' ? 'ok' : v === 'FIX EXPECTED' ? 'bad' : 'fix';
+
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.style.opacity = 1;
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.style.opacity = 0, 1800);
+}
+function esc(s){ return (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function mdInline(s){
+  return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+}
+function pad(p){ return String(p).padStart(1, '0'); }
+
+fetch('api/items?ts=' + Date.now()).then(r => r.json()).then(items => {
+  ITEMS = items;
+  const sel = $('#jump');
+  ITEMS.forEach(it => {
+    const o = document.createElement('option');
+    o.value = it.id; o.textContent = it.id + ' — ' + it.question.slice(0, 42);
+    sel.appendChild(o);
+  });
+  rebuildSeq();
+  loadItem(0);
+});
+
+function rebuildSeq(){
+  seq = ITEMS.map((_, i) => i).filter(i => {
+    const v = ITEMS[i].verdict;
+    if (filterMode === 'all') return true;
+    if (filterMode === 'fix') return v !== 'OK';
+    return v === filterMode;
+  });
+  if (!seq.length) { toast('No items for this filter'); seq = ITEMS.map((_, i) => i); }
+  si = 0;
+}
+
+function loadItem(idx){
+  if (!seq.length) return;
+  si = (idx + seq.length) % seq.length;
+  cur = ITEMS[seq[si]];
+  pageIdx = 0; curPage = null; hitAt = -1;
+  $('#itemId').textContent = cur.id;
+  const v = $('#verdict');
+  v.textContent = cur.verdict; v.className = 'pill ' + VERDICT_CLASS(cur.verdict);
+  $('#co').textContent = cur.ipo_name + ' · ' + cur.symbol;
+  $('#progress').textContent = (si + 1) + ' / ' + seq.length;
+  $('#jump').value = cur.id;
+  $('#question').textContent = cur.question;
+  $('#answer').textContent = cur.expected || '—';
+  $('#tokline').innerHTML = cur.tokens.length
+    ? 'Looking for: ' + cur.tokens.map(t => `<span class="tok">${esc(t)}</span>`).join('')
+    : 'No value to search on this page.';
+  $('#auditBody').innerHTML = mdInline(cur.body || 'No audit section found for this item.');
+  renderChips();
+  hitsByPage = {};
+  $('#refs').dataset.loading = '1';
+  fetch('api/hits/' + encodeURIComponent(cur.id) + '?ts=' + Date.now()).then(r => r.json()).then(h => {
+    hitsByPage = h || {};
+    const total = Object.values(hitsByPage).reduce((a, b) => a + b, 0);
+    const w = $('#warn');
+    if (total === 0 && cur.type === 'numeric') {
+      w.hidden = false;
+      w.textContent = '⚠ No ref page carries the expected number. Check the audit note below.';
+    } else w.hidden = true;
+    renderChips();
+    const best = pickPage();
+    pageIdx = Math.max(0, (cur.page_ref || []).indexOf(best));
+    loadPage(best);
+  }).catch(() => { pageIdx = 0; loadPage(); });
+}
+
+function pickPage(){
+  const refs = cur.page_ref || [];
+  const notes = cur.page_notes || {};
+  const cand = new Set([...refs, ...(cur.proposed_ref || []), ...Object.keys(notes).map(Number)]);
+  if (!cand.size) return null;
+  let best = refs[0] ?? [...cand][0], bestScore = -1;
+  [...cand].forEach(p => {
+    const h = Math.min(hitsByPage[p] || 0, 5);   // repeats add nothing
+    const n = (notes[p] || []).length;
+    const score = (n ? 100 : 0) + h;             // a page the audit quotes wins
+    if (score > bestScore) { bestScore = score; best = p; }
+  });
+  return best;
+}
+
+function renderChips(){
+  const refs = cur.page_ref || [];
+  const prop = cur.proposed_ref;
+  const added = prop ? prop.filter(p => !refs.includes(p)) : [];
+  const removed = prop ? refs.filter(p => !prop.includes(p)) : [];
+  const notes = cur.page_notes || {};
+  const chips = [];
+  refs.forEach(p => {
+    const h = hitsByPage[p];
+    const cls = ['chip'];
+    if (p === curPage) cls.push('cur');
+    if (removed.includes(p)) cls.push('gone');
+    const count = h ? `<span class="n">${h}</span>` : '';
+    const tip = (notes[p] || []).join('\n').slice(0, 400) || (h ? h + ' match(es)' : 'no match');
+    const dot = (notes[p] || []).length ? ' •' : '';
+    chips.push(`<div class="${cls.join(' ')}" data-p="${p}" title="${esc(tip)}">${p}${dot}${count}</div>`);
+  });
+  added.forEach(p => {
+    chips.push(`<div class="chip added" data-p="${p}" title="audit says: add this page">+${p}</div>`);
+  });
+  $('#refs').innerHTML = chips.join('') || '<span class="empty">No ref pages.</span>';
+  $('#refs').querySelectorAll('.chip').forEach(el => {
+    el.onclick = () => {
+      const p = +el.dataset.p;
+      const i = (cur.page_ref || []).indexOf(p);
+      if (i >= 0) { pageIdx = i; loadPage(); }
+      else { loadPageByNumber(p); }
+    };
+  });
+}
+
+function loadPageByNumber(p){
+  // a page the audit proposes (or the refs list does not hold)
+  const refs = cur.page_ref || [];
+  const i = refs.indexOf(p);
+  if (i >= 0) pageIdx = i;
+  loadPage(p);
+}
+
+function loadPage(override){
+  if (!cur) return;
+  const refs = cur.page_ref || [];
+  let p = override ?? refs[pageIdx];
+  if (!p) { showEmpty('No page to show.'); return; }
+  pageIdx = Math.max(0, refs.indexOf(p));
+  curPage = p;
+  hitAt = -1;
+  $('#pageTag').textContent = `PDF page ${p} · ${cur.symbol}`;
+  renderChips();
+  const qs = new URLSearchParams({ t: (cur.tokens || []).join('\n'), dpi: '120' });
+  fetch(`api/page/${cur.symbol}/${p}.json?` + qs).then(async r => {
+    const data = await r.json();
+    if (data.error) { showEmpty('Page ' + p + ': ' + data.error); return; }
+    imgMeta = data; hitList = data.hits || [];
+    const img = $('#pageImg');
+    img.hidden = false;
+    img.onload = () => {
+      applyZoom();
+      if (hitList.length) { hitAt = -1; scrollToHit(0); }
+      else $('#pageWrap').scrollTo({ top: 0, left: 0 });
+    };
+    img.src = data.url;
+    renderEvidence(p);
+    $('#pageTag').textContent = `PDF page ${p} · ${cur.symbol} · ${data.pages} pages` +
+      (data.count ? ` · ${data.count} match(es)` : ' · no match');
+  }).catch(() => showEmpty('Could not render page ' + p + '.'));
+}
+
+function showEmpty(msg){
+  $('#pageImg').hidden = true;
+  $('#pageTag').textContent = msg;
+}
+function applyZoom(){
+  const img = $('#pageImg');
+  img.style.width = zoom === 1 ? '100%' : (zoom * 100) + '%';
+  img.style.maxWidth = 'none';
+  $('#zoomLabel').textContent = Math.round(zoom * 100) + '%';
+}
+function scrollToHit(i){
+  if (!hitList.length) return;
+  hitAt = (i + hitList.length) % hitList.length;
+  const img = $('#pageImg');
+  const h = hitList[hitAt];
+  const f = img.clientWidth / imgMeta.width;   // px per PDF point
+  const wrap = $('#pageWrap');
+  wrap.scrollTo({ top: Math.max(0, h.y * f - wrap.clientHeight * 0.35), left: 0, behavior: 'smooth' });
+  toast('match ' + (hitAt + 1) + '/' + hitList.length + ': ' + h.tok);
+}
+
+function renderEvidence(p){
+  const notes = (cur.page_notes || {})[p] || [];
+  $('#evPage').textContent = '· page ' + p;
+  const ul = $('#evidence');
+  ul.innerHTML = notes.map(n => {
+    const mm = n.match(/^p[\d\/p]+[^:]*:\s*(.*)$/s);
+    const body = mm ? mm[1] : n;
+    return `<li>${mdInline(body)}</li>`;
+  }).join('');
+  $('#evEmpty').hidden = notes.length > 0;
+  ul.hidden = notes.length === 0;
+}
+
+// -------- controls
+$('#prevItem').onclick = () => loadItem(si - 1);
+$('#nextItem').onclick = () => loadItem(si + 1);
+$('#jump').onchange = e => {
+  const idx = ITEMS.findIndex(x => x.id === e.target.value);
+  const sidx = seq.indexOf(idx);
+  if (sidx >= 0) loadItem(sidx); else { filterMode = 'all'; $('#filter').value = 'all'; rebuildSeq(); const k = seq.indexOf(idx); loadItem(k >= 0 ? k : 0); }
+};
+$('#filter').onchange = e => { filterMode = e.target.value; rebuildSeq(); loadItem(0); };
+$('#prevPage').onclick = () => { const r = cur.page_ref || []; if (r.length) { pageIdx = (pageIdx - 1 + r.length) % r.length; loadPage(); } };
+$('#nextPage').onclick = () => { const r = cur.page_ref || []; if (r.length) { pageIdx = (pageIdx + 1) % r.length; loadPage(); } };
+$('#zoomIn').onclick = () => { zoom = Math.min(3, zoom + 0.25); applyZoom(); };
+$('#zoomOut').onclick = () => { zoom = Math.max(0.5, zoom - 0.25); applyZoom(); };
+$('#zoomFit').onclick = () => { zoom = 1; applyZoom(); };
+$('#nextHit').onclick = () => scrollToHit(hitAt + 1);
+$('#pageImg').onclick = () => { zoom = zoom >= 2 ? 1 : zoom + 0.35; applyZoom(); };
+
+document.addEventListener('keydown', e => {
+  if (/^(input|select|textarea)$/i.test(e.target.tagName)) return;
+  const k = e.key.toLowerCase();
+  if (k === 'n' || k === 'j' || k === 'arrowdown') { e.preventDefault(); loadItem(si + 1); return; }
+  if (k === 'p' || k === 'k' || k === 'arrowup') { e.preventDefault(); loadItem(si - 1); return; }
+  if (k === 'arrowleft') { e.preventDefault(); $('#prevPage').click(); return; }
+  if (k === 'arrowright') { e.preventDefault(); $('#nextPage').click(); return; }
+  if (k === 'h') { e.preventDefault(); scrollToHit(hitAt + 1); return; }
+  if (k === '+' || k === '=') { e.preventDefault(); $('#zoomIn').click(); return; }
+  if (k === '-') { e.preventDefault(); $('#zoomOut').click(); return; }
+  if (k === '0') { e.preventDefault(); zoom = 1; applyZoom(); return; }
+  if (k === 'f') { e.preventDefault(); const s = $('#filter'); s.value = s.value === 'fix' ? 'all' : 'fix'; s.onchange({ target: s }); return; }
+  if (/^[1-9]$/.test(k)) { e.preventDefault(); const r = cur.page_ref || []; const p = r[+k - 1]; if (p) { pageIdx = +k - 1; loadPage(); } }
+});
+</script>
+</body>
+</html>

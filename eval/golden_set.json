@@ -113,8 +113,6 @@
       27,
       30,
       31,
-      238,
-      269,
       274,
       275,
       425
@@ -232,8 +230,6 @@
     "page_ref": [
       147,
       149,
-      242,
-      248,
       256,
       405
     ],
@@ -301,12 +297,10 @@
     "question": "What was BLS Polymers' revenue CAGR from FY24 to FY26?",
     "expected_answer": "8.59% (computed from revenue from operations of Rs 29,635.83 lakhs in FY24 and Rs 34,942.83 lakhs in FY26)",
     "page_ref": [
-      51,
       89,
-      137,
-      346,
-      355,
-      407
+      147,
+      256,
+      405
     ],
     "status": "VERIFIED"
   },
@@ -496,10 +490,7 @@
     "expected_answer": "Amber Enterprises India Limited, 19.97% of revenue from operations",
     "page_ref": [
       41,
-      128,
       272,
-      401,
-      402,
       466
     ],
     "status": "VERIFIED"
@@ -534,9 +525,6 @@
     "page_ref": [
       1,
       3,
-      8,
-      9,
-      61,
       97,
       98,
       146,
@@ -642,14 +630,10 @@
       141,
       242,
       248,
-      343,
       401,
       402,
       417,
       420,
-      422,
-      423,
-      447,
       449,
       452
     ],
@@ -703,8 +687,13 @@
     "question": "What was Bombay Coated and Special Steels' revenue CAGR from FY24 to FY26?",
     "expected_answer": "29.50% (computed from revenue from operations of Rs 7,552.59 million in FY24 and Rs 12,668.18 million in FY26)",
     "page_ref": [
+      70,
       91,
-      344
+      137,
+      241,
+      248,
+      417,
+      420
     ],
     "status": "VERIFIED"
   },
@@ -905,8 +894,7 @@
     "page_ref": [
       1,
       3,
-      118,
-      536
+      118
     ],
     "status": "VERIFIED"
   },
@@ -942,7 +930,6 @@
       17,
       102,
       128,
-      133,
       164,
       165,
       166,
@@ -1011,20 +998,12 @@
     "question": "What was Crystal Crop Protection's PAT margin for FY26?",
     "expected_answer": "4.56% of total income",
     "page_ref": [
-      40,
-      87,
-      104,
-      106,
       191,
       196,
       303,
-      311,
       315,
       467,
-      470,
-      500,
-      505,
-      509
+      500
     ],
     "status": "VERIFIED"
   },
@@ -1053,7 +1032,9 @@
     "expected_answer": "Rs 8,200.39 million (non-current Rs 2,642.18 million + current Rs 5,558.21 million)",
     "page_ref": [
       104,
-      105
+      105,
+      467,
+      468
     ],
     "status": "VERIFIED"
   },
@@ -1082,14 +1063,9 @@
     "question": "What was Crystal Crop Protection's return on net worth (RoNW) for FY26?",
     "expected_answer": "7.14%",
     "page_ref": [
-      55,
-      72,
-      109,
       189,
       190,
-      465,
-      511,
-      512
+      465
     ],
     "status": "VERIFIED"
   },
@@ -1153,6 +1129,8 @@
       28,
       31,
       63,
+      119,
+      149,
       150,
       151,
       154,
@@ -1160,7 +1138,9 @@
       215,
       244,
       251,
-      269
+      269,
+      270,
+      273
     ],
     "status": "VERIFIED"
   },
@@ -1175,13 +1155,18 @@
     "expected_answer": "Rs 1,164.03 lakhs",
     "page_ref": [
       63,
+      119,
+      149,
       215,
       226,
       252,
       253,
       263,
       264,
-      269
+      265,
+      269,
+      270,
+      275
     ],
     "status": "VERIFIED"
   },
@@ -1331,9 +1316,11 @@
     "expected_answer": "Rs 1,689.17 lakhs",
     "page_ref": [
       119,
+      149,
       253,
       265,
-      269
+      269,
+      293
     ],
     "status": "VERIFIED"
   },
@@ -1392,7 +1379,7 @@
     "split": "tuning",
     "type": "numeric",
     "question": "What were HGS (India)'s total borrowings as at March 31, 2026?",
-    "expected_answer": "Rs 0.01 lakhs (short-term cash credit from Canara Bank per the restated statement of short-term borrowings on page 229; shown as nil on page 62)",
+    "expected_answer": "Nil. HGS (India) had no borrowings as at March 31, 2026 (long-term and short-term both nil, p62 and Note 6 on p229). The Rs 0.01 lakh Canara Bank cash credit appears only in the March 31, 2025 column.",
     "page_ref": [
       62,
       229
@@ -1409,7 +1396,11 @@
     "question": "What was HGS (India)'s revenue CAGR from FY24 to FY26?",
     "expected_answer": "12.83% (computed from revenue from operations of Rs 3,547.74 lakhs in FY24 and Rs 4,516.41 lakhs in FY26)",
     "page_ref": [
-      119
+      63,
+      119,
+      149,
+      215,
+      269
     ],
     "status": "VERIFIED"
   },
@@ -1426,8 +1417,6 @@
       118,
       119,
       149,
-      224,
-      225,
       253,
       265,
       269
@@ -1501,6 +1490,8 @@
       220,
       221,
       240,
+      325,
+      410,
       485,
       487,
       489,
@@ -1527,6 +1518,8 @@
       221,
       240,
       241,
+      325,
+      326,
       489,
       518
     ],
@@ -1598,16 +1591,10 @@
     "expected_answer": "The President of India, acting through the Ministry of Coal, Government of India, and Coal India Limited",
     "page_ref": [
       6,
-      46,
       112,
       114,
-      288,
-      294,
-      298,
       306,
-      309,
-      477,
-      603
+      309
     ],
     "status": "VERIFIED"
   },
@@ -1772,7 +1759,6 @@
       199,
       334,
       335,
-      367,
       444,
       445
     ],
@@ -1788,21 +1774,12 @@
     "question": "What was Mahanadi Coalfields' revenue CAGR from FY24 to FY26?",
     "expected_answer": "(1.73)%, i.e. an annual decline of 1.73%",
     "page_ref": [
-      25,
       128,
       133,
-      176,
       198,
       211,
       221,
-      222,
-      231,
-      238,
-      240,
-      260,
-      263,
-      481,
-      512
+      240
     ],
     "status": "VERIFIED"
   },
