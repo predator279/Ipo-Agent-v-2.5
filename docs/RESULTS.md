@@ -748,3 +748,35 @@ Judge agreement with `manual_judge` (metric >= 0.5 = pass):
 | faithfulness | 80 | 0.9125 | 0.9886 | 0.9048 |
 
 Judge errors: 0. Judge `gemini-3.5-flash-lite` (D-044); diagnostic only (D-043).
+
+### R-015 RAGAS — `rerank12-20261209T234644.json` (2026-12-12)
+
+| Group | context_recall | context_precision | faithfulness |
+|---|---|---|---|
+| **overall** | 0.917 (n=70) | 0.505 (n=70) | 0.688 (n=80) |
+| derived | 0.800 (n=5) | 0.412 (n=5) | 0.817 (n=5) |
+| numeric | 0.906 (n=46) | 0.464 (n=46) | 0.681 (n=46) |
+| qualitative | 0.974 (n=19) | 0.627 (n=19) | 0.553 (n=19) |
+| unanswerable | — | — | 0.914 (n=10) |
+
+RAGAS agreement with `manual_judge` (metric >= 0.5 = pass):
+
+| Metric | n | agree | mean when manual=1 | mean when manual=0 |
+|---|---|---|---|---|
+| context_recall | 70 | 0.9429 | 0.9841 | 0.3095 |
+| context_precision | 70 | 0.5286 | 0.5372 | 0.2109 |
+| faithfulness | 80 | 0.6375 | 0.6648 | 0.9333 |
+
+Side by side with R-014 (same run file, same judge model):
+
+| Group | context_recall own | context_recall RAGAS | context_precision own | context_precision RAGAS | faithfulness own | faithfulness RAGAS |
+|---|---|---|---|---|---|---|
+| **overall** | 0.909 | 0.917 | 0.505 | 0.505 | 0.981 | 0.688 |
+| derived | 0.933 | 0.800 | 0.452 | 0.412 | 1.000 | 0.817 |
+| numeric | 0.880 | 0.906 | 0.447 | 0.464 | 0.967 | 0.681 |
+| qualitative | 0.974 | 0.974 | 0.661 | 0.627 | 1.000 | 0.553 |
+| unanswerable | — | — | — | — | 1.000 | 0.914 |
+
+Items where the two judges differ by >= 0.5 on a metric: 31.
+Claude spot-check (20 items in `ragas_spotcheck-rerank12-20261209T234644-20261212T192604.json`, checked against the retrieved chunk text): context_recall 20/20 plausible; faithfulness 14/20 agree. The 6 misses are all RAGAS faithfulness = 0.0 on correct, short answers whose figure is verbatim in a retrieved chunk (MAHACOAL-18, CRYSTALCP-04, BLSPOLY-12, HGSINDIALT-12, CRYSTALCP-02, BCSSL-01); re-scoring 3 of them with the page citations stripped still gave 0.0, so it is not the page numbers. Across all 80 items, 18 manual passes get faithfulness 0.0, which is why RAGAS faithfulness (0.688) sits far below R-014 (0.981) and is higher for manual fails (0.93) than for passes (0.66). Known items: MAHACOAL-02 gets RAGAS context_recall 0.0 although the figure is in chunks 3 and 7 (D-047), and MAHACOAL-15's arithmetic error gets faithfulness 1.0. Reading: RAGAS context_recall agrees with R-014 and the manual verdicts; RAGAS faithfulness from this judge is not reliable here. context_precision was not hand-checked (rank-weighted).
+Judge errors: 0. Judge `gemini-3.5-flash-lite` via the OpenAI-compatible endpoint (D-049); ragas 0.4.4; diagnostic only (D-043).

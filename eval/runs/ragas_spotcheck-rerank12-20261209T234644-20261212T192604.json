@@ -1,0 +1,362 @@
+[
+  {
+    "id": "BLSPOLY-17",
+    "group": "numeric",
+    "manual_judge": 1,
+    "context_recall": 1.0,
+    "context_precision": 0.5889,
+    "faithfulness": 1.0,
+    "errors": {},
+    "skipped": false,
+    "own": {
+      "context_recall": 1.0,
+      "context_precision": 0.5888888888888889,
+      "faithfulness": 1.0
+    },
+    "question": "What was BLS Polymers' return on net worth (RoNW) for FY26?",
+    "expected_answer": "28.45%",
+    "answer": "Based on the provided RHP excerpts, BLS Polymers' Return on Net Worth (RoNW) for **Fiscal 2026** was **28.45%** (page 145). \n\nAdditional context regarding RoNW from the financial metrics:\n* **Fiscal 2025:** 31.11% (page 145)\n* **Fiscal 2024:** 16.06% (page 145)\n* **Period ended June 30, 2026:** 9.73% (*not annualised*) (page 147)\n* **Weighted Average RoNW:** 27.27% (page 145)"
+  },
+  {
+    "id": "MAHACOAL-18",
+    "group": "qualitative",
+    "manual_judge": 1,
+    "context_recall": 1.0,
+    "context_precision": 1.0,
+    "faithfulness": 0.0,
+    "errors": {},
+    "skipped": false,
+    "own": {
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1.0
+    },
+    "question": "Who is the registrar to the Mahanadi Coalfields offer?",
+    "expected_answer": "KFin Technologies Limited",
+    "answer": "Based on the provided excerpts, the Registrar to the Offer is **KFin Technologies Limited** (page 12)."
+  },
+  {
+    "id": "MAHACOAL-05",
+    "group": "numeric",
+    "manual_judge": 1,
+    "context_recall": 1.0,
+    "context_precision": 0.8711,
+    "faithfulness": 1.0,
+    "errors": {},
+    "skipped": false,
+    "own": {
+      "context_recall": 1.0,
+      "context_precision": 0.7088888888888889,
+      "faithfulness": 1.0
+    },
+    "question": "What share of revenue came from the top ten customers in the six months ended September 30, 2026?",
+    "expected_answer": "51.95% of revenue from operations",
+    "answer": "Based on the provided excerpts, the top 10 customers accounted for **51.95%** of the revenue from operations for the six months period ended September 30, 2026 (page 30). In absolute terms, revenue from the top 10 customers was ₹83,600.45 million during this period (page 30)."
+  },
+  {
+    "id": "BCSSL-20",
+    "group": "unanswerable",
+    "manual_judge": 1,
+    "context_recall": null,
+    "context_precision": null,
+    "faithfulness": 1.0,
+    "errors": {},
+    "skipped": false,
+    "own": {
+      "context_recall": null,
+      "context_precision": null,
+      "faithfulness": 1.0
+    },
+    "question": "What is the P/E ratio at the upper end of the Bombay Coated and Special Steels price band?",
+    "expected_answer": "Not disclosed in this RHP; the price band is Rs [●] and the P/E at the cap price is shown as [?].",
+    "answer": "Based on the provided RHP excerpts, the specific Price to Earnings (P/E) ratio at the upper end of the Price Band for Bombay Coated and Special Steels Limited is currently denoted as **[●]\\*** (to be computed after the finalization of the price band) (pages 78, 135, 136). \n\nHowever, the RHP provides the following related industry peer group P/E metrics (certified by statutory auditors Shah, Shah & Shah as of October 21, 2026) for comparison:\n\n| Peer Group P/E Metric | P/E Ratio |\n|---|---|\n| Highest | 98.54 |\n| Lowest | 14.98 |\n| Industry Composite | 48.18 |\n\n*(Source: page 135)*"
+  },
+  {
+    "id": "CRYSTALCP-04",
+    "group": "numeric",
+    "manual_judge": 1,
+    "context_recall": 1.0,
+    "context_precision": 0.3333,
+    "faithfulness": 0.0,
+    "errors": {},
+    "skipped": false,
+    "own": {
+      "context_recall": 1.0,
+      "context_precision": 0.3333333333333333,
+      "faithfulness": 1.0
+    },
+    "question": "What profit did Crystal Crop Protection report for the three months ended June 30, 2026?",
+    "expected_answer": "Rs 1,357.83 million",
+    "answer": "Based on the provided excerpts, Crystal Crop Protection reported the following profit metrics for the three months ended June 30, 2026:\n\n* **Profit Before Tax (PBT):** ₹1,822.97 million (pages 108, 511)\n* **Profit Before Exceptional Item, Share of Loss of Associates and Tax:** ₹1,823.99 million (page 502)\n* **Profit for the Period:** ₹1,357.83 million (page 502)"
+  },
+  {
+    "id": "CRYSTALCP-01",
+    "group": "numeric",
+    "manual_judge": 1,
+    "context_recall": 1.0,
+    "context_precision": 0.1,
+    "faithfulness": 1.0,
+    "errors": {},
+    "skipped": false,
+    "own": {
+      "context_recall": 1.0,
+      "context_precision": 0.1,
+      "faithfulness": 1.0
+    },
+    "question": "What was Crystal Crop Protection's revenue from operations in FY26?",
+    "expected_answer": "Rs 31,519.68 million",
+    "answer": "Based on the provided RHP excerpts, Crystal Crop Protection's revenue from operations for the financial year ended March 31, 2026 (FY26) was **₹31,519.68 million** (page 82)."
+  },
+  {
+    "id": "CRYSTALCP-07",
+    "group": "qualitative",
+    "manual_judge": 1,
+    "context_recall": 1.0,
+    "context_precision": 0.125,
+    "faithfulness": 1.0,
+    "errors": {},
+    "skipped": false,
+    "own": {
+      "context_recall": 1.0,
+      "context_precision": 0.125,
+      "faithfulness": 1.0
+    },
+    "question": "What is Crystal Crop Protection's CIN and where is its registered office?",
+    "expected_answer": "CIN U72100GJ1994PLC097033; registered office at 206, 2nd Floor, Span Trade Centre, Opp. Kochrab Gandhi Ashram, Near Paldi Char Rasta, Ashram Road, Ellisbridge, Ahmedabad 380006, Gujarat",
+    "answer": "Based on the provided RHP excerpts:\n\n* **Corporate Identification Number (CIN):** U72100GJ1994PLC097033 (page 118)\n* **Registered Office Address:** \n  Crystal Crop Protection Limited, 206, 2nd Floor, Span Trade Centre, Opp. Kochrab Gandhi Ashram, Near Paldi Char Rasta, Ashram Road, Ellisbridge, Ahmedabad 380 006, Gujarat, India (page 118)."
+  },
+  {
+    "id": "BLSPOLY-12",
+    "group": "numeric",
+    "manual_judge": 1,
+    "context_recall": 1.0,
+    "context_precision": 0.2361,
+    "faithfulness": 0.0,
+    "errors": {},
+    "skipped": false,
+    "own": {
+      "context_recall": 1.0,
+      "context_precision": 0.2361111111111111,
+      "faithfulness": 1.0
+    },
+    "question": "What was BLS Polymers' EBITDA margin for FY26?",
+    "expected_answer": "13.33%",
+    "answer": "Based on the provided RHP excerpts, BLS Polymers' EBITDA margin for Fiscal 2026 was **13.33%** (page 405)."
+  },
+  {
+    "id": "HGSINDIALT-12",
+    "group": "numeric",
+    "manual_judge": 1,
+    "context_recall": 1.0,
+    "context_precision": 1.0,
+    "faithfulness": 0.0,
+    "errors": {},
+    "skipped": false,
+    "own": {
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1.0
+    },
+    "question": "What was HGS (India)'s EBITDA margin for FY26?",
+    "expected_answer": "37.40%",
+    "answer": "Based on the RHP excerpts, the EBITDA margin for the company was **37.40%** for the fiscal year ended March 31, 2026 (FY 2025-26) (pages 119, 149, 269)."
+  },
+  {
+    "id": "CRYSTALCP-09",
+    "group": "qualitative",
+    "manual_judge": 0,
+    "context_recall": 0.5,
+    "context_precision": 0.0,
+    "faithfulness": 1.0,
+    "errors": {},
+    "skipped": false,
+    "own": {
+      "context_recall": 0.5,
+      "context_precision": 0.75,
+      "faithfulness": 1.0
+    },
+    "question": "What are the fresh issue and offer for sale sizes in the Crystal Crop Protection offer?",
+    "expected_answer": "Fresh issue of up to Rs 3,550.03 million and an offer for sale of up to 3,702,694 equity shares",
+    "answer": "Based on the provided RHP excerpts, here are the details regarding the Fresh Issue and Offer for Sale sizes for Crystal Crop Protection Limited:\n\n* **Fresh Issue Size:** Revised up to **₹ 3,550.03 million** (pages 17, 102, 164). The company also undertook a Pre-IPO placement aggregating to **₹ 842.87 million**, which was reduced from the original size of the Fresh Issue (pages 17, 102, 164).\n* **Offer for Sale (OFS) Size:** The specific monetary or share size of the Offer for Sale is indicated as `[●]` (pages 1, 16), as the exact aggregate amount is not specified in the numerical excerpts. However, it is noted that the OFS consists of Equity Shares offered by the Promoter Selling Shareholder, who will be entitled to the proceeds after deducting expenses and relevant taxes (pages 102, 164, 562). The company will not receive any proceeds from the Offer for Sale (pages 102, 164)."
+  },
+  {
+    "id": "HGSINDIALT-15",
+    "group": "numeric",
+    "manual_judge": 0,
+    "context_recall": 0.6667,
+    "context_precision": 0.5,
+    "faithfulness": 1.0,
+    "errors": {},
+    "skipped": false,
+    "own": {
+      "context_recall": 0.0,
+      "context_precision": 0.0,
+      "faithfulness": 1.0
+    },
+    "question": "What were HGS (India)'s total borrowings as at March 31, 2026?",
+    "expected_answer": "Nil. HGS (India) had no borrowings as at March 31, 2026 (long-term and short-term both nil, p62 and Note 6 on p229). The Rs 0.01 lakh Canara Bank cash credit appears only in the March 31, 2025 column.",
+    "answer": "Based on the provided Red Herring Prospectus excerpts, exact figures for total borrowings as at March 31, 2026, are not explicitly stated as a standalone balance sheet total. However, the available financial data outlines related borrowing and cash flow figures:\n\n* **Net Total Borrowings (Net of Repayment):** For the financial year ended March 31, 2026, the net total borrowings (net of repayment) was **₹nil** (page 294). For the financial year ended March 31, 2025, it was **₹0.01 lakh** (page 294).\n* **Borrowing Approvals:** An Extra Ordinary General Meeting held on March 11, 2026, passed a special resolution under Section 180(1)(c) of the Companies Act, 2013, enabling the Board of Directors to borrow sums of money as deemed fit for the business, even if borrowings exceed paid-up capital and free reserves (page 187).\n\nIf you are looking for specific line items from the Restated Statement of Short Term Borrowings or long-term borrowings, those figures are not present in the provided excerpts."
+  },
+  {
+    "id": "HGSINDIALT-04",
+    "group": "numeric",
+    "manual_judge": 0,
+    "context_recall": 0.0,
+    "context_precision": 0.0,
+    "faithfulness": 0.8333,
+    "errors": {},
+    "skipped": false,
+    "own": {
+      "context_recall": 0.0,
+      "context_precision": 0.0,
+      "faithfulness": 1.0
+    },
+    "question": "What was the profit for the month ended April 30, 2026?",
+    "expected_answer": "Rs 111.20 lakhs",
+    "answer": "Based on the provided excerpts, the exact profit (PAT) for the one-month period ended April 30, 2026, is not mentioned. However, the available financial highlights for that period include:\n\n* **Total Income:** ₹378.60 Lakhs (page 272)\n* **Revenue from Operations:** ₹310.59 Lakhs (page 272)\n* **Other Income:** ₹68.01 Lakhs (page 272)\n* **Operating Profit (EBITDA):** ₹157.82 Lakhs (page 293)\n* **Net Worth:** ₹9,041.34 Lakhs (page 293)"
+  },
+  {
+    "id": "MAHACOAL-06",
+    "group": "qualitative",
+    "manual_judge": 1,
+    "context_recall": 1.0,
+    "context_precision": 0.8304,
+    "faithfulness": 1.0,
+    "errors": {},
+    "skipped": false,
+    "own": {
+      "context_recall": 1.0,
+      "context_precision": 0.8303571428571428,
+      "faithfulness": 1.0
+    },
+    "question": "Who are the promoters of Mahanadi Coalfields?",
+    "expected_answer": "The President of India, acting through the Ministry of Coal, Government of India, and Coal India Limited",
+    "answer": "Based on the provided Red Herring Prospectus excerpts, the promoters of the company are:\n\n* **The President of India**, acting through the Ministry of Coal, Government of India (page 6, 306)\n* **Coal India Limited** (page 6, 306)"
+  },
+  {
+    "id": "BLSPOLY-20",
+    "group": "unanswerable",
+    "manual_judge": 1,
+    "context_recall": null,
+    "context_precision": null,
+    "faithfulness": 1.0,
+    "errors": {},
+    "skipped": false,
+    "own": {
+      "context_recall": null,
+      "context_precision": null,
+      "faithfulness": 1.0
+    },
+    "question": "What is the P/E ratio at the upper end of the BLS Polymers price band?",
+    "expected_answer": "Not disclosed in this RHP; the price band is Rs [●] and the P/E at the cap price is shown as [?].",
+    "answer": "Based on the provided Red Herring Prospectus excerpts, the P/E ratio at the higher end of the price band is currently listed as `[●]` (to be updated at the Prospectus stage) for Basic EPS as at March 31, 2026 (page 144). \n\nFor context regarding industry peers, the Industry Price / Earning (P/E) ratio details are as follows:\n\n| Particulars Industry | P/E ratio |\n|---|---|\n| Highest | 46.25 |\n| Lowest | 12.97 |\n| Average | 24.59 |\n\n*(Source: Page 144)*"
+  },
+  {
+    "id": "CRYSTALCP-02",
+    "group": "numeric",
+    "manual_judge": 1,
+    "context_recall": 1.0,
+    "context_precision": 1.0,
+    "faithfulness": 0.0,
+    "errors": {},
+    "skipped": false,
+    "own": {
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1.0
+    },
+    "question": "What was Crystal Crop Protection's profit for FY26?",
+    "expected_answer": "Rs 1,449.14 million",
+    "answer": "Based on the provided RHP excerpts, the company reported a profit for the year of **₹1,449.14 million** for the Financial Year 2026 (page 506)."
+  },
+  {
+    "id": "BCSSL-16",
+    "group": "derived",
+    "manual_judge": 1,
+    "context_recall": 1.0,
+    "context_precision": 0.2,
+    "faithfulness": 0.6667,
+    "errors": {},
+    "skipped": false,
+    "own": {
+      "context_recall": 0.6666666666666666,
+      "context_precision": 0.2,
+      "faithfulness": 1.0
+    },
+    "question": "What was Bombay Coated and Special Steels' revenue CAGR from FY24 to FY26?",
+    "expected_answer": "29.50% (computed from revenue from operations of Rs 7,552.59 million in FY24 and Rs 12,668.18 million in FY26)",
+    "answer": "Based on the provided excerpts, the company's revenue from operations for the relevant fiscal years is as follows:\n\n- **Fiscal 2024:** ₹7,552.59 million (page 325)\n- **Fiscal 2026:** ₹12,668.18 million (page 325)\n\n### CAGR Calculation\n\n$$\\text{CAGR} = \\left( \\frac{\\text{Revenue}_{\\text{FY26}}}{\\text{Revenue}_{\\text{FY24}}} \\right)^{\\frac{1}{2}} - 1$$\n\n$$\\text{CAGR} = \\left( \\frac{12,668.18}{7,552.59} \\right)^{0.5} - 1 \\approx (1.6773)^{0.5} - 1 \\approx 1.295 - 1 = 29.5\\%$$\n\nThe revenue compound annual growth rate (CAGR) from FY24 to FY26 is approximately **29.5%**."
+  },
+  {
+    "id": "CRYSTALCP-11",
+    "group": "numeric",
+    "manual_judge": 1,
+    "context_recall": 1.0,
+    "context_precision": 0.1548,
+    "faithfulness": 1.0,
+    "errors": {},
+    "skipped": false,
+    "own": {
+      "context_recall": 1.0,
+      "context_precision": 0.15476190476190477,
+      "faithfulness": 1.0
+    },
+    "question": "What was Crystal Crop Protection's EBITDA for FY26?",
+    "expected_answer": "Rs 4,562.29 million",
+    "answer": "Based on the company's Red Herring Prospectus (RHP), Crystal Crop Protection's EBITDA for the financial year ended March 31, 2026 (FY26) was **₹4,562.29 million** (page 466). \n\n*(Note: The RHP also reports an Adjusted EBITDA of **₹4,771.69 million** for FY26 after factoring in fair value losses of ₹209.40 million; page 466).*"
+  },
+  {
+    "id": "BCSSL-09",
+    "group": "qualitative",
+    "manual_judge": 1,
+    "context_recall": 1.0,
+    "context_precision": 1.0,
+    "faithfulness": 1.0,
+    "errors": {},
+    "skipped": false,
+    "own": {
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1.0
+    },
+    "question": "What is the size of the fresh issue and is there an offer for sale?",
+    "expected_answer": "Fresh issue of up to Rs 1,830.57 million; no offer for sale",
+    "answer": "Based on the provided Red Herring Prospectus excerpts:\n\n* **Fresh Issue Size:** The fresh issue aggregates up to **₹1,830.57 million** (pages 1, 14, 3).\n* **Offer for Sale (OFS):** The Offer for Sale is **Not Applicable** (page 1)."
+  },
+  {
+    "id": "HGSINDIALT-05",
+    "group": "numeric",
+    "manual_judge": 1,
+    "context_recall": 1.0,
+    "context_precision": 0.1667,
+    "faithfulness": 1.0,
+    "errors": {},
+    "skipped": false,
+    "own": {
+      "context_recall": 1.0,
+      "context_precision": 0.3333333333333333,
+      "faithfulness": 1.0
+    },
+    "question": "What was the basic earnings per share for FY26?",
+    "expected_answer": "Rs 13.64 per equity share of face value Rs 10",
+    "answer": "Based on the provided RHP excerpts, the basic and diluted earnings per share (EPS) for **FY 2025-26** (March 31, 2026) was **₹13.64** (page 265)."
+  },
+  {
+    "id": "BCSSL-01",
+    "group": "numeric",
+    "manual_judge": 1,
+    "context_recall": 1.0,
+    "context_precision": 0.5195,
+    "faithfulness": 0.0,
+    "errors": {},
+    "skipped": false,
+    "own": {
+      "context_recall": 1.0,
+      "context_precision": 0.5194805194805194,
+      "faithfulness": 1.0
+    },
+    "question": "What was Bombay Coated and Special Steels' revenue from operations in FY26?",
+    "expected_answer": "Rs 12,668.18 million",
+    "answer": "Based on the provided excerpts, Bombay Coated and Special Steels' revenue from operations in Fiscal 2026 was **₹12,668.18 million** (pages 78, 325)."
+  }
+]

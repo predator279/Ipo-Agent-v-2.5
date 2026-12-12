@@ -158,11 +158,11 @@
 - **Command:** `.venv\Scripts\python -m pytest tests/test_rag_metrics.py -v` then `.venv\Scripts\python -m eval.rag_metrics --run eval/runs/rerank12-20261209T234644.json`
 - **Done gate:** tests pass; Run 9b scored; baseline row (overall + per group, judge agreement with `manual_judge`) in `docs/RESULTS.md`; 15-20 verdicts dumped for the spot-check.
 
-### Slice 7-eval-b — RAGAS Report (`D-043`, `D-044`)
+### Slice 7-eval-b — RAGAS Report (`D-043`, `D-044`, `D-048`, `D-049`, `D-050`) — ✅ done (2026-12-12)
 - **Goal:** Add `ragas` (version checked on PyPI and pinned, with your OK before install) and run Faithfulness, ContextRecall, ContextPrecision on the Run 9b file with the Gemini judge; side-by-side table with 7-eval-a; Claude spot-checks 15-20 judge verdicts.
 - **Req IDs:** `R-015`.
-- **Files:** `eval/ragas_report.py` (new), `tests/test_ragas_report.py` (new), `requirements.txt` (dev section), `docs/RESULTS.md`.
-- **Command:** `.venv\Scripts\python -m pytest tests/test_ragas_report.py -v` then `.venv\Scripts\python -m eval.ragas_report --run eval/runs/rerank12-20261209T234644.json`
+- **Files:** `eval/ragas_report.py` (new), `tests/test_ragas_report.py` (new), `requirements-ragas.txt` (D-048), `docs/RESULTS.md`.
+- **Command:** `.venv\Scripts\python -m pytest tests/test_ragas_report.py -v` then `.venv-ragas\Scripts\python -m eval.ragas_report --run eval/runs/rerank12-20261209T234644.json` (ragas only in `.venv-ragas`, D-048)
 - **Done gate:** tests pass; RAGAS row and side-by-side table with spot-check agreement in `docs/RESULTS.md`.
 
 ### Slice 7a — Hold-Out Eval
