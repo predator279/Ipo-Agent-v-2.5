@@ -1,7 +1,7 @@
 # STATE
 
-Phase: Stage 2 — Slice 5d complete: reranker kept, default on for hybrid, `manual_judge` 88.75% -> 91.25% (Run 9/9b, D-042); next: Slice 7-pre (golden page_ref audit), then Slice 7a (hold-out)
-Last updated: 2026-12-10
+Phase: Stage 2 — Slice 5d complete: reranker kept, default on for hybrid, `manual_judge` 88.75% -> 91.25% (Run 9/9b, D-042); next: Slice 7a (hold-out; Slice 7-pre page_ref audit done 2026-12-11)
+Last updated: 2026-12-11
 
 ## Decided (one line each, with ID)
 - D-001: Systemic root causes verified — corrigendum PDF filtering (rhp_agent), Mistral 402 + silent empty extraction caching (ipo_extractor), and dense-only MMR k=8 table recall (api/function_app); TOC selection, Qdrant partial uploads, collection naming, and embeddings ruled out.
@@ -36,7 +36,7 @@ Last updated: 2026-12-10
 - D-035: hybrid = dense top-24 + bm25 top-24, RRF, top-8 (own `query_points`); `exp_hyb_` (and `v2_`) use named `dense` + `sparse` (IDF) vectors.
 - D-036/D-037: reranker tried and dropped (latency); hybrid returns top 12, no MMR.
 - D-038: retrieval query rewrite (own name dropped, FYxx expanded; the answer model keeps the original question).
-- D-039: golden fix BCSSL-12 (6.80%) and HGSINDIALT-15 (0.01 lakh, p229); BCSSL-12 re-scored in Runs 2 and 3; full page_ref audit before 7a.
+- D-039: golden fix BCSSL-12 (6.80%); HGSINDIALT-15 corrected 2026-12-11 to Nil at 31 March 2026 (0.01 lakh is the 31 March 2025 column); BCSSL-12 re-scored in Runs 2 and 3; page_ref audit applied 2026-12-11 (23 tuning items), BCSSL-16 kept at 29.50%.
 - D-040: rewrite kept, `QUERY_REWRITE` defaults to on; p95 +1.2 s accepted as answer-model noise.
 - D-042: reranker re-enabled on rewrite + top 12 (pool 24, rewritten query, length-sorted batches of 4); `ENABLE_RERANKER` unset = on for hybrid, off for dense; Run 9/9b 73/73 vs 71/71, step 2 39 -> 43; rerank p95 ~190 ms over the gate accepted.
 - D-041: fix the Run 3 failures one change at a time, each measured on all 80 items with regressions listed before keep/drop (renumbered from a duplicate D-038).
@@ -84,7 +84,7 @@ Used by: Slice 1 (a) `exp_base_*` ingest, Slice 2a golden set, Slice 3 extractio
 - Recommendation: keep the CPU embedding path for now; pursue GPU embedding only as a separate, measured follow-up if you want it. Do not mix it into the `exp_tbl_` re-ingest.
 
 ## Next step
-- Next: Slice 7-pre (golden page_ref audit), then Slice 7a (hold-out; `holdout` mode must first move to `exp_hyb_`, hybrid, k=12, rewrite on, reranker on). Run 9/9b leaves 7 wrong: CRYSTALCP-05/-09, HGSINDIALT-04/-11/-15, MAHACOAL-02/-15.
+- Next: Slice 7a (hold-out; `holdout` mode must first move to `exp_hyb_`, hybrid, k=12, rewrite on, reranker on). Slice 7-pre done 2026-12-11: 23 tuning items re-checked and fixed, D-039 corrected, BCSSL-16 kept at 29.50%. Run 9/9b leaves 7 wrong: CRYSTALCP-05/-09, HGSINDIALT-04/-11/-15, MAHACOAL-02/-15.
 - Slice 6j spike done (D-025): the Run 5 misreads come from ingest, not the table engine — the Pass 2 page check skips ~70% of table pages (all 15 KPI target pages), HGS p119 is dropped as a skip page, `_repair_table` crashes are swallowed. Human-labelled page benchmark in `spikes/table_gt/` (uncommitted); spike script `spikes/borderless_tables.py` (uncommitted).
 - Manual judge pass on all 80 Run 5 answers: **done** — `manual_judge` row in RESULTS.md filled (35/77 = 0.4545; 3 MAHACOAL transport errors excluded from the 77 scorable items). Qualitative 11/19 = 0.5789, unanswerable 10/10 = 1.0000, numeric 14/48 = 0.2917.
 - MAHACOAL pkl/cache consistency (optional): the Run 5 MAHACOAL re-ingest ran with `--recreate` after the Qdrant key rotation, deleted a stale 2,950-point duplicate, then parsed MAHACOAL fresh — the on-disk pkl was deleted before this rebuild (the only MAHACOAL pkl deletion in this thread), so `_repair_table` actually ran on MAHACOAL's PDF here and the Qdrant upload was a first-time parse. The 4 other exp_tbl pkls on disk (BLS/BCSSL/CRYSTALCP/HGS, mtimes 2026-12-05 01:14–01:40) are the post-fix parses used for Run 5 and their Qdrant collections carry the fixed-code results. Qdrant currently reads MAHACOAL back at 3,385 points on `get_collection`, which disagrees with the 5,166 in the rebuild log — scroll confirms 4,058 actual MAHACOAL records are present (the points did land), so the discrepancy is `get_collection` lag on win32, not a lost upload. If a fully clean reproducible state is wanted: re-run `--only MAHACOAL --recreate` fresh so both pkl + Qdrant are rebuilt from the fixed code in one pass.
