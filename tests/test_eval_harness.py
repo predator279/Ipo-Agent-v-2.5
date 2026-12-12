@@ -80,7 +80,7 @@ def test_mode_to_retrieval_mode_map():
     # measure dense on the hybrid index.
     assert ev.retrieval_mode_for("hybrid") == "hybrid"
     assert ev.retrieval_mode_for("rerank") == "hybrid"
-    for mode in ("baseline", "full_parse", "table_parse", "ingest_fix", "header_fix", "holdout"):
+    for mode in ("baseline", "full_parse", "table_parse", "ingest_fix", "header_fix"):
         assert ev.retrieval_mode_for(mode) == "dense"
 
 
@@ -93,7 +93,7 @@ def test_build_payload_records_retrieval_mode(monkeypatch):
 def test_mode_to_reranker_map():
     # Slice 5 (D-036): only `--mode rerank` turns FlashRank on; `hybrid` stays plain RRF.
     assert ev.reranker_for("rerank") is True
-    for mode in ("hybrid", "baseline", "full_parse", "table_parse", "ingest_fix", "header_fix", "holdout"):
+    for mode in ("hybrid", "baseline", "full_parse", "table_parse", "ingest_fix", "header_fix"):
         assert ev.reranker_for(mode) is False
     with pytest.raises(ValueError):
         ev.reranker_for("dense_only")
@@ -113,7 +113,7 @@ def test_hybrid12_mode_maps_to_hybrid_top_12():
     assert ev.retrieval_mode_for("hybrid12") == "hybrid"
     assert ev.reranker_for("hybrid12") is False
     assert ev.top_k_for("hybrid12") == 12
-    for mode in ("hybrid", "rerank", "baseline", "ingest_fix", "header_fix", "holdout"):
+    for mode in ("hybrid", "rerank", "baseline", "ingest_fix", "header_fix"):
         assert ev.top_k_for(mode) == 8
     with pytest.raises(ValueError):
         ev.top_k_for("dense_only")
@@ -152,7 +152,7 @@ def test_rewrite_mode_maps_to_hybrid_top_12_with_query_rewrite():
     assert ev.top_k_for("rewrite") == 12
     assert ev.reranker_for("rewrite") is False
     assert ev.query_rewrite_for("rewrite") is True
-    for mode in ("hybrid", "hybrid12", "rerank", "baseline", "header_fix", "holdout"):
+    for mode in ("hybrid", "hybrid12", "rerank", "baseline", "header_fix"):
         assert ev.query_rewrite_for(mode) is False
     with pytest.raises(ValueError):
         ev.query_rewrite_for("dense_only")
@@ -781,3 +781,15 @@ def test_chunk_percent_match_needs_the_stated_decimals():
     assert ev.figure_in_text("EBITDA Margin 14%", "14%")
     # answers keep the 6i rounding rule
     assert ev.numeric_match_py("EBITDA margin was 13.4% in FY26.", "13.42%")["score"] == 1.0
+
+
+def test_holdout_mode_uses_the_winning_rerank12_setup():
+    # Slice 7a (R-009): the sealed hold-out runs on the Run 9 setup, not exp_base_ + dense.
+    for f in (ev.prefix_for_mode, ev.retrieval_mode_for, ev.top_k_for,
+              ev.query_rewrite_for, ev.reranker_for):
+        assert f("holdout") == f("rerank12")
+    assert ev.prefix_for_mode("holdout") == "exp_hyb_"
+    assert ev.retrieval_mode_for("holdout") == "hybrid"
+    assert ev.top_k_for("holdout") == 12
+    assert ev.query_rewrite_for("holdout") is True
+    assert ev.reranker_for("holdout") is True

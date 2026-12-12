@@ -780,3 +780,34 @@ Side by side with R-014 (same run file, same judge model):
 Items where the two judges differ by >= 0.5 on a metric: 31.
 Claude spot-check (20 items in `ragas_spotcheck-rerank12-20261209T234644-20261212T192604.json`, checked against the retrieved chunk text): context_recall 20/20 plausible; faithfulness 14/20 agree. The 6 misses are all RAGAS faithfulness = 0.0 on correct, short answers whose figure is verbatim in a retrieved chunk (MAHACOAL-18, CRYSTALCP-04, BLSPOLY-12, HGSINDIALT-12, CRYSTALCP-02, BCSSL-01); re-scoring 3 of them with the page citations stripped still gave 0.0, so it is not the page numbers. Across all 80 items, 18 manual passes get faithfulness 0.0, which is why RAGAS faithfulness (0.688) sits far below R-014 (0.981) and is higher for manual fails (0.93) than for passes (0.66). Known items: MAHACOAL-02 gets RAGAS context_recall 0.0 although the figure is in chunks 3 and 7 (D-047), and MAHACOAL-15's arithmetic error gets faithfulness 1.0. Reading: RAGAS context_recall agrees with R-014 and the manual verdicts; RAGAS faithfulness from this judge is not reliable here and is diagnostic only (D-051); use R-014 faithfulness. context_precision was not hand-checked (rank-weighted).
 Judge errors: 0. Judge `gemini-3.5-flash-lite` via the OpenAI-compatible endpoint (D-049); ragas 0.4.4; diagnostic only (D-043).
+
+## Slice 7a — hold-out run (2026-12-12, R-009, D-052)
+
+One pass on the 20 sealed `holdout` items with the Run 9 setup (`exp_hyb_`, hybrid,
+reranker on, top 12, query rewrite on), `--local --no-judge`. File
+`eval/runs/holdout-20261212T225655.json`; verdicts in
+`eval/runs/manual_verdicts-holdout-20261212T225655.json` (drafted by Claude,
+confirmed by the user).
+
+**Model deviation (D-052):** `gemini-3.5-flash-lite` was out of quota on keys 1 and 2,
+so all 20 answers came from the fallback `gemini-3.1-flash-lite` (the prod chat model).
+Run 9b used 3.5-flash-lite, so this is not a like-for-like model comparison.
+
+| | Run 9b (80 tuning) | **Hold-out (20)** |
+|---|---|---|
+| manual_judge | 73 / 80 (91.25%) | **19 / 20 (95.0%)** |
+| numeric | — | 10 / 11 |
+| qualitative | — | 5 / 5 |
+| unanswerable | 10 / 10 | 4 / 4 |
+| citations in retrieved pages | — | 43 / 43 |
+| latency p50 / max (end to end) | 10.1 s / 172.5 s | 9.8 s / 14.7 s |
+
+- No sign of overfitting to the tuning set: the hold-out is not below Run 9b.
+  With 20 items each answer moves the rate by 5 pp, so this is a coarse check.
+- Only miss, BLSPOLY-14 (total equity at 31 March 2026): answered 10,677.51 lakhs,
+  an unlabelled subtotal from p88; the expected 9,493.40 lakhs is in none of the 12
+  retrieved chunks (three-step check: `retrieval`).
+- `retrieval_recall@k` 0.60 reads low because most hold-out `page_ref`s list one
+  page while the figure also sits on other pages (the answers cite p147/252/449/457/500/512 etc.).
+- R-014 judged metrics on this file: pending (judge keys 2 and 3 out of quota on
+  2026-12-12); run `.venv\Scripts\python -m eval.rag_metrics --run eval/runs/holdout-20261212T225655.json` after the reset.
