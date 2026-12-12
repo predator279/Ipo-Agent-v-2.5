@@ -165,7 +165,7 @@
 - **Command:** `.venv\Scripts\python -m pytest tests/test_ragas_report.py -v` then `.venv-ragas\Scripts\python -m eval.ragas_report --run eval/runs/rerank12-20261209T234644.json` (ragas only in `.venv-ragas`, D-048)
 - **Done gate:** tests pass; RAGAS row and side-by-side table with spot-check agreement in `docs/RESULTS.md`.
 
-### Slice 7a — Hold-Out Eval
+### Slice 7a — Hold-Out Eval — ✅ done (2026-12-12, D-052)
 - **Goal:** Run one final evaluation pass on the 20 `VERIFIED` `holdout` items using the winning flag combination and log in `docs/RESULTS.md`.
 - **Before running:** `holdout` mode still maps to `exp_base_` + dense; move it to the winning setup (`exp_hyb_`, hybrid, top 12, `QUERY_REWRITE` on) and show the change first.
 - **Req IDs:** `R-009` (`D-004`).

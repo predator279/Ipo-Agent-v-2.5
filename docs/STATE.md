@@ -1,6 +1,6 @@
 # STATE
 
-Phase: Stage 2 — Slice 7-eval-a done (R-014 baseline on Run 9b: context recall 0.909, faithfulness 0.981, precision 0.505, hit rate 0.912; judge agrees with manual_judge 97% on context recall); Slice 7-eval-b done (RAGAS on Run 9b: context recall 0.917, precision 0.505, faithfulness 0.688; spot-check shows RAGAS faithfulness gives 0.0 to 18 correct answers, so it is not reliable with this judge; use R-014 faithfulness); next: Slice 7a (hold-out). Side-chat record: docs/audit/eval_side_chat_2026-12-12.md
+Phase: Stage 2 — Slice 7-eval-a done (R-014 baseline on Run 9b: context recall 0.909, faithfulness 0.981, precision 0.505, hit rate 0.912; judge agrees with manual_judge 97% on context recall); Slice 7-eval-b done (RAGAS on Run 9b: context recall 0.917, precision 0.505, faithfulness 0.688; spot-check shows RAGAS faithfulness gives 0.0 to 18 correct answers, so it is not reliable with this judge; use R-014 faithfulness); Slice 7a done (hold-out 19/20 = 95.0% on fallback gemini-3.1-flash-lite, D-052; R-014 scoring pending the key reset); next: Slice 7b (v2_ prod rebuild and deploy). Side-chat record: docs/audit/eval_side_chat_2026-12-12.md
 Last updated: 2026-12-12
 
 ## Decided (one line each, with ID)
@@ -45,6 +45,7 @@ Last updated: 2026-12-12
 - D-047: 7 Run 9b failures kept as known, no golden change (5 retrieval: 3 reranker cut-off at top 12, 2 never in the 24-pool; 2 generation: MAHACOAL-02, MAHACOAL-15); corrects the 6+1 split; R-014 judge missed MAHACOAL-02 (figure was retrieved).
 - D-048: ragas 0.4.4 in its own `.venv-ragas` (`requirements-ragas.txt`); `.venv` untouched (ragas would move huggingface-hub 0.20.3 -> 2.7.0).
 - D-051: RAGAS faithfulness is diagnostic only with the flash-lite judge; use R-014 faithfulness.
+- D-052: hold-out result is the single 3.1-flash-lite pass, 19/20; holdout mode uses the Run 9 setup.
 
 ## Open questions
 - Reranker in production (D-042): Azure CPU rerank latency (dev PC p95 1,193 ms quiet, bursts to 5 s) and the FlashRank model cache at cold start are NEEDS VERIFICATION before the Slice 7b cutover.
@@ -52,7 +53,6 @@ Last updated: 2026-12-12
 - `numeric_match` misses: CRYSTALCP-15 (Run 2, ₹8,200.39 million) and HGSINDIALT-17 ("13.04% for FY 2025-26") scored wrong; also HGSINDIALT-05 (face-value 10 read as the EPS) and MAHACOAL-16 8b ("(1.73)%"); year wording ("March 31, 2026", "FY 2025-26") not linked to FY26; small Debug task.
 - Qdrant capacity (checked by user on the dashboard, 2026-12-08, before `exp_hdr_*` added 5 more, now ~35): 30 of 1,000 collections, 517 MiB of 4 GiB disk, 189 MiB of 1 GiB RAM. The earlier "~31 collections" budget was wrong; no frozen set needs retiring. RAM is the limit to watch (~30–45 MiB per 5-collection set, estimate).
 - 18 table pages the page check misses: inspected, all boxed prose with 0 figures (no fix). HGSINDIALT-05 fixed in 6k; HGSINDIALT-06 still not readable.
-- `holdout` mode still maps to `exp_base_` + dense; must move to `exp_hyb_`, hybrid, k=12, rewrite on before Slice 7a.
 - Entity confusion (CRYSTALCP-02/-05, BCSSL-13): SPEC Later.
 - Run 1 baseline: 3 numeric `manual_judge` verdicts (BLSPOLY-12, CRYSTALCP-12, MAHACOAL-02) were copied from the old evaluator, not set by hand, and look wrong; baseline left at 34/80 until the user decides whether to correct them.
 
@@ -89,8 +89,8 @@ Used by: Slice 1 (a) `exp_base_*` ingest, Slice 2a golden set, Slice 3 extractio
 - Recommendation: keep the CPU embedding path for now; pursue GPU embedding only as a separate, measured follow-up if you want it. Do not mix it into the `exp_tbl_` re-ingest.
 
 ## Next step
-- Next: Slice 7a — hold-out run on exp_hyb_ (hybrid, k=12, rewrite on, reranker on; the `holdout` mode must move to these settings), run once. Slice 7-eval-b done 2026-12-12 (`eval/ragas_report.py`, 24 tests, full suite 265; run in `.venv-ragas` with `--keys GEMINI_API_KEY2,GEMINI_API_KEY5 --call-gap 4.5 --concurrency 1 --backoff 60` to stay under 15 RPM per key). Slice 7-eval-a: the 7 Run 9b failures are 5 retrieval + 2 generation (D-047). Parsing defects for a later parsing slice are listed in docs/audit/eval_side_chat_2026-12-12.md.
-- Then: Slice 7a (hold-out; `holdout` mode must first move to `exp_hyb_`, hybrid, k=12, rewrite on, reranker on). Slice 7-pre done 2026-12-11: 23 tuning items re-checked and fixed, D-039 corrected, BCSSL-16 kept at 29.50%. Run 9/9b leaves 7 wrong: CRYSTALCP-05/-09, HGSINDIALT-04/-11/-15, MAHACOAL-02/-15.
+- Next: Slice 7b — v2_ re-index, deploy with old settings, measure the reranker on Azure, then flip App Settings. Before it: pin `api/requirements.txt` and add a health route (deploy checklist). Pending: R-014 on the hold-out file after the key reset. Slice 7a done 2026-12-12 (D-052). Slice 7-eval-b done 2026-12-12 (`eval/ragas_report.py`; slow-run flags `--keys GEMINI_API_KEY2,GEMINI_API_KEY5 --call-gap 4.5 --concurrency 1 --backoff 60`).
+- Then: Slice 7c (dry-run and cleanup). Run 9/9b leaves 7 wrong: CRYSTALCP-05/-09, HGSINDIALT-04/-11/-15, MAHACOAL-02/-15 (D-047).
 - Slice 6j spike done (D-025): the Run 5 misreads come from ingest, not the table engine — the Pass 2 page check skips ~70% of table pages (all 15 KPI target pages), HGS p119 is dropped as a skip page, `_repair_table` crashes are swallowed. Human-labelled page benchmark in `spikes/table_gt/` (uncommitted); spike script `spikes/borderless_tables.py` (uncommitted).
 - Manual judge pass on all 80 Run 5 answers: **done** — `manual_judge` row in RESULTS.md filled (35/77 = 0.4545; 3 MAHACOAL transport errors excluded from the 77 scorable items). Qualitative 11/19 = 0.5789, unanswerable 10/10 = 1.0000, numeric 14/48 = 0.2917.
 - MAHACOAL pkl/cache consistency (optional): the Run 5 MAHACOAL re-ingest ran with `--recreate` after the Qdrant key rotation, deleted a stale 2,950-point duplicate, then parsed MAHACOAL fresh — the on-disk pkl was deleted before this rebuild (the only MAHACOAL pkl deletion in this thread), so `_repair_table` actually ran on MAHACOAL's PDF here and the Qdrant upload was a first-time parse. The 4 other exp_tbl pkls on disk (BLS/BCSSL/CRYSTALCP/HGS, mtimes 2026-12-05 01:14–01:40) are the post-fix parses used for Run 5 and their Qdrant collections carry the fixed-code results. Qdrant currently reads MAHACOAL back at 3,385 points on `get_collection`, which disagrees with the 5,166 in the rebuild log — scroll confirms 4,058 actual MAHACOAL records are present (the points did land), so the discrepancy is `get_collection` lag on win32, not a lost upload. If a fully clean reproducible state is wanted: re-run `--only MAHACOAL --recreate` fresh so both pkl + Qdrant are rebuilt from the fixed code in one pass.
