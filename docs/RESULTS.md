@@ -728,3 +728,23 @@ Slice 7b cutover. `ENABLE_RERANKER` unset = on for hybrid, off for dense; D-042 
 Add `--limit N` for a smoke run, `--rpm` to change pacing (each invoke spends
 ~2 model calls), and drop `--local` to trace in LangSmith (needs
 `LANGSMITH_API_KEY`; D-012 defers that to Run 2).
+
+### R-014 own RAG metrics — `rerank12-20261209T234644.json` (2026-12-12)
+
+| Group | hit_rate | mrr | citation_correct | context_recall | context_precision | faithfulness |
+|---|---|---|---|---|---|---|
+| **overall** | 0.912 (n=80) | 0.690 (n=80) | 0.738 (n=80) | 0.909 (n=70) | 0.505 (n=70) | 0.981 (n=80) |
+| derived | 0.800 (n=5) | 0.447 (n=5) | 0.600 (n=5) | 0.933 (n=5) | 0.452 (n=5) | 1.000 (n=5) |
+| numeric | 0.913 (n=46) | 0.743 (n=46) | 0.819 (n=46) | 0.880 (n=46) | 0.447 (n=46) | 0.967 (n=46) |
+| qualitative | 0.947 (n=19) | 0.736 (n=19) | 0.767 (n=19) | 0.974 (n=19) | 0.661 (n=19) | 1.000 (n=19) |
+| unanswerable | 0.900 (n=10) | 0.481 (n=10) | 0.375 (n=10) | — | — | 1.000 (n=10) |
+
+Judge agreement with `manual_judge` (metric >= 0.5 = pass):
+
+| Metric | n | agree | mean when manual=1 | mean when manual=0 |
+|---|---|---|---|---|
+| context_recall | 70 | 0.9714 | 0.9868 | 0.2143 |
+| context_precision | 70 | 0.5571 | 0.5463 | 0.1373 |
+| faithfulness | 80 | 0.9125 | 0.9886 | 0.9048 |
+
+Judge errors: 0. Judge `gemini-3.5-flash-lite` (D-044); diagnostic only (D-043).

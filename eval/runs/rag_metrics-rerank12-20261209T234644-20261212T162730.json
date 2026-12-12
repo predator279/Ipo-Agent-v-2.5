@@ -1,0 +1,5335 @@
+{
+  "run": "eval\\runs\\rerank12-20261209T234644.json",
+  "judge_model": "gemini-3.5-flash-lite",
+  "aggregate": {
+    "overall": {
+      "hit_rate": {
+        "mean": 0.9125,
+        "n": 80
+      },
+      "mrr": {
+        "mean": 0.69,
+        "n": 80
+      },
+      "citation_correct": {
+        "mean": 0.7375,
+        "n": 80
+      },
+      "context_recall": {
+        "mean": 0.9095,
+        "n": 70
+      },
+      "context_precision": {
+        "mean": 0.5054,
+        "n": 70
+      },
+      "faithfulness": {
+        "mean": 0.9812,
+        "n": 80
+      }
+    },
+    "by_group": {
+      "derived": {
+        "hit_rate": {
+          "mean": 0.8,
+          "n": 5
+        },
+        "mrr": {
+          "mean": 0.4472,
+          "n": 5
+        },
+        "citation_correct": {
+          "mean": 0.6,
+          "n": 5
+        },
+        "context_recall": {
+          "mean": 0.9333,
+          "n": 5
+        },
+        "context_precision": {
+          "mean": 0.4522,
+          "n": 5
+        },
+        "faithfulness": {
+          "mean": 1.0,
+          "n": 5
+        }
+      },
+      "numeric": {
+        "hit_rate": {
+          "mean": 0.913,
+          "n": 46
+        },
+        "mrr": {
+          "mean": 0.7428,
+          "n": 46
+        },
+        "citation_correct": {
+          "mean": 0.8188,
+          "n": 46
+        },
+        "context_recall": {
+          "mean": 0.8804,
+          "n": 46
+        },
+        "context_precision": {
+          "mean": 0.4471,
+          "n": 46
+        },
+        "faithfulness": {
+          "mean": 0.9674,
+          "n": 46
+        }
+      },
+      "qualitative": {
+        "hit_rate": {
+          "mean": 0.9474,
+          "n": 19
+        },
+        "mrr": {
+          "mean": 0.7364,
+          "n": 19
+        },
+        "citation_correct": {
+          "mean": 0.7675,
+          "n": 19
+        },
+        "context_recall": {
+          "mean": 0.9737,
+          "n": 19
+        },
+        "context_precision": {
+          "mean": 0.6607,
+          "n": 19
+        },
+        "faithfulness": {
+          "mean": 1.0,
+          "n": 19
+        }
+      },
+      "unanswerable": {
+        "hit_rate": {
+          "mean": 0.9,
+          "n": 10
+        },
+        "mrr": {
+          "mean": 0.481,
+          "n": 10
+        },
+        "citation_correct": {
+          "mean": 0.375,
+          "n": 10
+        },
+        "context_recall": {
+          "mean": null,
+          "n": 0
+        },
+        "context_precision": {
+          "mean": null,
+          "n": 0
+        },
+        "faithfulness": {
+          "mean": 1.0,
+          "n": 10
+        }
+      }
+    }
+  },
+  "agreement": {
+    "context_recall": {
+      "n": 70,
+      "agree_rate": 0.9714,
+      "mean_when_manual_1": 0.9868,
+      "mean_when_manual_0": 0.2143
+    },
+    "context_precision": {
+      "n": 70,
+      "agree_rate": 0.5571,
+      "mean_when_manual_1": 0.5463,
+      "mean_when_manual_0": 0.1373
+    },
+    "faithfulness": {
+      "n": 80,
+      "agree_rate": 0.9125,
+      "mean_when_manual_1": 0.9886,
+      "mean_when_manual_0": 0.9048
+    }
+  },
+  "judge_errors": 0,
+  "items": [
+    {
+      "id": "BLSPOLY-01",
+      "group": "numeric",
+      "page_ref": [
+        30,
+        39,
+        42,
+        45,
+        48,
+        60,
+        89,
+        145,
+        147,
+        252,
+        253,
+        254,
+        256,
+        332,
+        361,
+        362,
+        369,
+        370,
+        391,
+        392,
+        393,
+        405,
+        410,
+        412
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.7,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "BLS Polymers' revenue from operations in FY26 (year ended March 31, 2026) was Rs 34,942.83 lakhs.",
+              "supported": true,
+              "chunk": 1
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "BLS Polymers' revenue from operations for Fiscal 2026 (the year ended March 31, 2026) was ₹ 34,942.83 lakhs",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BLSPOLY-02",
+      "group": "numeric",
+      "page_ref": [
+        89,
+        147,
+        256,
+        332,
+        333,
+        354,
+        366,
+        369,
+        405,
+        406,
+        407,
+        408,
+        411,
+        424
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "BLS Polymers reported a profit after tax of Rs 2,700.94 lakhs for FY26.",
+              "supported": true,
+              "chunk": 1
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "BLS Polymers Limited reported a Profit for the Year (PAT) of ₹2,700.94 lakhs for the financial year ended March 31, 2026 (FY26).",
+              "supported": true
+            },
+            {
+              "claim": "BLS Polymers Limited reported Profit as a % of Total Income of 7.62% for the financial year ended March 31, 2026 (FY26).",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BLSPOLY-04",
+      "group": "numeric",
+      "page_ref": [
+        89,
+        332,
+        333,
+        354,
+        366,
+        369,
+        406,
+        407,
+        408,
+        410
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.25,
+      "citation_correct": 0.5,
+      "context_recall": 1.0,
+      "context_precision": 0.29166666666666663,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "BLS Polymers' profit for the three months ended June 30, 2026 was Rs 1,022.98 lakhs",
+              "supported": true,
+              "chunk": 8
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The Profit After Tax (PAT) for the three months ended June 30, 2026, is ₹1,022.97 lakhs according to page 147.",
+              "supported": true
+            },
+            {
+              "claim": "The Profit After Tax (PAT) for the three months ended June 30, 2026, is ₹1,022.98 lakhs according to page 89.",
+              "supported": true
+            },
+            {
+              "claim": "The Profit Before Tax (PBT) for the three months ended June 30, 2026, is ₹1,368.33 lakhs according to page 89.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BLSPOLY-05",
+      "group": "numeric",
+      "page_ref": [
+        27,
+        30,
+        31,
+        274,
+        275,
+        425
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.8095238095238094,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "61.34% of BLS Polymers' revenue came from its top ten customers in the three months ended June 30, 2026",
+              "supported": true,
+              "chunk": 1
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "61.34% of BLS Polymers' revenue from operations came from its top ten customers in the three months ended June 30, 2026",
+              "supported": true
+            },
+            {
+              "claim": "This amounted to ₹6,564.68 lakhs for the top ten customers in the three months ended June 30, 2026",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BLSPOLY-06",
+      "group": "qualitative",
+      "page_ref": [
+        7,
+        313
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 0.6666666666666666,
+      "context_recall": 1.0,
+      "context_precision": 0.9166666666666666,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Vinod Aggarwal is a promoter of BLS Polymers.",
+              "supported": true,
+              "chunk": 1
+            },
+            {
+              "statement": "Sushil Aggarwal is a promoter of BLS Polymers.",
+              "supported": true,
+              "chunk": 1
+            },
+            {
+              "statement": "Madhukar Aggarwal is a promoter of BLS Polymers.",
+              "supported": true,
+              "chunk": 1
+            },
+            {
+              "statement": "Diwakar Aggarwal is a promoter of BLS Polymers.",
+              "supported": true,
+              "chunk": 1
+            },
+            {
+              "statement": "Karan Aggarwal is a promoter of BLS Polymers.",
+              "supported": true,
+              "chunk": 1
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Vinod Aggarwal is a Promoter of BLS Polymers",
+              "supported": true
+            },
+            {
+              "claim": "Sushil Aggarwal is a Promoter of BLS Polymers",
+              "supported": true
+            },
+            {
+              "claim": "Madhukar Aggarwal is a Promoter of BLS Polymers",
+              "supported": true
+            },
+            {
+              "claim": "Diwakar Aggarwal is a Promoter of BLS Polymers",
+              "supported": true
+            },
+            {
+              "claim": "Karan Aggarwal is a Promoter of BLS Polymers",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BLSPOLY-07",
+      "group": "qualitative",
+      "page_ref": [
+        2,
+        3,
+        96,
+        101,
+        154,
+        456,
+        457
+      ],
+      "manual_judge": 1,
+      "hit_rate": 0,
+      "mrr": 0.0,
+      "citation_correct": 0.0,
+      "context_recall": 1.0,
+      "context_precision": 0.25,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Unistone Capital Private Limited is the book running lead manager to the BLS Polymers issue.",
+              "supported": true,
+              "chunk": 4
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The Book Running Lead Manager (BRLM) to the issue is Unistone Capital Private Limited.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BLSPOLY-09",
+      "group": "qualitative",
+      "page_ref": [
+        1,
+        3,
+        13,
+        85,
+        104,
+        466
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.3333333333333333,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.41666666666666663,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "No offer for sale",
+              "supported": true,
+              "chunk": 3
+            },
+            {
+              "statement": "Fresh issue of up to 1,70,00,000 equity shares",
+              "supported": true,
+              "chunk": 3
+            },
+            {
+              "statement": "Face value of Rs 10 each",
+              "supported": true,
+              "chunk": 3
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The issue does not include an offer for sale; it is marked as 'Not Applicable'.",
+              "supported": true
+            },
+            {
+              "claim": "The fresh issue comprises up to 1,70,00,000 Equity Shares.",
+              "supported": true
+            },
+            {
+              "claim": "The face value of the equity shares is ₹10 each.",
+              "supported": true
+            },
+            {
+              "claim": "The fresh issue aggregates up to ₹[•] lakhs.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BLSPOLY-10",
+      "group": "unanswerable",
+      "page_ref": [
+        3
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.3333333333333333,
+      "citation_correct": 0.3333333333333333,
+      "context_recall": null,
+      "context_precision": null,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The specific numerical values for the Price Band are not disclosed and are denoted as ₹ [●] per Equity Share.",
+              "supported": true
+            },
+            {
+              "claim": "The higher end of the Price Band (Cap Price) shall be at least 105% of the Floor Price.",
+              "supported": true
+            },
+            {
+              "claim": "The Cap Price shall not exceed 120% of the Floor Price.",
+              "supported": true
+            },
+            {
+              "claim": "The Price Band and the minimum Bid Lot size will be decided by the company in consultation with the Book Running Lead Manager (BRLM).",
+              "supported": true
+            },
+            {
+              "claim": "The Price Band will be advertised at least two working days prior to the Bid/Issue Opening Date in Financial Express (English) and Jansatta (Hindi) newspapers.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BLSPOLY-11",
+      "group": "numeric",
+      "page_ref": [
+        147,
+        256,
+        405,
+        426
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.3333333333333333,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.19444444444444442,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "BLS Polymers' EBITDA for FY26 was Rs 4,659.55 lakhs",
+              "supported": true,
+              "chunk": 6
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "BLS Polymers' EBITDA for Fiscal 2026 was ₹4,659.55 lakhs",
+              "supported": true
+            },
+            {
+              "claim": "Earnings before Tax for FY26 was ₹3,598.55 lakhs",
+              "supported": true
+            },
+            {
+              "claim": "Interest Costs for FY26 were ₹773.08 lakhs",
+              "supported": true
+            },
+            {
+              "claim": "Depreciation for FY26 was ₹287.92 lakhs",
+              "supported": true
+            },
+            {
+              "claim": "EBITDA Growth for Fiscal 2026 was 17.48% compared to the previous fiscal year",
+              "supported": true
+            },
+            {
+              "claim": "EBITDA Margin for Fiscal 2026 was 13.33%",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BLSPOLY-12",
+      "group": "numeric",
+      "page_ref": [
+        147,
+        149,
+        256,
+        405
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.3333333333333333,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.2361111111111111,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "BLS Polymers' EBITDA margin for FY26 was 13.33%.",
+              "supported": true,
+              "chunk": 4
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "BLS Polymers' EBITDA margin for Fiscal 2026 was 13.33%",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BLSPOLY-13",
+      "group": "numeric",
+      "page_ref": [
+        147,
+        149,
+        248,
+        257,
+        405,
+        411
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.5396825396825397,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "BLS Polymers' PAT margin for FY26 was 7.73%.",
+              "supported": true,
+              "chunk": 9
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "BLS Polymers' PAT margin for FY 2026 was 7.73%.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BLSPOLY-15",
+      "group": "numeric",
+      "page_ref": [
+        88,
+        371,
+        374,
+        417,
+        422
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 0.5,
+      "context_recall": 1.0,
+      "context_precision": 0.3444444444444445,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Total borrowings as at March 31, 2026 were Rs 5,171.89 lakhs",
+              "supported": true,
+              "chunk": 10
+            },
+            {
+              "statement": "Non-current borrowings as at March 31, 2026 were Rs 284.49 lakhs",
+              "supported": true,
+              "chunk": 5
+            },
+            {
+              "statement": "Current borrowings as at March 31, 2026 were Rs 4,887.40 lakhs",
+              "supported": true,
+              "chunk": 5
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "BLS Polymers' non-current total borrowings as at March 31, 2026 are ₹284.49 lakh",
+              "supported": true
+            },
+            {
+              "claim": "BLS Polymers' current total borrowings as at March 31, 2026 are ₹4,887.40 lakh",
+              "supported": true
+            },
+            {
+              "claim": "BLS Polymers' total borrowings (current plus non-current) as at March 31, 2026 are ₹5,171.89 lakh",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BLSPOLY-16",
+      "group": "derived",
+      "page_ref": [
+        89,
+        147,
+        256,
+        405
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.1111111111111111,
+      "citation_correct": 0.0,
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "8.59% CAGR",
+              "supported": true,
+              "chunk": 2
+            },
+            {
+              "statement": "Revenue from operations of Rs 29,635.83 lakhs in FY24",
+              "supported": true,
+              "chunk": 2
+            },
+            {
+              "statement": "Revenue from operations of Rs 34,942.83 lakhs in FY26",
+              "supported": true,
+              "chunk": 2
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "BLS Polymers' revenue from operations for FY2023-24 was ₹29,635.83 lakhs.",
+              "supported": true
+            },
+            {
+              "claim": "BLS Polymers' revenue from operations for FY2025-26 was ₹34,942.83 lakhs.",
+              "supported": true
+            },
+            {
+              "claim": "The period (n) from FY24 to FY26 is 2 years.",
+              "supported": true
+            },
+            {
+              "claim": "BLS Polymers achieved a Revenue CAGR of approximately 8.59% from FY24 to FY26.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BLSPOLY-17",
+      "group": "numeric",
+      "page_ref": [
+        145,
+        147,
+        150,
+        257,
+        405,
+        407,
+        426
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.5888888888888889,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "BLS Polymers' return on net worth (RoNW) for FY26 was 28.45%.",
+              "supported": true,
+              "chunk": 2
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "BLS Polymers' Return on Net Worth (RoNW) for Fiscal 2026 was 28.45%.",
+              "supported": true
+            },
+            {
+              "claim": "Fiscal 2025 RoNW was 31.11%.",
+              "supported": true
+            },
+            {
+              "claim": "Fiscal 2024 RoNW was 16.06%.",
+              "supported": true
+            },
+            {
+              "claim": "Period ended June 30, 2026 RoNW was 9.73% (not annualised).",
+              "supported": true
+            },
+            {
+              "claim": "Weighted Average RoNW was 27.27%.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BLSPOLY-18",
+      "group": "qualitative",
+      "page_ref": [
+        2,
+        3,
+        15,
+        97
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.6333333333333333,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "KFin Technologies Limited is the registrar to the BLS Polymers issue.",
+              "supported": true,
+              "chunk": 1
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The Registrar to the Issue for BLS Polymers is KFin Technologies Limited.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BLSPOLY-20",
+      "group": "unanswerable",
+      "page_ref": [
+        144
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": null,
+      "context_precision": null,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The P/E ratio at the higher end of the price band is currently listed as `[●]` (to be updated at the Prospectus stage) for Basic EPS as at March 31, 2026.",
+              "supported": true
+            },
+            {
+              "claim": "The highest industry P/E ratio is 46.25.",
+              "supported": true
+            },
+            {
+              "claim": "The lowest industry P/E ratio is 12.97.",
+              "supported": true
+            },
+            {
+              "claim": "The average industry P/E ratio is 24.59.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BCSSL-01",
+      "group": "numeric",
+      "page_ref": [
+        45,
+        47,
+        50,
+        70,
+        78,
+        91,
+        136,
+        137,
+        141,
+        248,
+        250,
+        254,
+        258,
+        325,
+        380,
+        401,
+        417,
+        419,
+        420,
+        422,
+        423,
+        449,
+        451
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.5194805194805194,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Bombay Coated and Special Steels' revenue from operations in FY26 was Rs 12,668.18 million",
+              "supported": true,
+              "chunk": 1
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Bombay Coated and Special Steels' revenue from operations in Fiscal 2026 was ₹12,668.18 million",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BCSSL-02",
+      "group": "numeric",
+      "page_ref": [
+        78,
+        91,
+        137,
+        141,
+        248,
+        325,
+        327,
+        358,
+        392,
+        401,
+        411,
+        417,
+        419,
+        421,
+        449,
+        452
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.5,
+      "citation_correct": 0.6666666666666666,
+      "context_recall": 1.0,
+      "context_precision": 0.33164983164983164,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Bombay Coated and Special Steels reported a profit after tax of Rs 305.39 million for FY26.",
+              "supported": true,
+              "chunk": 2
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Bombay Coated and Special Steels reported a profit after tax of ₹305.39 million for Fiscal 2026",
+              "supported": true
+            },
+            {
+              "claim": "Bombay Coated and Special Steels reported a profit after tax of ₹305.40 million for Fiscal 2026",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BCSSL-04",
+      "group": "numeric",
+      "page_ref": [
+        78,
+        91,
+        137,
+        140,
+        248,
+        325,
+        327,
+        358,
+        392,
+        401,
+        411,
+        417,
+        419,
+        421,
+        422,
+        449,
+        450
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 0.6666666666666666,
+      "context_recall": 1.0,
+      "context_precision": 0.6916666666666667,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "The profit after tax for the three months ended June 30, 2026 was Rs 150.75 million",
+              "supported": true,
+              "chunk": 1
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The profit after tax for the period ended June 30, 2026 is ₹150.75 million with a profit margin of 3.80% as mentioned on page 450.",
+              "supported": true
+            },
+            {
+              "claim": "The profit after tax for the period ended June 30, 2026 is ₹150.76 million with a PAT margin of 3.80% as detailed in the financial table on page 420.",
+              "supported": true
+            },
+            {
+              "claim": "The restated profit for the period ended June 30, 2026 is ₹150.75 million as referenced on page 78.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BCSSL-05",
+      "group": "numeric",
+      "page_ref": [
+        41,
+        272,
+        466
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.5,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.44047619047619047,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Amber Enterprises India Limited contributed the largest share of revenue in the three months ended June 30, 2026",
+              "supported": true,
+              "chunk": 6
+            },
+            {
+              "statement": "Amber Enterprises India Limited's share was 19.97% of revenue from operations",
+              "supported": true,
+              "chunk": 6
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The customer that contributed the largest share of revenue in the three months ended June 30, 2026, was Amber Enterprises India Limited.",
+              "supported": true
+            },
+            {
+              "claim": "The revenue contribution of Amber Enterprises India Limited was ₹792.88 million.",
+              "supported": true
+            },
+            {
+              "claim": "The percentage of revenue from operations for Amber Enterprises India Limited was 19.97%.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BCSSL-06",
+      "group": "qualitative",
+      "page_ref": [
+        1,
+        8,
+        255,
+        308,
+        312
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 0.5,
+      "context_recall": 1.0,
+      "context_precision": 0.8392857142857142,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Vijaykumar Himatrai Gupta is a promoter of Bombay Coated and Special Steels",
+              "supported": true,
+              "chunk": 1
+            },
+            {
+              "statement": "Nitin Vijaykumar Gupta is a promoter of Bombay Coated and Special Steels",
+              "supported": true,
+              "chunk": 1
+            },
+            {
+              "statement": "Bhawna Nitin Gupta is a promoter of Bombay Coated and Special Steels",
+              "supported": true,
+              "chunk": 1
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Vijaykumar Himatrai Gupta is a Promoter of the company",
+              "supported": true
+            },
+            {
+              "claim": "Vijaykumar Himatrai Gupta is the Chairman-cum-Whole Time Director",
+              "supported": true
+            },
+            {
+              "claim": "Nitin Vijaykumar Gupta is a Promoter of the company",
+              "supported": true
+            },
+            {
+              "claim": "Nitin Vijaykumar Gupta is the Managing Director",
+              "supported": true
+            },
+            {
+              "claim": "Bhawna Nitin Gupta is a Promoter of the company",
+              "supported": true
+            },
+            {
+              "claim": "Bhawna Nitin Gupta is a Whole-time Director",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BCSSL-07",
+      "group": "qualitative",
+      "page_ref": [
+        1,
+        3,
+        97,
+        98,
+        146,
+        277,
+        287,
+        319,
+        328
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.6699999999999999,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "The company's CIN is U27209MH2019PLC335077",
+              "supported": true,
+              "chunk": 1
+            },
+            {
+              "statement": "The company's registered office is at 2602, Parinee I, 7-A Shah Industrial Estate, Andheri (West), Mumbai 400053, Maharashtra",
+              "supported": true,
+              "chunk": 3
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The Corporate Identification Number (CIN) is U27209MH2019PLC335077.",
+              "supported": true
+            },
+            {
+              "claim": "The Registered Office Address is 2602, Parinee I, 7-A Shah Industrial Estate, Andheri West, Andheri, Mumbai, Maharashtra, India, 400053.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BCSSL-09",
+      "group": "qualitative",
+      "page_ref": [
+        1,
+        3,
+        14,
+        87,
+        105,
+        123,
+        504
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Fresh issue of up to Rs 1,830.57 million",
+              "supported": true,
+              "chunk": 1
+            },
+            {
+              "statement": "No offer for sale",
+              "supported": true,
+              "chunk": 1
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The fresh issue aggregates up to ₹1,830.57 million.",
+              "supported": true
+            },
+            {
+              "claim": "The Offer for Sale (OFS) is Not Applicable.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BCSSL-10",
+      "group": "unanswerable",
+      "page_ref": [
+        3
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.14285714285714285,
+      "citation_correct": 0.0,
+      "context_recall": null,
+      "context_precision": null,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The specific numerical values for the Price Band are currently not finalized and are indicated as [●].",
+              "supported": true
+            },
+            {
+              "claim": "Face Value is ₹10 per Equity Share.",
+              "supported": true
+            },
+            {
+              "claim": "The lower end and higher end of the Price Band are yet to be finalized (represented as ₹[●] per Equity Share).",
+              "supported": true
+            },
+            {
+              "claim": "The Price Band and minimum Bid Lot will be decided by the company in consultation with the Book Running Lead Manager (BRLM).",
+              "supported": true
+            },
+            {
+              "claim": "The Price Band and minimum Bid Lot will be published at least two Working Days prior to the Bid/Issue Opening Date in Financial Express, Jansatta, and Navshakti.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BCSSL-11",
+      "group": "numeric",
+      "page_ref": [
+        91
+      ],
+      "manual_judge": 1,
+      "hit_rate": 0,
+      "mrr": 0.0,
+      "citation_correct": 0.0,
+      "context_recall": 1.0,
+      "context_precision": 0.22619047619047616,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Rs 890.97 million",
+              "supported": true,
+              "chunk": 6
+            },
+            {
+              "statement": "PBT Rs 407.88 million",
+              "supported": true,
+              "chunk": 6
+            },
+            {
+              "statement": "finance costs Rs 357.08 million",
+              "supported": true,
+              "chunk": 6
+            },
+            {
+              "statement": "depreciation and amortisation Rs 126.01 million",
+              "supported": true,
+              "chunk": 6
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Profit Before Tax (PBT) for FY26 is 407.88 million",
+              "supported": true
+            },
+            {
+              "claim": "Finance Costs for FY26 is 357.08 million",
+              "supported": true
+            },
+            {
+              "claim": "Depreciation and Amortisation for FY26 is 126.01 million",
+              "supported": true
+            },
+            {
+              "claim": "Total EBITDA for FY26 is 890.97 million",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BCSSL-12",
+      "group": "numeric",
+      "page_ref": [
+        137,
+        141,
+        248,
+        417,
+        419
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.6805555555555555,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Bombay Coated and Special Steels' EBITDA margin for FY26 was 6.80%",
+              "supported": true,
+              "chunk": 3
+            },
+            {
+              "statement": "The Adjusted EBITDA for FY26 was Rs 860.90 million",
+              "supported": true,
+              "chunk": 3
+            },
+            {
+              "statement": "The revenue from operations for FY26 was Rs 12,668.18 million",
+              "supported": true,
+              "chunk": 3
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Bombay Coated & Special Steels Limited's Adjusted EBITDA margin for Fiscal 2026 was 6.80%",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BCSSL-13",
+      "group": "numeric",
+      "page_ref": [
+        91,
+        137,
+        141,
+        242,
+        248,
+        401,
+        402,
+        417,
+        420,
+        449,
+        452
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.6331313131313132,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Bombay Coated and Special Steels' PAT margin for FY26 was 2.41%",
+              "supported": true,
+              "chunk": 3
+            },
+            {
+              "statement": "Bombay Coated and Special Steels' PAT for FY26 was Rs 305.39 million",
+              "supported": true,
+              "chunk": 3
+            },
+            {
+              "statement": "Bombay Coated and Special Steels' revenue from operations for FY26 was Rs 12,668.18 million",
+              "supported": true,
+              "chunk": 3
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Bombay Coated & Special Steels Limited's PAT margin for Fiscal 2026 was 2.41%",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BCSSL-15",
+      "group": "numeric",
+      "page_ref": [
+        55,
+        71,
+        90,
+        342,
+        395,
+        397,
+        401,
+        422,
+        446,
+        461,
+        462
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.1534090909090909,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Total borrowings as at March 31, 2026 were Rs 3,384.54 million.",
+              "supported": true,
+              "chunk": 11
+            },
+            {
+              "statement": "Non-current borrowings as at March 31, 2026 were Rs 522.89 million.",
+              "supported": true,
+              "chunk": 11
+            },
+            {
+              "statement": "Current borrowings as at March 31, 2026 were Rs 2,861.65 million.",
+              "supported": true,
+              "chunk": 11
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Bombay Coated and Special Steels' total borrowings (current plus non-current) as at March 31, 2026, were ₹3,384.54 million.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BCSSL-16",
+      "group": "derived",
+      "page_ref": [
+        70,
+        91,
+        137,
+        241,
+        248,
+        417,
+        420
+      ],
+      "manual_judge": 1,
+      "hit_rate": 0,
+      "mrr": 0.0,
+      "citation_correct": 0.0,
+      "context_recall": 0.6666666666666666,
+      "context_precision": 0.2,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Revenue from operations in FY24 was Rs 7,552.59 million",
+              "supported": true,
+              "chunk": 5
+            },
+            {
+              "statement": "Revenue from operations in FY26 was Rs 12,668.18 million",
+              "supported": true,
+              "chunk": 5
+            },
+            {
+              "statement": "The CAGR from FY24 to FY26 was 29.50%",
+              "supported": false,
+              "chunk": null
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Fiscal 2024 revenue from operations was ₹7,552.59 million",
+              "supported": true
+            },
+            {
+              "claim": "Fiscal 2026 revenue from operations was ₹12,668.18 million",
+              "supported": true
+            },
+            {
+              "claim": "The revenue compound annual growth rate (CAGR) from FY24 to FY26 is approximately 29.5%",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BCSSL-17",
+      "group": "numeric",
+      "page_ref": [
+        135,
+        136,
+        411
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.5,
+      "faithfulness": 0.16666666666666666,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Bombay Coated and Special Steels' return on net worth (RoNW) for FY26 was 25.12%.",
+              "supported": true,
+              "chunk": 2
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Bombay Coated and Special Steels' Return on Net Worth (RoNW) for the financial year ended March 31, 2026, was 25.12%.",
+              "supported": false
+            },
+            {
+              "claim": "Bombay Coated and Special Steels' RoNW for March 31, 2025, was 34.54%.",
+              "supported": false
+            },
+            {
+              "claim": "Bombay Coated and Special Steels' RoNW for March 31, 2024, was 38.84%.",
+              "supported": false
+            },
+            {
+              "claim": "Bombay Coated and Special Steels' weighted average RoNW was 30.55%.",
+              "supported": false
+            },
+            {
+              "claim": "Bombay Coated and Special Steels' RoNW for the three months period ended June 30, 2026, was 11.03%.",
+              "supported": false
+            },
+            {
+              "claim": "Figures for the three-month period ended June 30, 2026, are not annualised.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BCSSL-18",
+      "group": "qualitative",
+      "page_ref": [
+        1,
+        4,
+        16,
+        99
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.5,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.2,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "The registrar to the Bombay Coated and Special Steels issue is KFin Technologies Limited.",
+              "supported": true,
+              "chunk": 5
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The Registrar to the Issue is KFin Technologies Limited.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "BCSSL-20",
+      "group": "unanswerable",
+      "page_ref": [
+        135
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.5,
+      "citation_correct": 0.3333333333333333,
+      "context_recall": null,
+      "context_precision": null,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The specific Price to Earnings (P/E) ratio at the upper end of the Price Band for Bombay Coated and Special Steels Limited is denoted as [●]* to be computed after the finalization of the price band.",
+              "supported": true
+            },
+            {
+              "claim": "The highest peer group P/E metric is 98.54.",
+              "supported": true
+            },
+            {
+              "claim": "The lowest peer group P/E metric is 14.98.",
+              "supported": true
+            },
+            {
+              "claim": "The industry composite peer group P/E metric is 48.18.",
+              "supported": true
+            },
+            {
+              "claim": "The peer group P/E metrics were certified by statutory auditors Shah, Shah & Shah as of October 21, 2026.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "CRYSTALCP-01",
+      "group": "numeric",
+      "page_ref": [
+        82,
+        106,
+        190,
+        191,
+        196,
+        300,
+        315,
+        466,
+        468,
+        472,
+        499,
+        502
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.1,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Crystal Crop Protection's revenue from operations in FY26 was Rs 31,519.68 million",
+              "supported": true,
+              "chunk": 10
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Crystal Crop Protection's revenue from operations for the financial year ended March 31, 2026 (FY26) was ₹31,519.68 million",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "CRYSTALCP-02",
+      "group": "numeric",
+      "page_ref": [
+        106,
+        107,
+        191,
+        196,
+        303,
+        315,
+        467,
+        500,
+        506
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Rs 1,449.14 million",
+              "supported": true,
+              "chunk": 1
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The company reported a profit for the year of ₹1,449.14 million for the Financial Year 2026.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "CRYSTALCP-04",
+      "group": "numeric",
+      "page_ref": [
+        106,
+        107,
+        191,
+        195,
+        303,
+        315,
+        467,
+        500,
+        502
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.5,
+      "citation_correct": 0.3333333333333333,
+      "context_recall": 1.0,
+      "context_precision": 0.3333333333333333,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Crystal Crop Protection reported a profit of Rs 1,357.83 million for the three months ended June 30, 2026.",
+              "supported": true,
+              "chunk": 2
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Crystal Crop Protection reported a Profit Before Tax (PBT) of ₹1,822.97 million for the three months ended June 30, 2026.",
+              "supported": true
+            },
+            {
+              "claim": "Crystal Crop Protection reported a Profit Before Exceptional Item, Share of Loss of Associates and Tax of ₹1,823.99 million for the three months ended June 30, 2026.",
+              "supported": true
+            },
+            {
+              "claim": "Crystal Crop Protection reported a Profit for the Period of ₹1,357.83 million for the three months ended June 30, 2026.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "CRYSTALCP-05",
+      "group": "numeric",
+      "page_ref": [
+        82,
+        106,
+        191,
+        197,
+        300,
+        315,
+        466,
+        468,
+        471,
+        472,
+        499,
+        502,
+        506
+      ],
+      "manual_judge": 0,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 0.5,
+      "context_recall": 0.0,
+      "context_precision": 0.0,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Revenue from operations in FY25 was Rs 26,905.10 million",
+              "supported": false,
+              "chunk": null
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The specific numerical figure for the total revenue from operations in Fiscal Year 2025 is not explicitly mentioned.",
+              "supported": true
+            },
+            {
+              "claim": "Non-operational revenue contribution from 13 limited liability partnership firms included in revenue from operations amounted to ₹5.14 million in Fiscal Year 2025.",
+              "supported": true
+            },
+            {
+              "claim": "Allowance for doubtful debts was ₹121.95 million for the financial year ended March 31, 2025.",
+              "supported": true
+            },
+            {
+              "claim": "Allowance for doubtful debts accounted for 0.45% of the revenue from operations for the financial year ended March 31, 2025.",
+              "supported": true
+            },
+            {
+              "claim": "Bad debts written-off were ₹4.58 million for the financial year ended March 31, 2025.",
+              "supported": true
+            },
+            {
+              "claim": "Bad debts written-off were 'Negligible' as a percentage of revenue from operations for the financial year ended March 31, 2025.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "CRYSTALCP-06",
+      "group": "qualitative",
+      "page_ref": [
+        1,
+        443
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 0.3333333333333333,
+      "context_recall": 1.0,
+      "context_precision": 0.6666666666666666,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Nand Kishore Aggarwal is a promoter of Crystal Crop Protection",
+              "supported": true,
+              "chunk": 1
+            },
+            {
+              "statement": "Ankur Aggarwal is a promoter of Crystal Crop Protection",
+              "supported": true,
+              "chunk": 1
+            },
+            {
+              "statement": "Komal Aggarwal is a promoter of Crystal Crop Protection",
+              "supported": true,
+              "chunk": 1
+            },
+            {
+              "statement": "Ankur Aggarwal KNK Family Trust is a promoter of Crystal Crop Protection",
+              "supported": true,
+              "chunk": 1
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The Promoters of the company are Nand Kishore Aggarwal, Ankur Aggarwal, Komal Aggarwal, and Ankur Aggarwal KNK Family Trust.",
+              "supported": true
+            },
+            {
+              "claim": "These four promoters were identified pursuant to a Board of Directors resolution passed on December 12, 2025.",
+              "supported": true
+            },
+            {
+              "claim": "The current promoters are not the original promoters of the company and assumed control over time through subsequent acquisitions, shareholding changes, and management shifts.",
+              "supported": true
+            },
+            {
+              "claim": "The current promoters were not involved in the formation and initial growth of the business.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "CRYSTALCP-07",
+      "group": "qualitative",
+      "page_ref": [
+        1,
+        3,
+        118
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.125,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.125,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Crystal Crop Protection's CIN is U72100GJ1994PLC097033",
+              "supported": true,
+              "chunk": 8
+            },
+            {
+              "statement": "Crystal Crop Protection's registered office is at 206, 2nd Floor, Span Trade Centre, Opp. Kochrab Gandhi Ashram, Near Paldi Char Rasta, Ashram Road, Ellisbridge, Ahmedabad 380006, Gujarat",
+              "supported": true,
+              "chunk": 8
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Corporate Identification Number (CIN): U72100GJ1994PLC097033",
+              "supported": true
+            },
+            {
+              "claim": "Registered Office Address: Crystal Crop Protection Limited, 206, 2nd Floor, Span Trade Centre, Opp. Kochrab Gandhi Ashram, Near Paldi Char Rasta, Ashram Road, Ellisbridge, Ahmedabad 380 006, Gujarat, India",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "CRYSTALCP-09",
+      "group": "qualitative",
+      "page_ref": [
+        1,
+        2,
+        3,
+        15,
+        16,
+        17,
+        102,
+        128,
+        164,
+        165,
+        166,
+        569
+      ],
+      "manual_judge": 0,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 0.8333333333333334,
+      "context_recall": 0.5,
+      "context_precision": 0.75,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Fresh issue of up to Rs 3,550.03 million",
+              "supported": true,
+              "chunk": 1
+            },
+            {
+              "statement": "an offer for sale of up to 3,702,694 equity shares",
+              "supported": false,
+              "chunk": null
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The Fresh Issue size is revised up to ₹ 3,550.03 million.",
+              "supported": true
+            },
+            {
+              "claim": "The company undertook a Pre-IPO placement aggregating to ₹ 842.87 million.",
+              "supported": true
+            },
+            {
+              "claim": "The Pre-IPO placement amount was reduced from the original size of the Fresh Issue.",
+              "supported": true
+            },
+            {
+              "claim": "The specific monetary or share size of the Offer for Sale is indicated as [●] / exact aggregate amount is not specified in the numerical excerpts.",
+              "supported": true
+            },
+            {
+              "claim": "The OFS consists of Equity Shares offered by the Promoter Selling Shareholder.",
+              "supported": true
+            },
+            {
+              "claim": "The Promoter Selling Shareholder will be entitled to the proceeds after deducting expenses and relevant taxes.",
+              "supported": true
+            },
+            {
+              "claim": "The company will not receive any proceeds from the Offer for Sale.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "CRYSTALCP-10",
+      "group": "unanswerable",
+      "page_ref": [
+        3
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.3333333333333333,
+      "citation_correct": 0.0,
+      "context_recall": null,
+      "context_precision": null,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The exact numeric values for the Floor Price and Cap Price of the Price Band have not been finalized and are indicated as ₹ [●] per Equity Share.",
+              "supported": true
+            },
+            {
+              "claim": "Face Value is ₹ 10 per Equity Share.",
+              "supported": true
+            },
+            {
+              "claim": "Price Band ranges from the Floor Price of ₹ [●] to the Cap Price of ₹ [●] per Equity Share, including any revisions.",
+              "supported": true
+            },
+            {
+              "claim": "The Cap Price cannot exceed 120% of the Floor Price.",
+              "supported": true
+            },
+            {
+              "claim": "The Cap Price shall be at least 105% of the Floor Price.",
+              "supported": true
+            },
+            {
+              "claim": "The Floor Price will not be less than the face value of the Equity Shares.",
+              "supported": true
+            },
+            {
+              "claim": "The Price Band and minimum Bid Lot will be decided by the company in consultation with the Book Running Lead Managers (BRLMs) and advertised at least two working days prior to the Bid/Offer Opening Date in Financial Express (English), Jansatta (Hindi), and the Ahmedabad edition of Financial Express (Gujarati).",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "CRYSTALCP-11",
+      "group": "numeric",
+      "page_ref": [
+        191,
+        196,
+        302,
+        315,
+        465,
+        466
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.15476190476190477,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Crystal Crop Protection's EBITDA for FY26 was Rs 4,562.29 million",
+              "supported": true,
+              "chunk": 7
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Crystal Crop Protection's EBITDA for the financial year ended March 31, 2026 (FY26) was ₹4,562.29 million.",
+              "supported": true
+            },
+            {
+              "claim": "Crystal Crop Protection's Adjusted EBITDA for FY26 was ₹4,771.69 million.",
+              "supported": true
+            },
+            {
+              "claim": "The Adjusted EBITDA of ₹4,771.69 million for FY26 factored in fair value losses of ₹209.40 million.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "CRYSTALCP-12",
+      "group": "numeric",
+      "page_ref": [
+        191,
+        196,
+        302,
+        315,
+        466
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.5,
+      "citation_correct": 0.5,
+      "context_recall": 1.0,
+      "context_precision": 0.3686868686868687,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Crystal Crop Protection's EBITDA margin for FY26 was 14.47%.",
+              "supported": true,
+              "chunk": 11
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Crystal Crop Protection's EBITDA margin for Financial Year 2026 was 14.47%",
+              "supported": true
+            },
+            {
+              "claim": "Crystal Crop Protection's Adjusted EBITDA Margin for Financial Year 2026 was 15.14%",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "CRYSTALCP-13",
+      "group": "numeric",
+      "page_ref": [
+        191,
+        196,
+        303,
+        315,
+        467,
+        500
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 0.5,
+      "context_precision": 0.8666666666666667,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Crystal Crop Protection's PAT margin for FY26 was 4.56%",
+              "supported": true,
+              "chunk": 2
+            },
+            {
+              "statement": "The PAT margin is expressed as a percentage of total income",
+              "supported": false,
+              "chunk": null
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Crystal Crop Protection's PAT margin for the financial year ended March 31, 2026 was 4.56%",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "CRYSTALCP-15",
+      "group": "numeric",
+      "page_ref": [
+        104,
+        105,
+        467,
+        468
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.256547619047619,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Non-current borrowings as at March 31, 2026 were Rs 2,642.18 million.",
+              "supported": true,
+              "chunk": 8
+            },
+            {
+              "statement": "Current borrowings as at March 31, 2026 were Rs 5,558.21 million.",
+              "supported": true,
+              "chunk": 8
+            },
+            {
+              "statement": "Total borrowings (current plus non-current) as at March 31, 2026 were Rs 8,200.39 million.",
+              "supported": true,
+              "chunk": 8
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Crystal Crop Protection's current borrowings as at March 31, 2026 were ₹5,558.21 million",
+              "supported": true
+            },
+            {
+              "claim": "Crystal Crop Protection's non-current borrowings as at March 31, 2026 were ₹2,642.18 million",
+              "supported": true
+            },
+            {
+              "claim": "Crystal Crop Protection's total borrowings as at March 31, 2026 were ₹8,200.39 million",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "CRYSTALCP-16",
+      "group": "derived",
+      "page_ref": [
+        191,
+        300
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.14285714285714285,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Crystal Crop Protection's revenue CAGR from FY24 to FY26 was 18.89%",
+              "supported": true,
+              "chunk": 7
+            },
+            {
+              "statement": "Crystal Crop Protection's revenue from operations in FY24 was Rs 22,299.27 million",
+              "supported": true,
+              "chunk": 7
+            },
+            {
+              "statement": "Crystal Crop Protection's revenue from operations in FY26 was Rs 31,519.68 million",
+              "supported": true,
+              "chunk": 7
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Crystal Crop Protection's revenue CAGR from FY24 to FY26 was 18.89%.",
+              "supported": true
+            },
+            {
+              "claim": "FY24 Total Revenue for Crystal Crop Protection was 22,299.27 million.",
+              "supported": true
+            },
+            {
+              "claim": "FY25 Total Revenue for Crystal Crop Protection was 26,905.10 million.",
+              "supported": true
+            },
+            {
+              "claim": "FY26 Total Revenue for Crystal Crop Protection was 31,519.68 million.",
+              "supported": true
+            },
+            {
+              "claim": "Segment-wise CAGR for Crop Protection from FY24 to FY26 was 16.12%.",
+              "supported": true
+            },
+            {
+              "claim": "Segment-wise CAGR for Seeds from FY24 to FY26 was 28.49%.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "CRYSTALCP-17",
+      "group": "numeric",
+      "page_ref": [
+        189,
+        190,
+        465
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.5,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Crystal Crop Protection's return on net worth (RoNW) for FY26 was 7.14%",
+              "supported": true,
+              "chunk": 2
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Crystal Crop Protection's Return on Net Worth (RoNW) for the financial year ended March 31, 2026, was 7.14%",
+              "supported": true
+            },
+            {
+              "claim": "Weight assigned in weighted average calculation for March 31, 2026 was 3",
+              "supported": true
+            },
+            {
+              "claim": "Weighted Average RoNW was 7.06%",
+              "supported": true
+            },
+            {
+              "claim": "RoNW formula is Profit for the year attributable to the owners of the Company for the year ended divided by Restated Net Worth as at the year end, multiplied by 100",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "CRYSTALCP-18",
+      "group": "qualitative",
+      "page_ref": [
+        2,
+        3,
+        18,
+        19,
+        121
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "The registrar to the Crystal Crop Protection offer is MUFG Intime India Private Limited (formerly Link Intime India Private Limited).",
+              "supported": true,
+              "chunk": 1
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The Registrar to the Offer is MUFG Intime India Private Limited (formerly known as Link Intime India Private Limited).",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "CRYSTALCP-20",
+      "group": "unanswerable",
+      "page_ref": [
+        188
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.5,
+      "citation_correct": 0.5,
+      "context_recall": null,
+      "context_precision": null,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The specific P/E ratio at the upper end of the price band is not yet disclosed and is indicated as `[●]` times.",
+              "supported": true
+            },
+            {
+              "claim": "The P/E ratio for Fiscal 2026 at the upper end of the Price Band will be computed and disclosed after the finalization of the price band.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "HGSINDIALT-01",
+      "group": "numeric",
+      "page_ref": [
+        28,
+        31,
+        63,
+        119,
+        149,
+        150,
+        151,
+        154,
+        161,
+        215,
+        244,
+        251,
+        269,
+        270,
+        273
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.5,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.225,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Rs 4,516.41 lakhs",
+              "supported": true,
+              "chunk": 4
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "HGS (India)'s revenue from operations for the financial year ended March 31, 2026 (FY26) was ₹4,516.41 lakhs",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "HGSINDIALT-02",
+      "group": "numeric",
+      "page_ref": [
+        63,
+        119,
+        149,
+        215,
+        226,
+        252,
+        253,
+        263,
+        264,
+        265,
+        269,
+        270,
+        275
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.25,
+      "citation_correct": 0.5,
+      "context_recall": 1.0,
+      "context_precision": 0.25,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Profit after tax for FY26 was Rs 1,164.03 lakhs",
+              "supported": true,
+              "chunk": 4
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Profit after tax (PAT) for the year ended March 31, 2026, is reported as ₹61.90 lakhs on page 181.",
+              "supported": true
+            },
+            {
+              "claim": "Restated profit after tax for the financial year 2025–26 is reported as ₹1,164.03 lakhs on page 275.",
+              "supported": true
+            },
+            {
+              "claim": "Restated profit before tax for the financial year 2025–26 is reported as ₹1,541.91 lakhs on page 275.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "HGSINDIALT-04",
+      "group": "numeric",
+      "page_ref": [
+        63,
+        215,
+        226,
+        252,
+        253,
+        263,
+        264,
+        265,
+        269,
+        270,
+        273
+      ],
+      "manual_judge": 0,
+      "hit_rate": 0,
+      "mrr": 0.0,
+      "citation_correct": 0.0,
+      "context_recall": 0.0,
+      "context_precision": 0.0,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "The profit for the month ended April 30, 2026 was Rs 111.20 lakhs",
+              "supported": false,
+              "chunk": null
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The exact profit (PAT) for the one-month period ended April 30, 2026, is not mentioned.",
+              "supported": true
+            },
+            {
+              "claim": "Total Income for the period ended April 30, 2026 stood at ₹378.60 Lakhs.",
+              "supported": true
+            },
+            {
+              "claim": "Revenue from Operations for the period ended April 30, 2026 was ₹310.59 Lakhs.",
+              "supported": true
+            },
+            {
+              "claim": "Other Income for the period ended April 30, 2026 stood at ₹68.01 Lakhs.",
+              "supported": true
+            },
+            {
+              "claim": "Operating Profit (EBITDA) for the period ended April 30, 2026 was ₹157.82 Lakhs.",
+              "supported": true
+            },
+            {
+              "claim": "Net Worth for the period ended April 30, 2026 was ₹9,041.34 Lakhs.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "HGSINDIALT-05",
+      "group": "numeric",
+      "page_ref": [
+        63,
+        117,
+        215,
+        253,
+        265
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.3333333333333333,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.3333333333333333,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "The basic earnings per share for FY26 was Rs 13.64.",
+              "supported": true,
+              "chunk": 6
+            },
+            {
+              "statement": "The face value of the equity share is Rs 10.",
+              "supported": true,
+              "chunk": 8
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The basic and diluted earnings per share (EPS) for FY 2025-26 (March 31, 2026) was ₹13.64.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "HGSINDIALT-06",
+      "group": "numeric",
+      "page_ref": [
+        28,
+        151,
+        277
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "72.58% of revenue came from the top ten customers in FY26",
+              "supported": true,
+              "chunk": 1
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The top 10 customers contributed 72.58% of the revenue from operations for Fiscal 2026.",
+              "supported": true
+            },
+            {
+              "claim": "Top 1 Customer revenue for Fiscal 2026 was ₹984.03 lakhs.",
+              "supported": true
+            },
+            {
+              "claim": "Top 1 Customer percentage of revenue for Fiscal 2026 was 21.79%.",
+              "supported": true
+            },
+            {
+              "claim": "Top 5 Customers revenue for Fiscal 2026 was ₹2,718.99 lakhs.",
+              "supported": true
+            },
+            {
+              "claim": "Top 5 Customers percentage of revenue for Fiscal 2026 was 60.21%.",
+              "supported": true
+            },
+            {
+              "claim": "Top 10 Customers revenue for Fiscal 2026 was ₹3,278.15 lakhs.",
+              "supported": true
+            },
+            {
+              "claim": "Total Revenue for Fiscal 2026 was ₹4,516.41 lakhs.",
+              "supported": true
+            },
+            {
+              "claim": "Total Revenue percentage for Fiscal 2026 was 100.00%.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "HGSINDIALT-07",
+      "group": "qualitative",
+      "page_ref": [
+        1,
+        3
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.3333333333333333,
+      "citation_correct": 0.0,
+      "context_recall": 1.0,
+      "context_precision": 0.31746031746031744,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Anil Dass is a promoter of HGS (India).",
+              "supported": true,
+              "chunk": 3
+            },
+            {
+              "statement": "Shashi Singh is a promoter of HGS (India).",
+              "supported": true,
+              "chunk": 3
+            },
+            {
+              "statement": "Cecilia Margareta Singh Ramel is a promoter of HGS (India).",
+              "supported": true,
+              "chunk": 3
+            },
+            {
+              "statement": "Sowar Private Limited is a promoter of HGS (India).",
+              "supported": true,
+              "chunk": 3
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Anil Dass is a promoter and Managing Director",
+              "supported": true
+            },
+            {
+              "claim": "Shashi Singh is a promoter and Non-Executive Director",
+              "supported": true
+            },
+            {
+              "claim": "Cecilia Margareta Singh Ramel is a promoter",
+              "supported": true
+            },
+            {
+              "claim": "Sowar Private Limited is a promoter",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "HGSINDIALT-09",
+      "group": "qualitative",
+      "page_ref": [
+        3,
+        14,
+        59,
+        76,
+        80,
+        304,
+        313
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Up to 28,80,000 equity shares comprise the HGS (India) offer",
+              "supported": true,
+              "chunk": 1
+            },
+            {
+              "statement": "The fresh issue is of up to 23,26,000 shares",
+              "supported": true,
+              "chunk": 1
+            },
+            {
+              "statement": "The offer for sale is of up to 5,54,000 shares",
+              "supported": true,
+              "chunk": 1
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Total Offer Size is up to 28,80,000 Equity Shares of face value of ₹10/- each",
+              "supported": true
+            },
+            {
+              "claim": "Fresh Issue is up to 23,26,000 Equity Shares",
+              "supported": true
+            },
+            {
+              "claim": "Offer for Sale (OFS) is up to 5,54,000 Equity Shares by the selling shareholders",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "HGSINDIALT-10",
+      "group": "unanswerable",
+      "page_ref": [
+        3
+      ],
+      "manual_judge": 1,
+      "hit_rate": 0,
+      "mrr": 0.0,
+      "citation_correct": 0.0,
+      "context_recall": null,
+      "context_precision": null,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The exact Offer Price has not been finalized yet and is denoted as ₹[●] per Equity Share.",
+              "supported": true
+            },
+            {
+              "claim": "Face Value is ₹10.00 per Equity Share.",
+              "supported": true
+            },
+            {
+              "claim": "Floor Price (Lower end of Price Band) is ₹[●] per Equity Share.",
+              "supported": true
+            },
+            {
+              "claim": "Cap Price (Higher end of Price Band) is ₹[●] per Equity Share.",
+              "supported": true
+            },
+            {
+              "claim": "Anchor Investor Offer Price is ₹[●] per Equity Share.",
+              "supported": true
+            },
+            {
+              "claim": "The final Offer Price will be determined by the company in consultation with the Book Running Lead Manager after the Bid/Offer Closing Date, based on market demand assessed through the Book Building Process.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "HGSINDIALT-11",
+      "group": "numeric",
+      "page_ref": [
+        119,
+        149,
+        253,
+        265,
+        269,
+        293
+      ],
+      "manual_judge": 0,
+      "hit_rate": 0,
+      "mrr": 0.0,
+      "citation_correct": 0.0,
+      "context_recall": 0.0,
+      "context_precision": 0.0,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "HGS (India)'s EBITDA for FY26 was Rs 1,689.17 lakhs.",
+              "supported": false,
+              "chunk": null
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Contingent liabilities as of March 31, 2026: ₹156.84 lakhs",
+              "supported": true
+            },
+            {
+              "claim": "Top 10 customers contributed 72.58% of revenue from operations for Fiscal 2026",
+              "supported": true
+            },
+            {
+              "claim": "The top customer contributed 21.79% of revenue from operations for Fiscal 2026",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "HGSINDIALT-12",
+      "group": "numeric",
+      "page_ref": [
+        119,
+        149,
+        269
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "HGS (India)'s EBITDA margin for FY26 was 37.40%.",
+              "supported": true,
+              "chunk": 1
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The EBITDA margin for the company was 37.40% for the fiscal year ended March 31, 2026 (FY 2025-26).",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "HGSINDIALT-13",
+      "group": "numeric",
+      "page_ref": [
+        119,
+        149,
+        254,
+        269
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.9166666666666666,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "HGS (India)'s PAT margin for FY26 was 25.77%.",
+              "supported": true,
+              "chunk": 1
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The PAT margin for the company for FY 2025-26 was 25.77%.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "HGSINDIALT-15",
+      "group": "numeric",
+      "page_ref": [
+        62,
+        229
+      ],
+      "manual_judge": 0,
+      "hit_rate": 0,
+      "mrr": 0.0,
+      "citation_correct": 0.0,
+      "context_recall": 0.0,
+      "context_precision": 0.0,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "HGS (India)'s total borrowings as at March 31, 2026 were Rs 0.01 lakhs (short-term cash credit from Canara Bank per the restated statement of short-term borrowings on page 229; shown as nil on page 62).",
+              "supported": false,
+              "chunk": null
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "For the financial year ended March 31, 2026, the net total borrowings (net of repayment) was ₹nil.",
+              "supported": true
+            },
+            {
+              "claim": "For the financial year ended March 31, 2025, the net total borrowings (net of repayment) was ₹0.01 lakh.",
+              "supported": true
+            },
+            {
+              "claim": "An Extra Ordinary General Meeting held on March 11, 2026, passed a special resolution under Section 180(1)(c) of the Companies Act, 2013, enabling the Board of Directors to borrow sums of money as deemed fit for the business, even if borrowings exceed paid-up capital and free reserves.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "HGSINDIALT-16",
+      "group": "derived",
+      "page_ref": [
+        63,
+        119,
+        149,
+        215,
+        269
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.125,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.1625,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "HGS (India)'s revenue from operations was Rs 3,547.74 lakhs in FY24",
+              "supported": true,
+              "chunk": 8
+            },
+            {
+              "statement": "HGS (India)'s revenue from operations was Rs 4,516.41 lakhs in FY26",
+              "supported": true,
+              "chunk": 8
+            },
+            {
+              "statement": "HGS (India)'s revenue CAGR from FY24 to FY26 was 12.83% (computed from the stated revenues)",
+              "supported": true,
+              "chunk": 8
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "FY 2023-24 Revenue from Operations was ₹3,547.74 lakhs",
+              "supported": true
+            },
+            {
+              "claim": "FY 2025-26 Revenue from Operations was ₹4,516.41 lakhs",
+              "supported": true
+            },
+            {
+              "claim": "The CAGR formula used is (Revenue_FY26 / Revenue_FY24)^(1/2) - 1",
+              "supported": true
+            },
+            {
+              "claim": "The calculated CAGR value is approximately 12.83%",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "HGSINDIALT-17",
+      "group": "numeric",
+      "page_ref": [
+        118,
+        119,
+        149,
+        253,
+        265,
+        269
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.5,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.44999999999999996,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "HGS (India)'s return on net worth (RoNW) for FY26 was 13.04%.",
+              "supported": true,
+              "chunk": 3
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "HGS (India)'s Return on Net Worth (RoNW) for the fiscal year 2025–26 (FY 2025-26) was 13.04%",
+              "supported": true
+            },
+            {
+              "claim": "RoNW for FY 2023-2024 was 4.21%",
+              "supported": true
+            },
+            {
+              "claim": "RoNW for FY 2024-2025 was 12.34%",
+              "supported": true
+            },
+            {
+              "claim": "RoNW for FY 2025-2026 was 13.04%",
+              "supported": true
+            },
+            {
+              "claim": "RoNW for April 30, 2026 was 1.23%",
+              "supported": true
+            },
+            {
+              "claim": "Weighted Average RoNW was 11.33%",
+              "supported": true
+            },
+            {
+              "claim": "The RoNW is computed by dividing net profit after tax (excluding exceptional items) by the restated Net Worth as at the end of the year/period",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "HGSINDIALT-18",
+      "group": "qualitative",
+      "page_ref": [
+        2,
+        4,
+        16,
+        70
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.2,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.13333333333333333,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "KFin Technologies Limited is the registrar to the HGS (India) offer",
+              "supported": true,
+              "chunk": 10
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The Registrar to the Offer is KFin Technologies Limited",
+              "supported": true
+            },
+            {
+              "claim": "Contact Person for the Registrar to the Offer is Williams R",
+              "supported": true
+            },
+            {
+              "claim": "Email for the Registrar to the Offer is hgs.ipo@kfintech.com",
+              "supported": true
+            },
+            {
+              "claim": "Telephone for the Registrar to the Offer is +91 40 6716 2222",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "HGSINDIALT-20",
+      "group": "unanswerable",
+      "page_ref": [
+        118
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.5,
+      "citation_correct": 0.3333333333333333,
+      "context_recall": null,
+      "context_precision": null,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The specific Price Earning (P/E) ratios at the Cap Price are currently marked as [●] (not yet determined or finalized) as the Price Band has not been populated in the extracts provided.",
+              "supported": true
+            },
+            {
+              "claim": "The P/E ratio based on the Basic & Diluted EPS, as restated for Financial Year 2025-2026 at the Cap Price is [●].",
+              "supported": true
+            },
+            {
+              "claim": "The P/E ratio based on the Weighted Average EPS, as restated at the Cap Price is [●].",
+              "supported": true
+            },
+            {
+              "claim": "Details relating to the Price Band and associated ratios are to be included upon finalization of the Price Band.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "MAHACOAL-01",
+      "group": "numeric",
+      "page_ref": [
+        33,
+        46,
+        92,
+        127,
+        128,
+        133,
+        198,
+        204,
+        211,
+        220,
+        221,
+        240,
+        325,
+        410,
+        485,
+        487,
+        489,
+        515
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.33730158730158727,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Mahanadi Coalfields' revenue from operations in FY26 was Rs 305,495.90 million",
+              "supported": true,
+              "chunk": 4
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Mahanadi Coalfields' Revenue from Operations for Fiscal Year 2026 (March 31, 2026) was ₹305,495.90 million",
+              "supported": true
+            },
+            {
+              "claim": "Mahanadi Coalfields' Revenue from Operations for the six months period ended September 30, 2026 was ₹160,930.40 million",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "MAHACOAL-02",
+      "group": "numeric",
+      "page_ref": [
+        92,
+        128,
+        133,
+        198,
+        204,
+        213,
+        221,
+        240,
+        241,
+        325,
+        326,
+        489,
+        518
+      ],
+      "manual_judge": 0,
+      "hit_rate": 1,
+      "mrr": 0.3333333333333333,
+      "citation_correct": 1.0,
+      "context_recall": 0.0,
+      "context_precision": 0.1,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Mahanadi Coalfields reported a profit of Rs 106,981.20 million for FY26.",
+              "supported": false,
+              "chunk": null
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The provided documents mention Mahanadi Coalfields Limited's profit for the six-month period ended September 30, 2026, which was 60 million.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "MAHACOAL-04",
+      "group": "numeric",
+      "page_ref": [
+        92,
+        128,
+        198,
+        213,
+        240,
+        325,
+        326,
+        489,
+        511,
+        515
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.3333333333333333,
+      "citation_correct": 0.5,
+      "context_recall": 1.0,
+      "context_precision": 0.25,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "The profit for the six months ended September 30, 2026 was Rs 48,806.60 million.",
+              "supported": true,
+              "chunk": 4
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Profit for the period for the six months ended September 30, 2026 was ₹48,806.60 million.",
+              "supported": true
+            },
+            {
+              "claim": "Profit for the period increased by 6.71% for the six months ended September 30, 2026 compared to the six months ended September 30, 2025.",
+              "supported": true
+            },
+            {
+              "claim": "Profit for the period for the six months ended September 30, 2025 was ₹45,737.10 million.",
+              "supported": true
+            },
+            {
+              "claim": "Profit attributable to the owners / equity holders for the six months ended September 30, 2026 was ₹48,785.70 million.",
+              "supported": true
+            },
+            {
+              "claim": "Profit attributable to the owners / equity holders for the six months ended September 30, 2025 was ₹45,726.60 million.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "MAHACOAL-05",
+      "group": "numeric",
+      "page_ref": [
+        30,
+        239,
+        265,
+        266,
+        529
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.7088888888888889,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "51.95% of revenue from operations",
+              "supported": true,
+              "chunk": 1
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The top 10 customers accounted for 51.95% of the revenue from operations for the six months period ended September 30, 2026.",
+              "supported": true
+            },
+            {
+              "claim": "Revenue from the top 10 customers was ₹83,600.45 million during the six months period ended September 30, 2026.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "MAHACOAL-06",
+      "group": "qualitative",
+      "page_ref": [
+        6,
+        112,
+        114,
+        306,
+        309
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.8303571428571428,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "The President of India, acting through the Ministry of Coal, Government of India is a promoter of Mahanadi Coalfields.",
+              "supported": true,
+              "chunk": 2
+            },
+            {
+              "statement": "Coal India Limited is a promoter of Mahanadi Coalfields.",
+              "supported": true,
+              "chunk": 2
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The President of India, acting through the Ministry of Coal, Government of India is a promoter of the company.",
+              "supported": true
+            },
+            {
+              "claim": "Coal India Limited is a promoter of the company.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "MAHACOAL-07",
+      "group": "qualitative",
+      "page_ref": [
+        2,
+        3,
+        8,
+        12,
+        101,
+        557,
+        564
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.5,
+      "citation_correct": 0.5,
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "SBI Capital Markets Limited is a book running lead manager to the Mahanadi Coalfields offer.",
+              "supported": true,
+              "chunk": 1
+            },
+            {
+              "statement": "Axis Capital Limited is a book running lead manager to the Mahanadi Coalfields offer.",
+              "supported": true,
+              "chunk": 1
+            },
+            {
+              "statement": "BOB Capital Markets Limited is a book running lead manager to the Mahanadi Coalfields offer.",
+              "supported": true,
+              "chunk": 1
+            },
+            {
+              "statement": "IDBI Capital Markets & Securities Limited is a book running lead manager to the Mahanadi Coalfields offer.",
+              "supported": true,
+              "chunk": 1
+            },
+            {
+              "statement": "IIFL Capital Services Limited is a book running lead manager to the Mahanadi Coalfields offer.",
+              "supported": true,
+              "chunk": 1
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "SBI Capital Markets Limited is a Book Running Lead Manager to the offer.",
+              "supported": true
+            },
+            {
+              "claim": "Axis Capital Limited is a Book Running Lead Manager to the offer.",
+              "supported": true
+            },
+            {
+              "claim": "BOB Capital Markets Limited (BOBCAPS) is a Book Running Lead Manager to the offer.",
+              "supported": true
+            },
+            {
+              "claim": "IDBI Capital Markets & Securities Limited is a Book Running Lead Manager to the offer.",
+              "supported": true
+            },
+            {
+              "claim": "IIFL Capital Services Limited is a Book Running Lead Manager to the offer.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "MAHACOAL-09",
+      "group": "qualitative",
+      "page_ref": [
+        1,
+        3,
+        11,
+        87,
+        108,
+        122,
+        549,
+        574
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 0.75,
+      "context_recall": 1.0,
+      "context_precision": 0.8038800705467372,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Up to 661,836,300 equity shares of face value Rs 2 each are being offered",
+              "supported": true,
+              "chunk": 1
+            },
+            {
+              "statement": "Offered for sale by Coal India Limited",
+              "supported": true,
+              "chunk": 4
+            },
+            {
+              "statement": "There is no fresh issue",
+              "supported": true,
+              "chunk": 1
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Up to 661,836,300 equity shares of face value of ₹2 each are offered",
+              "supported": true
+            },
+            {
+              "claim": "The shares are aggregating up to ₹[●] million",
+              "supported": true
+            },
+            {
+              "claim": "The shares are offered by the Promoter Selling Shareholder, Coal India Limited",
+              "supported": true
+            },
+            {
+              "claim": "The Employee Reservation Portion is up to 33,091,815 equity shares aggregating up to ₹[●] million",
+              "supported": true
+            },
+            {
+              "claim": "The Shareholder Reservation Portion is up to 66,183,630 equity shares aggregating up to ₹[●] million",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "MAHACOAL-10",
+      "group": "unanswerable",
+      "page_ref": [
+        3
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 0.5,
+      "citation_correct": 0.25,
+      "context_recall": null,
+      "context_precision": null,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The face value of the Equity Share is ₹2 per Equity Share.",
+              "supported": true
+            },
+            {
+              "claim": "The Cap Price shall be at least 105% of the Floor Price.",
+              "supported": true
+            },
+            {
+              "claim": "Any revision in the Price Band shall not exceed 20% on either side (the Floor Price can move up or down by up to 20%, and the Cap Price will be revised accordingly).",
+              "supported": true
+            },
+            {
+              "claim": "The Floor Price shall not be less than the face value of the Equity Shares.",
+              "supported": true
+            },
+            {
+              "claim": "The finalized Price Band will be decided by the company in consultation with the BRLMs and advertised at least two working days prior to the Bid/Offer Opening Date in Financial Express (English), Jansatta (Hindi), and the Sambalpur edition of Sakala (Odia).",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "MAHACOAL-11",
+      "group": "numeric",
+      "page_ref": [
+        128,
+        133,
+        198,
+        212,
+        240,
+        475,
+        488
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.20833333333333331,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Mahanadi Coalfields' EBITDA for FY26 was Rs 160,849.30 million",
+              "supported": true,
+              "chunk": 4
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Mahanadi Coalfields' EBITDA for the financial year ended March 31, 2026 (Fiscal 2026) was ₹160,849.30 million",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "MAHACOAL-12",
+      "group": "numeric",
+      "page_ref": [
+        128,
+        133,
+        198,
+        212,
+        240,
+        241,
+        488
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.4333333333333333,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Mahanadi Coalfields' EBITDA margin for FY26 was 47.45%",
+              "supported": true,
+              "chunk": 5
+            },
+            {
+              "statement": "The EBITDA margin was a percentage of total income",
+              "supported": true,
+              "chunk": 5
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Mahanadi Coalfields' EBITDA margin for Fiscal 2026 was 47.45%",
+              "supported": true
+            },
+            {
+              "claim": "EBITDA was ₹160,849.30 million for Fiscal 2026",
+              "supported": true
+            },
+            {
+              "claim": "Total Income was ₹338,992.80 million for Fiscal 2026",
+              "supported": true
+            },
+            {
+              "claim": "Operating EBITDA Margin was 41.69% for Fiscal 2026",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "MAHACOAL-13",
+      "group": "numeric",
+      "page_ref": [
+        128,
+        134,
+        191,
+        198,
+        204,
+        214,
+        240,
+        241,
+        489,
+        511
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Mahanadi Coalfields' PAT margin for FY26 was 31.56% of total income.",
+              "supported": true,
+              "chunk": 1
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Mahanadi Coalfields' (MCL) PAT margin for Fiscal 2026 was 31.56% (expressed as a percentage of total income)",
+              "supported": true
+            },
+            {
+              "claim": "Fiscal 2024 PAT margin: 35.25%",
+              "supported": true
+            },
+            {
+              "claim": "Fiscal 2025 PAT margin: 32.77%",
+              "supported": true
+            },
+            {
+              "claim": "Six months ended September 30, 2025 PAT margin: 29.00%",
+              "supported": true
+            },
+            {
+              "claim": "Six months ended September 30, 2026 PAT margin: 28.53%",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "MAHACOAL-15",
+      "group": "numeric",
+      "page_ref": [
+        90,
+        91,
+        199,
+        334,
+        335,
+        444,
+        445
+      ],
+      "manual_judge": 0,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.1111111111111111,
+      "faithfulness": 0.3333333333333333,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Mahanadi Coalfields' total borrowings (current plus non-current) as at March 31, 2026 were Rs 31.60 million.",
+              "supported": true,
+              "chunk": 9
+            },
+            {
+              "statement": "Non-current borrowings as at March 31, 2026 were Rs 23.50 million.",
+              "supported": true,
+              "chunk": 5
+            },
+            {
+              "statement": "Current borrowings as at March 31, 2026 were Rs 8.10 million.",
+              "supported": true,
+              "chunk": 2
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Non-current Borrowings (including current maturities): ₹31.60 million as at March 31, 2026",
+              "supported": true
+            },
+            {
+              "claim": "Current Borrowings: ₹8.10 million as at March 31, 2026",
+              "supported": false
+            },
+            {
+              "claim": "Total borrowings combine non-current borrowings of ₹31.60 million and current borrowings of ₹8.10 million to equal ₹39.70 million as at March 31, 2026",
+              "supported": false
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "MAHACOAL-16",
+      "group": "derived",
+      "page_ref": [
+        128,
+        133,
+        198,
+        211,
+        221,
+        240
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.7555555555555555,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Mahanadi Coalfields' revenue CAGR from FY24 to FY26 was (1.73)%, representing an annual decline of 1.73%.",
+              "supported": true,
+              "chunk": 1
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Mahanadi Coalfields Limited's (MCL) revenue CAGR from Fiscal 2024 to Fiscal 2026 was (1.73)%",
+              "supported": true
+            },
+            {
+              "claim": "Fiscal 2024 Revenue from Operations for MCL was ₹316,343.50 million",
+              "supported": true
+            },
+            {
+              "claim": "Fiscal 2025 Revenue from Operations for MCL was ₹313,530.20 million",
+              "supported": true
+            },
+            {
+              "claim": "Fiscal 2026 Revenue from Operations for MCL was ₹305,495.90 million",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "MAHACOAL-17",
+      "group": "numeric",
+      "page_ref": [
+        126,
+        127,
+        128,
+        134,
+        199,
+        215,
+        223,
+        240,
+        241,
+        475,
+        490
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 0.7801587301587302,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "Mahanadi Coalfields' return on net worth (RoNW) for FY26 was 53.77%.",
+              "supported": true,
+              "chunk": 1
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "Mahanadi Coalfields' (MCL) Return on Net Worth (RoNW) for Fiscal 2026 was 53.77%",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "MAHACOAL-18",
+      "group": "qualitative",
+      "page_ref": [
+        2,
+        3,
+        12
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "context_recall": {
+          "statements": [
+            {
+              "statement": "KFin Technologies Limited",
+              "supported": true,
+              "chunk": 1
+            }
+          ]
+        },
+        "context_precision": {
+          "useful": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The Registrar to the Offer is KFin Technologies Limited.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    },
+    {
+      "id": "MAHACOAL-20",
+      "group": "unanswerable",
+      "page_ref": [
+        126,
+        127
+      ],
+      "manual_judge": 1,
+      "hit_rate": 1,
+      "mrr": 1.0,
+      "citation_correct": 1.0,
+      "context_recall": null,
+      "context_precision": null,
+      "faithfulness": 1.0,
+      "verdicts": {
+        "faithfulness": {
+          "claims": [
+            {
+              "claim": "The specific Price/Earnings (P/E) ratio at the upper end of the price band is not currently stated, as it is marked as `[●]` to be updated at the Prospectus stage.",
+              "supported": true
+            },
+            {
+              "claim": "The highest industry peer group P/E ratio is 18.34.",
+              "supported": true
+            },
+            {
+              "claim": "The lowest industry peer group P/E ratio is 8.05.",
+              "supported": true
+            },
+            {
+              "claim": "The average industry peer group P/E ratio is 11.57.",
+              "supported": true
+            }
+          ]
+        }
+      },
+      "judge_errors": {}
+    }
+  ]
+}

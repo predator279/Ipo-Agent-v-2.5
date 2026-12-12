@@ -150,6 +150,21 @@
 - **Files:** `eval/golden_set.json`, `docs/RESULTS.md`, `docs/DECISIONS.md`.
 - **Done gate:** every item checked; fixes listed with the page that answers the question; affected runs re-scored.
 
+### Slice 7-eval-a — Own RAG Metrics (`D-043`, `D-044`, `D-045`)
+- **Goal:** Score saved run files offline with hit rate@k, MRR, citation accuracy (from `page_ref`, 0 tokens) and LLM-judged context recall, context precision and faithfulness (~240 judge calls per run). Baseline = Run 9b. Diagnostic only; `manual_judge` stays the keep/drop metric.
+- **Req IDs:** `R-014`.
+- **Files:** `eval/rag_metrics.py` (new), `tests/test_rag_metrics.py` (new), `docs/RESULTS.md`.
+- **Tests first:** see SPEC test list for R-014; fake judge, no real LLM calls.
+- **Command:** `.venv\Scripts\python -m pytest tests/test_rag_metrics.py -v` then `.venv\Scripts\python -m eval.rag_metrics --run eval/runs/rerank12-20261209T234644.json`
+- **Done gate:** tests pass; Run 9b scored; baseline row (overall + per group, judge agreement with `manual_judge`) in `docs/RESULTS.md`; 15-20 verdicts dumped for the spot-check.
+
+### Slice 7-eval-b — RAGAS Report (`D-043`, `D-044`)
+- **Goal:** Add `ragas` (version checked on PyPI and pinned, with your OK before install) and run Faithfulness, ContextRecall, ContextPrecision on the Run 9b file with the Gemini judge; side-by-side table with 7-eval-a; Claude spot-checks 15-20 judge verdicts.
+- **Req IDs:** `R-015`.
+- **Files:** `eval/ragas_report.py` (new), `tests/test_ragas_report.py` (new), `requirements.txt` (dev section), `docs/RESULTS.md`.
+- **Command:** `.venv\Scripts\python -m pytest tests/test_ragas_report.py -v` then `.venv\Scripts\python -m eval.ragas_report --run eval/runs/rerank12-20261209T234644.json`
+- **Done gate:** tests pass; RAGAS row and side-by-side table with spot-check agreement in `docs/RESULTS.md`.
+
 ### Slice 7a — Hold-Out Eval
 - **Goal:** Run one final evaluation pass on the 20 `VERIFIED` `holdout` items using the winning flag combination and log in `docs/RESULTS.md`.
 - **Before running:** `holdout` mode still maps to `exp_base_` + dense; move it to the winning setup (`exp_hyb_`, hybrid, top 12, `QUERY_REWRITE` on) and show the change first.
@@ -192,3 +207,5 @@
 | **R-007** | All pages parsed (TOC path removed), table-structure chunks on `exp_tbl_*`, every table page reaches the table engine, borderless tables extracted, keep/Docling gate logged | `tests/test_parsing.py` | Slice 6 (f), 6g, 6h, 6j, 6k |
 | **R-008** | `--dry-run` default, junk/`*.pkl`/`exp_*` removed, `.venv` kept, `.gitignore` | `tests/test_cleanup.py` | Slice 7c |
 | **R-009** | Single-pass `holdout` eval logged in `docs/RESULTS.md` | `eval/run_eval.py --mode holdout` | Slice 7a |
+| **R-014** | Offline own RAG metrics (hit rate, MRR, citation accuracy, judged context recall/precision, faithfulness), Run 9b baseline | `tests/test_rag_metrics.py` | Slice 7-eval-a |
+| **R-015** | RAGAS report side by side with R-014, spot-check agreement | `tests/test_ragas_report.py` | Slice 7-eval-b |
