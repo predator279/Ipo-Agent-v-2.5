@@ -1,6 +1,6 @@
 # STATE
 
-Phase: Stage 2 — Slice 7-eval-a done (R-014 baseline on Run 9b: context recall 0.909, faithfulness 0.981, precision 0.505, hit rate 0.912; judge agrees with manual_judge 97% on context recall); next: Slice 7-eval-b (RAGAS), then 7a. Side-chat record: docs/audit/eval_side_chat_2026-12-12.md
+Phase: Stage 2 — Slice 7-eval-a done (R-014 baseline on Run 9b: context recall 0.909, faithfulness 0.981, precision 0.505, hit rate 0.912; judge agrees with manual_judge 97% on context recall); next: Slice 7-eval-b (RAGAS, ragas 0.4.4 in a separate `.venv-ragas`, D-048), then 7a. Side-chat record: docs/audit/eval_side_chat_2026-12-12.md
 Last updated: 2026-12-12
 
 ## Decided (one line each, with ID)
@@ -41,6 +41,9 @@ Last updated: 2026-12-12
 - D-042: reranker re-enabled on rewrite + top 12 (pool 24, rewritten query, length-sorted batches of 4); `ENABLE_RERANKER` unset = on for hybrid, off for dense; Run 9/9b 73/73 vs 71/71, step 2 39 -> 43; rerank p95 ~190 ms over the gate accepted.
 - D-041: fix the Run 3 failures one change at a time, each measured on all 80 items with regressions listed before keep/drop (renumbered from a duplicate D-038).
 - D-043/D-044/D-045: own RAG metrics every run + RAGAS on milestones, manual_judge stays primary; judge gemini-3.5-flash-lite on keys 2→3 with a Claude spot-check; offline scoring of saved runs, page_ref from the current golden set.
+- D-046: golden fix CRYSTALCP-18 (drop p19), HGSINDIALT-09 (add p1); all 22 7-pre audit page_refs confirmed applied; Run 9b page metrics unchanged.
+- D-047: 7 Run 9b failures kept as known, no golden change (5 retrieval: 3 reranker cut-off at top 12, 2 never in the 24-pool; 2 generation: MAHACOAL-02, MAHACOAL-15); corrects the 6+1 split; R-014 judge missed MAHACOAL-02 (figure was retrieved).
+- D-048: ragas 0.4.4 in its own `.venv-ragas` (`requirements-ragas.txt`); `.venv` untouched (ragas would move huggingface-hub 0.20.3 -> 2.7.0).
 
 ## Open questions
 - Reranker in production (D-042): Azure CPU rerank latency (dev PC p95 1,193 ms quiet, bursts to 5 s) and the FlashRank model cache at cold start are NEEDS VERIFICATION before the Slice 7b cutover.
@@ -85,7 +88,7 @@ Used by: Slice 1 (a) `exp_base_*` ingest, Slice 2a golden set, Slice 3 extractio
 - Recommendation: keep the CPU embedding path for now; pursue GPU embedding only as a separate, measured follow-up if you want it. Do not mix it into the `exp_tbl_` re-ingest.
 
 ## Next step
-- Next: Slice 7-eval-b (RAGAS report, R-015: check and pin the `ragas` version, ask before installing; Claude spot-checks the 20 verdicts in `eval/runs/rag_spotcheck-rerank12-20261209T234644-20261212T162730.json`). Slice 7-eval-a done 2026-12-12 (`eval/rag_metrics.py`, 26 tests, full suite 245): 6 of the 7 Run 9b failures are retrieval failures (context recall 0/0.5), MAHACOAL-15 is a generation failure. Parsing defects found by the edge-case spike (captions empty/cut on 57% of ref-page tables, % on Amount columns BCSSL p449, figures missing from the index MAHACOAL p334/p444 and BLS p361) are listed in docs/audit/eval_side_chat_2026-12-12.md for a later parsing slice.
+- Next: Slice 7-eval-b (RAGAS report, R-015: ragas 0.4.4 installed in `.venv-ragas` (D-048); first decide how ragas reaches Gemini — `llm_factory` auto-picks a LiteLLM adapter for Gemini and LiteLLM is not installed; use the `ragas.metrics.collections` metrics, the underscore ones are deprecated; Claude spot-checks the 20 verdicts in `eval/runs/rag_spotcheck-rerank12-20261209T234644-20261212T162730.json`). Slice 7-eval-a done 2026-12-12 (`eval/rag_metrics.py`, 26 tests, full suite 245): the 7 Run 9b failures are 5 retrieval + 2 generation (D-047; the earlier 6+1 split was wrong). Parsing defects found by the edge-case spike (captions empty/cut on 57% of ref-page tables, % on Amount columns BCSSL p449, figures missing from the index MAHACOAL p334/p444 and BLS p361) are listed in docs/audit/eval_side_chat_2026-12-12.md for a later parsing slice.
 - Then: Slice 7a (hold-out; `holdout` mode must first move to `exp_hyb_`, hybrid, k=12, rewrite on, reranker on). Slice 7-pre done 2026-12-11: 23 tuning items re-checked and fixed, D-039 corrected, BCSSL-16 kept at 29.50%. Run 9/9b leaves 7 wrong: CRYSTALCP-05/-09, HGSINDIALT-04/-11/-15, MAHACOAL-02/-15.
 - Slice 6j spike done (D-025): the Run 5 misreads come from ingest, not the table engine — the Pass 2 page check skips ~70% of table pages (all 15 KPI target pages), HGS p119 is dropped as a skip page, `_repair_table` crashes are swallowed. Human-labelled page benchmark in `spikes/table_gt/` (uncommitted); spike script `spikes/borderless_tables.py` (uncommitted).
 - Manual judge pass on all 80 Run 5 answers: **done** — `manual_judge` row in RESULTS.md filled (35/77 = 0.4545; 3 MAHACOAL transport errors excluded from the 77 scorable items). Qualitative 11/19 = 0.5789, unanswerable 10/10 = 1.0000, numeric 14/48 = 0.2917.
