@@ -16,6 +16,7 @@ node_modules/
 
 # ── Virtual environments ──────────────────────────────────────────────────────
 .venv/
+.venv-ragas/
 venv/
 env/
 ENV/

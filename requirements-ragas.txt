@@ -1,0 +1,7 @@
+# RAGAS report environment (D-048): install into .venv-ragas, never into .venv.
+#   py -3.11 -m venv .venv-ragas
+#   .venv-ragas\Scripts\python -m pip install -r requirements-ragas.txt
+ragas==0.4.4
+langchain-google-genai==4.6.0
+langchain-core==1.9.4
+python-dotenv==1.2.4
