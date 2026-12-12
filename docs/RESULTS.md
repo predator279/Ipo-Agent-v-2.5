@@ -623,7 +623,9 @@ numeric (+11, -2: BCSSL-16, BLSPOLY-02). Page hit 64 -> 67 / 80.
 
 **Golden set fix (D-039):** while checking Run 8, the user found two wrong
 references. BCSSL-12 is now 6.80% (Adjusted EBITDA 860.90 / revenue 12,668.18)
-and HGSINDIALT-15 is now Rs 0.01 lakhs (p229). BCSSL-12 was re-scored to 1 in
+and HGSINDIALT-15 is now "Nil" at 31 March 2026 (p229 Note 6 shows "–"; the
+0.01 lakh Canara Bank cash credit is the 31 March 2025 column). The audit
+corrected this item on 2026-12-11, after Runs 2-9 were scored. BCSSL-12 was re-scored to 1 in
 Runs 2/2b and 3/3b, which all answered 6.80% (Run 2: 47 -> 48 / 48;
 Run 3: 55 / 53 -> 56 / 54). The automatic metrics in older run files still use
 the old references. A full page_ref audit is planned before Slice 7a.
