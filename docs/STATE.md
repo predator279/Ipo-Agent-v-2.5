@@ -44,6 +44,7 @@ Last updated: 2026-12-12
 - D-046: golden fix CRYSTALCP-18 (drop p19), HGSINDIALT-09 (add p1); all 22 7-pre audit page_refs confirmed applied; Run 9b page metrics unchanged.
 - D-047: 7 Run 9b failures kept as known, no golden change (5 retrieval: 3 reranker cut-off at top 12, 2 never in the 24-pool; 2 generation: MAHACOAL-02, MAHACOAL-15); corrects the 6+1 split; R-014 judge missed MAHACOAL-02 (figure was retrieved).
 - D-048: ragas 0.4.4 in its own `.venv-ragas` (`requirements-ragas.txt`); `.venv` untouched (ragas would move huggingface-hub 0.20.3 -> 2.7.0).
+- D-051: RAGAS faithfulness is diagnostic only with the flash-lite judge; use R-014 faithfulness.
 
 ## Open questions
 - Reranker in production (D-042): Azure CPU rerank latency (dev PC p95 1,193 ms quiet, bursts to 5 s) and the FlashRank model cache at cold start are NEEDS VERIFICATION before the Slice 7b cutover.
