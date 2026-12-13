@@ -1,0 +1,171 @@
+"""R-016b (D-053..D-060): re-extract profiles saved before R-016a/R-017.
+
+Targets: registry IPOs whose stored profile is not a full extraction of today's extractor
+(its `offer_sources` lacks one of the 14 offer fields; a nightly NSE refresh adds only a few).
+  (default)            dry run: list targets, symbol, v2_ collection, points; no writes, no LLM
+  --extract            run the extractor (key 2, no sentiment, no cache) and write previews to
+                       scratch/reextract/<name>.json + summary.json; Supabase untouched
+  --save --ipo NAME    write the reviewed preview(s) to Supabase (repeat --ipo), or
+  --save --all         every target that has a preview
+  --keep a,b           with --save: copy these sections from the stored profile (D-061:
+                       risk_factors,strengths while the risk stage is fixed)
+The stored sentiment is copied into the new profile (D-060).
+"""
+
+import argparse
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+V2_PREFIX = "v2_"
+KEEPABLE = {"risk_factors", "strengths"}
+OFFER_FIELDS = ("issue_size", "price_band", "market_cap", "lot_size", "face_value", "fresh_issue",
+                "offer_for_sale", "promoter_holding_pre_pct", "promoter_holding_post_pct",
+                "bid_open_date", "bid_close_date", "listing_date", "issue_price")
+
+
+def _safe_name(name: str) -> str:  # same rule as api/retrieval._safe_name
+    return "".join(c for c in name if c.isalnum() or c in " -_").rstrip()
+
+
+def collection_for(ipo_name: str) -> str:
+    return V2_PREFIX + _safe_name(ipo_name)
+
+
+def preview_file(out_dir: Path, ipo_name: str) -> Path:
+    return Path(out_dir) / (re.sub(r"[^a-zA-Z0-9_-]", "_", ipo_name) + ".json")
+
+
+def select_targets(registry: list, profiles: dict) -> list:
+    out = []
+    for r in registry:
+        prof = profiles.get(r["ipo_name"])
+        if prof and not set(OFFER_FIELDS + ("exchange",)) <= set(prof.get("offer_sources") or {}):
+            out.append({"ipo_name": r["ipo_name"], "symbol": r.get("symbol"), "old": prof})
+    return out
+
+
+def _empty(v) -> bool:
+    return v is None or (isinstance(v, str) and (not v.strip() or "●" in v)) or v == [] or v == {}
+
+
+def _stats(p: dict) -> dict:
+    b = p.get("basic_info") or {}
+    src = [v for v in (p.get("offer_sources") or {}).values() if v]
+    return {
+        "offer_filled": sum(not _empty(b.get(f)) for f in OFFER_FIELDS),
+        "sources": {k: src.count(k) for k in sorted(set(src))},
+        "years": len((p.get("financial_summary") or {}).get("yearly_financials") or []),
+        "promoters": len(((p.get("management") or {}).get("promoters")) or []),
+        "risks": len(p.get("risk_factors") or []),
+    }
+
+
+def summarize(old: dict, new: dict) -> dict:
+    return {"old": _stats(old), "new": _stats(new)}
+
+
+class _V2Store:
+    """The extractor only needs the collection name to run the shared hybrid search."""
+    def __init__(self, collection):
+        self.collection_name = collection
+
+
+def _load_secrets():
+    import toml
+    path = ROOT / ".streamlit" / "secrets.toml"
+    if path.exists():
+        for k, v in toml.load(path).items():
+            os.environ[k] = str(v)
+
+
+def main(argv=None, sb=None, qdrant=None, extract=None, save=None, out_dir=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--extract", action="store_true")
+    ap.add_argument("--save", action="store_true")
+    ap.add_argument("--ipo", action="append", default=[])
+    ap.add_argument("--all", action="store_true")
+    ap.add_argument("--keep", default="")
+    args = ap.parse_args(argv)
+
+    if sb is None:
+        _load_secrets()
+        os.environ.setdefault("COLLECTION_PREFIX", V2_PREFIX)
+        from supabase_client import get_supabase
+        sb = get_supabase()
+    out_dir = Path(out_dir or ROOT / "scratch" / "reextract")
+
+    registry = sb.table("ipo_cache_registry").select("*").execute().data or []
+    profiles = {r["ipo_name"]: r["profile_json"] or {}
+                for r in sb.table("ipo_profiles").select("ipo_name,profile_json").execute().data or []}
+    targets = select_targets(registry, profiles)
+    symbols = {r["ipo_name"]: r.get("symbol") for r in registry}
+
+    if args.save:
+        if not (args.ipo or args.all):
+            print("--save needs --ipo NAME or --all")
+            return 2
+        keep = [k for k in args.keep.split(",") if k]
+        if set(keep) - KEEPABLE:
+            print(f"--keep allows only {sorted(KEEPABLE)}")
+            return 2
+        names = args.ipo or [t["ipo_name"] for t in targets]
+        if save is None:
+            from supabase_client import save_profile as save
+        missing = [n for n in names if not preview_file(out_dir, n).exists()]
+        if missing or not names:
+            print(f"No preview for: {missing or 'any target'}; run --extract first. Nothing saved.")
+            return 1
+        for n in names:
+            prof = json.loads(preview_file(out_dir, n).read_text(encoding="utf-8"))
+            for k in keep:
+                if k in profiles.get(n, {}):
+                    prof[k] = profiles[n][k]
+            save(n, symbols.get(n), prof)
+            print(f"saved {n}")
+        return 0
+
+    if not args.extract:
+        if qdrant is None:
+            from qdrant_client import QdrantClient
+            qdrant = QdrantClient(url=os.environ["QDRANT_URL"], api_key=os.environ["QDRANT_API_KEY"])
+        print(f"{len(targets)} profile(s) not from today's extractor (dry run: nothing written, no LLM calls)")
+        for t in targets:
+            col = collection_for(t["ipo_name"])
+            try:
+                pts = qdrant.count(col).count
+            except Exception:
+                pts = "MISSING"
+            print(f"  {t['ipo_name']} | {t['symbol']} | {col} | points {pts}")
+        return 0
+
+    if extract is None:
+        from ipo_extractor import extract_ipo_profile as extract
+    out_dir.mkdir(parents=True, exist_ok=True)
+    summary = {}
+    for i, t in enumerate(targets, 1):
+        name = t["ipo_name"]
+        print(f"[{i}/{len(targets)}] extracting {name} ({t['symbol']}) on {collection_for(name)}", flush=True)
+        try:
+            new = dict(extract(_V2Store(collection_for(name)), name, symbol=t["symbol"],
+                               run_sentiment=False, use_cache=False))
+        except Exception as e:
+            print(f"  failed: {e}")
+            continue
+        new["sentiment"] = t["old"].get("sentiment") or new.get("sentiment") or {}
+        preview_file(out_dir, name).write_text(json.dumps(new, ensure_ascii=False, indent=1), encoding="utf-8")
+        summary[name] = summarize(t["old"], new)
+        print(f"  {json.dumps(summary[name])}", flush=True)
+    (out_dir / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    if sys.stdout.encoding != "utf-8":
+        sys.stdout.reconfigure(encoding="utf-8")
+    sys.exit(main())

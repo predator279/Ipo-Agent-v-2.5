@@ -854,3 +854,25 @@ Offer stage only, on the 5 golden IPOs (`v2_` hybrid search, `gemini` extraction
 - NSE fields match the saved NSE responses (`tests/test_nse_offer.py`). Where the RHP also gave a value it agreed with NSE; differences were wording only ("Up to ... Equity Shares", "Not Applicable" vs "Nil").
 - (*) The check script used `v2_HGS (India) Limited`, which does not exist (the collection uses the sanitised name), so HGS had no RHP context in this check; NSE and web filled it.
 - Web values are not verified. BLSPOLY's web `promoter_holding_post_pct` 71.53 is above its RHP pre-issue 66.65, which a fresh issue cannot cause: at least one of the two is wrong (D-057 revisit trigger: "a web-filled field is found wrong").
+
+
+## Slice R-016b — re-extraction of the 10 older profiles (2026-12-13)
+
+`scripts/reextract_profiles.py --extract` on `v2_` (shared hybrid, D-055/D-056 queries, NSE-first offer fields, `GEMINI_API_KEY2`, no sentiment), then `--save --all --keep risk_factors,strengths` (D-061). About 60-70 Gemini calls on key 2, up to 10 Tavily searches, no Groq, no 429s. Offer fields count the 13 `basic_info` fields filled.
+
+| IPO | Offer fields | Promoters | Fin. years | Risks (new extraction) | New offer sources |
+|---|---|---|---|---|---|
+| Mahanadi Coalfields Limited | 11 -> 13 | 1 -> 2 | 3 -> 3 | 7 -> 4 (old kept) | nse 10, rhp 2, web 2 |
+| Watrana Rentals Limited | 12 -> 13 | 2 -> 3 | 3 -> 3 | 15 -> 11 (old kept) | nse 10, rhp 3, web 1 |
+| SFC Environmental Technologies Limited | 8 -> 13 | 0 -> 4 | 3 -> 3 | 9 -> 4 (old kept) | nse 10, rhp 1, web 3 |
+| BLS Polymers Limited | 6 -> 13 | 0 -> 5 | 3 -> 3 | 14 -> 3 (old kept) | nse 10, rhp 1, web 3 |
+| Crystal Crop Protection Limited | 11 -> 13 | 2 -> 4 | 3 -> 3 | 9 -> 5 (old kept) | nse 10, web 4 |
+| M. K. Sons Fine Jewels Limited | 5 -> 11 | 0 -> 3 | 3 -> 3 | 10 -> 6 (old kept) | nse 8, rhp 1, web 3 |
+| Bombay Coated and Special Steels Limited | 3 -> 13 | 0 -> 3 | 3 -> 3 | 10 -> 5 (old kept) | nse 10, rhp 2, web 2 |
+| Vedant Poly Fabs Limited | 10 -> 13 | 3 -> 3 | 3 -> 3 | 11 -> 3 (old kept) | nse 10, rhp 2, web 2 |
+| HGS (India) Limited | 9 -> 13 | 0 -> 4 | 3 -> 3 | 23 -> 14 (old kept) | nse 10, rhp 3, web 1 |
+| Maxwell Engineering Solutions Limited | 8 -> 13 | 0 -> 3 | 0 -> 3 | 13 -> 4 (old kept) | nse 10, rhp 2, web 2 |
+
+- After the save the dry run finds 0 profiles not from today's extractor; all 16 profiles have 14 `offer_sources`, sentiment, no leftover top-level keys and no web-filled issue price or listing date.
+- Risk factors dropped for all 10 in the new extraction (the risk stage still uses one long query at k=6 on the shared hybrid search), so the stored risks and strengths were kept (D-061). The 6 IPOs added on 2026-12-13 have 4-5 risks each except Alps (13).
+- M. K. Sons Fine Jewels: no listing date or issue price (NSE past-issues lookup returned nothing for `MKSONS`).
