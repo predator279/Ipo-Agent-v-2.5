@@ -811,3 +811,16 @@ Run 9b used 3.5-flash-lite, so this is not a like-for-like model comparison.
   page while the figure also sits on other pages (the answers cite p147/252/449/457/500/512 etc.).
 - R-014 judged metrics on this file: pending (judge keys 2 and 3 out of quota on
   2026-12-12); run `.venv\Scripts\python -m eval.rag_metrics --run eval/runs/holdout-20261212T225655.json` after the reset.
+
+## Slice R-016a — extraction on the shared hybrid search (no-LLM per-field check, 2026-12-13)
+
+`eval/extraction_field_recall.py`, 0 LLM calls. For the 5 golden IPOs it builds the context the extractor's offer and financials stages would send to the LLM and checks whether each golden figure (62 numeric/derived items with a figure) is in it. Rows: `eval/runs/extraction_field_recall.json`.
+
+| Setup | All 62 | Tuning 51 | Hold-out 11 |
+|---|---|---|---|
+| a) legacy dense collection, old long queries, k=6 (extraction before the cutover) | 31 | 24 | 7 |
+| b) `v2_`, langchain-qdrant hybrid, old queries, k=6 (a nightly run after the cutover, before R-016) | 12 | 9 | 3 |
+| c) `v2_`, shared hybrid, old queries, k=6 | 14 | 11 | 3 |
+| **d) `v2_`, shared hybrid, D-055 queries, 8 per query (R-016)** | **45** | **37** | **8** |
+
+Found by a or b but not by d: none (R-016 keep rule met). D-055 stage context: offer 20-47k characters, financials 47-75k characters per IPO. The D-055 queries are generic field names but were chosen with all 62 items in view, so the hold-out column is not fully unseen. A figure in the context is not an extracted field: the R-016b one-IPO LLM smoke checks that.

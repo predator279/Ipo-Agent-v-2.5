@@ -198,7 +198,8 @@ except Exception:
 # ── Model config ───────────────────────────────────────────────────────────────────
 # Gemini Models:
 # gemini-3.1-flash-lite has 15 RPM / 250k TPM / 500 RPD. Ideal for chatbot and fallback extraction.
-GEMINI_EXTRACTION_MODEL  = "gemini-3.1-flash-lite"
+# D-053: extraction 3.5-flash-lite -> 3.1 fallback; chatbot 3.1-flash-lite -> 3.5 fallback; nothing else.
+GEMINI_EXTRACTION_MODEL  = "gemini-3.5-flash-lite"
 GEMINI_CHAT_MODEL        = "gemini-3.1-flash-lite"
 
 # Groq Model:
@@ -288,9 +289,9 @@ def get_llm(
     LLM factory with dynamic routing based on purpose and key availability.
     
     Workload Splits:
-      - extraction: Mistral Small (primary) -> Gemini Flash-Lite -> Groq
-      - sentiment:  Groq Llama 3.3 (primary) -> Gemini Flash-Lite
-      - chat:       Gemini Flash-Lite (primary) -> Mistral Small
+      - extraction: gemini-3.5-flash-lite -> gemini-3.1-flash-lite only (D-053)
+      - chat:       gemini-3.1-flash-lite -> gemini-3.5-flash-lite only (D-053)
+      - sentiment:  Groq gpt-oss-120b (primary) -> Gemini Flash-Lite
     """
     # ── Check keys ───────────────────────────────────────────────────────────
     gemini_key  = os.getenv("GEMINI_API_KEY", "")
@@ -303,6 +304,20 @@ def get_llm(
     is_groq_implicit    = "llama" in model_lower or "qwen" in model_lower or "gpt-oss" in model_lower
     is_groq_explicit    = provider == "groq"
     is_mistral_explicit = provider == "mistral" or "mistral" in model_lower
+
+    # ── D-053: extraction and chat are Gemini-only, each model the other's fallback ──
+    if purpose in ("extraction", "chat") and not (model_name or provider):
+        if ChatGoogleGenerativeAI is None:
+            raise RuntimeError("langchain-google-genai is not installed (needed for extraction/chat, D-053)")
+        validated_key = _validate_gemini_key(gemini_key)  # raises when missing: no other provider (D-053)
+        primary, fallback = ((GEMINI_EXTRACTION_MODEL, GEMINI_CHAT_MODEL) if purpose == "extraction"
+                             else (GEMINI_CHAT_MODEL, GEMINI_EXTRACTION_MODEL))
+
+        def _gemini(model):
+            return ChatGoogleGenerativeAI(model=model, google_api_key=validated_key,
+                                          temperature=temperature, max_retries=2, **kwargs)
+        logging.info(f"[tools.get_llm] {purpose}: Gemini {primary} -> {fallback} (D-053)")
+        return _gemini(primary).with_fallbacks([_gemini(fallback)])
 
     # ── Resolve Purpose Routing ──
     resolved_provider = None
@@ -333,7 +348,7 @@ def get_llm(
             resolved_model = GROQ_SENTIMENT_MODEL
         elif gemini_key and ChatGoogleGenerativeAI is not None:
             resolved_provider = "gemini"
-            resolved_model = GEMINI_EXTRACTION_MODEL
+            resolved_model = GEMINI_CHAT_MODEL  # sentiment fallback stays 3.1 (D-053 does not cover sentiment)
     elif purpose == "chat":
         if gemini_key and ChatGoogleGenerativeAI is not None:
             resolved_provider = "gemini"

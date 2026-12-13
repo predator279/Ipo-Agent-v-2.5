@@ -46,13 +46,41 @@ def tavily_web_search(query: str) -> str:
         return f"Search failed: {e}"
 
 
+def _hybrid_search(collection: str, query: str, k: int):
+    """Shared hybrid search, no reranker, no query rewrite (R-016, D-054)."""
+    from api.retrieval import hybrid_search
+    return hybrid_search(collection, query, k)
+
+
+def _is_hybrid_collection(collection: str) -> bool:
+    """True when the Qdrant collection has the named dense + bm25 sparse layout."""
+    from api.retrieval import DENSE_VECTOR_NAME, _get_qdrant_client, _vector_layout
+    dense_name, has_sparse = _vector_layout(_get_qdrant_client(), collection)
+    return has_sparse and dense_name == DENSE_VECTOR_NAME
+
+
+_DENSE_NOTICE_SHOWN = set()
+
+
+def _search(query: str, k: int):
+    """Extraction search: the shared hybrid search on hybrid (v2_) collections;
+    a dense-only legacy collection (or local Chroma) is searched dense, and says so."""
+    collection = getattr(_current_vs, "collection_name", None)
+    if collection and _is_hybrid_collection(collection):
+        return _hybrid_search(collection, query, k)
+    if collection not in _DENSE_NOTICE_SHOWN:
+        _DENSE_NOTICE_SHOWN.add(collection)
+        print(f"ℹ️ Extraction: {collection or 'local store'} is dense-only; using dense search (re-index it into v2_ for hybrid).")
+    return _current_vs.similarity_search(query, k=k)
+
+
 @tool
 def vectorstore_search(query: str) -> str:
     """Search the official RHP document (Red Herring Prospectus) for specific details."""
     global _current_vs
     if not _current_vs:
         return "No document loaded."
-    docs = _current_vs.similarity_search(query, k=EXTRACTION_K)
+    docs = _search(query, EXTRACTION_K)
     return "\n\n---\n\n".join(d.page_content for d in docs)
 
 
@@ -65,7 +93,7 @@ def _get_context_for_queries(queries: List[str], k_per_query: int = 6) -> str:
     seen = set()
     for q in queries:
         try:
-            docs = _current_vs.similarity_search(q, k=k_per_query)
+            docs = _search(q, k_per_query)
             # Prioritize chunks that contain table markup
             sorted_docs = sorted(docs, key=lambda d: 0 if d.metadata.get("type") == "table" or "[TABLE" in d.page_content else 1)
             for d in sorted_docs:
@@ -290,14 +318,31 @@ Return ONLY a JSON array with this schema:
 
 # ── FOCUSED PIPELINES ─────────────────────────────────────────────────────────
 
+# D-055: offer and financials stages take 8 chunks per query on the shared hybrid
+# search; financials use short one-field queries (long keyword lists spread over
+# look-alike table chunks and lost figures in the no-LLM per-field check).
+STAGE_K = 8
+OFFER_QUERIES = (
+    "The Offer Summary Issue Size Price Band Fresh Issue Offer for Sale Lot Size Face Value",
+    "Objects of the Offer Requirements of Funds Net Proceeds",
+    "Shareholding Pattern Promoters Pre-Issue Post-Issue Shareholding percentage",
+)
+FINANCIAL_QUERIES = (
+    "Revenue from Operations",
+    "Restated Statement of Profit and Loss Profit for the year",
+    "EBITDA and EBITDA Margin",
+    "Profit after tax PAT Margin",
+    "Return on Net Worth RoNW",
+    "Net Worth Total Equity",
+    "Total Borrowings",
+    "Earnings per share Basic Diluted EPS",
+    "Key Performance Indicators",
+    "Basis for Offer Price Comparison with Listed Industry Peers",
+)
+
 def _extract_offer_and_basic(llm, ipo_name: str) -> dict:
     """Pipeline 1: Offer Details & Objects of the Issue."""
-    queries = [
-        "The Offer Summary Issue Size Price Band Fresh Issue Offer for Sale Lot Size Face Value",
-        "Objects of the Offer Requirements of Funds Net Proceeds",
-        "Shareholding Pattern Promoters Pre-Issue Post-Issue Shareholding percentage"
-    ]
-    ctx = _get_context_for_queries(queries, k_per_query=6)
+    ctx = _get_context_for_queries(OFFER_QUERIES, k_per_query=STAGE_K)
     
     # Check if we should supplement with Tavily if RHP context is thin
     extra_info = ""
@@ -323,12 +368,7 @@ def _extract_offer_and_basic(llm, ipo_name: str) -> dict:
 
 def _extract_financials_and_metrics(llm, ipo_name: str) -> dict:
     """Pipeline 2: Multi-Year Restated Financials, KPIs, Ratios & Peers."""
-    queries = [
-        "Restated Consolidated Summary Statement of Profit and Loss Revenue from Operations EBITDA Profit for the year PAT",
-        "Key Performance Indicators Return on Net Worth RoNW RoCE Net Asset Value Total Borrowings Net Worth",
-        "Basis for Issue Price Comparison with Listed Industry Peers Peer Group Net Asset Value PE Ratio"
-    ]
-    ctx = _get_context_for_queries(queries, k_per_query=6)
+    ctx = _get_context_for_queries(FINANCIAL_QUERIES, k_per_query=STAGE_K)
     
     prompt_user = f"Extract restated multi-year financials, key metrics, and peer comparison for '{ipo_name}'.\n\nRHP Excerpts:\n{ctx}"
     
