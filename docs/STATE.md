@@ -51,6 +51,7 @@ Last updated: 2026-12-13
 - D-055: extraction financials use short one-field queries; offer and financials take 8 chunks per query (31->45/62 golden figures in context, none lost).
 - D-056: management stage uses 7 short queries at k=8 (promoter names 9->17/17); offer queries unchanged.
 - D-057: offer fields from NSE where NSE gives them; the rest RHP, then Tavily gap-fill via one small LLM call; per-field source recorded; nightly refreshes NSE fields. NSE has no market cap or exchange.
+- D-060: extraction on `GEMINI_API_KEY2` (falls back to key 1 with a warning), chat on key 1; R-016b skips sentiment and keeps stored sentiment.
 - D-059: issue price and listing date from NSE only (never web); nightly NSE refresh overwrites RHP/web values of NSE fields.
 - D-058: issue size keeps NSE units, no rupee total; `basic_info.issue_price` + top-level `offer_sources`; dead live NSE merge in `api/function_app.py` removed (R-017b).
 
