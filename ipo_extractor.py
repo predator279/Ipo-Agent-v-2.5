@@ -12,7 +12,7 @@ from langchain.tools import tool
 
 from agents.tools import get_llm, classify_llm_error, extract_llm_content
 from sentiment_agent import _fetch_tavily, analyze_sentiment, TAVILY_SEARCH_URL
-from nse_offer import fetch_nse_offer
+from nse_offer import fetch_nse_offer, is_empty as _is_empty
 
 # ── config ────────────────────────────────────────────────────────────────────
 EXTRACTION_K          = 8
@@ -393,17 +393,6 @@ Rules:
 - Dates use YYYY-MM-DD.
 - Return ONLY the JSON object — no commentary, no markdown fences.
 """
-
-
-def _is_empty(v) -> bool:
-    if v is None:
-        return True
-    if isinstance(v, str):
-        t = v.strip()
-        return not t or "●" in t or "[?]" in t or t.lower() in ("null", "none", "n/a", "na")
-    if isinstance(v, (list, dict)):
-        return not v
-    return False
 
 
 def merge_offer_fields(nse: dict, rhp: dict):

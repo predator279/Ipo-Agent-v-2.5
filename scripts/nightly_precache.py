@@ -33,24 +33,20 @@ from ipo_fetcher import fetch_all_ipo_data_separated
 from supabase_client import get_supabase, register_ipo_cached, save_profile
 from chatbot_agent import process_and_store_document
 from rhp_agent import analyze_rhp
+import nse_offer
 import time
 import pandas as pd
 
-def _inject_metrics(profile, row, status):
-    if "No of Shares Offered" in row and pd.notnull(row["No of Shares Offered"]):
-        profile["issue_size"] = str(row["No of Shares Offered"])
-    elif "ISSUE SIZE" in row and pd.notnull(row["ISSUE SIZE"]):
-        profile["issue_size"] = str(row["ISSUE SIZE"])
-        
-    if "issuePrice" in row and pd.notnull(row["issuePrice"]):
-        profile["price_band"] = str(row["issuePrice"])
-    elif "Issue Price" in row and pd.notnull(row["Issue Price"]):
-        profile["price_band"] = str(row["Issue Price"])
-    elif "Price Range" in row and pd.notnull(row["Price Range"]):
-        profile["price_band"] = str(row["Price Range"])
-        
-    profile["exchange"] = "NSE"
-    return profile
+
+def refresh_offer_from_nse(ipo_name, symbol, nse_status, row, profile):
+    """R-017b (D-057): NSE-only refresh of a stored profile's offer fields.
+    No LLM, no re-indexing; RHP and web fields are kept. For a Past IPO the
+    past-issues row already in hand gives the listing date and issue price."""
+    past = nse_offer.past_row_from_list_row(dict(row)) if nse_status == "Past" else None
+    nse = nse_offer.fetch_nse_offer(symbol, fetch_past_row=lambda s: past)
+    changed = nse_offer.refresh_profile_nse(profile, nse)
+    print(f"[{ipo_name}] NSE offer refresh: {', '.join(changed) if changed else 'no change'}")
+    return changed
 
 def run_nightly():
     print("Starting Nightly Pre-cacher...")
@@ -105,6 +101,13 @@ def run_nightly():
                         print(f"[{ipo_name}] Transitioned to Past. Unprotecting for eviction eligibility.")
                         nse_meta = row.fillna("").to_dict()
                         register_ipo_cached(ipo_name, symbol, "Past", protected=False, qdrant_collection=q_col, nse_metadata=nse_meta)
+                        try:
+                            from supabase_client import get_cached_profile
+                            profile = get_cached_profile(ipo_name)
+                            if profile and refresh_offer_from_nse(ipo_name, symbol, "Past", nse_meta, profile):
+                                save_profile(ipo_name, symbol, profile)
+                        except Exception as e:
+                            print(f"[{ipo_name}] Failed NSE refresh on move to Past: {e}")
                         continue
 
                     if db_status == "Past" and nse_status == "Past":
@@ -132,7 +135,7 @@ def run_nightly():
                             profile = get_cached_profile(ipo_name)
                             if profile:
                                 profile["sentiment"] = new_sentiment_formatted
-                                _inject_metrics(profile, row, nse_status)
+                                refresh_offer_from_nse(ipo_name, symbol, nse_status, nse_meta, profile)
                                 save_profile(ipo_name, symbol, profile)
                                 print(f"[{ipo_name}] Sentiment and metrics refreshed successfully.")
                         except Exception as e:
@@ -164,7 +167,7 @@ def run_nightly():
             try:
                 print(f"[{ipo_name}] Extracting Document Profile...")
                 from ipo_extractor import extract_ipo_profile
-                profile_dict = extract_ipo_profile(vectorstore, ipo_name)
+                profile_dict = extract_ipo_profile(vectorstore, ipo_name, symbol=symbol)
             except Exception as e:
                 print(f"[{ipo_name}] Failed to analyze RHP: {e}")
                 profile_dict = None
@@ -182,7 +185,6 @@ def run_nightly():
                 
             # 3. Save to Supabase
             if profile_dict:
-                profile_dict = _inject_metrics(profile_dict, row, nse_status)
                 save_profile(ipo_name, symbol, profile_dict)
                 nse_meta = row.fillna("").to_dict()
                 register_ipo_cached(ipo_name, symbol, nse_status, protected=False, nse_metadata=nse_meta)

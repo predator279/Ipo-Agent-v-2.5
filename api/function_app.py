@@ -67,40 +67,8 @@ def get_ipo_profile(req: func.HttpRequest) -> func.HttpResponse:
                 p for p in raw_peers
                 if isinstance(p, dict) and p.get("name") and p.get("name") != "NA"
             ]
-        registry_res = sb.table("ipo_cache_registry").select("symbol").eq("ipo_name", ipo_name).execute()
-        symbol = None
-        if registry_res.data and registry_res.data[0].get("symbol"):
-            symbol = registry_res.data[0]["symbol"]
-            
-        if symbol:
-            try:
-                import sys
-                import os
-                # Add root folder to sys.path to import ipo_fetcher
-                root_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-                if root_dir not in sys.path:
-                    sys.path.insert(0, root_dir)
-                
-                from ipo_fetcher import fetch_nse_ipo_detail
-                nse_data = fetch_nse_ipo_detail(symbol)
-                
-                # Merge NSE hard facts if present
-                if nse_data and "issueInfo" in nse_data:
-                    info = nse_data["issueInfo"]
-                    if "basic_info" not in profile_json:
-                        profile_json["basic_info"] = {}
-                    
-                    if info.get("issueSize"):
-                        profile_json["basic_info"]["issue_size"] = f"₹{info['issueSize']} Cr"
-                    if info.get("priceBand"):
-                        profile_json["basic_info"]["price_band"] = info["priceBand"]
-                    if info.get("lotSize"):
-                        profile_json["basic_info"]["lot_size"] = info["lotSize"]
-                    if info.get("faceValue"):
-                        profile_json["basic_info"]["face_value"] = f"₹{info['faceValue']}"
-            except Exception as e:
-                logging.warning(f"Failed to inject live NSE data for {symbol}: {e}")
-
+        # R-017b (D-058): no live NSE merge; offer fields are stored with their
+        # sources and the nightly refreshes the NSE ones.
         return func.HttpResponse(json.dumps(profile_json), mimetype="application/json")
     except Exception as e:
         logging.error(f"Error fetching IPO profile: {e}")

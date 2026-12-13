@@ -31,6 +31,46 @@ _FRESH_RE = re.compile(rf"fresh\s+issue\s+(?:aggregating\s+|of\s+)?(?:up\s*to\s+
 _OFS_RE = re.compile(rf"offer\s+for\s+sale\s+(?:aggregating\s+|of\s+)?(?:up\s*to\s+)?(?:{_AMOUNT})", re.I)
 
 
+def is_empty(v) -> bool:
+    """None, blank, a "[●]" placeholder or an empty list/dict."""
+    if v is None:
+        return True
+    if isinstance(v, str):
+        t = v.strip()
+        return not t or "●" in t or "[?]" in t or t.lower() in ("null", "none", "n/a", "na")
+    if isinstance(v, (list, dict)):
+        return not v
+    return False
+
+
+def refresh_profile_nse(profile: dict, nse: dict) -> list:
+    """Nightly NSE-only refresh (R-017b): set NSE fields that are NSE-sourced or empty.
+    RHP and web values are kept. Returns the fields whose value or source changed."""
+    if not nse:
+        return []
+    basic = profile.setdefault("basic_info", {})
+    sources = profile.get("offer_sources") or {}
+    changed = []
+    for f in NSE_FIELDS:
+        v = nse.get(f)
+        if is_empty(v):
+            continue
+        if sources.get(f) == "nse" or is_empty(basic.get(f)):
+            if basic.get(f) != v or sources.get(f) != "nse":
+                changed.append(f)
+            basic[f], sources[f] = v, "nse"
+    if changed:
+        profile["offer_sources"] = sources
+    return changed
+
+
+def past_row_from_list_row(row: dict) -> dict:
+    """The past-issues fields parse_offer reads, from a raw or a renamed (ipo_fetcher) row."""
+    keys = {"issuePrice": "Issue Price", "listingDate": "Listing Date",
+            "ipoStartDate": "IPO START DATE", "ipoEndDate": "IPO END DATE"}
+    return {raw: row.get(raw, row.get(renamed)) for raw, renamed in keys.items()}
+
+
 def _clean(v) -> str:
     return re.sub(r"\s+", " ", str(v or "")).strip().strip('"').strip()
 
