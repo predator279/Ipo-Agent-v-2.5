@@ -1,0 +1,62 @@
+{
+ "detail": {
+  "companyName": "Bombay Coated and Special Steels Limited",
+  "metaInfo": {
+   "symbol": "BCSSL",
+   "listingDate": "2026-11-05",
+   "activeSeries": [
+    "EQ"
+   ]
+  },
+  "issueInfo": {
+   "dataList": [
+    {
+     "title": "Symbol",
+     "value": "BCSSL"
+    },
+    {
+     "title": "Issue Period",
+     "value": "29-Oct-2026 to 02-Nov-2026"
+    },
+    {
+     "title": "Issue Size",
+     "value": "\"Initial Public Offer comprising of Fresh Issue aggregating upto Rs. 1,830.57 million (including Anchor reservation portion of 65,97,500 Equity Shares)\""
+    },
+    {
+     "title": "Issue Type",
+     "value": "Book Building"
+    },
+    {
+     "title": "Price Range",
+     "value": "Rs. 78/- to Rs. 82/- per Equity Share"
+    },
+    {
+     "title": "Face Value",
+     "value": "Rs. 10 per Equity Share"
+    },
+    {
+     "title": "Bid Lot",
+     "value": "182 Equity Shares and in multiples thereof"
+    },
+    {
+     "title": "Minimum Order Quantity",
+     "value": "182 Equity Shares"
+    }
+   ]
+  }
+ },
+ "past_row": {
+  "company": "Bombay Coated and Special Steels Limited",
+  "htmSym": "bcssl",
+  "ipoEndDate": "02-NOV-2026",
+  "ipoStartDate": "29-OCT-2026",
+  "issuePrice": "    82",
+  "issueType": "Fresh Issue",
+  "linkRemovalDate": "03-NOV-2026",
+  "listingDate": "05-NOV-2026",
+  "priceRange": "Rs.78 to Rs.82",
+  "securityType": "Equity",
+  "symbol": "BCSSL",
+  "symbolOld": null
+ }
+}

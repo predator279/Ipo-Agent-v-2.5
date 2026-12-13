@@ -1,0 +1,62 @@
+{
+ "detail": {
+  "companyName": "Crystal Crop Protection Limited",
+  "metaInfo": {
+   "symbol": "CRYSTALCP",
+   "listingDate": "2026-11-26",
+   "activeSeries": [
+    "EQ"
+   ]
+  },
+  "issueInfo": {
+   "dataList": [
+    {
+     "title": "Symbol",
+     "value": "CRYSTALCP"
+    },
+    {
+     "title": "Issue Period",
+     "value": "18-Nov-2026 to 20-Nov-2026"
+    },
+    {
+     "title": "Issue Size",
+     "value": "\"Initial Public offer comprising of Fresh issue aggregating up to Rs. 3,550.03 million and Offer for sale of up to 3,702,694 Equity Shares (Including Eligible Employee Reservation of up to Rs. 25 million and Anchor Allocation portion of 49,98,708 Equity Shares)\""
+    },
+    {
+     "title": "Issue Type",
+     "value": "Book Building"
+    },
+    {
+     "title": "Price Range",
+     "value": "Rs. 259 to Rs. 272 per Equity Share"
+    },
+    {
+     "title": "Face Value",
+     "value": "Rs. 10 per Equity Share"
+    },
+    {
+     "title": "Bid Lot",
+     "value": "55 Equity Shares and in multiples thereof"
+    },
+    {
+     "title": "Minimum Order Quantity",
+     "value": "55 Equity Shares"
+    }
+   ]
+  }
+ },
+ "past_row": {
+  "company": "Crystal Crop Protection Limited",
+  "htmSym": "crystalcp",
+  "ipoEndDate": "20-NOV-2026",
+  "ipoStartDate": "18-NOV-2026",
+  "issuePrice": "   272",
+  "issueType": "Offer for Sale + Fresh Issue",
+  "linkRemovalDate": "20-NOV-2026",
+  "listingDate": "26-NOV-2026",
+  "priceRange": "Rs.259 to Rs.272",
+  "securityType": "Equity",
+  "symbol": "CRYSTALCP",
+  "symbolOld": null
+ }
+}

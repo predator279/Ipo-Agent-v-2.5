@@ -1,0 +1,57 @@
+{
+ "detail": {
+  "companyName": "HGS (India) Limited",
+  "metaInfo": {
+   "symbol": "HGSINDIALT",
+   "listingDate": "2026-11-06",
+   "activeSeries": [
+    "SM"
+   ]
+  },
+  "issueInfo": {
+   "dataList": [
+    {
+     "title": "Symbol",
+     "value": "HGSINDIALT"
+    },
+    {
+     "title": "Issue Period",
+     "value": "30-Oct-2026 to 03-Nov-2026"
+    },
+    {
+     "title": "Issue Size",
+     "value": "\"Initial Public Offer comprising of Fresh Issue of up to 23,26,000 equity shares and Offer for Sale of up to 5,54,000 Equity Shares (including Market Maker portion of 1,45,200 Equity Shares and Anchor Allocation of 8,13,600 Equity shares)\""
+    },
+    {
+     "title": "Issue Type",
+     "value": "Book Building"
+    },
+    {
+     "title": "Price Range",
+     "value": "Rs.114 to Rs.120 per equity share"
+    },
+    {
+     "title": "Lot Size",
+     "value": "1200 Equity Shares"
+    },
+    {
+     "title": "Face Value",
+     "value": "Rs.10 per Equity Share"
+    }
+   ]
+  }
+ },
+ "past_row": {
+  "companyName": "HGS (India) Limited",
+  "ipoEndDate": "03-NOV-2026",
+  "ipoStartDate": "30-OCT-2026",
+  "issuePrice": "120",
+  "issueType": "Fresh + Offer for sale",
+  "listingDate": "06-NOV-2026",
+  "oldSymbol": null,
+  "priceRange": "Rs.114 to Rs.120",
+  "securityType": "SME",
+  "symbol": "HGSINDIALT",
+  "company": "HGS (India) Limited"
+ }
+}

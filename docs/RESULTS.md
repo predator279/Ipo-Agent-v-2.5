@@ -838,3 +838,19 @@ Golden promoter names (17 across 5 IPOs) in the management-stage context on `v2_
 ### R-016b smoke rerun after D-056 (2026-12-13)
 
 Same setup as the first smoke (BLS, `v2_`, 6 Gemini calls, sentiment stubbed, scratch cache): 44 s, 24 shared hybrid searches. Promoters 5/5 golden names (was 0), key managers 4 (Chairman and MD, a director, CFO, compliance officer; was the CFO only), litigation details now name specific cases. FY24-FY26 revenue and PAT unchanged and correct.
+
+## Slice R-017a — NSE-first offer fields (D-057, D-058, 2026-12-13)
+
+Offer stage only, on the 5 golden IPOs (`v2_` hybrid search, `gemini` extraction routing on `GEMINI_API_KEY`). Before = fields filled by the RHP offer stage alone (the old always-on Tavily lookup is not reproduced). After = NSE > RHP > web with one gap-fill call. 14 offer fields (`basic_info` + `issue_price` + `exchange`). 5 RHP calls + 5 gap-fill calls, 5 Tavily searches; nothing written to Supabase or the profile cache.
+
+| IPO | RHP only | After | from NSE | from RHP | from web |
+|---|---|---|---|---|---|
+| BLSPOLY | 4 | 14 | 10 | 1 | 3 |
+| BCSSL | 5 | 14 | 10 | 2 | 2 |
+| CRYSTALCP | 3 | 14 | 10 | 0 | 4 |
+| HGSINDIALT | 0 (*) | 14 | 10 | 0 | 4 |
+| MAHACOAL | 5 | 14 | 10 | 2 | 2 |
+
+- NSE fields match the saved NSE responses (`tests/test_nse_offer.py`). Where the RHP also gave a value it agreed with NSE; differences were wording only ("Up to ... Equity Shares", "Not Applicable" vs "Nil").
+- (*) The check script used `v2_HGS (India) Limited`, which does not exist (the collection uses the sanitised name), so HGS had no RHP context in this check; NSE and web filled it.
+- Web values are not verified. BLSPOLY's web `promoter_holding_post_pct` 71.53 is above its RHP pre-issue 66.65, which a fresh issue cannot cause: at least one of the two is wrong (D-057 revisit trigger: "a web-filled field is found wrong").

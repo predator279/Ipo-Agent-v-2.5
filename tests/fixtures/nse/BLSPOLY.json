@@ -1,0 +1,62 @@
+{
+ "detail": {
+  "companyName": "BLS Polymers Limited",
+  "metaInfo": {
+   "symbol": "BLSPOLY",
+   "listingDate": "2026-11-03",
+   "activeSeries": [
+    "EQ"
+   ]
+  },
+  "issueInfo": {
+   "dataList": [
+    {
+     "title": "Symbol",
+     "value": "BLSPOLY"
+    },
+    {
+     "title": "Issue Period",
+     "value": "27-Oct-2026 to 29-Oct-2026"
+    },
+    {
+     "title": "Issue Size",
+     "value": "\"Initial Public Offer comprising of Fresh Issue aggregating upto 1,70,00,000 Equity Shares (including Anchor reservation portion of 51,00,000 Equity Shares)\""
+    },
+    {
+     "title": "Issue Type",
+     "value": "Book Building"
+    },
+    {
+     "title": "Price Range",
+     "value": "Rs. 142/- to Rs. 150/- per Equity Share"
+    },
+    {
+     "title": "Face Value",
+     "value": "Re. 10 per Equity Share"
+    },
+    {
+     "title": "Bid Lot",
+     "value": "100 Equity Shares and in multiples thereof"
+    },
+    {
+     "title": "Minimum Order Quantity",
+     "value": "100 Equity Shares"
+    }
+   ]
+  }
+ },
+ "past_row": {
+  "company": "BLS Polymers Limited",
+  "htmSym": "blspoly",
+  "ipoEndDate": "29-OCT-2026",
+  "ipoStartDate": "27-OCT-2026",
+  "issuePrice": "   150",
+  "issueType": "Fresh Issue",
+  "linkRemovalDate": "30-OCT-2026",
+  "listingDate": "03-NOV-2026",
+  "priceRange": "Rs.142 to Rs.150",
+  "securityType": "Equity",
+  "symbol": "BLSPOLY",
+  "symbolOld": null
+ }
+}
