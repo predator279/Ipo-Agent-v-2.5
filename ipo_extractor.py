@@ -353,6 +353,44 @@ MANAGEMENT_QUERIES = (
     "Outstanding Litigation and Material Developments",
 )
 
+# R-018 (D-062): set (c) of the no-LLM risk coverage check (eval/risk_coverage.py):
+# 13-26 of 32-68 Risk Factors pages vs 1-3 for the old single query at k=6.
+RISK_QUERIES = (
+    "Internal Risk Factors",
+    "External Risk Factors",
+    "Risks Relating to the Offer",
+    "Risks relating to our Business",
+    "dependence on key customers and suppliers",
+    "raw material prices and supply",
+    "working capital and indebtedness",
+    "outstanding litigation against our Company",
+    "government approvals licences and permits",
+    "competition in our industry",
+)
+
+
+def _extract_risks(llm, ipo_name: str) -> list:
+    """Risk factors from the short risk queries at k=8; [] on any failure."""
+    ctx = _get_context_for_queries(RISK_QUERIES, k_per_query=STAGE_K)
+    try:
+        raw = llm.invoke([
+            SystemMessage(content=RISK_FACTORS_PROMPT),
+            HumanMessage(content=f"Extract risk factors for '{ipo_name}'. RHP Excerpts:\n{ctx}"),
+        ])
+        out = _parse_json(raw)
+    except Exception as e:
+        print(f"⚠️ Risk factor extraction failed: {e}")
+        return []
+    return out if isinstance(out, list) else []
+
+
+def extract_risks_only(vectorstore, ipo_name: str) -> list:
+    """R-018 risk-only re-run: the risk stage alone, on the extraction model (key 2)."""
+    global _current_vs, _current_ipo_name
+    _current_vs, _current_ipo_name = vectorstore, ipo_name
+    return _extract_risks(get_llm(purpose="extraction", temperature=0), ipo_name)
+
+
 def _extract_offer_and_basic(llm, ipo_name: str) -> dict:
     """Pipeline 1: Offer Details & Objects of the Issue."""
     ctx = _get_context_for_queries(OFFER_QUERIES, k_per_query=STAGE_K)
@@ -638,16 +676,7 @@ def extract_ipo_profile(vectorstore: Chroma, ipo_name: str, progress_callback=No
 
     # ── Pipeline 5: Risks & Strengths ────────────────────────────────────────
     if progress_callback: progress_callback("Extracting Risk Factors & Strengths (5/5)...")
-    risk_ctx = _get_context_for_queries(["risk factors key risks litigation regulatory principal risks"], k_per_query=6)
-    risk_user = f"Extract risk factors for '{ipo_name}'. RHP Excerpts:\n{risk_ctx}"
-    try:
-        risk_raw = llm.invoke([
-            SystemMessage(content=RISK_FACTORS_PROMPT),
-            HumanMessage(content=risk_user)
-        ])
-        risk_json = _parse_json(risk_raw)
-    except Exception:
-        risk_json = []
+    risk_json = _extract_risks(llm, ipo_name)
     
     time.sleep(1.0)
     strength_ctx = _get_context_for_queries(["competitive strengths business advantages key strengths competitive moat"], k_per_query=6)

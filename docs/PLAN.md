@@ -208,6 +208,14 @@
 - **Cost:** about 60-70 Gemini calls on key 2, up to 10 Tavily searches, no Groq.
 - **Done gate:** new tests and the full suite pass; previews reviewed and saved with the user's OK; every profile has `offer_sources`; before/after table in `docs/RESULTS.md`.
 
+### Slice R-018 — Risk-Stage Fix (`D-061`, `D-062`) — ✅ done (2026-12-13)
+- **Goal:** The risk stage finds a useful share of an RHP's 70-100 risk factors (>= 10 risks across >= 4 categories), then all profiles get a risk-only re-run.
+- **Req IDs:** `R-018` (`D-061`, `D-062`).
+- **Steps:** (1) no-LLM coverage check `eval/risk_coverage.py` on the 5 golden IPOs: sets (a) legacy dense + today's query, (b) `v2_` hybrid + today's query, (c) `v2_` hybrid + short queries at k=8; results in `docs/RESULTS.md`, user picks the set. (2) tests first, then `RISK_QUERIES` in `ipo_extractor.py` and `--stage risks` in `scripts/reextract_profiles.py`. (3) LLM check on the 5 golden IPOs (5 calls, key 2). (4) preview the risk-only re-run for all profiles (16 calls, key 2), user reviews, then save.
+- **Tests first:** `tests/test_risk_coverage.py`, `tests/test_reextract_profiles.py` (see SPEC).
+- **Cost:** about 21 Gemini calls on key 2; no Tavily, no Groq.
+- **Done gate:** new tests and the full suite pass; coverage and LLM-check rows in `docs/RESULTS.md`; previews reviewed and saved with the user's OK.
+
 ### Slice 7c — Dry-Run & Cleanup
 - **Goal:** Build `scripts/cleanup_local.py` (default `--dry-run`), preview deletions, and with user OK run `--apply` to remove `BAD_PAT` junk, stale `*.pkl`, `exp_*` collections, and (after `v2_` prod is verified healthy) legacy unprefixed collections; verify `.gitignore` and `.venv`.
 - **Req IDs:** `R-008` (`D-007`, `D-008`).
@@ -233,3 +241,4 @@
 | **R-014** | Offline own RAG metrics (hit rate, MRR, citation accuracy, judged context recall/precision, faithfulness), Run 9b baseline | `tests/test_rag_metrics.py` | Slice 7-eval-a |
 | **R-015** | RAGAS report side by side with R-014, spot-check agreement | `tests/test_ragas_report.py` | Slice 7-eval-b |
 | **R-017** | NSE > RHP > web offer fields, `offer_sources`, one gap-fill call, nightly NSE-only refresh | `tests/test_nse_offer.py`, `tests/test_offer_merge.py`, `tests/test_nightly_nse_refresh.py` | Slice R-017 |
+| **R-018** | Short risk queries chosen by no-LLM coverage, >= 10 risks / >= 4 categories, risk-only re-run | `tests/test_risk_coverage.py`, `tests/test_reextract_profiles.py` | Slice R-018 |
