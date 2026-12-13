@@ -41,16 +41,17 @@ def _profile():
 
 # ── nse_offer.refresh_profile_nse ────────────────────────────────────────────
 
-def test_refresh_updates_nse_sourced_and_empty_fields_only():
+def test_refresh_sets_every_field_nse_gives_over_rhp_and_web():
     p = _profile()
     changed = nse_offer.refresh_profile_nse(p, dict(NSE, listing_date="2026-11-03", issue_price="₹150"))
     b, s = p["basic_info"], p["offer_sources"]
     assert b["price_band"] == "₹142 to ₹150" and s["price_band"] == "nse"      # nse-sourced: updated
     assert b["lot_size"] == 100 and s["lot_size"] == "nse"                     # empty: filled
     assert b["issue_price"] == "₹150" and b["listing_date"] == "2026-11-03"
-    assert b["fresh_issue"] == "Up to 1,70,00,000 Equity Shares" and s["fresh_issue"] == "rhp"  # rhp kept
+    assert b["fresh_issue"] == "1,70,00,000 equity shares" and s["fresh_issue"] == "nse"  # NSE beats RHP
     assert b["market_cap"] == "₹930 Cr" and s["market_cap"] == "web"          # not an NSE field
-    assert set(changed) == {"price_band", "lot_size", "listing_date", "issue_price",
+    assert b["promoter_holding_pre_pct"] == 66.65 and s["promoter_holding_pre_pct"] == "rhp"
+    assert set(changed) == {"price_band", "lot_size", "listing_date", "issue_price", "fresh_issue",
                             "bid_open_date", "bid_close_date", "issue_size", "offer_for_sale"}
     assert "face_value" not in changed                                         # same value
 
@@ -61,11 +62,22 @@ def test_refresh_with_empty_nse_changes_nothing():
     assert p == _profile()
 
 
-def test_refresh_on_legacy_profile_without_sources_fills_empty_only():
+def test_refresh_on_legacy_profile_without_sources_sets_nse_values():
     p = {"basic_info": {"price_band": "₹[●] to ₹[●]", "lot_size": 90}}
     changed = nse_offer.refresh_profile_nse(p, {"price_band": "₹142 to ₹150", "lot_size": 100})
-    assert changed == ["price_band"]
-    assert p["basic_info"]["lot_size"] == 90 and p["offer_sources"] == {"price_band": "nse"}
+    assert changed == ["price_band", "lot_size"]
+    assert p["basic_info"]["lot_size"] == 100
+    assert p["offer_sources"] == {"price_band": "nse", "lot_size": "nse"}
+
+
+def test_refresh_replaces_web_issue_price_and_listing_date_once_nse_has_them():
+    # Regression (2026-12-13 nightly): web values were stuck because only nse/empty fields refreshed.
+    p = {"basic_info": {"issue_price": "₹184 to ₹194", "listing_date": "2026-12-22"},
+         "offer_sources": {"issue_price": "web", "listing_date": "web"}}
+    changed = nse_offer.refresh_profile_nse(p, {"issue_price": "₹194", "listing_date": "2026-12-23"})
+    assert p["basic_info"] == {"issue_price": "₹194", "listing_date": "2026-12-23"}
+    assert p["offer_sources"] == {"issue_price": "nse", "listing_date": "nse"}
+    assert changed == ["listing_date", "issue_price"]
 
 
 def test_past_row_from_renamed_list_row():
@@ -185,7 +197,8 @@ def test_current_ipo_gets_nse_refresh_without_llm(nightly):
     (_, sym, prof), = calls["saved"]
     assert sym == "BLSPOLY"
     assert prof["basic_info"]["price_band"] == "₹142 to ₹150"
-    assert prof["basic_info"]["fresh_issue"] == "Up to 1,70,00,000 Equity Shares"   # rhp kept
+    assert prof["basic_info"]["fresh_issue"] == "1,70,00,000 equity shares"   # NSE beats RHP
+    assert prof["basic_info"]["market_cap"] == "₹930 Cr"                     # not an NSE field
     assert prof["sentiment"] == {"score": 1}
     assert prof["meta"]["exchange"] == "NSE, BSE"         # not overwritten
     assert "exchange" not in prof and "issue_size" not in prof and "price_band" not in prof
