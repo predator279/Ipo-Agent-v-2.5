@@ -118,8 +118,11 @@ def test_dense_only_collection_is_searched_dense_with_a_log_line(extractor, monk
 # ── get_llm routing (D-053) ──────────────────────────────────────────────────
 
 class FakeGemini:
-    def __init__(self, model=None, **kw):
+    keys = []
+
+    def __init__(self, model=None, google_api_key=None, **kw):
         self.model = model
+        FakeGemini.keys.append(google_api_key)
 
     def with_fallbacks(self, fallbacks):
         return ("gemini", self.model, [f.model for f in fallbacks])
@@ -136,6 +139,8 @@ def routed(tools, monkeypatch):
     monkeypatch.setattr(tools, "ChatGroq", FakeGroq)
     monkeypatch.setattr(tools, "ChatOpenAI", lambda **kw: pytest.fail("Mistral/OpenRouter used"))
     monkeypatch.setenv("GEMINI_API_KEY", "g" * 39)
+    monkeypatch.setenv("GEMINI_API_KEY2", "x" * 39)
+    monkeypatch.setattr(FakeGemini, "keys", [])
     monkeypatch.setenv("GROQ_API_KEY", "groq-key-for-tests")
     monkeypatch.setenv("MISTRAL_API_KEY", "mistral-key-for-tests")
     return tools
@@ -156,8 +161,28 @@ def test_sentiment_keeps_groq_gpt_oss(routed):
     assert isinstance(llm, FakeGroq) and llm.model == "openai/gpt-oss-120b"
 
 
+def test_extraction_uses_key2_for_both_models(routed):
+    # D-060: extraction runs on GEMINI_API_KEY2 so it never spends the live chat key's quota.
+    routed.get_llm(purpose="extraction", temperature=0)
+    assert FakeGemini.keys == ["x" * 39, "x" * 39]
+
+
+def test_chat_keeps_key1(routed):
+    routed.get_llm(purpose="chat", temperature=0.1)
+    assert FakeGemini.keys == ["g" * 39, "g" * 39]
+
+
+def test_extraction_without_key2_falls_back_to_key1_with_a_warning(routed, monkeypatch, caplog):
+    monkeypatch.delenv("GEMINI_API_KEY2")
+    with caplog.at_level("WARNING"):
+        routed.get_llm(purpose="extraction", temperature=0)
+    assert FakeGemini.keys == ["g" * 39, "g" * 39]
+    assert "GEMINI_API_KEY2" in caplog.text
+
+
 def test_extraction_without_gemini_key_fails_loudly(routed, monkeypatch):
     monkeypatch.delenv("GEMINI_API_KEY")
+    monkeypatch.delenv("GEMINI_API_KEY2")
     with pytest.raises(RuntimeError):
         routed.get_llm(purpose="extraction")
 

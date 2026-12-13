@@ -309,7 +309,14 @@ def get_llm(
     if purpose in ("extraction", "chat") and not (model_name or provider):
         if ChatGoogleGenerativeAI is None:
             raise RuntimeError("langchain-google-genai is not installed (needed for extraction/chat, D-053)")
-        validated_key = _validate_gemini_key(gemini_key)  # raises when missing: no other provider (D-053)
+        key = gemini_key
+        if purpose == "extraction":
+            # D-060: extraction runs on GEMINI_API_KEY2, keeping key 1's quota for the live chat.
+            key = os.getenv("GEMINI_API_KEY2", "")
+            if not key:
+                logging.warning("[tools.get_llm] GEMINI_API_KEY2 not set: extraction falls back to GEMINI_API_KEY (D-060)")
+                key = gemini_key
+        validated_key = _validate_gemini_key(key)  # raises when missing: no other provider (D-053)
         primary, fallback = ((GEMINI_EXTRACTION_MODEL, GEMINI_CHAT_MODEL) if purpose == "extraction"
                              else (GEMINI_CHAT_MODEL, GEMINI_EXTRACTION_MODEL))
 
