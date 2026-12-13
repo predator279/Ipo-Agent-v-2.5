@@ -291,6 +291,15 @@ def test_strengths_stage_returns_a_list_even_on_bad_replies(extractor, monkeypat
     assert extractor._extract_strengths(LLM(RuntimeError("429")), "A") == []
 
 
+def test_risk_and_strength_prompts_require_third_person():
+    # D-064: the RHP is written as "we"; the profile must say "The company"
+    import ipo_extractor as ex
+    for prompt in (ex.RISK_FACTORS_PROMPT, ex.STRENGTHS_PROMPT):
+        assert "third person" in prompt
+        assert "The company" in prompt
+        assert '"we"' in prompt and '"our"' in prompt and '"us"' in prompt
+
+
 def test_promoter_names_from_golden_answers():
     from eval.extraction_field_recall import promoter_names
     assert promoter_names("Vijaykumar Himatrai Gupta, Nitin Vijaykumar Gupta and Bhawna Gupta. They hold 70%") == [

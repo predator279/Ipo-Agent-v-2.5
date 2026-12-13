@@ -294,6 +294,7 @@ Sort every risk factor into exactly one of these categories (do not create new o
 - Other Risks
 
 Each description should be a single self-contained sentence.
+Write every description in the third person: refer to the company as "The company" (or by its name), never as "we", "our" or "us", even when the RHP excerpt does (D-064).
 
 Return ONLY a JSON array with this schema:
 [
@@ -311,6 +312,7 @@ Sort every strength into exactly one of these categories (do not create new ones
 - Other Strengths
 
 Each description should be a single self-contained sentence.
+Write every description in the third person: refer to the company as "The company" (or by its name), never as "we", "our" or "us", even when the RHP excerpt does (D-064).
 
 Return ONLY a JSON array with this schema:
 [

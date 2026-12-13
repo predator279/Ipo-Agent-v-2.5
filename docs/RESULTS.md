@@ -965,3 +965,12 @@ Offer stage only, on the 5 golden IPOs (`v2_` hybrid search, `gemini` extraction
 - Read side by side, the new lists follow the RHP's own strength headings: BLSPOLY now leads with its government-agency enlistment (old list had "uses ERP software"); BCSSL now has its authorised JSW Steel partnership and OEM customers (old list was ISO certification, ERP systems and debt management); SFC now has its >80% SBR market share (old list repeated backward integration). Lower counts (Maxwell, SFC, M. K. Sons) are mostly generic old items dropped.
 - Watrana is weaker: 3 of its 4 new strengths are the same promoter/management point.
 - Saved 2026-12-13 for 15 of 16 by user decision (`--stage strengths --save`); Watrana keeps its stored strengths. After the save each of the 15 matches its preview; risks, `offer_sources` (14) and sentiment unchanged on all 16.
+
+### D-064 third-person re-run previews (2026-12-13)
+
+Third-person rule added to the risk and strengths prompts; `--stage risks --extract` and `--stage strengths --extract` for all 16 (32 Gemini calls on key 2, no 429s, no failures). Previews only.
+
+- First-person items (we/our/us): risks 278/296 saved -> 0/285 in previews; strengths 64/103 saved -> 0/102.
+- Risks (saved -> new): Alps 21->16, Dasra 24->22, Mahanadi 20->16, Watrana 12->18, Atomberg 11->19, SFC 18->11, Oravel 20->11, BLS 15->20, Crystal 23->15, Social Worth 10->16, M. K. Sons 23->22, Lalbaba 20->25, BCSSL 23->19, Vedant 16->16, HGS 21->22, Maxwell 19->17. Golden IPOs pass the R-018 bar (15-22 risks, 5-8 categories); every IPO >= 11. Changes are run-to-run LLM variation on the same context.
+- Strengths (saved -> new): golden 5-10 (R-019 bar >= 4 passes); Watrana 5 -> 2 (weak again; its stored strengths are already third person).
+- Saved 2026-12-13 by user decision: risks for all 16, strengths for 15 (Watrana keeps its stored, already third-person strengths). After the save every profile matches its previews, `offer_sources` (14) and sentiment unchanged, 0 first-person risk or strength items in Supabase.
