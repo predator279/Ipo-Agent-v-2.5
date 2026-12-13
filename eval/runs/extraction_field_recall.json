@@ -7,6 +7,16 @@
  },
  "n": 62,
  "lost_by_d_D055": [],
+ "promoter_names": {
+  "old_k5": [
+   9,
+   17
+  ],
+  "D056_k8": [
+   17,
+   17
+  ]
+ },
  "rows": [
   {
    "id": "BLSPOLY-01",

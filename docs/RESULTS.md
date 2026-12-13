@@ -824,3 +824,13 @@ Run 9b used 3.5-flash-lite, so this is not a like-for-like model comparison.
 | **d) `v2_`, shared hybrid, D-055 queries, 8 per query (R-016)** | **45** | **37** | **8** |
 
 Found by a or b but not by d: none (R-016 keep rule met). D-055 stage context: offer 20-47k characters, financials 47-75k characters per IPO. The D-055 queries are generic field names but were chosen with all 62 items in view, so the hold-out column is not fully unseen. A figure in the context is not an extracted field: the R-016b one-IPO LLM smoke checks that.
+
+### R-016b smoke — one IPO end to end (2026-12-13)
+
+`extract_ipo_profile` on `v2_BLS Polymers Limited` with the R-016a code: 45 s, 19 shared hybrid searches (all on `v2_`), 6 Gemini calls on the production key (`GEMINI_API_KEY`; which of 3.5/3.1 answered was not logged). Sentiment was stubbed out and the profile cache pointed at a scratch folder, so nothing was written to the project or Supabase. One Tavily call still ran: the offer stage's existing web lookup for price band, lot size and dates (`ipo_extractor.py`, offer pipeline).
+
+Against the 14 BLSPOLY golden figures: 10 were in the stage context, 7 are in the profile (FY26 revenue 34,942.83, PAT 2,700.94, EBITDA 4,659.55, EBITDA margin 13.33, PAT margin 7.73, net worth 9,493.40, RoNW 28.45%). Of the 3 in context but not in the profile, 2 are Q1 FY27 figures the profile has no field for, and 1 is March 2026 borrowings (5,171.89), where the profile kept the June 2026 figure (6,291.40) instead. Net worth (BLSPOLY-14) is right here, although the chatbot missed it in the 7a hold-out. Weak spots outside D-055's scope: issue size, price band and dates likely come from the web lookup (the RHP gives no issue size, BLSPOLY-19), the offer for sale is null, and management lists 1 KMP and no promoters (business/management queries unchanged).
+
+### R-016 management stage (D-056, 2026-12-13, no LLM)
+
+Golden promoter names (17 across 5 IPOs) in the management-stage context on `v2_` shared hybrid: old 2 long queries at k=5 found 9/17 (all 5 BLS promoters, 2 Crystal and Mahanadi's "President of India" missing); D-056's 7 short queries at k=8 find 17/17, largest context 37k characters. Offer stage unchanged: its queries already find 5/5 golden offer sizes. Key managers are not measured (no golden list). Reproduce: `.venv\Scripts\python -m eval.extraction_field_recall`.

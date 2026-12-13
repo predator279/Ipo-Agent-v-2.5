@@ -207,3 +207,17 @@ def test_offer_stage_keeps_its_queries_at_k8(extractor, monkeypatch):
     seen = _stage_call(extractor, monkeypatch, extractor._extract_offer_and_basic)
     assert seen["k"] == 8 and seen["queries"] == list(extractor.OFFER_QUERIES)
     assert seen["queries"][1] == "Objects of the Offer Requirements of Funds Net Proceeds"
+
+
+def test_management_stage_uses_short_queries_at_k8(extractor, monkeypatch):
+    seen = _stage_call(extractor, monkeypatch, extractor._extract_management_and_promoters)
+    assert seen == {"queries": list(extractor.MANAGEMENT_QUERIES), "k": 8}
+    assert "Our Promoters" in seen["queries"] and "Key Managerial Personnel" in seen["queries"]
+    assert len(seen["queries"]) == 7 and all(len(q.split()) <= 10 for q in seen["queries"])
+
+
+def test_promoter_names_from_golden_answers():
+    from eval.extraction_field_recall import promoter_names
+    assert promoter_names("Vijaykumar Himatrai Gupta, Nitin Vijaykumar Gupta and Bhawna Gupta. They hold 70%") == [
+        "Vijaykumar Himatrai Gupta", "Nitin Vijaykumar Gupta", "Bhawna Gupta"]
+    assert promoter_names("The President of India, acting through the Ministry of Coal") == ["President of India"]

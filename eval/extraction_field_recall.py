@@ -50,6 +50,20 @@ def figure_of(expected):
     return m.group(0).replace(",", "") if m else None
 
 
+OLD_MANAGEMENT_QUERIES = [  # pre-D-056 management stage, k=5
+    "Our Management Board of Directors Key Managerial Personnel Executive Directors Managing Director",
+    "Our Promoters Individual Promoters Corporate Promoters Outstanding Litigation Material Litigations",
+]
+
+
+def promoter_names(answer):
+    """Promoter names from a golden 'Who are the promoters' answer."""
+    first = re.split(r"[.;]", answer or "")[0]
+    if "President of India" in first:
+        return ["President of India"]
+    return [n.strip() for n in re.split(r",| and ", first) if len(n.strip().split()) >= 2]
+
+
 def found_in(figure, context):
     return figure is not None and figure in context.replace(",", "")
 
@@ -106,6 +120,19 @@ def main():
             rows.append({"id": g["id"], "split": g.get("split"), "figure": fig, **hits})
             for name, hit in hits.items():
                 totals[name] = totals.get(name, 0) + hit
+    promoters = {"old_k5": [0, 0], "D056_k8": [0, 0]}
+    for sym, ipo in IPOS.items():
+        g = next((x for x in golden if x["id"].startswith(sym + "-") and "promoters" in x["question"].lower()), None)
+        if not g:
+            continue
+        search = lambda q, k, v2="v2_" + ipo: r.hybrid_search(v2, q, k)
+        ctxs = {"old_k5": merged_context(search, OLD_MANAGEMENT_QUERIES, 5),
+                "D056_k8": merged_context(search, ex.MANAGEMENT_QUERIES, ex.STAGE_K)}
+        for name in promoter_names(g["expected_answer"]):
+            for key, c in ctxs.items():
+                promoters[key][0] += name.lower() in c.lower()
+                promoters[key][1] += 1
+    print("promoter names in the management context: " + ", ".join(f"{k} {a}/{b}" for k, (a, b) in promoters.items()))
     n = len(rows)
     print(f"items with a figure: {n}")
     for name, hit in totals.items():
@@ -116,7 +143,7 @@ def main():
     lost = [r_["id"] for r_ in rows if (r_["a_legacy_dense"] or r_["b_v2_langchain"]) and not r_["d_v2_shared_D055"]]
     print(f"found by a or b but not by d (D-055): {lost or 'none'}")
     out = ROOT / "eval" / "runs" / "extraction_field_recall.json"
-    out.write_text(json.dumps({"totals": totals, "n": n, "lost_by_d_D055": lost, "rows": rows}, indent=1), encoding="utf-8")
+    out.write_text(json.dumps({"totals": totals, "n": n, "lost_by_d_D055": lost, "promoter_names": promoters, "rows": rows}, indent=1), encoding="utf-8")
     print(f"rows: {out}")
     return 1 if lost else 0
 

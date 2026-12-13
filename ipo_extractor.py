@@ -339,6 +339,16 @@ FINANCIAL_QUERIES = (
     "Key Performance Indicators",
     "Basis for Offer Price Comparison with Listed Industry Peers",
 )
+# D-056: the old 2 long queries at k=5 found 9/17 golden promoter names; these find 17/17.
+MANAGEMENT_QUERIES = (
+    "Our Promoters",
+    "Promoters and Promoter Group",
+    "Brief profile of our Promoters",
+    "Board of Directors",
+    "Key Managerial Personnel",
+    "Senior Management Personnel",
+    "Outstanding Litigation and Material Developments",
+)
 
 def _extract_offer_and_basic(llm, ipo_name: str) -> dict:
     """Pipeline 1: Offer Details & Objects of the Issue."""
@@ -406,11 +416,7 @@ def _extract_business_overview(llm, ipo_name: str) -> dict:
 
 def _extract_management_and_promoters(llm, ipo_name: str) -> dict:
     """Pipeline 4: Key Management Personnel, Promoters & Legal."""
-    queries = [
-        "Our Management Board of Directors Key Managerial Personnel Executive Directors Managing Director",
-        "Our Promoters Individual Promoters Corporate Promoters Outstanding Litigation Material Litigations"
-    ]
-    ctx = _get_context_for_queries(queries, k_per_query=5)
+    ctx = _get_context_for_queries(MANAGEMENT_QUERIES, k_per_query=STAGE_K)
     
     prompt_user = f"Extract key management personnel, promoters, and litigations for '{ipo_name}'.\n\nRHP Excerpts:\n{ctx}"
     
