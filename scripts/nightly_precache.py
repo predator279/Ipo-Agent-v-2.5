@@ -20,6 +20,12 @@ def _load_secrets():
 
 _load_secrets()
 
+# Slice 7b-3 (D-008): the API reads v2_ hybrid collections, so new IPOs are indexed
+# there too. Set before chatbot_agent is imported (it reads the prefix at import);
+# an explicit environment value still wins.
+os.environ.setdefault("COLLECTION_PREFIX", "v2_")
+os.environ.setdefault("INDEX_MODE", "hybrid")
+
 # Adjust path to import root modules
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 

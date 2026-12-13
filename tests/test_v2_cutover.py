@@ -235,3 +235,23 @@ def test_chat_api_needs_a_gemini_key(retrieval, monkeypatch):
     monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
     with pytest.raises(ValueError):
         retrieval._get_llm()
+
+
+# ── manual nightly run indexes into v2_ hybrid (Slice 7b-3) ───────────────────
+
+def test_nightly_defaults_to_v2_hybrid_before_importing_the_indexer():
+    tree = ast.parse(NIGHTLY_PATH.read_text(encoding="utf-8"))
+    defaults, import_line = {}, None
+    for node in tree.body:
+        if isinstance(node, ast.Expr) and isinstance(node.value, ast.Call):
+            call = node.value
+            if ast.unparse(call.func) == "os.environ.setdefault":
+                key, value = (a.value for a in call.args)
+                defaults[key] = (value, node.lineno)
+        if isinstance(node, ast.ImportFrom) and node.module == "chatbot_agent" and import_line is None:
+            import_line = node.lineno
+    assert defaults.get("COLLECTION_PREFIX", (None,))[0] == "v2_"
+    assert defaults.get("INDEX_MODE", (None,))[0] == "hybrid"
+    assert import_line is not None
+    assert all(line < import_line for _, line in defaults.values()), \
+        "the defaults must be set before chatbot_agent is imported (it reads the prefix at import)"
