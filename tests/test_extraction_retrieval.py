@@ -241,6 +241,31 @@ def test_management_stage_uses_short_queries_at_k8(extractor, monkeypatch):
     assert len(seen["queries"]) == 7 and all(len(q.split()) <= 10 for q in seen["queries"])
 
 
+def test_risk_stage_uses_short_queries_at_k8(extractor, monkeypatch):
+    # R-018 (D-062): set (c) of the no-LLM coverage check
+    from eval.risk_coverage import SHORT_QUERIES
+    seen = _stage_call(extractor, monkeypatch, extractor._extract_risks)
+    assert seen == {"queries": list(extractor.RISK_QUERIES), "k": 8}
+    assert list(extractor.RISK_QUERIES) == SHORT_QUERIES
+
+
+def test_risk_stage_returns_a_list_even_on_bad_replies(extractor, monkeypatch):
+    monkeypatch.setattr(extractor, "_get_context_for_queries", lambda q, k_per_query=6: "ctx")
+
+    class LLM:
+        def __init__(self, reply):
+            self.reply = reply
+
+        def invoke(self, m):
+            if isinstance(self.reply, Exception):
+                raise self.reply
+            return self.reply
+    assert extractor._extract_risks(LLM('[{"category": "Financial Risks", "description": "x"}]'), "A") == [
+        {"category": "Financial Risks", "description": "x"}]
+    assert extractor._extract_risks(LLM('{"a": 1}'), "A") == []
+    assert extractor._extract_risks(LLM(RuntimeError("429")), "A") == []
+
+
 def test_promoter_names_from_golden_answers():
     from eval.extraction_field_recall import promoter_names
     assert promoter_names("Vijaykumar Himatrai Gupta, Nitin Vijaykumar Gupta and Bhawna Gupta. They hold 70%") == [

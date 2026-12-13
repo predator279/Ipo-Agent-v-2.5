@@ -10,6 +10,10 @@ Targets: registry IPOs whose stored profile is not a full extraction of today's 
   --keep a,b           with --save: copy these sections from the stored profile (D-061:
                        risk_factors,strengths while the risk stage is fixed)
 The stored sentiment is copied into the new profile (D-060).
+
+--stage risks (R-018, D-062): risk-only re-run for every stored profile. Same flags;
+previews go to scratch/reextract/risks/ and hold only `risk_factors`; --save replaces
+only `risk_factors` on the profile as stored at save time.
 """
 
 import argparse
@@ -84,13 +88,76 @@ def _load_secrets():
             os.environ[k] = str(v)
 
 
-def main(argv=None, sb=None, qdrant=None, extract=None, save=None, out_dir=None) -> int:
+def _risk_stats(risks: list) -> dict:
+    risks = risks if isinstance(risks, list) else []
+    return {"risks": len(risks),
+            "categories": len({r.get("category") for r in risks if isinstance(r, dict)})}
+
+
+def _main_risks(args, registry, profiles, symbols, qdrant, extract_risks, save, out_dir) -> int:
+    out_dir = Path(out_dir) / "risks"
+    targets = [r["ipo_name"] for r in registry if profiles.get(r["ipo_name"])]
+    if args.ipo:
+        targets = [n for n in targets if n in args.ipo]
+
+    if args.save:
+        if not (args.ipo or args.all):
+            print("--save needs --ipo NAME or --all")
+            return 2
+        missing = [n for n in targets if not preview_file(out_dir, n).exists()]
+        if missing or not targets:
+            print(f"No risk preview for: {missing or 'any target'}; run --stage risks --extract first. Nothing saved.")
+            return 1
+        if save is None:
+            from supabase_client import save_profile as save
+        for n in targets:
+            prof = dict(profiles[n])
+            prof["risk_factors"] = json.loads(preview_file(out_dir, n).read_text(encoding="utf-8"))["risk_factors"]
+            save(n, symbols.get(n), prof)
+            print(f"saved risks for {n}")
+        return 0
+
+    if not args.extract:
+        if qdrant is None:
+            from qdrant_client import QdrantClient
+            qdrant = QdrantClient(url=os.environ["QDRANT_URL"], api_key=os.environ["QDRANT_API_KEY"])
+        print(f"{len(targets)} profile(s) for a risk-only re-run (dry run: nothing written, no LLM calls)")
+        for n in targets:
+            col = collection_for(n)
+            try:
+                pts = qdrant.count(col).count
+            except Exception:
+                pts = "MISSING"
+            print(f"  {n} | {col} | points {pts} | stored risks {_risk_stats(profiles[n].get('risk_factors'))['risks']}")
+        return 0
+
+    if extract_risks is None:
+        from ipo_extractor import extract_risks_only as extract_risks
+    out_dir.mkdir(parents=True, exist_ok=True)
+    summary = {}
+    for i, n in enumerate(targets, 1):
+        print(f"[{i}/{len(targets)}] risks for {n} on {collection_for(n)}", flush=True)
+        try:
+            risks = extract_risks(_V2Store(collection_for(n)), n)
+        except Exception as e:
+            print(f"  failed: {e}")
+            continue
+        preview_file(out_dir, n).write_text(json.dumps({"risk_factors": risks}, ensure_ascii=False, indent=1),
+                                            encoding="utf-8")
+        summary[n] = {"old": _risk_stats(profiles[n].get("risk_factors")), "new": _risk_stats(risks)}
+        print(f"  {json.dumps(summary[n])}", flush=True)
+    (out_dir / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
+    return 0
+
+
+def main(argv=None, sb=None, qdrant=None, extract=None, save=None, out_dir=None, extract_risks=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--extract", action="store_true")
     ap.add_argument("--save", action="store_true")
     ap.add_argument("--ipo", action="append", default=[])
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--keep", default="")
+    ap.add_argument("--stage", choices=["all", "risks"], default="all")
     args = ap.parse_args(argv)
 
     if sb is None:
@@ -105,6 +172,8 @@ def main(argv=None, sb=None, qdrant=None, extract=None, save=None, out_dir=None)
                 for r in sb.table("ipo_profiles").select("ipo_name,profile_json").execute().data or []}
     targets = select_targets(registry, profiles)
     symbols = {r["ipo_name"]: r.get("symbol") for r in registry}
+    if args.stage == "risks":
+        return _main_risks(args, registry, profiles, symbols, qdrant, extract_risks, save, out_dir)
 
     if args.save:
         if not (args.ipo or args.all):

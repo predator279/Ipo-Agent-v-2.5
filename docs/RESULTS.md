@@ -876,3 +876,46 @@ Offer stage only, on the 5 golden IPOs (`v2_` hybrid search, `gemini` extraction
 - After the save the dry run finds 0 profiles not from today's extractor; all 16 profiles have 14 `offer_sources`, sentiment, no leftover top-level keys and no web-filled issue price or listing date.
 - Risk factors dropped for all 10 in the new extraction (the risk stage still uses one long query at k=6 on the shared hybrid search), so the stored risks and strengths were kept (D-061). The 6 IPOs added on 2026-12-13 have 4-5 risks each except Alps (13).
 - M. K. Sons Fine Jewels: no listing date or issue price (NSE past-issues lookup returned nothing for `MKSONS`).
+
+## Slice R-018 — risk coverage check (no LLM, 2026-12-13)
+
+`eval/risk_coverage.py` on the 5 golden IPOs: distinct Risk Factors pages among the retrieved chunks (pages / section pages) and numbered risk headings on those pages (headings / all). (a) legacy dense, today's one long query, k=6; (b) `v2_` shared hybrid, today's query, k=6 (the current risk stage); (c) `v2_` shared hybrid, 10 short queries, k=8. Output: `eval/runs/risk_coverage.json`.
+
+| IPO | (a) legacy dense | (b) v2_ hybrid, today | (c) v2_ hybrid, short |
+|---|---|---|---|
+| BLSPOLY | 5/56 p, 7/89 h | 3/56 p, 5/89 h | **22/56 p, 40/89 h** |
+| BCSSL | 4/51 p, 5/71 h | 3/51 p, 4/71 h | **19/51 p, 43/71 h** |
+| CRYSTALCP | 5/68 p, 8/102 h | 3/68 p, 5/102 h | **26/68 p, 42/102 h** |
+| HGSINDIALT | 3/32 p, 7/86 h | 1/32 p, 1/86 h | **19/32 p, 50/86 h** |
+| MAHACOAL | 4/63 p, 9/77 h | 2/63 p, 3/77 h | **13/63 p, 26/77 h** |
+
+- (c) covers 4-19x the pages of (b) (R-018 bar: >= 3x) and 13 pages on the weakest IPO (bar: >= 10).
+- The R-016a switch to hybrid made the old query slightly worse (a vs b), but both read only 1-5 of 32-68 pages; the single query is the main cause.
+
+
+### R-018 risk-only re-run (2026-12-13)
+
+`scripts/reextract_profiles.py --stage risks --extract` then `--save --all`: risk stage on the 10 short queries at k=8 (set c), one Gemini call per IPO on key 2 (16 calls, no 429s); only `risk_factors` replaced. Risks / categories (8 fixed categories):
+
+| IPO | Stored | New |
+|---|---|---|
+| Alps Digital Devices Limited | 13 / 6 | 21 / 8 |
+| Dasra Healthcare Limited | 5 / 2 | 24 / 7 |
+| Mahanadi Coalfields Limited (golden) | 7 / 2 | 20 / 8 |
+| Watrana Rentals Limited | 15 / 6 | 12 / 7 |
+| Atomberg Technologies Limited | 4 / 1 | 11 / 5 |
+| SFC Environmental Technologies Limited | 9 / 4 | 18 / 7 |
+| Oravel Stays Limited | 5 / 3 | 20 / 8 |
+| BLS Polymers Limited (golden) | 14 / 5 | 15 / 7 |
+| Crystal Crop Protection Limited (golden) | 9 / 4 | 23 / 8 |
+| Social Worth Technologies Limited | 5 / 2 | 10 / 6 |
+| M. K. Sons Fine Jewels Limited | 10 / 6 | 23 / 8 |
+| Lalbaba Engineering Limited | 5 / 2 | 20 / 8 |
+| Bombay Coated and Special Steels Limited (golden) | 10 / 3 | 23 / 8 |
+| Vedant Poly Fabs Limited | 11 / 4 | 16 / 7 |
+| HGS (India) Limited (golden) | 23 / 6 | 21 / 6 |
+| Maxwell Engineering Solutions Limited | 13 / 6 | 19 / 8 |
+
+- All 5 golden IPOs pass the R-018 bar (>= 10 risks, >= 4 categories): 15-23 risks, 6-8 categories.
+- 14 of 16 gain risks; HGS 23 -> 21 (same 6 categories) and Watrana 15 -> 12 (6 -> 7 categories; one of its 10 searches timed out in Qdrant). Saved for all 16 by user decision.
+- After the save every profile's `risk_factors` matches its preview; `offer_sources` (14) and sentiment unchanged.

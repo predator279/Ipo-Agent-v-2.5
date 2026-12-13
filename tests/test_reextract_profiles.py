@@ -183,6 +183,53 @@ def test_summary_counts(rx):
     assert s["new"]["promoters"] == 1 and s["new"]["risks"] == 2
 
 
+# ── R-018: risk-only re-run (--stage risks) ──────────────────────────────────
+
+class FakeRisks:
+    def __init__(self):
+        self.calls = []
+
+    def __call__(self, vs, name):
+        self.calls.append((vs.collection_name, name))
+        return [{"category": "Financial Risks", "description": f"new {i}"} for i in range(12)]
+
+
+def _run_risks(rx, tmp_path, *argv):
+    sb, saved, risks, extract = FakeSB(), [], FakeRisks(), FakeExtract()
+    code = rx.main(["--stage", "risks", *argv], sb=sb, qdrant=FakeQdrant(), extract=extract,
+                   extract_risks=risks, save=lambda n, s, p: saved.append((n, s, p)), out_dir=tmp_path)
+    return code, sb, saved, risks, extract
+
+
+def test_risk_stage_dry_run_lists_every_profile_without_calls(rx, tmp_path, capsys):
+    code, sb, saved, risks, extract = _run_risks(rx, tmp_path)
+    out = capsys.readouterr().out
+    assert code == 0 and sb.writes == [] and saved == [] and risks.calls == [] and extract.calls == []
+    assert "HGS (India) Limited" in out and "Dasra Healthcare Limited" in out
+    assert "No Profile Limited" not in out
+
+
+def test_risk_stage_extract_previews_only_risks(rx, tmp_path):
+    code, sb, saved, risks, extract = _run_risks(rx, tmp_path, "--extract", "--ipo", "HGS (India) Limited")
+    assert code == 0 and saved == [] and extract.calls == []
+    assert risks.calls == [("v2_HGS India Limited", "HGS (India) Limited")]
+    prev = json.loads((tmp_path / "risks" / "HGS__India__Limited.json").read_text(encoding="utf-8"))
+    assert set(prev) == {"risk_factors"}
+    assert len(prev["risk_factors"]) == 12
+    summ = json.loads((tmp_path / "risks" / "summary.json").read_text(encoding="utf-8"))
+    assert summ["HGS (India) Limited"]["new"] == {"risks": 12, "categories": 1}
+
+
+def test_risk_stage_save_replaces_only_risk_factors_on_the_stored_profile(rx, tmp_path):
+    _run_risks(rx, tmp_path, "--extract", "--ipo", "HGS (India) Limited")
+    code, _, saved, risks, _ = _run_risks(rx, tmp_path, "--save", "--ipo", "HGS (India) Limited")
+    assert code == 0 and risks.calls == []
+    (name, sym, prof), = saved
+    assert name == "HGS (India) Limited" and sym == "HGSINDIALT"
+    assert len(prof["risk_factors"]) == 12
+    assert {k: v for k, v in prof.items() if k != "risk_factors"} == OLD   # everything else as stored
+
+
 # ── extractor options ────────────────────────────────────────────────────────
 
 def test_extractor_skips_sentiment_and_cache_when_asked(monkeypatch, tmp_path):
