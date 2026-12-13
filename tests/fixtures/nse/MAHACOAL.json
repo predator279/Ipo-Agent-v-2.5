@@ -1,0 +1,62 @@
+{
+ "detail": {
+  "companyName": "Mahanadi Coalfields Limited",
+  "metaInfo": {
+   "symbol": "MAHACOAL",
+   "listingDate": "2026-11-27",
+   "activeSeries": [
+    "EQ"
+   ]
+  },
+  "issueInfo": {
+   "dataList": [
+    {
+     "title": "Symbol",
+     "value": "MAHACOAL"
+    },
+    {
+     "title": "Issue Period",
+     "value": "19-Nov-2026 to 23-Nov-2026"
+    },
+    {
+     "title": "Issue Size",
+     "value": "\"Initial Public offer comprising of Offer for Sale of up to 661,836,300 Equity Shares (Including Eligible Employee Reservation portion of up to 3,30,91,815 Equity Shares, Shareholders portion of up to 6,61,83,630 Equity Shares and Anchor Allocation portion of 16,87,68,255 Equity Shares)\""
+    },
+    {
+     "title": "Issue Type",
+     "value": "Book Building"
+    },
+    {
+     "title": "Price Range",
+     "value": "Rs. 129 to Rs. 136 per Equity Share"
+    },
+    {
+     "title": "Face Value",
+     "value": "Rs. 2 per Equity Share"
+    },
+    {
+     "title": "Bid Lot",
+     "value": "110 Equity Shares and in multiples thereof"
+    },
+    {
+     "title": "Minimum Order Quantity",
+     "value": "110 Equity Shares"
+    }
+   ]
+  }
+ },
+ "past_row": {
+  "company": "Mahanadi Coalfields Limited",
+  "htmSym": "mahacoal",
+  "ipoEndDate": "23-NOV-2026",
+  "ipoStartDate": "19-NOV-2026",
+  "issuePrice": "   136",
+  "issueType": "Offer for Sale",
+  "linkRemovalDate": "23-NOV-2026",
+  "listingDate": "27-NOV-2026",
+  "priceRange": "Rs.129 to Rs.136",
+  "securityType": "Equity",
+  "symbol": "MAHACOAL",
+  "symbolOld": null
+ }
+}

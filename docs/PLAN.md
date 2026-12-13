@@ -191,6 +191,14 @@
 - **7b-3 — production, each command with the user's OK:** merge `rag-rebuild` into `main` (deploys with old settings), smoke `/chat` + `/health`, switch App Settings (`COLLECTION_PREFIX=v2_`, `RETRIEVAL_MODE=hybrid`) and the nightly workflow (`COLLECTION_PREFIX=v2_`, `INDEX_MODE=hybrid`) together, measure reranker latency and cold start on Azure, test rollback once.
 - Re-extracting broken `ipo_profiles` moves out of 7b to its own small slice after 7b-3 (profile pipeline, R-004).
 
+### Slice R-017 — NSE-First Offer Fields (`D-057`, `D-058`)
+- **Goal:** Offer fields come from NSE where NSE gives them, then the RHP, then one Tavily + small-LLM gap-fill; each field's source is recorded; the nightly keeps NSE fields fresh.
+- **Req IDs:** `R-017` (`D-057`, `D-058`).
+- **R-017a — extractor, no prod effect:** new `nse_offer.py` (parse `ipo-detail` + past-issues row; `EQ` then `SME`); `ipo_extractor.py` offer stage merges NSE > RHP > web, drops the always-on Tavily, adds `exchange` to the offer prompt, runs the gap-fill only for empty fields, writes `basic_info.issue_price` and top-level `offer_sources`. Fixtures in `tests/fixtures/nse/` (trimmed to the needed fields). Tests: `tests/test_nse_offer.py`, `tests/test_offer_merge.py`. Before/after: offer stage on the 5 golden IPOs (about 5-10 small LLM calls), filled fields per source in `docs/RESULTS.md`, no Supabase writes.
+- **R-017b — prod code, runs only with the user's OK:** `scripts/nightly_precache.py` replaces `_inject_metrics` with the NSE-only refresh (Current/Upcoming every night, once on the move to Past); `api/function_app.py` drops the dead live NSE merge (pushing to `main` redeploys the API). Test: `tests/test_nightly_nse_refresh.py`. No Supabase run here (that is R-016b).
+- **Command:** `.venv\Scripts\python -m pytest tests/test_nse_offer.py tests/test_offer_merge.py -v`, then the full suite.
+- **Done gate:** new tests and the full suite pass; before/after table in `docs/RESULTS.md`.
+
 ### Slice 7c — Dry-Run & Cleanup
 - **Goal:** Build `scripts/cleanup_local.py` (default `--dry-run`), preview deletions, and with user OK run `--apply` to remove `BAD_PAT` junk, stale `*.pkl`, `exp_*` collections, and (after `v2_` prod is verified healthy) legacy unprefixed collections; verify `.gitignore` and `.venv`.
 - **Req IDs:** `R-008` (`D-007`, `D-008`).
@@ -215,3 +223,4 @@
 | **R-009** | Single-pass `holdout` eval logged in `docs/RESULTS.md` | `eval/run_eval.py --mode holdout` | Slice 7a |
 | **R-014** | Offline own RAG metrics (hit rate, MRR, citation accuracy, judged context recall/precision, faithfulness), Run 9b baseline | `tests/test_rag_metrics.py` | Slice 7-eval-a |
 | **R-015** | RAGAS report side by side with R-014, spot-check agreement | `tests/test_ragas_report.py` | Slice 7-eval-b |
+| **R-017** | NSE > RHP > web offer fields, `offer_sources`, one gap-fill call, nightly NSE-only refresh | `tests/test_nse_offer.py`, `tests/test_offer_merge.py`, `tests/test_nightly_nse_refresh.py` | Slice R-017 |

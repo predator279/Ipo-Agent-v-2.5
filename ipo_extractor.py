@@ -11,7 +11,8 @@ from langchain_core.messages import SystemMessage, HumanMessage
 from langchain.tools import tool
 
 from agents.tools import get_llm, classify_llm_error, extract_llm_content
-from sentiment_agent import _fetch_tavily, analyze_sentiment
+from sentiment_agent import _fetch_tavily, analyze_sentiment, TAVILY_SEARCH_URL
+from nse_offer import fetch_nse_offer
 
 # ── config ────────────────────────────────────────────────────────────────────
 EXTRACTION_K          = 8
@@ -136,7 +137,7 @@ def _parse_json(raw: Any) -> Any:
 
 # ── SECTION PROMPTS ───────────────────────────────────────────────────────────
 
-OFFER_BASIC_PROMPT = """You are a senior financial analyst. Extract basic IPO offer details and objects of the issue from the provided RHP/DRHP excerpts and any web search results.
+OFFER_BASIC_PROMPT = """You are a senior financial analyst. Extract basic IPO offer details and objects of the issue from the provided RHP/DRHP excerpts.
 
 Output strictly valid JSON with this schema:
 {
@@ -152,7 +153,8 @@ Output strictly valid JSON with this schema:
     "promoter_holding_post_pct": "number | null",
     "bid_open_date": "YYYY-MM-DD | null",
     "bid_close_date": "YYYY-MM-DD | null",
-    "listing_date": "YYYY-MM-DD | null"
+    "listing_date": "YYYY-MM-DD | null",
+    "exchange": "string | null"
   },
   "objects_of_issue": {
     "total_amount": "string | null",
@@ -167,6 +169,7 @@ Rules:
 - For monetary numbers (issue_size, fresh_issue, offer_for_sale), preserve standard units and currency (e.g. "₹2,772 Cr", "₹500 M").
 - For ratios and metrics (promoter %, lot_size), output pure numbers without "%" or "x".
 - Dates must use YYYY-MM-DD.
+- exchange: the stock exchanges the shares are proposed to be listed on, as the RHP names them (e.g. "NSE and BSE", "NSE Emerge").
 - Never fabricate numbers. If unavailable, use null or [].
 - Return ONLY the JSON object — no commentary, no markdown fences.
 """
@@ -353,17 +356,8 @@ MANAGEMENT_QUERIES = (
 def _extract_offer_and_basic(llm, ipo_name: str) -> dict:
     """Pipeline 1: Offer Details & Objects of the Issue."""
     ctx = _get_context_for_queries(OFFER_QUERIES, k_per_query=STAGE_K)
-    
-    # Check if we should supplement with Tavily if RHP context is thin
-    extra_info = ""
-    try:
-        search_res = _fetch_tavily(f"{ipo_name} IPO price band lot size issue size dates", max_results=2)
-        if search_res:
-            extra_info = f"\n\nWeb Search Reference:\n{json.dumps(search_res)}"
-    except Exception:
-        pass
-
-    prompt_user = f"Extract basic IPO offer info and objects of issue for '{ipo_name}'.\n\nRHP Excerpts:\n{ctx}{extra_info}"
+    # D-057: no web search here; NSE fields and the web gap-fill are merged later.
+    prompt_user = f"Extract basic IPO offer info and objects of issue for '{ipo_name}'.\n\nRHP Excerpts:\n{ctx}"
     
     try:
         raw = llm.invoke([
@@ -374,6 +368,102 @@ def _extract_offer_and_basic(llm, ipo_name: str) -> dict:
     except Exception as e:
         print(f"⚠️ Offer & Basic extraction failed: {e}")
         return {}
+
+
+# ── R-017 (D-057, D-058): offer fields NSE > RHP > web ───────────────────────
+OFFER_FIELDS = (
+    "issue_size", "price_band", "market_cap", "lot_size", "face_value", "fresh_issue",
+    "offer_for_sale", "promoter_holding_pre_pct", "promoter_holding_post_pct",
+    "bid_open_date", "bid_close_date", "listing_date", "issue_price", "exchange",
+)
+_FIELD_WORDS = {
+    "issue_size": "issue size", "price_band": "price band", "market_cap": "market cap",
+    "lot_size": "lot size", "face_value": "face value", "fresh_issue": "fresh issue",
+    "offer_for_sale": "offer for sale", "promoter_holding_pre_pct": "promoter holding pre-issue",
+    "promoter_holding_post_pct": "promoter holding post-issue", "bid_open_date": "open date",
+    "bid_close_date": "close date", "listing_date": "listing date", "issue_price": "final issue price",
+    "exchange": "listing exchange",
+}
+
+GAP_FILL_PROMPT = """You fill a few missing IPO offer fields from web search results.
+Return strictly valid JSON with exactly these keys: {fields}.
+Rules:
+- Use only facts stated in the search results; if a field is not stated, use null.
+- Monetary values keep units and currency (e.g. "₹2,772 Cr"); percentages and share counts as pure numbers.
+- Dates use YYYY-MM-DD.
+- Return ONLY the JSON object — no commentary, no markdown fences.
+"""
+
+
+def _is_empty(v) -> bool:
+    if v is None:
+        return True
+    if isinstance(v, str):
+        t = v.strip()
+        return not t or "●" in t or "[?]" in t or t.lower() in ("null", "none", "n/a", "na")
+    if isinstance(v, (list, dict)):
+        return not v
+    return False
+
+
+def merge_offer_fields(nse: dict, rhp: dict):
+    """NSE first, then RHP; returns (fields, sources) over OFFER_FIELDS."""
+    nse, rhp = nse or {}, rhp or {}
+    merged, sources = {}, {}
+    for f in OFFER_FIELDS:
+        if not _is_empty(nse.get(f)):
+            merged[f], sources[f] = nse[f], "nse"
+        elif not _is_empty(rhp.get(f)):
+            merged[f], sources[f] = rhp[f], "rhp"
+        else:
+            merged[f], sources[f] = None, None
+    return merged, sources
+
+
+def missing_offer_fields(merged: dict) -> list:
+    return [f for f in OFFER_FIELDS if _is_empty(merged.get(f))]
+
+
+def _tavily_search(query: str, max_results: int = 5) -> list:
+    """One Tavily search for exactly `query` (sentiment's _fetch_tavily runs its own 3 queries)."""
+    api_key = os.getenv("TAVILY_API_KEY", "")
+    if not api_key:
+        print("⚠️ No TAVILY_API_KEY set — skipping offer gap-fill search.")
+        return []
+    import requests
+    resp = requests.post(TAVILY_SEARCH_URL, json={
+        "api_key": api_key, "query": query, "search_depth": "basic",
+        "include_answer": False, "include_raw_content": False, "max_results": max_results,
+    }, timeout=15)
+    resp.raise_for_status()
+    return [{"url": r.get("url", ""), "title": r.get("title", ""), "content": (r.get("content") or "")[:800]}
+            for r in resp.json().get("results", [])]
+
+
+def fill_offer_gaps(llm, ipo_name: str, merged: dict, sources: dict, search=None):
+    """Fields still empty: one web search + one small LLM call that fills only those (source "web")."""
+    missing = missing_offer_fields(merged)
+    if not missing:
+        return merged, sources
+    search = search or _tavily_search
+    try:
+        query = f"{ipo_name} IPO " + " ".join(_FIELD_WORDS[f] for f in missing)
+        results = search(query, max_results=5)
+        if not results:
+            return merged, sources
+        raw = llm.invoke([
+            SystemMessage(content=GAP_FILL_PROMPT.format(fields=", ".join(missing))),
+            HumanMessage(content=f"IPO: {ipo_name}\nMissing fields: {', '.join(missing)}\n\n"
+                                 f"Web search results:\n{json.dumps(results, ensure_ascii=False)}"),
+        ])
+        got = _parse_json(raw)
+        if isinstance(got, dict):
+            for f in missing:
+                if not _is_empty(got.get(f)):
+                    merged[f], sources[f] = got[f], "web"
+    except Exception as e:
+        print(f"⚠️ Offer gap-fill failed: {e}")
+    return merged, sources
 
 
 def _extract_financials_and_metrics(llm, ipo_name: str) -> dict:
@@ -494,7 +584,7 @@ def format_sentiment_data(sentiment_data: dict) -> dict:
     return sentiment_json
 
 
-def extract_ipo_profile(vectorstore: Chroma, ipo_name: str, progress_callback=None) -> dict:
+def extract_ipo_profile(vectorstore: Chroma, ipo_name: str, progress_callback=None, symbol: Optional[str] = None) -> dict:
     """
     Main entry point for extraction.
     Executes focused modular extraction pipelines corresponding to standard RHP chapters:
@@ -527,6 +617,14 @@ def extract_ipo_profile(vectorstore: Chroma, ipo_name: str, progress_callback=No
     # ── Pipeline 1: Offer & Basic Info ───────────────────────────────────────
     if progress_callback: progress_callback("Extracting Offer Details & Basic Info (1/5)...")
     offer_data = _extract_offer_and_basic(llm, ipo_name)
+    if not isinstance(offer_data, dict):
+        offer_data = {}
+    nse_fields = fetch_nse_offer(symbol) if symbol else {}
+    if not symbol:
+        print(f"[{ipo_name}] No NSE symbol given: offer fields from RHP and web only.")
+    offer_fields, offer_sources = merge_offer_fields(nse_fields, offer_data.get("basic_info") or {})
+    offer_fields, offer_sources = fill_offer_gaps(llm, ipo_name, offer_fields, offer_sources)
+    exchange = offer_fields.pop("exchange")
     time.sleep(1.0)
     
     # ── Pipeline 2: Financials & Metrics ─────────────────────────────────────
@@ -578,15 +676,11 @@ def extract_ipo_profile(vectorstore: Chroma, ipo_name: str, progress_callback=No
         "meta": {
             "company_name": ipo_name,
             "slug": safe,
-            "exchange": None,
+            "exchange": exchange,
             "last_updated": datetime.now().isoformat()
         },
-        "basic_info": offer_data.get("basic_info") or {
-            "issue_size": None, "price_band": None, "market_cap": None, "lot_size": None,
-            "face_value": None, "fresh_issue": None, "offer_for_sale": None,
-            "promoter_holding_pre_pct": None, "promoter_holding_post_pct": None,
-            "bid_open_date": None, "bid_close_date": None, "listing_date": None
-        },
+        "basic_info": offer_fields,
+        "offer_sources": offer_sources,
         "business_overview": biz_data.get("business_overview") or {
             "business_model": None, "competitive_moat": None, "revenue_streams": [], "customer_segments": []
         },
