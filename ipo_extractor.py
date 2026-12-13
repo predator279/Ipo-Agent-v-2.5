@@ -577,7 +577,8 @@ def format_sentiment_data(sentiment_data: dict) -> dict:
     return sentiment_json
 
 
-def extract_ipo_profile(vectorstore: Chroma, ipo_name: str, progress_callback=None, symbol: Optional[str] = None) -> dict:
+def extract_ipo_profile(vectorstore: Chroma, ipo_name: str, progress_callback=None, symbol: Optional[str] = None,
+                        run_sentiment: bool = True, use_cache: bool = True) -> dict:
     """
     Main entry point for extraction.
     Executes focused modular extraction pipelines corresponding to standard RHP chapters:
@@ -596,7 +597,7 @@ def extract_ipo_profile(vectorstore: Chroma, ipo_name: str, progress_callback=No
     safe = re.sub(r"[^a-zA-Z0-9_-]", "_", ipo_name)
     cache_path = os.path.join(CACHE_DIR, f"{safe}_profile.json")
 
-    if os.path.exists(cache_path):
+    if use_cache and os.path.exists(cache_path):  # R-016b re-extraction passes use_cache=False
         if progress_callback: progress_callback("Loading cached IPO profile…")
         try:
             with open(cache_path) as f:
@@ -661,8 +662,8 @@ def extract_ipo_profile(vectorstore: Chroma, ipo_name: str, progress_callback=No
         strength_json = []
 
     # ── Pipeline 6: Market Sentiment ─────────────────────────────────────────
-    sentiment_data = analyze_sentiment(ipo_name)
-    sentiment_json = format_sentiment_data(sentiment_data)
+    # R-016b (D-060): re-extraction skips sentiment and keeps the stored one.
+    sentiment_json = format_sentiment_data(analyze_sentiment(ipo_name)) if run_sentiment else {}
 
     # ── Assemble Final JSON Schema ───────────────────────────────────────────
     final_profile = {

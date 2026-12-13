@@ -199,6 +199,15 @@
 - **Command:** `.venv\Scripts\python -m pytest tests/test_nse_offer.py tests/test_offer_merge.py -v`, then the full suite.
 - **Done gate:** new tests and the full suite pass; before/after table in `docs/RESULTS.md`.
 
+### Slice R-016b — Re-Extract the Older Profiles (`D-053`..`D-060`) — ✅ done (2026-12-13, D-061)
+- **Goal:** Re-extract the Past profiles saved before R-016a/R-017 with today's extractor (shared hybrid on `v2_`, D-055/D-056 queries, NSE-first offer fields with `offer_sources`, `GEMINI_API_KEY2`), keeping their stored sentiment.
+- **Req IDs:** `R-016`, `R-017` (`D-053`..`D-060`).
+- **Files:** `scripts/reextract_profiles.py` (replaces the outdated `scripts/reextract_active_ipos.py`), `ipo_extractor.py` (`run_sentiment`, `use_cache` options, defaults unchanged), `tests/test_reextract_profiles.py`.
+- **Flow:** select registry IPOs whose profile has no `offer_sources`; dry run (default) lists symbol, `v2_` collection and points, 0 writes, 0 LLM calls; `--extract` writes previews to `scratch/reextract/` plus an old-vs-new summary, no Supabase; `--save --ipo <name>` / `--save --all` writes reviewed previews to Supabase, only with the user's OK.
+- **Tests first:** selection by missing `offer_sources`; dry run 0 writes / 0 LLM calls; `symbol` and `v2_` collection passed; sentiment kept and `analyze_sentiment` never called; cache skipped; only `--save` writes.
+- **Cost:** about 60-70 Gemini calls on key 2, up to 10 Tavily searches, no Groq.
+- **Done gate:** new tests and the full suite pass; previews reviewed and saved with the user's OK; every profile has `offer_sources`; before/after table in `docs/RESULTS.md`.
+
 ### Slice 7c — Dry-Run & Cleanup
 - **Goal:** Build `scripts/cleanup_local.py` (default `--dry-run`), preview deletions, and with user OK run `--apply` to remove `BAD_PAT` junk, stale `*.pkl`, `exp_*` collections, and (after `v2_` prod is verified healthy) legacy unprefixed collections; verify `.gitignore` and `.venv`.
 - **Req IDs:** `R-008` (`D-007`, `D-008`).
