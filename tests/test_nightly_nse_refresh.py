@@ -249,3 +249,26 @@ def test_api_profile_route_has_no_live_nse_merge():
     src = FUNCTION_APP_PATH.read_text(encoding="utf-8")
     assert "fetch_nse_ipo_detail" not in src
     assert "ipo_fetcher" not in src
+
+
+def test_new_ipo_runs_sentiment_once(nightly, monkeypatch):
+    # Regression (2026-12-13): extract_ipo_profile already runs sentiment; the nightly's
+    # own step 2b ran it a second time (1 Groq + 3 Tavily calls wasted per new IPO).
+    module, calls, profiles = nightly
+    senti_calls = []
+    sys.modules["sentiment_agent"].analyze_sentiment = lambda name: senti_calls.append(name) or {}
+    monkeypatch.setattr(module, "process_and_store_document", lambda name, symbol=None: object())
+    extracted = []
+
+    def fake_extract(vs, name, symbol=None, **kw):
+        extracted.append((name, symbol))
+        return {"basic_info": {}, "sentiment": {"from": "extractor"}}
+
+    sys.modules["ipo_extractor"].extract_ipo_profile = fake_extract
+    calls["sb"] = _SB([])
+    calls["lists"] = _lists(current=[("New IPO Limited", "NEWIPO")])
+    module.run_nightly()
+    assert extracted == [("New IPO Limited", "NEWIPO")]
+    assert senti_calls == []                                  # the nightly adds no second run
+    (_, _, prof), = calls["saved"]
+    assert prof["sentiment"] == {"from": "extractor"}
