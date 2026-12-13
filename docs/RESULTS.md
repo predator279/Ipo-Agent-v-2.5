@@ -919,3 +919,49 @@ Offer stage only, on the 5 golden IPOs (`v2_` hybrid search, `gemini` extraction
 - All 5 golden IPOs pass the R-018 bar (>= 10 risks, >= 4 categories): 15-23 risks, 6-8 categories.
 - 14 of 16 gain risks; HGS 23 -> 21 (same 6 categories) and Watrana 15 -> 12 (6 -> 7 categories; one of its 10 searches timed out in Qdrant). Saved for all 16 by user decision.
 - After the save every profile's `risk_factors` matches its preview; `offer_sources` (14) and sentiment unchanged.
+
+
+## Slice R-019 — strengths coverage check (no LLM, 2026-12-13)
+
+`.venv\Scripts\python -m eval.risk_coverage --section strengths` → `eval/runs/strength_coverage.json`. "Our Strengths" section found from its heading to the next strategies heading (max 10 pages after the heading; approximate). Pages of the section among the retrieved chunks:
+
+| IPO | Section (pages) | (b) v2_ hybrid, today's query, k=6 | (c) 4 heading queries, k=8 | (d) 8 queries: headings + qualitative factors + topics, k=8 |
+|---|---|---|---|---|
+| BLSPOLY | 259-267 (9) | 1 | 2 | 5 |
+| BCSSL | 249-255 (7) | 1 | 2 | 3 |
+| CRYSTALCP | 316-326 (11, no end heading found) | 0 | 1 | 2 |
+| HGSINDIALT | 149-152 (4) | 0 | 3 | 3 |
+| MAHACOAL | 234-242 (9) | 0 | 1 | 4 |
+| Reaches the section | | 2 / 5 | 5 / 5 | 5 / 5 |
+
+- (d) also reaches the "Basis for Offer Price — Qualitative Factors" page (a compact list of the strengths) on 5 of 5 (BLSPOLY p143, BCSSL p134, CRYSTALCP p188, HGSINDIALT p117, MAHACOAL p125).
+- Most (c) hits outside the section were KPI tables and ratio pages (no strengths text).
+- Kept: set (d) (user decision 2026-12-13). Context per IPO: 32-46 distinct pages, one LLM call.
+
+### R-019 strengths-only previews (2026-12-13)
+
+`scripts/reextract_profiles.py --stage strengths --extract`: strengths stage on set (d) at k=8, one Gemini call per IPO on key 2 (16 calls: 5 golden, then the other 11; no 429s). Previews only, nothing saved yet. Strengths / categories (6 fixed categories):
+
+| IPO | Stored | New |
+|---|---|---|
+| Mahanadi Coalfields Limited (golden) | 7 / 4 | 12 / 5 |
+| BLS Polymers Limited (golden) | 5 / 3 | 5 / 4 |
+| Crystal Crop Protection Limited (golden) | 8 / 4 | 8 / 5 |
+| Bombay Coated and Special Steels Limited (golden) | 6 / 4 | 6 / 4 |
+| HGS (India) Limited (golden) | 6 / 3 | 6 / 4 |
+| Alps Digital Devices Limited | 6 / 4 | 6 / 4 |
+| Dasra Healthcare Limited | 2 / 2 | 5 / 4 |
+| Watrana Rentals Limited | 5 / 4 | 4 / 2 |
+| Atomberg Technologies Limited | 3 / 2 | 7 / 4 |
+| SFC Environmental Technologies Limited | 7 / 4 | 5 / 3 |
+| Oravel Stays Limited | 6 / 4 | 6 / 4 |
+| Social Worth Technologies Limited | 5 / 5 | 5 / 5 |
+| M. K. Sons Fine Jewels Limited | 7 / 4 | 5 / 5 |
+| Lalbaba Engineering Limited | 6 / 4 | 7 / 5 |
+| Vedant Poly Fabs Limited | 9 / 4 | 8 / 5 |
+| Maxwell Engineering Solutions Limited | 10 / 5 | 7 / 5 |
+
+- All 5 golden IPOs pass the R-019 bar (>= 4 strengths): 5-12.
+- Read side by side, the new lists follow the RHP's own strength headings: BLSPOLY now leads with its government-agency enlistment (old list had "uses ERP software"); BCSSL now has its authorised JSW Steel partnership and OEM customers (old list was ISO certification, ERP systems and debt management); SFC now has its >80% SBR market share (old list repeated backward integration). Lower counts (Maxwell, SFC, M. K. Sons) are mostly generic old items dropped.
+- Watrana is weaker: 3 of its 4 new strengths are the same promoter/management point.
+- Saved 2026-12-13 for 15 of 16 by user decision (`--stage strengths --save`); Watrana keeps its stored strengths. After the save each of the 15 matches its preview; risks, `offer_sources` (14) and sentiment unchanged on all 16.

@@ -266,6 +266,31 @@ def test_risk_stage_returns_a_list_even_on_bad_replies(extractor, monkeypatch):
     assert extractor._extract_risks(LLM(RuntimeError("429")), "A") == []
 
 
+def test_strengths_stage_uses_topic_queries_at_k8(extractor, monkeypatch):
+    # R-019 (D-063): set (d) of the no-LLM strengths coverage check
+    from eval.risk_coverage import STRENGTH_TOPIC_QUERIES
+    seen = _stage_call(extractor, monkeypatch, extractor._extract_strengths)
+    assert seen == {"queries": list(extractor.STRENGTH_QUERIES), "k": 8}
+    assert list(extractor.STRENGTH_QUERIES) == STRENGTH_TOPIC_QUERIES
+
+
+def test_strengths_stage_returns_a_list_even_on_bad_replies(extractor, monkeypatch):
+    monkeypatch.setattr(extractor, "_get_context_for_queries", lambda q, k_per_query=6: "ctx")
+
+    class LLM:
+        def __init__(self, reply):
+            self.reply = reply
+
+        def invoke(self, m):
+            if isinstance(self.reply, Exception):
+                raise self.reply
+            return self.reply
+    ok = '[{"category": "Financial Strengths", "description": "x"}]'
+    assert extractor._extract_strengths(LLM(ok), "A") == [{"category": "Financial Strengths", "description": "x"}]
+    assert extractor._extract_strengths(LLM('{"a": 1}'), "A") == []
+    assert extractor._extract_strengths(LLM(RuntimeError("429")), "A") == []
+
+
 def test_promoter_names_from_golden_answers():
     from eval.extraction_field_recall import promoter_names
     assert promoter_names("Vijaykumar Himatrai Gupta, Nitin Vijaykumar Gupta and Bhawna Gupta. They hold 70%") == [

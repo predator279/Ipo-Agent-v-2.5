@@ -230,6 +230,56 @@ def test_risk_stage_save_replaces_only_risk_factors_on_the_stored_profile(rx, tm
     assert {k: v for k, v in prof.items() if k != "risk_factors"} == OLD   # everything else as stored
 
 
+# ── R-019: strengths-only re-run (--stage strengths) ─────────────────────────
+
+class FakeStrengths(FakeRisks):
+    def __call__(self, vs, name):
+        self.calls.append((vs.collection_name, name))
+        return [{"category": c, "description": f"s {i}"}
+                for i, c in enumerate(["Financial Strengths", "Market & Competitive Strengths"] * 3)]
+
+
+def _run_strengths(rx, tmp_path, *argv):
+    sb, saved, risks, st, extract = FakeSB(), [], FakeRisks(), FakeStrengths(), FakeExtract()
+    code = rx.main(["--stage", "strengths", *argv], sb=sb, qdrant=FakeQdrant(), extract=extract,
+                   extract_risks=risks, extract_strengths=st,
+                   save=lambda n, s, p: saved.append((n, s, p)), out_dir=tmp_path)
+    return code, sb, saved, (risks, st), extract
+
+
+def test_strengths_stage_dry_run_lists_every_profile_without_calls(rx, tmp_path, capsys):
+    code, sb, saved, (risks, st), extract = _run_strengths(rx, tmp_path)
+    out = capsys.readouterr().out
+    assert code == 0 and sb.writes == [] and saved == []
+    assert risks.calls == [] and st.calls == [] and extract.calls == []
+    assert "HGS (India) Limited" in out and "Dasra Healthcare Limited" in out
+
+
+def test_strengths_stage_extract_previews_only_strengths(rx, tmp_path):
+    code, _, saved, (risks, st), extract = _run_strengths(rx, tmp_path, "--extract", "--ipo", "HGS (India) Limited")
+    assert code == 0 and saved == [] and extract.calls == [] and risks.calls == []
+    assert st.calls == [("v2_HGS India Limited", "HGS (India) Limited")]
+    prev = json.loads((tmp_path / "strengths" / "HGS__India__Limited.json").read_text(encoding="utf-8"))
+    assert set(prev) == {"strengths"} and len(prev["strengths"]) == 6
+    summ = json.loads((tmp_path / "strengths" / "summary.json").read_text(encoding="utf-8"))
+    assert summ["HGS (India) Limited"]["new"] == {"strengths": 6, "categories": 2}
+
+
+def test_strengths_stage_save_replaces_only_strengths_on_the_stored_profile(rx, tmp_path):
+    _run_strengths(rx, tmp_path, "--extract", "--ipo", "HGS (India) Limited")
+    code, _, saved, (risks, st), _ = _run_strengths(rx, tmp_path, "--save", "--ipo", "HGS (India) Limited")
+    assert code == 0 and st.calls == []
+    (name, sym, prof), = saved
+    assert name == "HGS (India) Limited" and sym == "HGSINDIALT"
+    assert len(prof["strengths"]) == 6
+    assert {k: v for k, v in prof.items() if k != "strengths"} == OLD   # everything else as stored
+
+
+def test_strengths_save_refuses_without_previews(rx, tmp_path):
+    code, _, saved, _, _ = _run_strengths(rx, tmp_path, "--save", "--all")
+    assert code == 1 and saved == []
+
+
 # ── extractor options ────────────────────────────────────────────────────────
 
 def test_extractor_skips_sentiment_and_cache_when_asked(monkeypatch, tmp_path):

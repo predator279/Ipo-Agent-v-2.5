@@ -1,0 +1,122 @@
+{
+ "BLSPOLY": {
+  "range": [
+   259,
+   267
+  ],
+  "b_v2_hybrid_today": {
+   "pages": 1,
+   "pages_total": 9,
+   "headings": 0,
+   "headings_total": 0
+  },
+  "c_v2_hybrid_short": {
+   "pages": 2,
+   "pages_total": 9,
+   "headings": 0,
+   "headings_total": 0
+  },
+  "d_v2_hybrid_topics": {
+   "pages": 5,
+   "pages_total": 9,
+   "headings": 0,
+   "headings_total": 0
+  }
+ },
+ "BCSSL": {
+  "range": [
+   249,
+   255
+  ],
+  "b_v2_hybrid_today": {
+   "pages": 1,
+   "pages_total": 7,
+   "headings": 0,
+   "headings_total": 0
+  },
+  "c_v2_hybrid_short": {
+   "pages": 2,
+   "pages_total": 7,
+   "headings": 0,
+   "headings_total": 0
+  },
+  "d_v2_hybrid_topics": {
+   "pages": 3,
+   "pages_total": 7,
+   "headings": 0,
+   "headings_total": 0
+  }
+ },
+ "CRYSTALCP": {
+  "range": [
+   316,
+   326
+  ],
+  "b_v2_hybrid_today": {
+   "pages": 0,
+   "pages_total": 11,
+   "headings": 0,
+   "headings_total": 0
+  },
+  "c_v2_hybrid_short": {
+   "pages": 1,
+   "pages_total": 11,
+   "headings": 0,
+   "headings_total": 0
+  },
+  "d_v2_hybrid_topics": {
+   "pages": 2,
+   "pages_total": 11,
+   "headings": 0,
+   "headings_total": 0
+  }
+ },
+ "HGSINDIALT": {
+  "range": [
+   149,
+   152
+  ],
+  "b_v2_hybrid_today": {
+   "pages": 0,
+   "pages_total": 4,
+   "headings": 0,
+   "headings_total": 0
+  },
+  "c_v2_hybrid_short": {
+   "pages": 3,
+   "pages_total": 4,
+   "headings": 0,
+   "headings_total": 0
+  },
+  "d_v2_hybrid_topics": {
+   "pages": 3,
+   "pages_total": 4,
+   "headings": 0,
+   "headings_total": 0
+  }
+ },
+ "MAHACOAL": {
+  "range": [
+   234,
+   242
+  ],
+  "b_v2_hybrid_today": {
+   "pages": 0,
+   "pages_total": 9,
+   "headings": 0,
+   "headings_total": 0
+  },
+  "c_v2_hybrid_short": {
+   "pages": 1,
+   "pages_total": 9,
+   "headings": 0,
+   "headings_total": 0
+  },
+  "d_v2_hybrid_topics": {
+   "pages": 4,
+   "pages_total": 9,
+   "headings": 0,
+   "headings_total": 0
+  }
+ }
+}

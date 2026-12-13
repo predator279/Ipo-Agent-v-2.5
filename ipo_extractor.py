@@ -391,6 +391,43 @@ def extract_risks_only(vectorstore, ipo_name: str) -> list:
     return _extract_risks(get_llm(purpose="extraction", temperature=0), ipo_name)
 
 
+# R-019 (D-063): set (d) of the no-LLM strengths coverage check (eval/risk_coverage.py):
+# reaches the "Our Strengths" section and the Qualitative Factors page on 5 of 5 golden IPOs
+# (the old single query at k=6 reached the section on 2 of 5).
+STRENGTH_QUERIES = (
+    "Our Strengths",
+    "Our Competitive Strengths",
+    "Qualitative factors basis for offer price",
+    "experienced promoters and management team",
+    "long-standing customer relationships",
+    "diversified product portfolio",
+    "manufacturing facilities and capacity",
+    "track record of financial performance",
+)
+
+
+def _extract_strengths(llm, ipo_name: str) -> list:
+    """Competitive strengths from the strengths queries at k=8; [] on any failure."""
+    ctx = _get_context_for_queries(STRENGTH_QUERIES, k_per_query=STAGE_K)
+    try:
+        raw = llm.invoke([
+            SystemMessage(content=STRENGTHS_PROMPT),
+            HumanMessage(content=f"Extract competitive strengths for '{ipo_name}'. RHP Excerpts:\n{ctx}"),
+        ])
+        out = _parse_json(raw)
+    except Exception as e:
+        print(f"⚠️ Strengths extraction failed: {e}")
+        return []
+    return out if isinstance(out, list) else []
+
+
+def extract_strengths_only(vectorstore, ipo_name: str) -> list:
+    """R-019 strengths-only re-run: the strengths stage alone, on the extraction model (key 2)."""
+    global _current_vs, _current_ipo_name
+    _current_vs, _current_ipo_name = vectorstore, ipo_name
+    return _extract_strengths(get_llm(purpose="extraction", temperature=0), ipo_name)
+
+
 def _extract_offer_and_basic(llm, ipo_name: str) -> dict:
     """Pipeline 1: Offer Details & Objects of the Issue."""
     ctx = _get_context_for_queries(OFFER_QUERIES, k_per_query=STAGE_K)
@@ -679,16 +716,7 @@ def extract_ipo_profile(vectorstore: Chroma, ipo_name: str, progress_callback=No
     risk_json = _extract_risks(llm, ipo_name)
     
     time.sleep(1.0)
-    strength_ctx = _get_context_for_queries(["competitive strengths business advantages key strengths competitive moat"], k_per_query=6)
-    strength_user = f"Extract competitive strengths for '{ipo_name}'. RHP Excerpts:\n{strength_ctx}"
-    try:
-        strength_raw = llm.invoke([
-            SystemMessage(content=STRENGTHS_PROMPT),
-            HumanMessage(content=strength_user)
-        ])
-        strength_json = _parse_json(strength_raw)
-    except Exception:
-        strength_json = []
+    strength_json = _extract_strengths(llm, ipo_name)
 
     # ── Pipeline 6: Market Sentiment ─────────────────────────────────────────
     # R-016b (D-060): re-extraction skips sentiment and keeps the stored one.
