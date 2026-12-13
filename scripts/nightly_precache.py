@@ -172,17 +172,9 @@ def run_nightly():
                 print(f"[{ipo_name}] Failed to analyze RHP: {e}")
                 profile_dict = None
                 
-            # 2b. Extract Sentiment Analysis
-            if profile_dict:
-                try:
-                    print(f"[{ipo_name}] Running Sentiment Analysis...")
-                    from sentiment_agent import analyze_sentiment
-                    from ipo_extractor import format_sentiment_data
-                    sentiment_dict = analyze_sentiment(ipo_name)
-                    profile_dict["sentiment"] = format_sentiment_data(sentiment_dict)
-                except Exception as e:
-                    print(f"[{ipo_name}] Failed to run sentiment analysis: {e}")
-                
+            # Sentiment already runs inside extract_ipo_profile (pipeline 6); a second run
+            # here cost 1 Groq + 3 Tavily calls per new IPO.
+
             # 3. Save to Supabase
             if profile_dict:
                 save_profile(ipo_name, symbol, profile_dict)
