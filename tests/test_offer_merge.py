@@ -95,6 +95,30 @@ def test_gaps_use_one_search_and_one_llm_call_and_fill_only_gaps():
     assert "market_cap" in prompt and "lot_size" not in prompt              # asks only for gaps
 
 
+def test_gap_fill_never_takes_issue_price_or_listing_date_from_the_web():
+    # Regression (2026-12-13 nightly): before listing NSE has neither, and the web fill
+    # stored the price band as issue_price and an expected date as listing_date.
+    merged, src = ex.merge_offer_fields({k: v for k, v in NSE.items()
+                                         if k not in ("issue_price", "listing_date")}, RHP)
+    llm = FakeLLM({"market_cap": "₹1 Cr", "issue_price": "₹142 to ₹150", "listing_date": "2026-11-03"})
+    search = FakeSearch([{"content": "c"}])
+    merged, src = ex.fill_offer_gaps(llm, "X", merged, src, search=search)
+    assert merged["issue_price"] is None and src["issue_price"] is None
+    assert merged["listing_date"] is None and src["listing_date"] is None
+    prompt = " ".join(m.content for m in llm.calls[0])
+    assert "issue_price" not in prompt and "listing_date" not in prompt
+    assert "listing" not in search.queries[0].lower()
+
+
+def test_only_nse_only_gaps_means_no_search():
+    merged, src = ex.merge_offer_fields({k: v for k, v in NSE.items()
+                                         if k not in ("issue_price", "listing_date")},
+                                        dict(RHP, market_cap="₹1 Cr"))
+    llm, search = FakeLLM({}), FakeSearch([{"content": "c"}])
+    ex.fill_offer_gaps(llm, "X", merged, src, search=search)
+    assert search.queries == [] and llm.calls == []
+
+
 def test_web_null_or_placeholder_leaves_gap_empty():
     merged, src = ex.merge_offer_fields(NSE, RHP)
     llm = FakeLLM({"market_cap": "[●]"})

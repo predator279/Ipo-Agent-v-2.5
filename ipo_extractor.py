@@ -385,6 +385,10 @@ _FIELD_WORDS = {
     "exchange": "listing exchange",
 }
 
+# Facts NSE publishes only after listing: the web gap-fill must not fill them (before
+# listing it stored the price band as issue_price and an expected date as listing_date).
+WEB_FILL_EXCLUDED = ("issue_price", "listing_date")
+
 GAP_FILL_PROMPT = """You fill a few missing IPO offer fields from web search results.
 Return strictly valid JSON with exactly these keys: {fields}.
 Rules:
@@ -431,7 +435,7 @@ def _tavily_search(query: str, max_results: int = 5) -> list:
 
 def fill_offer_gaps(llm, ipo_name: str, merged: dict, sources: dict, search=None):
     """Fields still empty: one web search + one small LLM call that fills only those (source "web")."""
-    missing = missing_offer_fields(merged)
+    missing = [f for f in missing_offer_fields(merged) if f not in WEB_FILL_EXCLUDED]
     if not missing:
         return merged, sources
     search = search or _tavily_search

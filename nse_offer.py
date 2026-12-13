@@ -44,8 +44,9 @@ def is_empty(v) -> bool:
 
 
 def refresh_profile_nse(profile: dict, nse: dict) -> list:
-    """Nightly NSE-only refresh (R-017b): set NSE fields that are NSE-sourced or empty.
-    RHP and web values are kept. Returns the fields whose value or source changed."""
+    """Nightly NSE-only refresh (R-017b): every NSE field NSE gives replaces the stored
+    value, whatever its source (D-057: these fields come from NSE only). Fields NSE
+    does not give are kept. Returns the fields whose value or source changed."""
     if not nse:
         return []
     basic = profile.setdefault("basic_info", {})
@@ -55,10 +56,9 @@ def refresh_profile_nse(profile: dict, nse: dict) -> list:
         v = nse.get(f)
         if is_empty(v):
             continue
-        if sources.get(f) == "nse" or is_empty(basic.get(f)):
-            if basic.get(f) != v or sources.get(f) != "nse":
-                changed.append(f)
-            basic[f], sources[f] = v, "nse"
+        if basic.get(f) != v or sources.get(f) != "nse":
+            changed.append(f)
+        basic[f], sources[f] = v, "nse"
     if changed:
         profile["offer_sources"] = sources
     return changed
