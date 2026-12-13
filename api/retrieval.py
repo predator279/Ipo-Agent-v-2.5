@@ -380,6 +380,15 @@ def _hybrid_retriever(collection: str, rerank: bool = False):
     return HybridRetriever(k=_top_k(), rerank=rerank)
 
 
+def hybrid_search(collection: str, query: str, k: int):
+    """Shared hybrid search for parameter extraction (R-016, D-054): dense 24 +
+    bm25 24, Fusion.RRF, top k. Never reranks and never rewrites the query,
+    whatever ENABLE_RERANKER / QUERY_REWRITE say (those are the chatbot's)."""
+    retriever = _hybrid_retriever(collection, rerank=False)
+    retriever.k = k
+    return retriever.invoke(query)
+
+
 def get_retriever(ipo_name: str, collection: str = None):
     """Dense MMR (prod's exact settings) or hybrid RRF, by RETRIEVAL_MODE."""
     mode = _retrieval_mode()
