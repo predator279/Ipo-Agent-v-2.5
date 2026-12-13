@@ -1,6 +1,6 @@
 # STATE
 
-Phase: Stage 2 — Slice 7-eval-a done (R-014 baseline on Run 9b: context recall 0.909, faithfulness 0.981, precision 0.505, hit rate 0.912; judge agrees with manual_judge 97% on context recall); Slice 7-eval-b done (RAGAS on Run 9b: context recall 0.917, precision 0.505, faithfulness 0.688; spot-check shows RAGAS faithfulness gives 0.0 to 18 correct answers, so it is not reliable with this judge; use R-014 faithfulness); Slice 7a done (hold-out 19/20 = 95.0% on fallback gemini-3.1-flash-lite, D-052; R-014 scoring pending the key reset); next: Slice 7b (v2_ prod rebuild and deploy). Side-chat record: docs/audit/eval_side_chat_2026-12-12.md
+Phase: Stage 2 — Slice 7-eval-a done (R-014 baseline on Run 9b: context recall 0.909, faithfulness 0.981, precision 0.505, hit rate 0.912; judge agrees with manual_judge 97% on context recall); Slice 7-eval-b done (RAGAS on Run 9b: context recall 0.917, precision 0.505, faithfulness 0.688; spot-check shows RAGAS faithfulness gives 0.0 to 18 correct answers, so it is not reliable with this judge; use R-014 faithfulness); Slice 7a done (hold-out 19/20 = 95.0% on fallback gemini-3.1-flash-lite, D-052; R-014 scoring pending the key reset); Slice 7b-1 done (v2_ cutover code, chat API on gemini-3.1-flash-lite, D-053); next: 7b-2 (build v2_ in Qdrant), then 7b-3 (prod), then the extraction slice (R-016). Side-chat record: docs/audit/eval_side_chat_2026-12-12.md
 Last updated: 2026-12-12
 
 ## Decided (one line each, with ID)
@@ -46,6 +46,8 @@ Last updated: 2026-12-12
 - D-048: ragas 0.4.4 in its own `.venv-ragas` (`requirements-ragas.txt`); `.venv` untouched (ragas would move huggingface-hub 0.20.3 -> 2.7.0).
 - D-051: RAGAS faithfulness is diagnostic only with the flash-lite judge; use R-014 faithfulness.
 - D-052: hold-out result is the single 3.1-flash-lite pass, 19/20; holdout mode uses the Run 9 setup.
+- D-053: extraction 3.5-flash-lite → 3.1 fallback; chatbot 3.1-flash-lite → 3.5 fallback; no other models (sentiment keeps Groq gpt-oss-120b).
+- D-054: extraction uses shared hybrid on v2_, rewrite off, reranker off (reranker test parked in SPEC Later).
 
 ## Open questions
 - Reranker in production (D-042): Azure CPU rerank latency (dev PC p95 1,193 ms quiet, bursts to 5 s) and the FlashRank model cache at cold start are NEEDS VERIFICATION before the Slice 7b cutover.
@@ -89,7 +91,7 @@ Used by: Slice 1 (a) `exp_base_*` ingest, Slice 2a golden set, Slice 3 extractio
 - Recommendation: keep the CPU embedding path for now; pursue GPU embedding only as a separate, measured follow-up if you want it. Do not mix it into the `exp_tbl_` re-ingest.
 
 ## Next step
-- Next: Slice 7b — v2_ re-index, deploy with old settings, measure the reranker on Azure, then flip App Settings. Before it: pin `api/requirements.txt` and add a health route (deploy checklist). Pending: R-014 on the hold-out file after the key reset. Slice 7a done 2026-12-12 (D-052). Slice 7-eval-b done 2026-12-12 (`eval/ragas_report.py`; slow-run flags `--keys GEMINI_API_KEY2,GEMINI_API_KEY5 --call-gap 4.5 --concurrency 1 --backoff 60`).
+- Next: 7b-2: read-only Qdrant capacity check, then `scripts/reindex_v2.py --apply` for the 10 registry IPOs (dry run lists 10 to index), then local smoke questions on `v2_*`. Remove `GROQ_API_KEY` from Azure App Settings during 7b-3 (the API no longer uses it). Slice 7b-1 done 2026-12-12 (commit 6ede6f1). Pending: R-014 on the hold-out file after the key reset.
 - Then: Slice 7c (dry-run and cleanup). Run 9/9b leaves 7 wrong: CRYSTALCP-05/-09, HGSINDIALT-04/-11/-15, MAHACOAL-02/-15 (D-047).
 - Slice 6j spike done (D-025): the Run 5 misreads come from ingest, not the table engine — the Pass 2 page check skips ~70% of table pages (all 15 KPI target pages), HGS p119 is dropped as a skip page, `_repair_table` crashes are swallowed. Human-labelled page benchmark in `spikes/table_gt/` (uncommitted); spike script `spikes/borderless_tables.py` (uncommitted).
 - Manual judge pass on all 80 Run 5 answers: **done** — `manual_judge` row in RESULTS.md filled (35/77 = 0.4545; 3 MAHACOAL transport errors excluded from the 77 scorable items). Qualitative 11/19 = 0.5789, unanswerable 10/10 = 1.0000, numeric 14/48 = 0.2917.
