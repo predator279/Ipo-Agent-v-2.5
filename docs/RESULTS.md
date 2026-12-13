@@ -834,3 +834,7 @@ Against the 14 BLSPOLY golden figures: 10 were in the stage context, 7 are in th
 ### R-016 management stage (D-056, 2026-12-13, no LLM)
 
 Golden promoter names (17 across 5 IPOs) in the management-stage context on `v2_` shared hybrid: old 2 long queries at k=5 found 9/17 (all 5 BLS promoters, 2 Crystal and Mahanadi's "President of India" missing); D-056's 7 short queries at k=8 find 17/17, largest context 37k characters. Offer stage unchanged: its queries already find 5/5 golden offer sizes. Key managers are not measured (no golden list). Reproduce: `.venv\Scripts\python -m eval.extraction_field_recall`.
+
+### R-016b smoke rerun after D-056 (2026-12-13)
+
+Same setup as the first smoke (BLS, `v2_`, 6 Gemini calls, sentiment stubbed, scratch cache): 44 s, 24 shared hybrid searches. Promoters 5/5 golden names (was 0), key managers 4 (Chairman and MD, a director, CFO, compliance officer; was the CFO only), litigation details now name specific cases. FY24-FY26 revenue and PAT unchanged and correct.
