@@ -1,7 +1,7 @@
 # STATE
 
-Phase: Stage 2 — Slice 7-eval-a done (R-014 baseline on Run 9b: context recall 0.909, faithfulness 0.981, precision 0.505, hit rate 0.912; judge agrees with manual_judge 97% on context recall); Slice 7-eval-b done (RAGAS on Run 9b: context recall 0.917, precision 0.505, faithfulness 0.688; spot-check shows RAGAS faithfulness gives 0.0 to 18 correct answers, so it is not reliable with this judge; use R-014 faithfulness); Slice 7a done (hold-out 19/20 = 95.0% on fallback gemini-3.1-flash-lite, D-052; R-014 scoring pending the key reset); Slice 7b-1 done (v2_ cutover code, chat API on gemini-3.1-flash-lite, D-053); next: 7b-2 (build v2_ in Qdrant), then 7b-3 (prod), then the extraction slice (R-016). Side-chat record: docs/audit/eval_side_chat_2026-12-12.md
-Last updated: 2026-12-12
+Phase: Stage 2 — Slice 7-eval-a done (R-014 baseline on Run 9b: context recall 0.909, faithfulness 0.981, precision 0.505, hit rate 0.912; judge agrees with manual_judge 97% on context recall); Slice 7-eval-b done (RAGAS on Run 9b: context recall 0.917, precision 0.505, faithfulness 0.688; spot-check shows RAGAS faithfulness gives 0.0 to 18 correct answers, so it is not reliable with this judge; use R-014 faithfulness); Slice 7a done (hold-out 19/20 = 95.0% on fallback gemini-3.1-flash-lite, D-052; R-014 scoring pending the key reset); Slice 7b-1 done (v2_ cutover code, chat API on gemini-3.1-flash-lite, D-053); Slice 7b done (v2_ built for 10 IPOs; prod on v2_/hybrid/reranker since 2026-12-13, rollback drill passed; nightly script defaults to v2_ hybrid, run by hand because the GitHub Action is blocked); Slice R-016a done (extraction on shared hybrid with targeted queries, D-055/D-056: golden figures in context 31->45/62, promoter names 9->17/17; Gemini-only routing D-053; BLS smoke: 7 financial figures and 5/5 promoters right). Next: new thread for R-017 (NSE-first offer fields, D-057: write the SPEC row and PLAN slice, then build), then R-016b re-extraction of profiles (Supabase writes, OK each), then 7c cleanup. Side-chat record: docs/audit/eval_side_chat_2026-12-12.md
+Last updated: 2026-12-13
 
 ## Decided (one line each, with ID)
 - D-001: Systemic root causes verified — corrigendum PDF filtering (rhp_agent), Mistral 402 + silent empty extraction caching (ipo_extractor), and dense-only MMR k=8 table recall (api/function_app); TOC selection, Qdrant partial uploads, collection naming, and embeddings ruled out.
@@ -48,9 +48,16 @@ Last updated: 2026-12-12
 - D-052: hold-out result is the single 3.1-flash-lite pass, 19/20; holdout mode uses the Run 9 setup.
 - D-053: extraction 3.5-flash-lite → 3.1 fallback; chatbot 3.1-flash-lite → 3.5 fallback; no other models (sentiment keeps Groq gpt-oss-120b).
 - D-054: extraction uses shared hybrid on v2_, rewrite off, reranker off (reranker test parked in SPEC Later).
+- D-055: extraction financials use short one-field queries; offer and financials take 8 chunks per query (31->45/62 golden figures in context, none lost).
+- D-056: management stage uses 7 short queries at k=8 (promoter names 9->17/17); offer queries unchanged.
+- D-057: offer fields from NSE where NSE gives them; the rest RHP, then Tavily gap-fill via one small LLM call; per-field source recorded; nightly refreshes NSE fields. NSE has no market cap or exchange.
 
 ## Open questions
-- Reranker in production (D-042): Azure CPU rerank latency (dev PC p95 1,193 ms quiet, bursts to 5 s) and the FlashRank model cache at cold start are NEEDS VERIFICATION before the Slice 7b cutover.
+- Reranker latency on Azure (D-042): answered at cutover, cold 17-18 s, warm 3.7-7.6 s.
+- Not pushed: 54feedd, ff60aeb, ea39f11, 3fb7991 and the D-057/STATE commit; pushing to `main` redeploys the API (`api/retrieval.py` gained `hybrid_search`).
+- Eval scripts share prod Gemini key 1 (same key as Azure); decision needed.
+- Monitoring list and `docs/RUNBOOK.md`: proposal pending (deploy skill steps 7-8).
+- R-014 scoring of the hold-out run: waiting on judge quota.
 - `exp_hdr_` step 2 drop (D-033 revisit trigger): today's dense+MMR retrieves 19/51 on `exp_ing_` but 15/51 on `exp_hdr_`; hybrid recovers 2 of the 6 lost, BLSPOLY-02, BLSPOLY-12, HGSINDIALT-05, HGSINDIALT-15 stay unretrieved. Does not change the Slice 4 keep decision.
 - `numeric_match` misses: CRYSTALCP-15 (Run 2, ₹8,200.39 million) and HGSINDIALT-17 ("13.04% for FY 2025-26") scored wrong; also HGSINDIALT-05 (face-value 10 read as the EPS) and MAHACOAL-16 8b ("(1.73)%"); year wording ("March 31, 2026", "FY 2025-26") not linked to FY26; small Debug task.
 - Qdrant capacity (checked by user on the dashboard, 2026-12-08, before `exp_hdr_*` added 5 more, now ~35): 30 of 1,000 collections, 517 MiB of 4 GiB disk, 189 MiB of 1 GiB RAM. The earlier "~31 collections" budget was wrong; no frozen set needs retiring. RAM is the limit to watch (~30–45 MiB per 5-collection set, estimate).
