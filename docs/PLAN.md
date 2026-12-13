@@ -191,7 +191,7 @@
 - **7b-3 — production, each command with the user's OK:** merge `rag-rebuild` into `main` (deploys with old settings), smoke `/chat` + `/health`, switch App Settings (`COLLECTION_PREFIX=v2_`, `RETRIEVAL_MODE=hybrid`) and the nightly workflow (`COLLECTION_PREFIX=v2_`, `INDEX_MODE=hybrid`) together, measure reranker latency and cold start on Azure, test rollback once.
 - Re-extracting broken `ipo_profiles` moves out of 7b to its own small slice after 7b-3 (profile pipeline, R-004).
 
-### Slice R-017 — NSE-First Offer Fields (`D-057`, `D-058`)
+### Slice R-017 — NSE-First Offer Fields (`D-057`, `D-058`) — ✅ done (2026-12-13)
 - **Goal:** Offer fields come from NSE where NSE gives them, then the RHP, then one Tavily + small-LLM gap-fill; each field's source is recorded; the nightly keeps NSE fields fresh.
 - **Req IDs:** `R-017` (`D-057`, `D-058`).
 - **R-017a — extractor, no prod effect:** new `nse_offer.py` (parse `ipo-detail` + past-issues row; `EQ` then `SME`); `ipo_extractor.py` offer stage merges NSE > RHP > web, drops the always-on Tavily, adds `exchange` to the offer prompt, runs the gap-fill only for empty fields, writes `basic_info.issue_price` and top-level `offer_sources`. Fixtures in `tests/fixtures/nse/` (trimmed to the needed fields). Tests: `tests/test_nse_offer.py`, `tests/test_offer_merge.py`. Before/after: offer stage on the 5 golden IPOs (about 5-10 small LLM calls), filled fields per source in `docs/RESULTS.md`, no Supabase writes.
