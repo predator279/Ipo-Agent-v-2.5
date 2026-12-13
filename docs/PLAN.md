@@ -216,6 +216,14 @@
 - **Cost:** about 21 Gemini calls on key 2; no Tavily, no Groq.
 - **Done gate:** new tests and the full suite pass; coverage and LLM-check rows in `docs/RESULTS.md`; previews reviewed and saved with the user's OK.
 
+### Slice R-019 — Strengths-Stage Fix (`D-063`) — ✅ done (2026-12-13)
+- **Goal:** The strengths stage reaches the RHP's "Our Strengths" section on every IPO (today 1 of 5 golden IPOs), then all profiles get a strengths-only re-run.
+- **Req IDs:** `R-019` (`D-063`).
+- **Steps:** (1) extend the no-LLM coverage check `eval/risk_coverage.py` with the strengths section on the 5 golden IPOs: sets (b) `v2_` hybrid + today's query at k=6, (c) `v2_` hybrid + short queries at k=8; results in `docs/RESULTS.md`, user picks the set. (2) tests first, then `STRENGTH_QUERIES` in `ipo_extractor.py` and `--stage strengths` in `scripts/reextract_profiles.py`. (3) LLM check on the 5 golden IPOs (5 calls, key 2). (4) preview the strengths-only re-run for all profiles (16 calls, key 2), user reviews, then save.
+- **Tests first:** `tests/test_risk_coverage.py`, `tests/test_reextract_profiles.py` (see SPEC).
+- **Cost:** about 21 Gemini calls on key 2; no Tavily, no Groq. Nightly per new IPO: still 1 strengths LLM call, 3-4 Qdrant searches instead of 1.
+- **Done gate:** new tests and the full suite pass; coverage and LLM-check rows in `docs/RESULTS.md`; previews reviewed and saved with the user's OK.
+
 ### Slice 7c — Dry-Run & Cleanup
 - **Goal:** Build `scripts/cleanup_local.py` (default `--dry-run`), preview deletions, and with user OK run `--apply` to remove `BAD_PAT` junk, stale `*.pkl`, `exp_*` collections, and (after `v2_` prod is verified healthy) legacy unprefixed collections; verify `.gitignore` and `.venv`.
 - **Req IDs:** `R-008` (`D-007`, `D-008`).
@@ -242,3 +250,4 @@
 | **R-015** | RAGAS report side by side with R-014, spot-check agreement | `tests/test_ragas_report.py` | Slice 7-eval-b |
 | **R-017** | NSE > RHP > web offer fields, `offer_sources`, one gap-fill call, nightly NSE-only refresh | `tests/test_nse_offer.py`, `tests/test_offer_merge.py`, `tests/test_nightly_nse_refresh.py` | Slice R-017 |
 | **R-018** | Short risk queries chosen by no-LLM coverage, >= 10 risks / >= 4 categories, risk-only re-run | `tests/test_risk_coverage.py`, `tests/test_reextract_profiles.py` | Slice R-018 |
+| **R-019** | Short strengths queries chosen by no-LLM coverage (5/5 IPOs reach "Our Strengths"), >= 4 strengths, strengths-only re-run | `tests/test_risk_coverage.py`, `tests/test_reextract_profiles.py` | Slice R-019 |
