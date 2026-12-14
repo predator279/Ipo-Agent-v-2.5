@@ -2,6 +2,7 @@
 
 Every figure on the resume must trace to a measured result in `docs/RESULTS.md`.
 Use this file to answer "how did you measure that?" in an interview.
+For the full start-to-now evaluation story (every run, what changed, keep/drop decisions), see `docs/EVAL_HISTORY.md`.
 
 ## Bullet 1 — "increasing field recall by 45%"
 
