@@ -173,3 +173,4 @@ Previous: Slice 6g — table-structure chunking: `_repair_table` header-pollutio
 
 ## Handoff note
 - Branch `rag-rebuild` created from `main` with 3 clean commits (`d0fb87a`, `6219738`, `73f5eed`); ready for Slice 0.
+- Resume claims and their sources/math live in docs/RESUME_NOTES.md (field recall +45% relative, chatbot 42.5% -> 91.25%, hold-out 95%, RAGAS context recall 0.917).
