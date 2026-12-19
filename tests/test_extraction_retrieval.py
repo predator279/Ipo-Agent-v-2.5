@@ -210,8 +210,10 @@ class _StopAfterContext(Exception):
 def _stage_call(extractor, monkeypatch, stage):
     seen = {}
 
-    def fake_ctx(queries, k_per_query=6):
+    def fake_ctx(queries, k_per_query=6, siblings=False):
         seen["queries"], seen["k"] = list(queries), k_per_query
+        if siblings:                                   # only the financials stage asks (D-067)
+            seen["siblings"] = True
         raise _StopAfterContext
 
     monkeypatch.setattr(extractor, "_get_context_for_queries", fake_ctx)
@@ -222,8 +224,8 @@ def _stage_call(extractor, monkeypatch, stage):
 
 def test_financials_stage_uses_short_one_field_queries_at_k8(extractor, monkeypatch):
     seen = _stage_call(extractor, monkeypatch, extractor._extract_financials_and_metrics)
-    assert seen == {"queries": list(extractor.FINANCIAL_QUERIES), "k": 8}
-    assert len(seen["queries"]) == 10
+    assert seen == {"queries": list(extractor.FINANCIAL_QUERIES), "k": 8, "siblings": True}
+    assert len(seen["queries"]) == 16                          # D-055's 10 + D-067's 6 statement queries
     assert all(len(q.split()) <= 10 for q in seen["queries"])  # the old ones were 14-17 words
     assert "Total Borrowings" in seen["queries"] and "Revenue from Operations" in seen["queries"]
 
@@ -305,3 +307,140 @@ def test_promoter_names_from_golden_answers():
     assert promoter_names("Vijaykumar Himatrai Gupta, Nitin Vijaykumar Gupta and Bhawna Gupta. They hold 70%") == [
         "Vijaykumar Himatrai Gupta", "Nitin Vijaykumar Gupta", "Bhawna Gupta"]
     assert promoter_names("The President of India, acting through the Ministry of Coal") == ["President of India"]
+
+
+# ── R-020b (D-067): financials queries and same-page table siblings ─────────
+
+NEW_FIN_QUERIES = (
+    "Restated Consolidated Statement of Profit and Loss",
+    "Revenue from operations Other income Total income",
+    "Summary of Financial Information",
+    "Restated Statement of Cash Flows",
+    "Net cash from operating activities",
+    "EBITDA reconciliation Profit before tax Finance costs Depreciation",
+)
+
+
+def test_financial_queries_keep_today_and_add_statement_queries(extractor):
+    qs = tuple(extractor.FINANCIAL_QUERIES)
+    assert qs[:10] == ("Revenue from Operations", "Restated Statement of Profit and Loss Profit for the year",
+                       "EBITDA and EBITDA Margin", "Profit after tax PAT Margin", "Return on Net Worth RoNW",
+                       "Net Worth Total Equity", "Total Borrowings", "Earnings per share Basic Diluted EPS",
+                       "Key Performance Indicators", "Basis for Offer Price Comparison with Listed Industry Peers")
+    assert qs[10:] == NEW_FIN_QUERIES
+
+
+def _paged(*items):
+    return [Document(page_content=t, metadata={"type": ty, "page": pg}) for t, ty, pg in items]
+
+
+def _sibling_setup(extractor, monkeypatch, siblings_by_page, fail=False):
+    calls = []
+    results = {"q1": _paged(("P&L part 1", "table", 97), ("prose", "text", 5)),
+               "q2": _paged(("P&L part 3", "table", 97), ("KPI table", "table", 160))}
+
+    def fake_siblings(collection, page):
+        calls.append((collection, page))
+        if fail:
+            raise RuntimeError("Index required but not found")
+        return _paged(*siblings_by_page.get(page, []))
+
+    monkeypatch.setattr(extractor, "_current_vs", FakeStore())
+    monkeypatch.setattr(extractor, "_is_hybrid_collection", lambda name: True)
+    monkeypatch.setattr(extractor, "_hybrid_search", lambda c, q, k: results[q])
+    monkeypatch.setattr(extractor, "_table_siblings", fake_siblings)
+    return calls
+
+
+def test_siblings_add_other_table_chunks_of_retrieved_table_pages_once(extractor, monkeypatch):
+    calls = _sibling_setup(extractor, monkeypatch, {
+        97: [("P&L part 1", "table", 97), ("P&L part 2 revenue", "table", 97), ("P&L part 3", "table", 97)],
+        160: [("KPI table", "table", 160)]})
+    ctx = extractor._get_context_for_queries(["q1", "q2"], k_per_query=8, siblings=True)
+    parts = ctx.split("\n\n---\n\n")
+    assert parts == ["P&L part 1", "prose", "P&L part 3", "KPI table", "P&L part 2 revenue"]
+    assert calls == [("v2_Alpha Ltd", 97), ("v2_Alpha Ltd", 160)]      # table pages only, each once
+
+
+def test_no_siblings_unless_asked(extractor, monkeypatch):
+    calls = _sibling_setup(extractor, monkeypatch, {97: [("P&L part 2 revenue", "table", 97)]})
+    ctx = extractor._get_context_for_queries(["q1", "q2"], k_per_query=8)
+    assert "P&L part 2 revenue" not in ctx and calls == []
+
+
+def test_sibling_lookup_failure_keeps_the_search_context_and_says_so(extractor, monkeypatch, capsys):
+    _sibling_setup(extractor, monkeypatch, {}, fail=True)
+    ctx = extractor._get_context_for_queries(["q1", "q2"], k_per_query=8, siblings=True)
+    assert ctx.split("\n\n---\n\n") == ["P&L part 1", "prose", "P&L part 3", "KPI table"]
+    assert "sibling" in capsys.readouterr().out.lower()
+
+
+def test_financials_stage_uses_financial_queries_k8_with_siblings(extractor, monkeypatch):
+    seen = {}
+
+    def fake_ctx(queries, k_per_query=6, siblings=False):
+        seen.update(queries=tuple(queries), k=k_per_query, siblings=siblings)
+        return "ctx"
+
+    class LLM:
+        def invoke(self, msgs):
+            return '{"financial_summary": {"yearly_financials": []}, "peer_comparison": []}'
+
+    monkeypatch.setattr(extractor, "_get_context_for_queries", fake_ctx)
+    out = extractor._extract_financials_and_metrics(LLM(), "Alpha Ltd")
+    assert seen == {"queries": tuple(extractor.FINANCIAL_QUERIES), "k": 8, "siblings": True}
+    assert set(out) == {"financial_summary", "peer_comparison"}
+
+
+def test_extract_financials_only_sets_the_store_and_runs_only_that_stage(extractor, monkeypatch):
+    calls = []
+    monkeypatch.setattr(extractor, "get_llm", lambda purpose, temperature: ("llm", purpose))
+    monkeypatch.setattr(extractor, "_extract_financials_and_metrics",
+                        lambda llm, name: calls.append((llm, name, extractor._current_vs)) or {"peer_comparison": []})
+    store = FakeStore()
+    assert extractor.extract_financials_only(store, "Alpha Ltd") == {"peer_comparison": []}
+    assert calls == [(("llm", "extraction"), "Alpha Ltd", store)]
+
+
+# ── api.retrieval page index and sibling lookup ─────────────────────────────
+
+class FakeQdrantClient:
+    def __init__(self, points=(), index_error=None):
+        self.points, self.index_error, self.index_calls, self.scrolls = list(points), index_error, [], []
+
+    def create_payload_index(self, collection_name, field_name, field_schema, **kw):
+        self.index_calls.append((collection_name, field_name, str(field_schema)))
+        if self.index_error:
+            raise RuntimeError(self.index_error)
+
+    def scroll(self, collection_name, scroll_filter=None, limit=10, with_payload=True, **kw):
+        self.scrolls.append((collection_name, scroll_filter, limit))
+        page = scroll_filter.must[0].match.value
+        return [p for p in self.points if p.payload["metadata"]["page"] == page], None
+
+
+def _point(text, ty, page):
+    from types import SimpleNamespace
+    return SimpleNamespace(payload={"page_content": text, "metadata": {"type": ty, "page": page}})
+
+
+def test_ensure_page_index_creates_integer_index_on_metadata_page(retrieval):
+    client = FakeQdrantClient()
+    retrieval.ensure_page_index(client, "v2_Alpha Ltd")
+    (col, field, schema), = client.index_calls
+    assert col == "v2_Alpha Ltd" and field == "metadata.page" and "integer" in schema.lower()
+
+
+def test_ensure_page_index_tolerates_an_existing_index(retrieval):
+    retrieval.ensure_page_index(FakeQdrantClient(index_error="index already exists"), "v2_Alpha Ltd")
+
+
+def test_table_siblings_filters_by_page_and_keeps_tables(retrieval, monkeypatch):
+    client = FakeQdrantClient([_point("t1", "table", 97), _point("x", "text", 97), _point("t2", "table", 97),
+                               _point("other", "table", 98)])
+    monkeypatch.setattr(retrieval, "_get_qdrant_client", lambda: client)
+    docs = retrieval.table_siblings("v2_Alpha Ltd", 97)
+    assert [d.page_content for d in docs] == ["t1", "t2"]
+    assert all(d.metadata["page"] == 97 for d in docs)
+    (col, flt, limit), = client.scrolls
+    assert col == "v2_Alpha Ltd" and flt.must[0].key == "metadata.page" and limit >= 32

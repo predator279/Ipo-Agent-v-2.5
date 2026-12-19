@@ -301,3 +301,59 @@ def test_extractor_skips_sentiment_and_cache_when_asked(monkeypatch, tmp_path):
     monkeypatch.setattr(ex.time, "sleep", lambda s: None)
     p = ex.extract_ipo_profile(object(), "Alpha Ltd", run_sentiment=False, use_cache=False)
     assert "cached" not in p and p["sentiment"] == {}
+
+
+# ── R-020b (D-067): financials-only re-run (--stage financials) ─────────────
+
+NEW_FIN = {"financial_summary": {"yearly_financials": [
+               {"year": "FY2026", "revenue": "₹6,155.13 M", "ebitda": None, "pat": "₹2,009.23 M", "cfo": "₹1.00 M"},
+               {"year": "FY2025", "revenue": "₹4,725.00 M", "ebitda": "₹1.00 M", "pat": None, "cfo": None}]},
+           "peer_comparison": [{"name": "Peer A"}]}
+
+
+class FakeFinancials(FakeRisks):
+    def __call__(self, vs, name):
+        self.calls.append((vs.collection_name, name))
+        return json.loads(json.dumps(NEW_FIN))
+
+
+def _run_fin(rx, tmp_path, *argv):
+    sb, saved, fin, extract = FakeSB(), [], FakeFinancials(), FakeExtract()
+    code = rx.main(["--stage", "financials", *argv], sb=sb, qdrant=FakeQdrant(), extract=extract,
+                   extract_financials=fin, save=lambda n, s, p: saved.append((n, s, p)), out_dir=tmp_path)
+    return code, sb, saved, fin, extract
+
+
+def test_financials_stage_dry_run_lists_every_profile_without_calls(rx, tmp_path, capsys):
+    code, sb, saved, fin, extract = _run_fin(rx, tmp_path)
+    out = capsys.readouterr().out
+    assert code == 0 and sb.writes == [] and saved == [] and fin.calls == [] and extract.calls == []
+    assert "HGS (India) Limited" in out and "Dasra Healthcare Limited" in out
+
+
+def test_financials_stage_extract_previews_only_financial_fields(rx, tmp_path):
+    code, sb, saved, fin, extract = _run_fin(rx, tmp_path, "--extract", "--ipo", "HGS (India) Limited")
+    assert code == 0 and saved == [] and extract.calls == []
+    assert fin.calls == [("v2_HGS India Limited", "HGS (India) Limited")]
+    prev = json.loads((tmp_path / "financials" / "HGS__India__Limited.json").read_text(encoding="utf-8"))
+    assert prev == NEW_FIN
+    summ = json.loads((tmp_path / "financials" / "summary.json").read_text(encoding="utf-8"))
+    assert summ["HGS (India) Limited"]["new"] == {"years": 2, "revenue": 2, "ebitda": 1, "pat": 1, "cfo": 1, "peers": 1}
+
+
+def test_financials_stage_save_replaces_only_financial_fields(rx, tmp_path):
+    _run_fin(rx, tmp_path, "--extract", "--ipo", "HGS (India) Limited")
+    code, _, saved, fin, _ = _run_fin(rx, tmp_path, "--save", "--ipo", "HGS (India) Limited")
+    assert code == 0 and fin.calls == []
+    (name, sym, prof), = saved
+    assert name == "HGS (India) Limited" and sym == "HGSINDIALT"
+    assert prof["financial_summary"] == NEW_FIN["financial_summary"]
+    assert prof["peer_comparison"] == NEW_FIN["peer_comparison"]
+    assert {k: v for k, v in prof.items() if k not in ("financial_summary", "peer_comparison")} == \
+        {k: v for k, v in OLD.items() if k != "financial_summary"}
+
+
+def test_financials_stage_save_refuses_without_previews(rx, tmp_path):
+    code, _, saved, _, _ = _run_fin(rx, tmp_path, "--save", "--all")
+    assert code == 1 and saved == []
+

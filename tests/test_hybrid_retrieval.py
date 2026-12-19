@@ -392,3 +392,58 @@ def test_chatbot_agent_uses_hybrid_layout_when_index_mode_is_hybrid(monkeypatch)
     monkeypatch.setenv("INDEX_MODE", "bogus")
     with pytest.raises(ValueError, match="bogus"):
         chatbot_agent._index_kwargs()
+
+
+def test_new_qdrant_collection_gets_the_page_index(monkeypatch):
+    """R-020b (D-067): a collection created by indexing gets the metadata.page index."""
+    import chatbot_agent
+    import langchain_qdrant
+    import qdrant_client
+    from api import retrieval
+
+    created, indexed = [], []
+
+    class FakeStore:
+        @classmethod
+        def from_documents(cls, docs, emb, **kw):
+            created.append(kw["collection_name"])
+            return "store"
+
+    class FakeClient:
+        def __init__(self, *a, **k):
+            pass
+
+    monkeypatch.setattr(chatbot_agent, "USE_QDRANT", True)
+    monkeypatch.setattr(chatbot_agent, "QDRANT_URL", "https://example.invalid")
+    monkeypatch.setattr(chatbot_agent, "_index_kwargs", lambda: {})
+    monkeypatch.setattr(langchain_qdrant, "QdrantVectorStore", FakeStore)
+    monkeypatch.setattr(qdrant_client, "QdrantClient", FakeClient)
+    monkeypatch.setattr(retrieval, "ensure_page_index", lambda client, col: indexed.append((type(client), col)))
+    out = chatbot_agent._get_vectorstore("v2_Alpha Ltd", object(), create=True, docs=["d"], ids=["i"])
+    assert out == "store" and created == ["v2_Alpha Ltd"]
+    assert indexed == [(FakeClient, "v2_Alpha Ltd")]
+
+
+def test_page_index_failure_keeps_the_new_qdrant_store(monkeypatch, capsys):
+    import chatbot_agent
+    import langchain_qdrant
+    import qdrant_client
+    from api import retrieval
+
+    class FakeStore:
+        @classmethod
+        def from_documents(cls, docs, emb, **kw):
+            return "store"
+
+    def boom(client, col):
+        raise RuntimeError("timeout")
+
+    monkeypatch.setattr(chatbot_agent, "USE_QDRANT", True)
+    monkeypatch.setattr(chatbot_agent, "QDRANT_URL", "https://example.invalid")
+    monkeypatch.setattr(chatbot_agent, "_index_kwargs", lambda: {})
+    monkeypatch.setattr(langchain_qdrant, "QdrantVectorStore", FakeStore)
+    monkeypatch.setattr(qdrant_client, "QdrantClient", lambda *a, **k: object())
+    monkeypatch.setattr(retrieval, "ensure_page_index", boom)
+    assert chatbot_agent._get_vectorstore("v2_Alpha Ltd", object(), create=True, docs=["d"]) == "store"
+    assert "add_page_index.py" in capsys.readouterr().out
+

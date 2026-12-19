@@ -1,0 +1,913 @@
+{
+ "sets": [
+  "b_today",
+  "c_short",
+  "d_siblings",
+  "e_stmt_sib"
+ ],
+ "ipos": [
+  {
+   "ipo": "BLS Polymers Limited",
+   "collection": "exp_hyb_BLS Polymers Limited",
+   "sets": {
+    "b_today": {
+     "chars": 61447,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": false
+     },
+     "golden": [
+      10,
+      12
+     ],
+     "golden_hits": [
+      "BLSPOLY-01",
+      "BLSPOLY-02",
+      "BLSPOLY-03",
+      "BLSPOLY-04",
+      "BLSPOLY-11",
+      "BLSPOLY-12",
+      "BLSPOLY-13",
+      "BLSPOLY-14",
+      "BLSPOLY-15",
+      "BLSPOLY-17"
+     ]
+    },
+    "c_short": {
+     "chars": 96524,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     },
+     "golden": [
+      11,
+      12
+     ],
+     "golden_hits": [
+      "BLSPOLY-01",
+      "BLSPOLY-02",
+      "BLSPOLY-03",
+      "BLSPOLY-04",
+      "BLSPOLY-11",
+      "BLSPOLY-12",
+      "BLSPOLY-13",
+      "BLSPOLY-14",
+      "BLSPOLY-15",
+      "BLSPOLY-16",
+      "BLSPOLY-17"
+     ]
+    },
+    "d_siblings": {
+     "chars": 224793,
+     "siblings_added": 155,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     },
+     "golden": [
+      11,
+      12
+     ],
+     "golden_hits": [
+      "BLSPOLY-01",
+      "BLSPOLY-02",
+      "BLSPOLY-03",
+      "BLSPOLY-04",
+      "BLSPOLY-11",
+      "BLSPOLY-12",
+      "BLSPOLY-13",
+      "BLSPOLY-14",
+      "BLSPOLY-15",
+      "BLSPOLY-16",
+      "BLSPOLY-17"
+     ]
+    },
+    "e_stmt_sib": {
+     "chars": 113285,
+     "siblings_added": 17,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     },
+     "golden": [
+      11,
+      12
+     ],
+     "golden_hits": [
+      "BLSPOLY-01",
+      "BLSPOLY-02",
+      "BLSPOLY-03",
+      "BLSPOLY-04",
+      "BLSPOLY-11",
+      "BLSPOLY-12",
+      "BLSPOLY-13",
+      "BLSPOLY-14",
+      "BLSPOLY-15",
+      "BLSPOLY-16",
+      "BLSPOLY-17"
+     ]
+    }
+   }
+  },
+  {
+   "ipo": "Bombay Coated and Special Steels Limited",
+   "collection": "exp_hyb_Bombay Coated and Special Steels Limited",
+   "sets": {
+    "b_today": {
+     "chars": 69052,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": false
+     },
+     "golden": [
+      9,
+      13
+     ],
+     "golden_hits": [
+      "BCSSL-01",
+      "BCSSL-02",
+      "BCSSL-03",
+      "BCSSL-04",
+      "BCSSL-12",
+      "BCSSL-13",
+      "BCSSL-14",
+      "BCSSL-15",
+      "BCSSL-19"
+     ]
+    },
+    "c_short": {
+     "chars": 102887,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": false
+     },
+     "golden": [
+      9,
+      13
+     ],
+     "golden_hits": [
+      "BCSSL-01",
+      "BCSSL-02",
+      "BCSSL-03",
+      "BCSSL-04",
+      "BCSSL-12",
+      "BCSSL-13",
+      "BCSSL-14",
+      "BCSSL-15",
+      "BCSSL-19"
+     ]
+    },
+    "d_siblings": {
+     "chars": 206929,
+     "siblings_added": 85,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": false
+     },
+     "golden": [
+      9,
+      13
+     ],
+     "golden_hits": [
+      "BCSSL-01",
+      "BCSSL-02",
+      "BCSSL-03",
+      "BCSSL-04",
+      "BCSSL-12",
+      "BCSSL-13",
+      "BCSSL-14",
+      "BCSSL-15",
+      "BCSSL-19"
+     ]
+    },
+    "e_stmt_sib": {
+     "chars": 117486,
+     "siblings_added": 12,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": false
+     },
+     "golden": [
+      9,
+      13
+     ],
+     "golden_hits": [
+      "BCSSL-01",
+      "BCSSL-02",
+      "BCSSL-03",
+      "BCSSL-04",
+      "BCSSL-12",
+      "BCSSL-13",
+      "BCSSL-14",
+      "BCSSL-15",
+      "BCSSL-19"
+     ]
+    }
+   }
+  },
+  {
+   "ipo": "Crystal Crop Protection Limited",
+   "collection": "v2_Crystal Crop Protection Limited",
+   "sets": {
+    "b_today": {
+     "chars": 78049,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": false,
+      "ebitda": true,
+      "pat": true,
+      "cfo": false
+     },
+     "golden": [
+      6,
+      12
+     ],
+     "golden_hits": [
+      "CRYSTALCP-01",
+      "CRYSTALCP-02",
+      "CRYSTALCP-03",
+      "CRYSTALCP-04",
+      "CRYSTALCP-05",
+      "CRYSTALCP-11"
+     ]
+    },
+    "c_short": {
+     "chars": 105114,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     },
+     "golden": [
+      6,
+      12
+     ],
+     "golden_hits": [
+      "CRYSTALCP-01",
+      "CRYSTALCP-02",
+      "CRYSTALCP-03",
+      "CRYSTALCP-04",
+      "CRYSTALCP-05",
+      "CRYSTALCP-11"
+     ]
+    },
+    "d_siblings": {
+     "chars": 311709,
+     "siblings_added": 194,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     },
+     "golden": [
+      7,
+      12
+     ],
+     "golden_hits": [
+      "CRYSTALCP-01",
+      "CRYSTALCP-02",
+      "CRYSTALCP-03",
+      "CRYSTALCP-04",
+      "CRYSTALCP-05",
+      "CRYSTALCP-11",
+      "CRYSTALCP-14"
+     ]
+    },
+    "e_stmt_sib": {
+     "chars": 119502,
+     "siblings_added": 10,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     },
+     "golden": [
+      6,
+      12
+     ],
+     "golden_hits": [
+      "CRYSTALCP-01",
+      "CRYSTALCP-02",
+      "CRYSTALCP-03",
+      "CRYSTALCP-04",
+      "CRYSTALCP-05",
+      "CRYSTALCP-11"
+     ]
+    }
+   }
+  },
+  {
+   "ipo": "HGS India Limited",
+   "collection": "exp_hyb_HGS India Limited",
+   "sets": {
+    "b_today": {
+     "chars": 47590,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": false,
+      "cfo": false
+     },
+     "golden": [
+      10,
+      13
+     ],
+     "golden_hits": [
+      "HGSINDIALT-01",
+      "HGSINDIALT-02",
+      "HGSINDIALT-03",
+      "HGSINDIALT-04",
+      "HGSINDIALT-05",
+      "HGSINDIALT-11",
+      "HGSINDIALT-12",
+      "HGSINDIALT-13",
+      "HGSINDIALT-15",
+      "HGSINDIALT-17"
+     ]
+    },
+    "c_short": {
+     "chars": 79608,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     },
+     "golden": [
+      10,
+      13
+     ],
+     "golden_hits": [
+      "HGSINDIALT-01",
+      "HGSINDIALT-02",
+      "HGSINDIALT-03",
+      "HGSINDIALT-04",
+      "HGSINDIALT-05",
+      "HGSINDIALT-11",
+      "HGSINDIALT-12",
+      "HGSINDIALT-13",
+      "HGSINDIALT-15",
+      "HGSINDIALT-17"
+     ]
+    },
+    "d_siblings": {
+     "chars": 194586,
+     "siblings_added": 74,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     },
+     "golden": [
+      10,
+      13
+     ],
+     "golden_hits": [
+      "HGSINDIALT-01",
+      "HGSINDIALT-02",
+      "HGSINDIALT-03",
+      "HGSINDIALT-04",
+      "HGSINDIALT-05",
+      "HGSINDIALT-11",
+      "HGSINDIALT-12",
+      "HGSINDIALT-13",
+      "HGSINDIALT-15",
+      "HGSINDIALT-17"
+     ]
+    },
+    "e_stmt_sib": {
+     "chars": 102619,
+     "siblings_added": 14,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     },
+     "golden": [
+      10,
+      13
+     ],
+     "golden_hits": [
+      "HGSINDIALT-01",
+      "HGSINDIALT-02",
+      "HGSINDIALT-03",
+      "HGSINDIALT-04",
+      "HGSINDIALT-05",
+      "HGSINDIALT-11",
+      "HGSINDIALT-12",
+      "HGSINDIALT-13",
+      "HGSINDIALT-15",
+      "HGSINDIALT-17"
+     ]
+    }
+   }
+  },
+  {
+   "ipo": "Mahanadi Coalfields Limited",
+   "collection": "v2_Mahanadi Coalfields Limited",
+   "sets": {
+    "b_today": {
+     "chars": 70715,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": false
+     },
+     "golden": [
+      10,
+      12
+     ],
+     "golden_hits": [
+      "MAHACOAL-01",
+      "MAHACOAL-02",
+      "MAHACOAL-03",
+      "MAHACOAL-04",
+      "MAHACOAL-05",
+      "MAHACOAL-11",
+      "MAHACOAL-12",
+      "MAHACOAL-13",
+      "MAHACOAL-16",
+      "MAHACOAL-17"
+     ]
+    },
+    "c_short": {
+     "chars": 102645,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     },
+     "golden": [
+      10,
+      12
+     ],
+     "golden_hits": [
+      "MAHACOAL-01",
+      "MAHACOAL-02",
+      "MAHACOAL-03",
+      "MAHACOAL-04",
+      "MAHACOAL-05",
+      "MAHACOAL-11",
+      "MAHACOAL-12",
+      "MAHACOAL-13",
+      "MAHACOAL-16",
+      "MAHACOAL-17"
+     ]
+    },
+    "d_siblings": {
+     "chars": 244058,
+     "siblings_added": 109,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     },
+     "golden": [
+      11,
+      12
+     ],
+     "golden_hits": [
+      "MAHACOAL-01",
+      "MAHACOAL-02",
+      "MAHACOAL-03",
+      "MAHACOAL-04",
+      "MAHACOAL-05",
+      "MAHACOAL-11",
+      "MAHACOAL-12",
+      "MAHACOAL-13",
+      "MAHACOAL-14",
+      "MAHACOAL-16",
+      "MAHACOAL-17"
+     ]
+    },
+    "e_stmt_sib": {
+     "chars": 132985,
+     "siblings_added": 18,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     },
+     "golden": [
+      10,
+      12
+     ],
+     "golden_hits": [
+      "MAHACOAL-01",
+      "MAHACOAL-02",
+      "MAHACOAL-03",
+      "MAHACOAL-04",
+      "MAHACOAL-05",
+      "MAHACOAL-11",
+      "MAHACOAL-12",
+      "MAHACOAL-13",
+      "MAHACOAL-16",
+      "MAHACOAL-17"
+     ]
+    }
+   }
+  },
+  {
+   "ipo": "Anjali Labtech Limited",
+   "collection": "v2_Anjali Labtech Limited",
+   "sets": {
+    "b_today": {
+     "chars": 58616,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": false,
+      "ebitda": false,
+      "pat": true,
+      "cfo": false
+     }
+    },
+    "c_short": {
+     "chars": 89786,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     }
+    },
+    "d_siblings": {
+     "chars": 180018,
+     "siblings_added": 91,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     }
+    },
+    "e_stmt_sib": {
+     "chars": 131681,
+     "siblings_added": 30,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     }
+    }
+   }
+  },
+  {
+   "ipo": "Oravel Stays Limited",
+   "collection": "v2_Oravel Stays Limited",
+   "sets": {
+    "b_today": {
+     "chars": 47146,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": false,
+      "ebitda": false,
+      "pat": true,
+      "cfo": false
+     }
+    },
+    "c_short": {
+     "chars": 69303,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": true,
+      "ebitda": false,
+      "pat": true,
+      "cfo": false
+     }
+    },
+    "d_siblings": {
+     "chars": 81998,
+     "siblings_added": 45,
+     "rows": {
+      "revenue": true,
+      "ebitda": false,
+      "pat": true,
+      "cfo": false
+     }
+    },
+    "e_stmt_sib": {
+     "chars": 70391,
+     "siblings_added": 2,
+     "rows": {
+      "revenue": false,
+      "ebitda": false,
+      "pat": true,
+      "cfo": false
+     }
+    }
+   }
+  },
+  {
+   "ipo": "APPL Containers Limited",
+   "collection": "v2_APPL Containers Limited",
+   "sets": {
+    "b_today": {
+     "chars": 63280,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": false,
+      "ebitda": true,
+      "pat": true,
+      "cfo": false
+     }
+    },
+    "c_short": {
+     "chars": 91974,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": false,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     }
+    },
+    "d_siblings": {
+     "chars": 184840,
+     "siblings_added": 86,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     }
+    },
+    "e_stmt_sib": {
+     "chars": 99134,
+     "siblings_added": 6,
+     "rows": {
+      "revenue": false,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     }
+    }
+   }
+  },
+  {
+   "ipo": "Lalbaba Engineering Limited",
+   "collection": "v2_Lalbaba Engineering Limited",
+   "sets": {
+    "b_today": {
+     "chars": 65453,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": false,
+      "ebitda": false,
+      "pat": true,
+      "cfo": false
+     }
+    },
+    "c_short": {
+     "chars": 95144,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     }
+    },
+    "d_siblings": {
+     "chars": 250469,
+     "siblings_added": 115,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     }
+    },
+    "e_stmt_sib": {
+     "chars": 130644,
+     "siblings_added": 22,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     }
+    }
+   }
+  },
+  {
+   "ipo": "Carlsberg India Limited",
+   "collection": "v2_Carlsberg India Limited",
+   "sets": {
+    "b_today": {
+     "chars": 68549,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": false,
+      "ebitda": true,
+      "pat": true,
+      "cfo": false
+     }
+    },
+    "c_short": {
+     "chars": 97524,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": false
+     }
+    },
+    "d_siblings": {
+     "chars": 243850,
+     "siblings_added": 107,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": false
+     }
+    },
+    "e_stmt_sib": {
+     "chars": 130158,
+     "siblings_added": 23,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": false
+     }
+    }
+   }
+  },
+  {
+   "ipo": "Ujin Pharma Limited",
+   "collection": "v2_Ujin Pharma Limited",
+   "sets": {
+    "b_today": {
+     "chars": 46940,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": true,
+      "ebitda": false,
+      "pat": false,
+      "cfo": false
+     }
+    },
+    "c_short": {
+     "chars": 69563,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": true,
+      "ebitda": false,
+      "pat": false,
+      "cfo": true
+     }
+    },
+    "d_siblings": {
+     "chars": 119035,
+     "siblings_added": 62,
+     "rows": {
+      "revenue": true,
+      "ebitda": false,
+      "pat": true,
+      "cfo": true
+     }
+    },
+    "e_stmt_sib": {
+     "chars": 94175,
+     "siblings_added": 15,
+     "rows": {
+      "revenue": true,
+      "ebitda": false,
+      "pat": false,
+      "cfo": true
+     }
+    }
+   }
+  },
+  {
+   "ipo": "Harit Industries Limited",
+   "collection": "v2_Harit Industries Limited",
+   "sets": {
+    "b_today": {
+     "chars": 59866,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": false,
+      "ebitda": false,
+      "pat": true,
+      "cfo": false
+     }
+    },
+    "c_short": {
+     "chars": 83540,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": false,
+      "ebitda": false,
+      "pat": true,
+      "cfo": false
+     }
+    },
+    "d_siblings": {
+     "chars": 201548,
+     "siblings_added": 126,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     }
+    },
+    "e_stmt_sib": {
+     "chars": 94262,
+     "siblings_added": 8,
+     "rows": {
+      "revenue": true,
+      "ebitda": false,
+      "pat": true,
+      "cfo": true
+     }
+    }
+   }
+  },
+  {
+   "ipo": "Eco Fuel Systems (India) Limited",
+   "collection": "v2_Eco Fuel Systems India Limited",
+   "sets": {
+    "b_today": {
+     "chars": 55792,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": true,
+      "ebitda": false,
+      "pat": true,
+      "cfo": false
+     }
+    },
+    "c_short": {
+     "chars": 83737,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": true,
+      "ebitda": false,
+      "pat": true,
+      "cfo": true
+     }
+    },
+    "d_siblings": {
+     "chars": 161671,
+     "siblings_added": 86,
+     "rows": {
+      "revenue": true,
+      "ebitda": false,
+      "pat": true,
+      "cfo": true
+     }
+    },
+    "e_stmt_sib": {
+     "chars": 97445,
+     "siblings_added": 13,
+     "rows": {
+      "revenue": true,
+      "ebitda": false,
+      "pat": true,
+      "cfo": true
+     }
+    }
+   }
+  }
+ ]
+}

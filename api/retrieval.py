@@ -380,6 +380,37 @@ def _hybrid_retriever(collection: str, rerank: bool = False):
     return HybridRetriever(k=_top_k(), rerank=rerank)
 
 
+PAGE_FIELD = "metadata.page"
+SIBLING_LIMIT = 64   # table chunks on one page; the largest seen is ~7
+
+
+def ensure_page_index(client, collection: str) -> None:
+    """R-020b (D-067): integer payload index on `metadata.page`, which Qdrant Cloud
+    needs before it filters by page. Safe to call on a collection that has it."""
+    from qdrant_client import models
+    try:
+        client.create_payload_index(collection_name=collection, field_name=PAGE_FIELD,
+                                    field_schema=models.PayloadSchemaType.INTEGER, wait=True)
+    except Exception as e:
+        if "exist" not in str(e).lower():
+            raise
+
+
+def table_siblings(collection: str, page: int):
+    """R-020b (D-067): every table chunk on one physical page (needs the page index)."""
+    from langchain_core.documents import Document
+    from qdrant_client import models
+    flt = models.Filter(must=[models.FieldCondition(key=PAGE_FIELD, match=models.MatchValue(value=page))])
+    points, _ = _get_qdrant_client().scroll(collection_name=collection, scroll_filter=flt,
+                                            limit=SIBLING_LIMIT, with_payload=True)
+    docs = []
+    for p in points:
+        md = p.payload.get("metadata") or {}
+        if md.get("type") == "table":
+            docs.append(Document(page_content=p.payload.get("page_content", ""), metadata=md))
+    return docs
+
+
 def hybrid_search(collection: str, query: str, k: int):
     """Shared hybrid search for parameter extraction (R-016, D-054): dense 24 +
     bm25 24, Fusion.RRF, top k. Never reranks and never rewrites the query,

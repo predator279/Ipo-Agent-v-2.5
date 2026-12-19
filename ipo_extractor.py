@@ -85,13 +85,24 @@ def vectorstore_search(query: str) -> str:
     return "\n\n---\n\n".join(d.page_content for d in docs)
 
 
-def _get_context_for_queries(queries: List[str], k_per_query: int = 6) -> str:
-    """Run multiple targeted queries against the vectorstore and return deduplicated text chunks."""
+def _table_siblings(collection: str, page: int):
+    """Every table chunk on one page of a v2_ collection (R-020b, D-067)."""
+    from api.retrieval import table_siblings
+    return table_siblings(collection, page)
+
+
+def _get_context_for_queries(queries: List[str], k_per_query: int = 6, siblings: bool = False) -> str:
+    """Run multiple targeted queries against the vectorstore and return deduplicated text chunks.
+
+    siblings=True (financials stage, D-067): after the queries, add every other table
+    chunk of each page that a retrieved table chunk came from, so a statement split
+    into several chunks reaches the model whole."""
     global _current_vs
     if not _current_vs:
         return ""
     all_chunks = []
     seen = set()
+    table_pages = []
     for q in queries:
         try:
             docs = _search(q, k_per_query)
@@ -102,8 +113,26 @@ def _get_context_for_queries(queries: List[str], k_per_query: int = 6) -> str:
                 if content not in seen:
                     seen.add(content)
                     all_chunks.append(content)
+                page = d.metadata.get("page")
+                if siblings and d.metadata.get("type") == "table" and page is not None and page not in table_pages:
+                    table_pages.append(page)
         except Exception as e:
             print(f"⚠️ Vectorstore search failed for '{q}': {e}")
+    collection = getattr(_current_vs, "collection_name", None)
+    if siblings and table_pages and collection:
+        added = 0
+        try:
+            for page in table_pages:
+                for d in _table_siblings(collection, page):
+                    content = d.page_content.strip()
+                    if content and content not in seen:
+                        seen.add(content)
+                        all_chunks.append(content)
+                        added += 1
+        except Exception as e:
+            print(f"⚠️ Table sibling lookup failed on {collection} ({e}); using the search context only.")
+        else:
+            print(f"ℹ️ Table siblings: +{added} chunks from {len(table_pages)} table pages.")
     return "\n\n---\n\n".join(all_chunks)
 
 
@@ -343,6 +372,14 @@ FINANCIAL_QUERIES = (
     "Earnings per share Basic Diluted EPS",
     "Key Performance Indicators",
     "Basis for Offer Price Comparison with Listed Industry Peers",
+    # R-020b (D-067): set d of the no-LLM financials check (eval/financials_coverage.py):
+    # with same-page table siblings, revenue rows in context 6/13 -> 13/13 IPOs, CFO 0 -> 10/13.
+    "Restated Consolidated Statement of Profit and Loss",
+    "Revenue from operations Other income Total income",
+    "Summary of Financial Information",
+    "Restated Statement of Cash Flows",
+    "Net cash from operating activities",
+    "EBITDA reconciliation Profit before tax Finance costs Depreciation",
 )
 # D-056: the old 2 long queries at k=5 found 9/17 golden promoter names; these find 17/17.
 MANAGEMENT_QUERIES = (
@@ -538,7 +575,7 @@ def fill_offer_gaps(llm, ipo_name: str, merged: dict, sources: dict, search=None
 
 def _extract_financials_and_metrics(llm, ipo_name: str) -> dict:
     """Pipeline 2: Multi-Year Restated Financials, KPIs, Ratios & Peers."""
-    ctx = _get_context_for_queries(FINANCIAL_QUERIES, k_per_query=STAGE_K)
+    ctx = _get_context_for_queries(FINANCIAL_QUERIES, k_per_query=STAGE_K, siblings=True)
     
     prompt_user = f"Extract restated multi-year financials, key metrics, and peer comparison for '{ipo_name}'.\n\nRHP Excerpts:\n{ctx}"
     
@@ -551,6 +588,14 @@ def _extract_financials_and_metrics(llm, ipo_name: str) -> dict:
     except Exception as e:
         print(f"⚠️ Financials & Metrics extraction failed: {e}")
         return {}
+
+
+def extract_financials_only(vectorstore, ipo_name: str) -> dict:
+    """R-020b financials-only re-run: the financials stage alone, on the extraction model (key 2).
+    Returns {"financial_summary": ..., "peer_comparison": ...} (or {} on failure)."""
+    global _current_vs, _current_ipo_name
+    _current_vs, _current_ipo_name = vectorstore, ipo_name
+    return _extract_financials_and_metrics(get_llm(purpose="extraction", temperature=0), ipo_name)
 
 
 def _extract_business_overview(llm, ipo_name: str) -> dict:

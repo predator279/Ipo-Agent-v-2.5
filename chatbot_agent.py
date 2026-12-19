@@ -138,7 +138,7 @@ def _get_vectorstore(collection_name: str, embeddings, create: bool = False, doc
             client = QdrantClient(url=QDRANT_URL, api_key=QDRANT_API_KEY, timeout=60)
             layout = _index_kwargs()
             if create and docs:
-                return QdrantVectorStore.from_documents(
+                store = QdrantVectorStore.from_documents(
                     docs, embeddings,
                     url=QDRANT_URL, api_key=QDRANT_API_KEY,
                     collection_name=collection_name,
@@ -146,6 +146,15 @@ def _get_vectorstore(collection_name: str, embeddings, create: bool = False, doc
                     ids=ids,
                     **layout,
                 )
+                # R-020b (D-067): page index, so extraction can fetch a table page's other chunks
+                # A failure here must not reach the Chroma fallback below: the upload succeeded.
+                try:
+                    from api.retrieval import ensure_page_index
+                    ensure_page_index(client, collection_name)
+                except Exception as e:
+                    print(f"⚠️  Page index not created on {collection_name} ({e}); "
+                          "run scripts/add_page_index.py --apply.")
+                return store
             else:
                 return QdrantVectorStore(
                     client=client,

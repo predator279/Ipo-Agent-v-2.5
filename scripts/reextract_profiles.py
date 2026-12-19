@@ -17,6 +17,9 @@ only `risk_factors` on the profile as stored at save time.
 
 --stage strengths (R-019, D-063): the same for `strengths` (previews in
 scratch/reextract/strengths/).
+
+--stage financials (R-020b, D-067): the same for `financial_summary` and
+`peer_comparison` together (previews in scratch/reextract/financials/).
 """
 
 import argparse
@@ -97,13 +100,27 @@ def _risk_stats(risks: list, label: str = "risks") -> dict:
             "categories": len({r.get("category") for r in risks if isinstance(r, dict)})}
 
 
-# stage -> (profile field, preview folder / summary label)
-SECTION_STAGES = {"risks": ("risk_factors", "risks"), "strengths": ("strengths", "strengths")}
+def _fin_stats(data: dict, label: str = "financials") -> dict:
+    """Years and filled revenue / EBITDA / PAT / CFO cells, peer count (R-020b)."""
+    data = data if isinstance(data, dict) else {}
+    years = (data.get("financial_summary") or {}).get("yearly_financials") or []
+    years = [y for y in years if isinstance(y, dict)]
+    out = {"years": len(years)}
+    for f in ("revenue", "ebitda", "pat", "cfo"):
+        out[f] = sum(1 for y in years if not _empty(y.get(f)))
+    out["peers"] = len(data.get("peer_comparison") or [])
+    return out
+
+
+# stage -> (profile fields, preview folder / summary label)
+SECTION_STAGES = {"risks": (("risk_factors",), "risks"), "strengths": (("strengths",), "strengths"),
+                  "financials": (("financial_summary", "peer_comparison"), "financials")}
 
 
 def _main_section(args, registry, profiles, symbols, qdrant, extract_one, save, out_dir) -> int:
-    """One-section re-run (R-018 risks, R-019 strengths): only that field changes."""
-    field, label = SECTION_STAGES[args.stage]
+    """One-section re-run (R-018 risks, R-019 strengths, R-020b financials): only those fields change."""
+    fields, label = SECTION_STAGES[args.stage]
+    multi = len(fields) > 1
     out_dir = Path(out_dir) / label
     targets = [r["ipo_name"] for r in registry if profiles.get(r["ipo_name"])]
     if args.ipo:
@@ -121,7 +138,9 @@ def _main_section(args, registry, profiles, symbols, qdrant, extract_one, save, 
             from supabase_client import save_profile as save
         for n in targets:
             prof = dict(profiles[n])
-            prof[field] = json.loads(preview_file(out_dir, n).read_text(encoding="utf-8"))[field]
+            preview = json.loads(preview_file(out_dir, n).read_text(encoding="utf-8"))
+            for field in fields:
+                prof[field] = preview[field]
             save(n, symbols.get(n), prof)
             print(f"saved {label} for {n}")
         return 0
@@ -137,7 +156,8 @@ def _main_section(args, registry, profiles, symbols, qdrant, extract_one, save, 
                 pts = qdrant.count(col).count
             except Exception:
                 pts = "MISSING"
-            print(f"  {n} | {col} | points {pts} | stored {label} {len(profiles[n].get(field) or [])}")
+            stored = _fin_stats(profiles[n]) if multi else len(profiles[n].get(fields[0]) or [])
+            print(f"  {n} | {col} | points {pts} | stored {label} {stored}")
         return 0
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -149,23 +169,31 @@ def _main_section(args, registry, profiles, symbols, qdrant, extract_one, save, 
         except Exception as e:
             print(f"  failed: {e}")
             continue
-        preview_file(out_dir, n).write_text(json.dumps({field: items}, ensure_ascii=False, indent=1),
-                                            encoding="utf-8")
-        summary[n] = {"old": _risk_stats(profiles[n].get(field), label), "new": _risk_stats(items, label)}
+        if multi:
+            items = items if isinstance(items, dict) else {}
+            if not all(f in items for f in fields):
+                print(f"  failed: stage returned no {', '.join(f for f in fields if f not in items)}; no preview")
+                continue
+            data = {f: items[f] for f in fields}
+            summary[n] = {"old": _fin_stats(profiles[n]), "new": _fin_stats(data)}
+        else:
+            data = {fields[0]: items}
+            summary[n] = {"old": _risk_stats(profiles[n].get(fields[0]), label), "new": _risk_stats(items, label)}
+        preview_file(out_dir, n).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"  {json.dumps(summary[n])}", flush=True)
     (out_dir / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
 
 
 def main(argv=None, sb=None, qdrant=None, extract=None, save=None, out_dir=None, extract_risks=None,
-         extract_strengths=None) -> int:
+         extract_strengths=None, extract_financials=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--extract", action="store_true")
     ap.add_argument("--save", action="store_true")
     ap.add_argument("--ipo", action="append", default=[])
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--keep", default="")
-    ap.add_argument("--stage", choices=["all", "risks", "strengths"], default="all")
+    ap.add_argument("--stage", choices=["all", "risks", "strengths", "financials"], default="all")
     args = ap.parse_args(argv)
 
     if sb is None:
@@ -181,10 +209,11 @@ def main(argv=None, sb=None, qdrant=None, extract=None, save=None, out_dir=None,
     targets = select_targets(registry, profiles)
     symbols = {r["ipo_name"]: r.get("symbol") for r in registry}
     if args.stage in SECTION_STAGES:
-        one = extract_risks if args.stage == "risks" else extract_strengths
+        one = {"risks": extract_risks, "strengths": extract_strengths, "financials": extract_financials}[args.stage]
         if one is None and (args.extract and not args.save):
             import ipo_extractor
-            one = ipo_extractor.extract_risks_only if args.stage == "risks" else ipo_extractor.extract_strengths_only
+            one = {"risks": ipo_extractor.extract_risks_only, "strengths": ipo_extractor.extract_strengths_only,
+                   "financials": ipo_extractor.extract_financials_only}[args.stage]
         return _main_section(args, registry, profiles, symbols, qdrant, one, save, out_dir)
 
     if args.save:

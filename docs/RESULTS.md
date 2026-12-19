@@ -1014,3 +1014,19 @@ Columns revenue..cfo = number of years where the figure is empty but in the RHP 
 - `not_in_rhp` margins (Oravel, Social Worth, Ujin) and NDR InvIT EBITDA: the RHP states no such figure; these stay empty unless derived (SPEC Later).
 - First run's CFO pattern missed "from/(used)", "Cash flow from" and "flows used in" wordings (45 `not_in_rhp`); widened with a regression test before this run.
 - Outside R-020: 6 Past IPOs (Dasra, Alps, Atomberg, Oravel, Social Worth, Lalbaba) have no `issue_price`/`listing_date`, which the nightly NSE refresh (R-017b) should fill after listing.
+
+## Slice R-020b — financials coverage check (no LLM, 2026-12-19)
+
+`.venv\Scripts\python -m eval.financials_coverage`: financials-stage context per candidate set on 13 IPOs (5 golden + 8 with revenue/EBITDA/PAT `in_rhp_not_extracted` in R-020a), k=8. "Row" = a multi-year label line (>= 3 figures, or >= 3 long-form lines) for that field in the context. Golden = golden numeric figures in offer + financials context. BLS, BCSSL and HGS have no `v2_` collection any more (evicted, D-030); their frozen `exp_hyb_` collections were used. Rows: `eval/runs/financials_coverage.json`.
+
+| Set | Revenue | EBITDA | PAT | CFO | Golden | Avg context chars |
+|---|---|---|---|---|---|---|
+| b_today (10 queries) | 6/13 | 7/13 | 11/13 | 0/13 | 45/62 | 60,961 |
+| c_short (+6 statement / cash-flow queries) | 11/13 | 9/13 | 12/13 | 9/13 | 46/62 | 89,796 (+47%) |
+| d_siblings (c + all other table chunks of each retrieved table page) | 13/13 | 10/13 | 13/13 | 10/13 | 48/62 | 200,423 (+229%) |
+| e_stmt_sib (c + siblings of statement-titled tables only) | 11/13 | 9/13 | 12/13 | 10/13 | 46/62 | 110,289 (+81%) |
+
+- No golden figure is lost by any set. Only d meets the R-020 bar (revenue 13/13); c misses APPL and Harit revenue.
+- New queries: "Restated Consolidated Statement of Profit and Loss", "Revenue from operations Other income Total income", "Summary of Financial Information", "Restated Statement of Cash Flows", "Net cash from operating activities", "EBITDA reconciliation Profit before tax Finance costs Depreciation".
+- Hybrid search is not fully repeatable: the same queries gave slightly different context between runs (BLS b_today 59k-61k; Oravel revenue row found in c but not in e, though e adds to c).
+- Qdrant Cloud refuses a `metadata.page` filter without a payload index; the check reads each collection once and groups table chunks by page. Two Qdrant read timeouts on the first runs; the check now retries 3 times.
