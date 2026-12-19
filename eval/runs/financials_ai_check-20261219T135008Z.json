@@ -1,0 +1,5971 @@
+[
+ {
+  "ipo": "BLS Polymers Limited",
+  "collection": "exp_hyb_BLS Polymers Limited",
+  "sets": {
+   "c_short": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 11,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹34,942.83 Lakhs",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹4,659.55 Lakhs",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹2,700.94 Lakhs",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹3,806.13 Lakhs",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹32,843.59 Lakhs",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹3,966.31 Lakhs",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹2,113.60 Lakhs",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹2,513.06 Lakhs",
+      "in_context": false
+     },
+     "FY2024.revenue": {
+      "value": "₹29,635.83 Lakhs",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹2,104.91 Lakhs",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹752.20 Lakhs",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹264.76 Lakhs",
+      "in_context": true
+     }
+    },
+    "golden": [
+     4,
+     12
+    ],
+    "golden_hits": [
+     "BLSPOLY-01",
+     "BLSPOLY-02",
+     "BLSPOLY-11",
+     "BLSPOLY-14"
+    ],
+    "chars": 95357,
+    "siblings_added": 0,
+    "seconds": 6.8,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹34,942.83 Lakhs",
+        "ebitda": "₹4,659.55 Lakhs",
+        "ebitda_margin_pct": 13.33,
+        "pat": "₹2,700.94 Lakhs",
+        "pat_margin_pct": 7.73,
+        "eps": 5.99,
+        "cfo": "₹3,806.13 Lakhs"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹32,843.59 Lakhs",
+        "ebitda": "₹3,966.31 Lakhs",
+        "ebitda_margin_pct": 12.08,
+        "pat": "₹2,113.60 Lakhs",
+        "pat_margin_pct": 6.44,
+        "eps": 4.69,
+        "cfo": "₹2,513.06 Lakhs"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹29,635.83 Lakhs",
+        "ebitda": "₹2,104.91 Lakhs",
+        "ebitda_margin_pct": 7.1,
+        "pat": "₹752.20 Lakhs",
+        "pat_margin_pct": 2.54,
+        "eps": 1.67,
+        "cfo": "₹264.76 Lakhs"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Total Borrowings as at June 30, 2026",
+         "value": "₹6,291.40 Lakhs"
+        },
+        {
+         "label": "Total Equity as at June 30, 2026",
+         "value": "₹10,517.41 Lakhs"
+        },
+        {
+         "label": "Net Worth as at March 31, 2026",
+         "value": "₹9,493.40 Lakhs"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW (Fiscal 2026)",
+         "value": "28.45"
+        },
+        {
+         "label": "RoNW (Fiscal 2025)",
+         "value": "31.11"
+        },
+        {
+         "label": "RoNW (Fiscal 2024)",
+         "value": "16.06"
+        },
+        {
+         "label": "Return on Equity (Fiscal 2026)",
+         "value": "33.17"
+        }
+       ],
+       "valuation_multiples": [
+        {
+         "label": "Industry P/E Highest",
+         "value": "46.25"
+        },
+        {
+         "label": "Industry P/E Lowest",
+         "value": "12.97"
+        },
+        {
+         "label": "Industry P/E Average",
+         "value": "24.59"
+        }
+       ],
+       "sector_kpis": [
+        {
+         "label": "Domestic Revenue Contribution (Fiscal 2026)",
+         "value": "94.54%"
+        },
+        {
+         "label": "Export Revenue Contribution (Fiscal 2026)",
+         "value": "5.46%"
+        }
+       ]
+      },
+      "ipo_structure": "Initial public offering of equity shares",
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": [
+      {
+       "name": "Kkalpana Industries India Ltd",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Ddev Plastiks Industries Ltd",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Plastiblends India Limited",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      }
+     ]
+    }
+   },
+   "d_siblings": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 12,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹34,942.83 Lakhs",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹4,659.55 Lakhs",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹2,700.94 Lakhs",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹3,806.13 Lakhs",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹32,843.59 Lakhs",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹3,966.31 Lakhs",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹2,113.60 Lakhs",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹2,513.06 Lakhs",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹29,635.83 Lakhs",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹2,104.91 Lakhs",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹752.20 Lakhs",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹264.76 Lakhs",
+      "in_context": true
+     }
+    },
+    "golden": [
+     5,
+     12
+    ],
+    "golden_hits": [
+     "BLSPOLY-01",
+     "BLSPOLY-02",
+     "BLSPOLY-11",
+     "BLSPOLY-14",
+     "BLSPOLY-17"
+    ],
+    "chars": 222102,
+    "siblings_added": 147,
+    "seconds": 7.6,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹34,942.83 Lakhs",
+        "ebitda": "₹4,659.55 Lakhs",
+        "ebitda_margin_pct": 13.33,
+        "pat": "₹2,700.94 Lakhs",
+        "pat_margin_pct": 7.73,
+        "eps": 5.99,
+        "cfo": "₹3,806.13 Lakhs"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹32,843.59 Lakhs",
+        "ebitda": "₹3,966.31 Lakhs",
+        "ebitda_margin_pct": 12.08,
+        "pat": "₹2,113.60 Lakhs",
+        "pat_margin_pct": 6.44,
+        "eps": 4.69,
+        "cfo": "₹2,513.06 Lakhs"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹29,635.83 Lakhs",
+        "ebitda": "₹2,104.91 Lakhs",
+        "ebitda_margin_pct": 7.1,
+        "pat": "₹752.20 Lakhs",
+        "pat_margin_pct": 2.54,
+        "eps": 1.67,
+        "cfo": "₹264.76 Lakhs"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Net Worth / Shareholders equity",
+         "value": "₹9,493.40 Lakhs"
+        },
+        {
+         "label": "Total Debt",
+         "value": "₹5,305.09 Lakhs"
+        },
+        {
+         "label": "Net Asset Value (NAV) per Equity Share",
+         "value": "₹21.08"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "Return on Net Worth (RoNW)",
+         "value": "28.45%"
+        },
+        {
+         "label": "Return on Capital Employed (ROCE)",
+         "value": "29.51%"
+        },
+        {
+         "label": "Return on Equity (ROE)",
+         "value": "33.17%"
+        }
+       ],
+       "valuation_multiples": [
+        {
+         "label": "Industry P/E Average",
+         "value": "24.59"
+        },
+        {
+         "label": "Industry P/E Highest",
+         "value": "46.25"
+        },
+        {
+         "label": "Industry P/E Lowest",
+         "value": "12.97"
+        }
+       ],
+       "sector_kpis": [
+        {
+         "label": "Debt to Equity Ratio",
+         "value": "0.56"
+        },
+        {
+         "label": "Current Ratio",
+         "value": "1.66"
+        }
+       ]
+      },
+      "ipo_structure": "Initial public offering of equity shares aggregating up to [●] Lakhs",
+      "pre_ipo_placements": "Bonus issue of 3,54,30,164 equity shares in May 2025"
+     },
+     "peer_comparison": [
+      {
+       "name": "BLS Polymers Limited",
+       "pe": null,
+       "revenue": "₹34,942.83 Lakhs",
+       "pat_margin_pct": 7.73
+      },
+      {
+       "name": "Kingfa Science & Technology (India) Limited",
+       "pe": 46.25,
+       "revenue": "₹1,99,555.15 Lakhs",
+       "pat_margin_pct": 9.28
+      },
+      {
+       "name": "DDev Plastiks Industries Ltd",
+       "pe": 12.97,
+       "revenue": "₹2,94,787.27 Lakhs",
+       "pat_margin_pct": 6.85
+      },
+      {
+       "name": "Plastiblends India Limited",
+       "pe": 14.53,
+       "revenue": "₹78,865.80 Lakhs",
+       "pat_margin_pct": 4.65
+      }
+     ]
+    }
+   },
+   "f_table_sib": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 12,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹34,942.83 Lakhs",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹4,659.55 Lakhs",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹2,700.94 Lakhs",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹3,806.13 Lakhs",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹32,843.59 Lakhs",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹3,966.31 Lakhs",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹2,113.60 Lakhs",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹2,513.06 Lakhs",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹29,635.83 Lakhs",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹2,104.91 Lakhs",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹752.20 Lakhs",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹264.76 Lakhs",
+      "in_context": true
+     }
+    },
+    "golden": [
+     4,
+     12
+    ],
+    "golden_hits": [
+     "BLSPOLY-01",
+     "BLSPOLY-02",
+     "BLSPOLY-11",
+     "BLSPOLY-17"
+    ],
+    "chars": 170577,
+    "siblings_added": 49,
+    "seconds": 7.5,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹34,942.83 Lakhs",
+        "ebitda": "₹4,659.55 Lakhs",
+        "ebitda_margin_pct": 13.33,
+        "pat": "₹2,700.94 Lakhs",
+        "pat_margin_pct": 7.73,
+        "eps": 5.99,
+        "cfo": "₹3,806.13 Lakhs"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹32,843.59 Lakhs",
+        "ebitda": "₹3,966.31 Lakhs",
+        "ebitda_margin_pct": 12.08,
+        "pat": "₹2,113.60 Lakhs",
+        "pat_margin_pct": 6.44,
+        "eps": 4.69,
+        "cfo": "₹2,513.06 Lakhs"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹29,635.83 Lakhs",
+        "ebitda": "₹2,104.91 Lakhs",
+        "ebitda_margin_pct": 7.1,
+        "pat": "₹752.20 Lakhs",
+        "pat_margin_pct": 2.54,
+        "eps": 1.67,
+        "cfo": "₹264.76 Lakhs"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Net Worth",
+         "value": "₹10,517.41 Lakhs"
+        },
+        {
+         "label": "Total Borrowings",
+         "value": "₹6,291.40 Lakhs"
+        },
+        {
+         "label": "Current Ratio",
+         "value": "1.67"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "Return on Net Worth (RoNW)",
+         "value": "28.45%"
+        },
+        {
+         "label": "Return on Capital Employed (ROCE)",
+         "value": "29.51%"
+        },
+        {
+         "label": "Return on Total Assets",
+         "value": "13.10%"
+        }
+       ],
+       "valuation_multiples": [
+        {
+         "label": "P/E ratio",
+         "value": "24.59"
+        }
+       ],
+       "sector_kpis": [
+        {
+         "label": "Debt to Equity Ratio",
+         "value": "0.56"
+        },
+        {
+         "label": "NAV per Share",
+         "value": "21.08"
+        }
+       ]
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": [
+      {
+       "name": "DDev Plastiks Industries Ltd",
+       "pe": null,
+       "revenue": "₹2,94,787 Lakhs",
+       "pat_margin_pct": 6.85
+      },
+      {
+       "name": "Plastiblends India Ltd",
+       "pe": null,
+       "revenue": "₹78,865 Lakhs",
+       "pat_margin_pct": 4.65
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "ipo": "Bombay Coated and Special Steels Limited",
+  "collection": "exp_hyb_Bombay Coated and Special Steels Limited",
+  "sets": {
+   "c_short": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 12,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹12,668.18 M",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹860.90 M",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹305.39 M",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹102.17 M",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹10,557.07 M",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹740.92 M",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹286.72 M",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹320.90 M",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹7,552.59 M",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹491.65 M",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹211.38 M",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹114.87 M",
+      "in_context": true
+     }
+    },
+    "golden": [
+     3,
+     13
+    ],
+    "golden_hits": [
+     "BCSSL-01",
+     "BCSSL-02",
+     "BCSSL-14"
+    ],
+    "chars": 101416,
+    "siblings_added": 0,
+    "seconds": 6.8,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹12,668.18 M",
+        "ebitda": "₹860.90 M",
+        "ebitda_margin_pct": 6.8,
+        "pat": "₹305.39 M",
+        "pat_margin_pct": 2.41,
+        "eps": 7.64,
+        "cfo": "₹102.17 M"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹10,557.07 M",
+        "ebitda": "₹740.92 M",
+        "ebitda_margin_pct": 7.02,
+        "pat": "₹286.72 M",
+        "pat_margin_pct": 2.72,
+        "eps": null,
+        "cfo": "₹320.90 M"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹7,552.59 M",
+        "ebitda": "₹491.65 M",
+        "ebitda_margin_pct": 6.51,
+        "pat": "₹211.38 M",
+        "pat_margin_pct": 2.8,
+        "eps": null,
+        "cfo": "₹114.87 M"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Total Net Worth",
+         "value": "₹1,215.81 M"
+        },
+        {
+         "label": "Total Debt",
+         "value": "₹3,523.17 M"
+        },
+        {
+         "label": "NAV per Equity Share",
+         "value": "₹30.41"
+        },
+        {
+         "label": "Property, Plant and Equipment",
+         "value": "₹1,641.98 M"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW",
+         "value": "25.12"
+        },
+        {
+         "label": "RoCE",
+         "value": "16.40"
+        },
+        {
+         "label": "ROE",
+         "value": "29.92"
+        },
+        {
+         "label": "Return on Assets",
+         "value": "5.93"
+        }
+       ],
+       "valuation_multiples": [
+        {
+         "label": "P/E Ratio",
+         "value": "NA"
+        }
+       ],
+       "sector_kpis": [
+        {
+         "label": "No. of Manufacturing Facilities",
+         "value": "4"
+        },
+        {
+         "label": "Net Fixed Asset Turnover Ratio",
+         "value": "7.72"
+        },
+        {
+         "label": "Debt to Equity Ratio",
+         "value": "2.78"
+        },
+        {
+         "label": "Net Working Capital Days",
+         "value": "70"
+        }
+       ]
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": [
+      {
+       "name": "BMW Industries Limited",
+       "pe": 14.98,
+       "revenue": "₹6,640.74 M",
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Manaksia Coated Metals & Industries Limited",
+       "pe": 31.03,
+       "revenue": "₹8,844.64 M",
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Shiv Aum Steels Limited",
+       "pe": 98.54,
+       "revenue": "₹5,325.33 M",
+       "pat_margin_pct": null
+      }
+     ]
+    }
+   },
+   "d_siblings": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 12,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹12,668.18 M",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹860.90 M",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹305.39 M",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹102.17 M",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹10,557.07 M",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹740.92 M",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹286.72 M",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹320.90 M",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹7,552.59 M",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹491.65 M",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹211.38 M",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹114.87 M",
+      "in_context": true
+     }
+    },
+    "golden": [
+     3,
+     13
+    ],
+    "golden_hits": [
+     "BCSSL-01",
+     "BCSSL-02",
+     "BCSSL-14"
+    ],
+    "chars": 197891,
+    "siblings_added": 80,
+    "seconds": 7.7,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹12,668.18 M",
+        "ebitda": "₹860.90 M",
+        "ebitda_margin_pct": 6.8,
+        "pat": "₹305.39 M",
+        "pat_margin_pct": 2.41,
+        "eps": 7.64,
+        "cfo": "₹102.17 M"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹10,557.07 M",
+        "ebitda": "₹740.92 M",
+        "ebitda_margin_pct": 7.02,
+        "pat": "₹286.72 M",
+        "pat_margin_pct": 2.72,
+        "eps": 7.24,
+        "cfo": "₹320.90 M"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹7,552.59 M",
+        "ebitda": "₹491.65 M",
+        "ebitda_margin_pct": 6.51,
+        "pat": "₹211.38 M",
+        "pat_margin_pct": 2.8,
+        "eps": 5.34,
+        "cfo": "₹114.87 M"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Net Worth",
+         "value": "₹1,215.81 M"
+        },
+        {
+         "label": "Total Debt",
+         "value": "₹3,523.17 M"
+        },
+        {
+         "label": "Net Asset Value (NAV) per Equity Share",
+         "value": "₹30.41"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW",
+         "value": "25.12"
+        },
+        {
+         "label": "RoCE",
+         "value": "16.40"
+        },
+        {
+         "label": "RoE",
+         "value": "29.92"
+        }
+       ],
+       "valuation_multiples": [
+        {
+         "label": "P/E Ratio",
+         "value": "NA"
+        }
+       ],
+       "sector_kpis": [
+        {
+         "label": "No. of Manufacturing Facilities",
+         "value": "4"
+        }
+       ]
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": [
+      {
+       "name": "BMW Industries Limited",
+       "pe": 14.98,
+       "revenue": "₹6,640.74 M",
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Manaksia Coated Metals & Industries Limited",
+       "pe": 31.03,
+       "revenue": "₹8,844.64 M",
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Shiv Aum Steels Limited",
+       "pe": 98.54,
+       "revenue": "₹5,325.33 M",
+       "pat_margin_pct": null
+      }
+     ]
+    }
+   },
+   "f_table_sib": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 12,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹12,668.18 M",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹860.90 M",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹305.39 M",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹102.17 M",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹10,557.07 M",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹740.92 M",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹286.72 M",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹320.90 M",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹7,552.59 M",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹491.65 M",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹211.38 M",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹114.87 M",
+      "in_context": true
+     }
+    },
+    "golden": [
+     3,
+     13
+    ],
+    "golden_hits": [
+     "BCSSL-01",
+     "BCSSL-02",
+     "BCSSL-14"
+    ],
+    "chars": 186844,
+    "siblings_added": 59,
+    "seconds": 7.0,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹12,668.18 M",
+        "ebitda": "₹860.90 M",
+        "ebitda_margin_pct": 6.8,
+        "pat": "₹305.39 M",
+        "pat_margin_pct": 2.41,
+        "eps": 7.64,
+        "cfo": "₹102.17 M"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹10,557.07 M",
+        "ebitda": "₹740.92 M",
+        "ebitda_margin_pct": 7.02,
+        "pat": "₹286.72 M",
+        "pat_margin_pct": 2.72,
+        "eps": null,
+        "cfo": "₹320.90 M"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹7,552.59 M",
+        "ebitda": "₹491.65 M",
+        "ebitda_margin_pct": 6.51,
+        "pat": "₹211.38 M",
+        "pat_margin_pct": 2.8,
+        "eps": null,
+        "cfo": "₹114.87 M"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Total Net Worth",
+         "value": "₹1,215.81 M"
+        },
+        {
+         "label": "Total Debt",
+         "value": "₹3,523.17 M"
+        },
+        {
+         "label": "Net Asset Value per Equity Share (NAV)",
+         "value": "₹30.41"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW (%)",
+         "value": "25.12"
+        },
+        {
+         "label": "RoCE (%)",
+         "value": "16.40"
+        },
+        {
+         "label": "Return on Equity (RoE) (%)",
+         "value": "29.92"
+        }
+       ],
+       "valuation_multiples": [
+        {
+         "label": "P/E Ratio",
+         "value": "NA"
+        }
+       ],
+       "sector_kpis": [
+        {
+         "label": "No. of Manufacturing Facilities",
+         "value": "4"
+        }
+       ]
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": [
+      {
+       "name": "BMW Industries Limited",
+       "pe": 14.98,
+       "revenue": "₹6,640.74 M",
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Manaksia Coated Metals & Industries Limited",
+       "pe": 31.03,
+       "revenue": "₹8,844.64 M",
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Shiv Aum Steels Limited",
+       "pe": 98.54,
+       "revenue": "₹5,325.33 M",
+       "pat_margin_pct": null
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "ipo": "Crystal Crop Protection Limited",
+  "collection": "v2_Crystal Crop Protection Limited",
+  "sets": {
+   "c_short": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 12,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹31,519.68 M",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹4,562.29 M",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹1,449.14 M",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹2,564.15 M",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹26,905.10 M",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹3,152.76 M",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹1,183.92 M",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹3,830.29 M",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹22,299.27 M",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹2,090.61 M",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹872.37 M",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹3,377.87 M",
+      "in_context": true
+     }
+    },
+    "golden": [
+     5,
+     12
+    ],
+    "golden_hits": [
+     "CRYSTALCP-01",
+     "CRYSTALCP-02",
+     "CRYSTALCP-05",
+     "CRYSTALCP-11",
+     "CRYSTALCP-17"
+    ],
+    "chars": 105182,
+    "siblings_added": 0,
+    "seconds": 7.2,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹31,519.68 M",
+        "ebitda": "₹4,562.29 M",
+        "ebitda_margin_pct": 14.47,
+        "pat": "₹1,449.14 M",
+        "pat_margin_pct": 4.56,
+        "eps": 11.43,
+        "cfo": "₹2,564.15 M"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹26,905.10 M",
+        "ebitda": "₹3,152.76 M",
+        "ebitda_margin_pct": 11.72,
+        "pat": "₹1,183.92 M",
+        "pat_margin_pct": 4.33,
+        "eps": 9.37,
+        "cfo": "₹3,830.29 M"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹22,299.27 M",
+        "ebitda": "₹2,090.61 M",
+        "ebitda_margin_pct": 9.38,
+        "pat": "₹872.37 M",
+        "pat_margin_pct": 3.84,
+        "eps": 7.02,
+        "cfo": "₹3,377.87 M"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Total Borrowings",
+         "value": "₹9,520.23 M"
+        },
+        {
+         "label": "Total Equity",
+         "value": "₹19,644.07 M"
+        },
+        {
+         "label": "Total Assets",
+         "value": "₹44,982.71 M"
+        },
+        {
+         "label": "Net Asset Value per Equity Share (NAV)",
+         "value": "₹160.03"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "Return on Net Worth (RoNW)",
+         "value": "7.14%"
+        },
+        {
+         "label": "Return on Equity (ROE)",
+         "value": "7.94%"
+        }
+       ],
+       "valuation_multiples": [
+        {
+         "label": "Basic EPS",
+         "value": "₹11.43"
+        },
+        {
+         "label": "Diluted EPS",
+         "value": "₹11.06"
+        }
+       ],
+       "sector_kpis": [
+        {
+         "label": "Adjusted EBITDA",
+         "value": "₹4,771.69 M"
+        },
+        {
+         "label": "Adjusted EBITDA Margin",
+         "value": "15.14%"
+        }
+       ]
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": [
+      {
+       "name": "Kaveri Seeds Company Limited",
+       "pe": 12.13,
+       "revenue": "₹13,947.63 M",
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Sumitomo Chemical India Limited",
+       "pe": 31.2,
+       "revenue": "₹32,383.15 M",
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Bayer Crop Science Limited",
+       "pe": 22.73,
+       "revenue": "₹56,750.00 M",
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Rallis India Limited",
+       "pe": 19.93,
+       "revenue": "₹28,966.50 M",
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Dhanuka Agritech Limited",
+       "pe": 14.38,
+       "revenue": "₹20,197.90 M",
+       "pat_margin_pct": null
+      }
+     ]
+    }
+   },
+   "d_siblings": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 12,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹31,519.68 M",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹4,562.29 M",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹1,449.14 M",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹2,564.15 M",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹26,905.10 M",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹3,152.76 M",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹1,183.92 M",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹3,830.29 M",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹22,299.27 M",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹2,090.61 M",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹872.37 M",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹3,377.87 M",
+      "in_context": true
+     }
+    },
+    "golden": [
+     5,
+     12
+    ],
+    "golden_hits": [
+     "CRYSTALCP-01",
+     "CRYSTALCP-02",
+     "CRYSTALCP-05",
+     "CRYSTALCP-11",
+     "CRYSTALCP-14"
+    ],
+    "chars": 311709,
+    "siblings_added": 193,
+    "seconds": 8.2,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹31,519.68 M",
+        "ebitda": "₹4,562.29 M",
+        "ebitda_margin_pct": 14.47,
+        "pat": "₹1,449.14 M",
+        "pat_margin_pct": 4.56,
+        "eps": 11.43,
+        "cfo": "₹2,564.15 M"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹26,905.10 M",
+        "ebitda": "₹3,152.76 M",
+        "ebitda_margin_pct": 11.72,
+        "pat": "₹1,183.92 M",
+        "pat_margin_pct": 4.33,
+        "eps": 9.37,
+        "cfo": "₹3,830.29 M"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹22,299.27 M",
+        "ebitda": "₹2,090.61 M",
+        "ebitda_margin_pct": 9.38,
+        "pat": "₹872.37 M",
+        "pat_margin_pct": 3.84,
+        "eps": 7.02,
+        "cfo": "₹3,377.87 M"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Total Equity",
+         "value": "₹18,256.78 M"
+        },
+        {
+         "label": "Net Worth",
+         "value": "₹18,151.12 M"
+        },
+        {
+         "label": "Total Borrowings",
+         "value": "₹9,520.23 M"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW (%)",
+         "value": "7.14"
+        },
+        {
+         "label": "Return on Equity (%)",
+         "value": "7.94"
+        },
+        {
+         "label": "Return on Capital Employed (%)",
+         "value": "16.06"
+        }
+       ],
+       "valuation_multiples": [
+        {
+         "label": "P/E ratio",
+         "value": "NA"
+        }
+       ],
+       "sector_kpis": [
+        {
+         "label": "Gross Margin (%)",
+         "value": "38.49"
+        },
+        {
+         "label": "Innovation Rate (%)",
+         "value": "19.56"
+        },
+        {
+         "label": "Number of Active Distributors",
+         "value": "13,952"
+        }
+       ]
+      },
+      "ipo_structure": "Initial Public Offering of Equity Shares",
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": [
+      {
+       "name": "Kaveri Seeds Company Limited",
+       "pe": 12.13,
+       "revenue": "₹13,947.63 M",
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Sumitomo Chemical India Limited",
+       "pe": 31.2,
+       "revenue": "₹32,383.15 M",
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Bayer Crop Science Limited",
+       "pe": 22.73,
+       "revenue": "₹56,750.00 M",
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Rallis India Limited",
+       "pe": 19.93,
+       "revenue": "₹28,966.50 M",
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Dhanuka Agritech Limited",
+       "pe": 14.38,
+       "revenue": "₹20,197.90 M",
+       "pat_margin_pct": null
+      }
+     ]
+    }
+   },
+   "f_table_sib": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 12,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹31,519.68 M",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹4,562.29 M",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹1,449.14 M",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹2,564.15 M",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹26,905.10 M",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹3,152.76 M",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹1,183.92 M",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹3,830.29 M",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹22,299.27 M",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹2,090.61 M",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹872.37 M",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹3,377.87 M",
+      "in_context": true
+     }
+    },
+    "golden": [
+     4,
+     12
+    ],
+    "golden_hits": [
+     "CRYSTALCP-01",
+     "CRYSTALCP-02",
+     "CRYSTALCP-05",
+     "CRYSTALCP-11"
+    ],
+    "chars": 272908,
+    "siblings_added": 89,
+    "seconds": 8.4,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹31,519.68 M",
+        "ebitda": "₹4,562.29 M",
+        "ebitda_margin_pct": 14.47,
+        "pat": "₹1,449.14 M",
+        "pat_margin_pct": 4.56,
+        "eps": 11.43,
+        "cfo": "₹2,564.15 M"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹26,905.10 M",
+        "ebitda": "₹3,152.76 M",
+        "ebitda_margin_pct": 11.72,
+        "pat": "₹1,183.92 M",
+        "pat_margin_pct": 4.33,
+        "eps": 9.37,
+        "cfo": "₹3,830.29 M"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹22,299.27 M",
+        "ebitda": "₹2,090.61 M",
+        "ebitda_margin_pct": 9.38,
+        "pat": "₹872.37 M",
+        "pat_margin_pct": 3.84,
+        "eps": 7.02,
+        "cfo": "₹3,377.87 M"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Net Worth",
+         "value": "₹19,539.50 M"
+        },
+        {
+         "label": "Net Debt",
+         "value": "₹7,108.83 M"
+        },
+        {
+         "label": "NAV per Equity Share",
+         "value": "₹160.03"
+        },
+        {
+         "label": "Total Borrowings",
+         "value": "₹9,520.23 M"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW",
+         "value": "7.14"
+        },
+        {
+         "label": "RoCE",
+         "value": "16.06"
+        },
+        {
+         "label": "Return on Equity",
+         "value": "7.94"
+        }
+       ],
+       "valuation_multiples": [
+        {
+         "label": "P/E ratio",
+         "value": "NA"
+        }
+       ],
+       "sector_kpis": [
+        {
+         "label": "Gross Margin",
+         "value": "₹12,130.67 M"
+        },
+        {
+         "label": "Net Working Capital Days",
+         "value": "139"
+        },
+        {
+         "label": "Innovation Rate",
+         "value": "19.56"
+        },
+        {
+         "label": "Number of Active Distributors",
+         "value": "13,952"
+        }
+       ]
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": [
+      {
+       "name": "Kaveri Seeds Company Limited",
+       "pe": 12.13,
+       "revenue": "₹13,947.63 M",
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Sumitomo Chemical India Limited",
+       "pe": 31.2,
+       "revenue": "₹32,383.15 M",
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Bayer Crop Science Limited",
+       "pe": 22.73,
+       "revenue": "₹56,750.00 M",
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Rallis India Limited",
+       "pe": 19.93,
+       "revenue": "₹28,966.50 M",
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Dhanuka Agritech Limited",
+       "pe": 14.38,
+       "revenue": "₹20,197.90 M",
+       "pat_margin_pct": null
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "ipo": "HGS India Limited",
+  "collection": "exp_hyb_HGS India Limited",
+  "sets": {
+   "c_short": {
+    "years": 3,
+    "filled": 11,
+    "grounded": 11,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹4,516.41 Lakhs",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹1,689.17 Lakhs",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹1,164.03 Lakhs",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹613.96 Lakhs",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹4,907.98 Lakhs",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹1,530.85 Lakhs",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹1,050.55 Lakhs",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹1,409.15 Lakhs",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹3,547.74 Lakhs",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹615.88 Lakhs",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹399.77 Lakhs",
+      "in_context": true
+     }
+    },
+    "golden": [
+     5,
+     13
+    ],
+    "golden_hits": [
+     "HGSINDIALT-01",
+     "HGSINDIALT-02",
+     "HGSINDIALT-05",
+     "HGSINDIALT-11",
+     "HGSINDIALT-17"
+    ],
+    "chars": 79582,
+    "siblings_added": 0,
+    "seconds": 6.3,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹4,516.41 Lakhs",
+        "ebitda": "₹1,689.17 Lakhs",
+        "ebitda_margin_pct": 37.4,
+        "pat": "₹1,164.03 Lakhs",
+        "pat_margin_pct": 25.77,
+        "eps": 13.64,
+        "cfo": "₹613.96 Lakhs"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹4,907.98 Lakhs",
+        "ebitda": "₹1,530.85 Lakhs",
+        "ebitda_margin_pct": 31.19,
+        "pat": "₹1,050.55 Lakhs",
+        "pat_margin_pct": 21.4,
+        "eps": 10.61,
+        "cfo": "₹1,409.15 Lakhs"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹3,547.74 Lakhs",
+        "ebitda": "₹615.88 Lakhs",
+        "ebitda_margin_pct": 17.36,
+        "pat": "₹399.77 Lakhs",
+        "pat_margin_pct": 11.27,
+        "eps": 3.51,
+        "cfo": null
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Net Worth (FY2025-26)",
+         "value": "₹8,927.41 Lakhs"
+        },
+        {
+         "label": "Total Debt (FY2025-26)",
+         "value": "₹0.00 Lakhs"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW (FY2025-26)",
+         "value": "13.04%"
+        },
+        {
+         "label": "RoCE (FY2025-26)",
+         "value": "17.13%"
+        }
+       ],
+       "valuation_multiples": [],
+       "sector_kpis": [
+        {
+         "label": "Geophone Strings/Harness Revenue Share (FY2025-26)",
+         "value": "66.29%"
+        }
+       ]
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": []
+    }
+   },
+   "d_siblings": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 12,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹4,516.41 Lakhs",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹1,689.17 Lakhs",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹1,164.03 Lakhs",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹613.96 Lakhs",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹4,907.98 Lakhs",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹1,530.85 Lakhs",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹1,050.55 Lakhs",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹1,409.15 Lakhs",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹3,547.74 Lakhs",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹615.88 Lakhs",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹399.77 Lakhs",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹958.40 Lakhs",
+      "in_context": true
+     }
+    },
+    "golden": [
+     7,
+     13
+    ],
+    "golden_hits": [
+     "HGSINDIALT-01",
+     "HGSINDIALT-02",
+     "HGSINDIALT-05",
+     "HGSINDIALT-11",
+     "HGSINDIALT-12",
+     "HGSINDIALT-13",
+     "HGSINDIALT-17"
+    ],
+    "chars": 194586,
+    "siblings_added": 75,
+    "seconds": 6.5,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹4,516.41 Lakhs",
+        "ebitda": "₹1,689.17 Lakhs",
+        "ebitda_margin_pct": 37.4,
+        "pat": "₹1,164.03 Lakhs",
+        "pat_margin_pct": 25.77,
+        "eps": 13.64,
+        "cfo": "₹613.96 Lakhs"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹4,907.98 Lakhs",
+        "ebitda": "₹1,530.85 Lakhs",
+        "ebitda_margin_pct": 31.19,
+        "pat": "₹1,050.55 Lakhs",
+        "pat_margin_pct": 21.4,
+        "eps": 10.61,
+        "cfo": "₹1,409.15 Lakhs"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹3,547.74 Lakhs",
+        "ebitda": "₹615.88 Lakhs",
+        "ebitda_margin_pct": 17.36,
+        "pat": "₹399.77 Lakhs",
+        "pat_margin_pct": 11.27,
+        "eps": 3.51,
+        "cfo": "₹958.40 Lakhs"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Net Worth (FY2026)",
+         "value": "₹8,927.41 Lakhs"
+        },
+        {
+         "label": "Net Worth (FY2025)",
+         "value": "₹8,516.12 Lakhs"
+        },
+        {
+         "label": "Net Worth (FY2024)",
+         "value": "₹9,503.96 Lakhs"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW (FY2026)",
+         "value": "13.04%"
+        },
+        {
+         "label": "RoNW (FY2025)",
+         "value": "12.34%"
+        },
+        {
+         "label": "RoNW (FY2024)",
+         "value": "4.21%"
+        },
+        {
+         "label": "RoCE (FY2026)",
+         "value": "17.13%"
+        },
+        {
+         "label": "RoCE (FY2025)",
+         "value": "16.06%"
+        },
+        {
+         "label": "RoCE (FY2024)",
+         "value": "4.88%"
+        }
+       ],
+       "valuation_multiples": [],
+       "sector_kpis": [
+        {
+         "label": "EBITDA Margin (FY2026)",
+         "value": "37.40%"
+        },
+        {
+         "label": "PAT Margin (FY2026)",
+         "value": "25.77%"
+        }
+       ]
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": []
+    }
+   },
+   "f_table_sib": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 12,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹4,516.41 Lakhs",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹1,689.17 Lakhs",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹1,164.03 Lakhs",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹613.96 Lakhs",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹4,907.98 Lakhs",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹1,530.85 Lakhs",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹1,050.55 Lakhs",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹1,409.15 Lakhs",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹3,547.74 Lakhs",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹615.88 Lakhs",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹399.77 Lakhs",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹958.40 Lakhs",
+      "in_context": true
+     }
+    },
+    "golden": [
+     4,
+     13
+    ],
+    "golden_hits": [
+     "HGSINDIALT-01",
+     "HGSINDIALT-02",
+     "HGSINDIALT-05",
+     "HGSINDIALT-11"
+    ],
+    "chars": 185944,
+    "siblings_added": 65,
+    "seconds": 6.1,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹4,516.41 Lakhs",
+        "ebitda": "₹1,689.17 Lakhs",
+        "ebitda_margin_pct": 37.4,
+        "pat": "₹1,164.03 Lakhs",
+        "pat_margin_pct": 25.77,
+        "eps": 13.64,
+        "cfo": "₹613.96 Lakhs"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹4,907.98 Lakhs",
+        "ebitda": "₹1,530.85 Lakhs",
+        "ebitda_margin_pct": 31.19,
+        "pat": "₹1,050.55 Lakhs",
+        "pat_margin_pct": 21.4,
+        "eps": 10.61,
+        "cfo": "₹1,409.15 Lakhs"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹3,547.74 Lakhs",
+        "ebitda": "₹615.88 Lakhs",
+        "ebitda_margin_pct": 17.36,
+        "pat": "₹399.77 Lakhs",
+        "pat_margin_pct": 11.27,
+        "eps": 3.51,
+        "cfo": "₹958.40 Lakhs"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Net Worth",
+         "value": "₹8,927.41 Lakhs"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW (%)",
+         "value": "13.04"
+        },
+        {
+         "label": "RoCE (%)",
+         "value": "17.13"
+        }
+       ],
+       "valuation_multiples": [],
+       "sector_kpis": []
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": []
+    }
+   }
+  }
+ },
+ {
+  "ipo": "Mahanadi Coalfields Limited",
+  "collection": "v2_Mahanadi Coalfields Limited",
+  "sets": {
+   "c_short": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 12,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹305,495.90 M",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹160,849.30 M",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹106,981.20 M",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹124,775.30 M",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹313,530.20 M",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹153,311.10 M",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹108,251.20 M",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹77,049.60 M",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹316,343.50 M",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹166,369.10 M",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹118,415.50 M",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹63,255.80 M",
+      "in_context": true
+     }
+    },
+    "golden": [
+     4,
+     12
+    ],
+    "golden_hits": [
+     "MAHACOAL-01",
+     "MAHACOAL-02",
+     "MAHACOAL-11",
+     "MAHACOAL-17"
+    ],
+    "chars": 102645,
+    "siblings_added": 0,
+    "seconds": 6.7,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹305,495.90 M",
+        "ebitda": "₹160,849.30 M",
+        "ebitda_margin_pct": 47.45,
+        "pat": "₹106,981.20 M",
+        "pat_margin_pct": 31.56,
+        "eps": 16.13,
+        "cfo": "₹124,775.30 M"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹313,530.20 M",
+        "ebitda": "₹153,311.10 M",
+        "ebitda_margin_pct": 46.42,
+        "pat": "₹108,251.20 M",
+        "pat_margin_pct": 32.77,
+        "eps": 16.35,
+        "cfo": "₹77,049.60 M"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹316,343.50 M",
+        "ebitda": "₹166,369.10 M",
+        "ebitda_margin_pct": 49.53,
+        "pat": "₹118,415.50 M",
+        "pat_margin_pct": 35.25,
+        "eps": 17.89,
+        "cfo": "₹63,255.80 M"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Total Borrowings",
+         "value": "₹472.00 M"
+        },
+        {
+         "label": "Total Equity",
+         "value": "₹224,463.63 M"
+        },
+        {
+         "label": "Net Worth",
+         "value": "₹222,690.53 M"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW (FY2026)",
+         "value": "53.77%"
+        },
+        {
+         "label": "RoNW (FY2025)",
+         "value": "62.81%"
+        },
+        {
+         "label": "RoNW (FY2024)",
+         "value": "80.56%"
+        },
+        {
+         "label": "RoACE (FY2026)",
+         "value": "73.26%"
+        },
+        {
+         "label": "RoACE (FY2025)",
+         "value": "83.17%"
+        }
+       ],
+       "valuation_multiples": [],
+       "sector_kpis": [
+        {
+         "label": "Operating EBITDA Margin (FY2026)",
+         "value": "41.69%"
+        },
+        {
+         "label": "Operating EBITDA Margin (FY2025)",
+         "value": "43.55%"
+        },
+        {
+         "label": "Operating EBITDA Margin (FY2024)",
+         "value": "46.41%"
+        }
+       ]
+      },
+      "ipo_structure": "Offer for Sale",
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": [
+      {
+       "name": "Coal India Limited",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Bharat Coking Coal Limited",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      },
+      {
+       "name": "National Mineral Development Corporation",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      },
+      {
+       "name": "PT Bukit Asam (Persero) Tbk",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Yancoal Australia Limited",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      }
+     ]
+    }
+   },
+   "d_siblings": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 12,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹305,495.90 M",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹160,849.30 M",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹106,981.20 M",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹124,775.30 M",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹313,530.20 M",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹153,311.10 M",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹108,251.20 M",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹77,049.60 M",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹316,343.50 M",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹166,369.10 M",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹118,415.50 M",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹63,255.80 M",
+      "in_context": true
+     }
+    },
+    "golden": [
+     4,
+     12
+    ],
+    "golden_hits": [
+     "MAHACOAL-01",
+     "MAHACOAL-02",
+     "MAHACOAL-11",
+     "MAHACOAL-17"
+    ],
+    "chars": 244058,
+    "siblings_added": 109,
+    "seconds": 6.9,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹305,495.90 M",
+        "ebitda": "₹160,849.30 M",
+        "ebitda_margin_pct": 47.45,
+        "pat": "₹106,981.20 M",
+        "pat_margin_pct": 31.56,
+        "eps": 16.13,
+        "cfo": "₹124,775.30 M"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹313,530.20 M",
+        "ebitda": "₹153,311.10 M",
+        "ebitda_margin_pct": 46.42,
+        "pat": "₹108,251.20 M",
+        "pat_margin_pct": 32.77,
+        "eps": 16.35,
+        "cfo": "₹77,049.60 M"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹316,343.50 M",
+        "ebitda": "₹166,369.10 M",
+        "ebitda_margin_pct": 49.53,
+        "pat": "₹118,415.50 M",
+        "pat_margin_pct": 35.25,
+        "eps": 17.89,
+        "cfo": "₹63,255.80 M"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Net Worth",
+         "value": "₹222,690.53 M"
+        },
+        {
+         "label": "Total Borrowings",
+         "value": "₹472.00 M"
+        },
+        {
+         "label": "Net Asset Value (NAV) per equity share",
+         "value": "₹33.84"
+        },
+        {
+         "label": "Current Ratio",
+         "value": "2.04"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW (FY2026)",
+         "value": "53.77%"
+        },
+        {
+         "label": "RoCE (FY2026)",
+         "value": "73.26%"
+        }
+       ],
+       "valuation_multiples": [],
+       "sector_kpis": [
+        {
+         "label": "Coal Production (FY2026)",
+         "value": "218.31 MT"
+        },
+        {
+         "label": "Coal Offtake (FY2026)",
+         "value": "211.35 MT"
+        },
+        {
+         "label": "Trade Receivables (FY2026)",
+         "value": "41 Days"
+        }
+       ]
+      },
+      "ipo_structure": "Offer for Sale",
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": []
+    }
+   },
+   "f_table_sib": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 12,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹305,495.90 M",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹160,849.30 M",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹106,981.20 M",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹124,775.30 M",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹313,530.20 M",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹153,311.10 M",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹108,251.20 M",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹77,049.60 M",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹316,343.50 M",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹166,369.10 M",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹118,415.50 M",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹63,255.80 M",
+      "in_context": true
+     }
+    },
+    "golden": [
+     4,
+     12
+    ],
+    "golden_hits": [
+     "MAHACOAL-01",
+     "MAHACOAL-02",
+     "MAHACOAL-11",
+     "MAHACOAL-17"
+    ],
+    "chars": 235013,
+    "siblings_added": 92,
+    "seconds": 6.2,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹305,495.90 M",
+        "ebitda": "₹160,849.30 M",
+        "ebitda_margin_pct": 47.45,
+        "pat": "₹106,981.20 M",
+        "pat_margin_pct": 31.56,
+        "eps": 16.13,
+        "cfo": "₹124,775.30 M"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹313,530.20 M",
+        "ebitda": "₹153,311.10 M",
+        "ebitda_margin_pct": 46.42,
+        "pat": "₹108,251.20 M",
+        "pat_margin_pct": 32.77,
+        "eps": 16.35,
+        "cfo": "₹77,049.60 M"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹316,343.50 M",
+        "ebitda": "₹166,369.10 M",
+        "ebitda_margin_pct": 49.53,
+        "pat": "₹118,415.50 M",
+        "pat_margin_pct": 35.25,
+        "eps": 17.89,
+        "cfo": "₹63,255.80 M"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Net Worth",
+         "value": "₹212,559.83 M"
+        },
+        {
+         "label": "Total Borrowings",
+         "value": "₹23.50 M"
+        },
+        {
+         "label": "Net Asset Value (NAV) per equity share",
+         "value": "₹32.29"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW",
+         "value": "53.77%"
+        },
+        {
+         "label": "RoACE",
+         "value": "73.26%"
+        }
+       ],
+       "valuation_multiples": [],
+       "sector_kpis": [
+        {
+         "label": "Production of Coal",
+         "value": "218.31 MT"
+        },
+        {
+         "label": "Offtake of Coal",
+         "value": "211.35 MT"
+        }
+       ]
+      },
+      "ipo_structure": "Offer for Sale",
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": []
+    }
+   }
+  }
+ },
+ {
+  "ipo": "Anjali Labtech Limited",
+  "collection": "v2_Anjali Labtech Limited",
+  "sets": {
+   "c_short": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 12,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹6,155.13 M",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹2,642.15 M",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹2,009.23 M",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹3,069.53 M",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹4,725.00 M",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹1,846.36 M",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹1,467.88 M",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹496.21 M",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹2,231.87 M",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹1,098.71 M",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹900.61 M",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹1,081.51 M",
+      "in_context": true
+     }
+    },
+    "chars": 89786,
+    "siblings_added": 0,
+    "seconds": 6.8,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹6,155.13 M",
+        "ebitda": "₹2,642.15 M",
+        "ebitda_margin_pct": 42.93,
+        "pat": "₹2,009.23 M",
+        "pat_margin_pct": 32.18,
+        "eps": 13.4,
+        "cfo": "₹3,069.53 M"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹4,725.00 M",
+        "ebitda": "₹1,846.36 M",
+        "ebitda_margin_pct": 39.08,
+        "pat": "₹1,467.88 M",
+        "pat_margin_pct": 30.68,
+        "eps": 9.79,
+        "cfo": "₹496.21 M"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹2,231.87 M",
+        "ebitda": "₹1,098.71 M",
+        "ebitda_margin_pct": 49.23,
+        "pat": "₹900.61 M",
+        "pat_margin_pct": 39.52,
+        "eps": 6.0,
+        "cfo": "₹1,081.51 M"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Total Borrowings (As at June 30, 2026)",
+         "value": "₹1,461.48 M"
+        },
+        {
+         "label": "Total Equity (As at June 30, 2026)",
+         "value": "₹5,963.05 M"
+        },
+        {
+         "label": "Net Worth (As at March 31, 2026)",
+         "value": "₹5,187.99 M"
+        },
+        {
+         "label": "Net Asset Value per Equity Share (NAV) (As at March 31, 2026)",
+         "value": "₹34.60"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW (FY2026)",
+         "value": "48.01"
+        },
+        {
+         "label": "RoNW (FY2025)",
+         "value": "59.82"
+        },
+        {
+         "label": "RoNW (FY2024)",
+         "value": "70.51"
+        }
+       ],
+       "valuation_multiples": [],
+       "sector_kpis": []
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": [
+      {
+       "name": "Goldiam International Limited",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      }
+     ]
+    }
+   },
+   "d_siblings": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 12,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹6,155.13 M",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹2,642.15 M",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹2,009.23 M",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹3,069.53 M",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹4,725.00 M",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹1,846.36 M",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹1,467.88 M",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹496.21 M",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹2,231.87 M",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹1,098.71 M",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹900.61 M",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹1,081.51 M",
+      "in_context": true
+     }
+    },
+    "chars": 180018,
+    "siblings_added": 91,
+    "seconds": 6.9,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹6,155.13 M",
+        "ebitda": "₹2,642.15 M",
+        "ebitda_margin_pct": 42.93,
+        "pat": "₹2,009.23 M",
+        "pat_margin_pct": 32.18,
+        "eps": 13.4,
+        "cfo": "₹3,069.53 M"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹4,725.00 M",
+        "ebitda": "₹1,846.36 M",
+        "ebitda_margin_pct": 39.08,
+        "pat": "₹1,467.88 M",
+        "pat_margin_pct": 30.68,
+        "eps": 9.79,
+        "cfo": "₹496.21 M"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹2,231.87 M",
+        "ebitda": "₹1,098.71 M",
+        "ebitda_margin_pct": 49.23,
+        "pat": "₹900.61 M",
+        "pat_margin_pct": 39.52,
+        "eps": 6.0,
+        "cfo": "₹1,081.51 M"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Net Worth",
+         "value": "₹5,187.99 M"
+        },
+        {
+         "label": "Total Borrowings",
+         "value": "₹1,378.29 M"
+        },
+        {
+         "label": "Net Asset Value per Equity Share",
+         "value": "₹34.60"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "Return on Net Worth (RoNW)",
+         "value": "48.01"
+        },
+        {
+         "label": "Return on Equity",
+         "value": "55.70"
+        }
+       ],
+       "valuation_multiples": [
+        {
+         "label": "P/E ratio",
+         "value": "NA"
+        }
+       ],
+       "sector_kpis": [
+        {
+         "label": "Debt to Equity Ratio",
+         "value": "0.24"
+        },
+        {
+         "label": "Net Working Capital Days",
+         "value": "NA"
+        }
+       ]
+      },
+      "ipo_structure": "Initial Public Offer of equity shares of face value of Rs. 5 each",
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": [
+      {
+       "name": "Goldiam International Limited",
+       "pe": 24.49,
+       "revenue": "₹9,768.57 M",
+       "pat_margin_pct": 18.4
+      }
+     ]
+    }
+   },
+   "f_table_sib": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 12,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹6,155.13 M",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹2,642.15 M",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹2,009.23 M",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹3,069.53 M",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹4,725.00 M",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹1,846.36 M",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹1,467.88 M",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹496.21 M",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹2,231.87 M",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹1,098.71 M",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹900.61 M",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹1,081.51 M",
+      "in_context": true
+     }
+    },
+    "chars": 122514,
+    "siblings_added": 22,
+    "seconds": 6.3,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹6,155.13 M",
+        "ebitda": "₹2,642.15 M",
+        "ebitda_margin_pct": 42.93,
+        "pat": "₹2,009.23 M",
+        "pat_margin_pct": 32.18,
+        "eps": 13.4,
+        "cfo": "₹3,069.53 M"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹4,725.00 M",
+        "ebitda": "₹1,846.36 M",
+        "ebitda_margin_pct": 39.08,
+        "pat": "₹1,467.88 M",
+        "pat_margin_pct": 30.68,
+        "eps": 9.79,
+        "cfo": "₹496.21 M"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹2,231.87 M",
+        "ebitda": "₹1,098.71 M",
+        "ebitda_margin_pct": 49.23,
+        "pat": "₹900.61 M",
+        "pat_margin_pct": 39.52,
+        "eps": 6.0,
+        "cfo": "₹1,081.51 M"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Total Borrowings (FY2026)",
+         "value": "₹1,378.29 M"
+        },
+        {
+         "label": "Total Borrowings (FY2025)",
+         "value": "₹1,119.41 M"
+        },
+        {
+         "label": "Total Borrowings (FY2024)",
+         "value": "₹189.45 M"
+        },
+        {
+         "label": "Net Worth (FY2026)",
+         "value": "₹5,187.99 M"
+        },
+        {
+         "label": "Net Worth (FY2025)",
+         "value": "₹3,185.28 M"
+        },
+        {
+         "label": "Net Worth (FY2024)",
+         "value": "₹1,723.39 M"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW (FY2026)",
+         "value": "48.01"
+        },
+        {
+         "label": "RoNW (FY2025)",
+         "value": "59.82"
+        },
+        {
+         "label": "RoNW (FY2024)",
+         "value": "70.51"
+        }
+       ],
+       "valuation_multiples": [],
+       "sector_kpis": []
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": []
+    }
+   }
+  }
+ },
+ {
+  "ipo": "Oravel Stays Limited",
+  "collection": "v2_Oravel Stays Limited",
+  "sets": {
+   "c_short": {
+    "years": 3,
+    "filled": 3,
+    "grounded": 3,
+    "cells": {
+     "FY2026.pat": {
+      "value": "₹9,941.84 M",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹2,448.22 M",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹2,295.79 M",
+      "in_context": true
+     }
+    },
+    "chars": 69019,
+    "siblings_added": 0,
+    "seconds": 5.4,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": null,
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹9,941.84 M",
+        "pat_margin_pct": null,
+        "eps": null,
+        "cfo": null
+       },
+       {
+        "year": "FY2025",
+        "revenue": null,
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹2,448.22 M",
+        "pat_margin_pct": null,
+        "eps": null,
+        "cfo": null
+       },
+       {
+        "year": "FY2024",
+        "revenue": null,
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹2,295.79 M",
+        "pat_margin_pct": null,
+        "eps": null,
+        "cfo": null
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [],
+       "return_ratios": [],
+       "valuation_multiples": [],
+       "sector_kpis": [
+        {
+         "label": "Gross Profit (% of GBV) for Fiscal 2026",
+         "value": "18.57%"
+        }
+       ]
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": []
+    }
+   },
+   "d_siblings": {
+    "years": 3,
+    "filled": 6,
+    "grounded": 3,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹93,399.84 M",
+      "in_context": false
+     },
+     "FY2026.pat": {
+      "value": "₹9,941.84 M",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹62,572.38 M",
+      "in_context": false
+     },
+     "FY2025.pat": {
+      "value": "₹2,448.22 M",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹54,827.89 M",
+      "in_context": false
+     },
+     "FY2024.pat": {
+      "value": "₹2,295.79 M",
+      "in_context": true
+     }
+    },
+    "chars": 80625,
+    "siblings_added": 42,
+    "seconds": 5.0,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹93,399.84 M",
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹9,941.84 M",
+        "pat_margin_pct": null,
+        "eps": null,
+        "cfo": null
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹62,572.38 M",
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹2,448.22 M",
+        "pat_margin_pct": null,
+        "eps": null,
+        "cfo": null
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹54,827.89 M",
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹2,295.79 M",
+        "pat_margin_pct": null,
+        "eps": null,
+        "cfo": null
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [],
+       "return_ratios": [],
+       "valuation_multiples": [],
+       "sector_kpis": []
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": []
+    }
+   },
+   "f_table_sib": {
+    "years": 3,
+    "filled": 3,
+    "grounded": 3,
+    "cells": {
+     "FY2026.pat": {
+      "value": "₹9,941.84 M",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹2,448.22 M",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹2,295.79 M",
+      "in_context": true
+     }
+    },
+    "chars": 69019,
+    "siblings_added": 0,
+    "seconds": 4.7,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": null,
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹9,941.84 M",
+        "pat_margin_pct": null,
+        "eps": null,
+        "cfo": null
+       },
+       {
+        "year": "FY2025",
+        "revenue": null,
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹2,448.22 M",
+        "pat_margin_pct": null,
+        "eps": null,
+        "cfo": null
+       },
+       {
+        "year": "FY2024",
+        "revenue": null,
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹2,295.79 M",
+        "pat_margin_pct": null,
+        "eps": null,
+        "cfo": null
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [],
+       "return_ratios": [],
+       "valuation_multiples": [],
+       "sector_kpis": [
+        {
+         "label": "Gross Profit (% of GBV) for Fiscal 2026",
+         "value": "18.57%"
+        }
+       ]
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": []
+    }
+   }
+  }
+ },
+ {
+  "ipo": "APPL Containers Limited",
+  "collection": "v2_APPL Containers Limited",
+  "sets": {
+   "c_short": {
+    "years": 3,
+    "filled": 10,
+    "grounded": 9,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹11,757.24 Lakhs",
+      "in_context": false
+     },
+     "FY2026.ebitda": {
+      "value": "₹2,276.99 Lakhs",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹1,573.92 Lakhs",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹1,431.96 Lakhs",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹32,581.96 Lakhs",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹5,191.53 Lakhs",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹6,159.84 Lakhs",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹24,394.14 Lakhs",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹2,619.48 Lakhs",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹2,673.03 Lakhs",
+      "in_context": true
+     }
+    },
+    "chars": 91618,
+    "siblings_added": 0,
+    "seconds": 6.4,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹11,757.24 Lakhs",
+        "ebitda": "₹2,276.99 Lakhs",
+        "ebitda_margin_pct": 19.37,
+        "pat": "₹1,573.92 Lakhs",
+        "pat_margin_pct": 12.98,
+        "eps": 11.74,
+        "cfo": "₹1,431.96 Lakhs"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹32,581.96 Lakhs",
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹5,191.53 Lakhs",
+        "pat_margin_pct": null,
+        "eps": 41.53,
+        "cfo": "₹6,159.84 Lakhs"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹24,394.14 Lakhs",
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹2,619.48 Lakhs",
+        "pat_margin_pct": null,
+        "eps": 20.96,
+        "cfo": "₹2,673.03 Lakhs"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Net Worth",
+         "value": "₹9,347.79 Lakhs"
+        },
+        {
+         "label": "Total Borrowings",
+         "value": "₹2,207.30 Lakhs"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW (%)",
+         "value": "16.84"
+        }
+       ],
+       "valuation_multiples": [],
+       "sector_kpis": []
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": [
+      {
+       "name": "Jupiter Wagons Limited",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": 5.6
+      },
+      {
+       "name": "Kalyani Cast-Tech Limited",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": 11.25
+      },
+      {
+       "name": "DCM Containers & Engineering Pvt. Ltd.",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": 1.3
+      }
+     ]
+    }
+   },
+   "d_siblings": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 12,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹11,756.38 Lakhs",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹2,276.99 Lakhs",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹1,573.92 Lakhs",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹1,431.96 Lakhs",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹32,581.96 Lakhs",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹7,154.39 Lakhs",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹5,191.53 Lakhs",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹6,159.84 Lakhs",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹24,394.14 Lakhs",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹3,988.28 Lakhs",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹2,619.48 Lakhs",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹2,673.03 Lakhs",
+      "in_context": true
+     }
+    },
+    "chars": 184645,
+    "siblings_added": 86,
+    "seconds": 6.0,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹11,756.38 Lakhs",
+        "ebitda": "₹2,276.99 Lakhs",
+        "ebitda_margin_pct": 19.37,
+        "pat": "₹1,573.92 Lakhs",
+        "pat_margin_pct": 12.98,
+        "eps": 11.74,
+        "cfo": "₹1,431.96 Lakhs"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹32,581.96 Lakhs",
+        "ebitda": "₹7,154.39 Lakhs",
+        "ebitda_margin_pct": 21.96,
+        "pat": "₹5,191.53 Lakhs",
+        "pat_margin_pct": 15.78,
+        "eps": 41.53,
+        "cfo": "₹6,159.84 Lakhs"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹24,394.14 Lakhs",
+        "ebitda": "₹3,988.28 Lakhs",
+        "ebitda_margin_pct": 16.35,
+        "pat": "₹2,619.48 Lakhs",
+        "pat_margin_pct": 10.7,
+        "eps": 20.96,
+        "cfo": "₹2,673.03 Lakhs"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Net Worth",
+         "value": "₹9,347.79 Lakhs"
+        },
+        {
+         "label": "Net Debt/Equity",
+         "value": "0.26"
+        },
+        {
+         "label": "NAV per Equity Share",
+         "value": "₹69.74"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW",
+         "value": "16.84%"
+        },
+        {
+         "label": "RoCE",
+         "value": "17.77%"
+        }
+       ],
+       "valuation_multiples": [],
+       "sector_kpis": [
+        {
+         "label": "Containers Sold",
+         "value": "3,037 TEUs"
+        }
+       ]
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": [
+      {
+       "name": "Jupiter Wagons Limited",
+       "pe": 48.64,
+       "revenue": "₹2,91,570.31 Lakhs",
+       "pat_margin_pct": 5.6
+      },
+      {
+       "name": "Kalyani Cast-Tech Limited",
+       "pe": 40.94,
+       "revenue": "₹14,994.97 Lakhs",
+       "pat_margin_pct": 11.25
+      }
+     ]
+    }
+   },
+   "f_table_sib": {
+    "years": 3,
+    "filled": 10,
+    "grounded": 10,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹11,756.38 Lakhs",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹2,276.99 Lakhs",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹1,573.92 Lakhs",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹1,431.96 Lakhs",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹32,581.96 Lakhs",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹5,191.53 Lakhs",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹6,159.84 Lakhs",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹24,394.14 Lakhs",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹2,619.48 Lakhs",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹2,673.03 Lakhs",
+      "in_context": true
+     }
+    },
+    "chars": 173990,
+    "siblings_added": 55,
+    "seconds": 6.5,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹11,756.38 Lakhs",
+        "ebitda": "₹2,276.99 Lakhs",
+        "ebitda_margin_pct": 19.37,
+        "pat": "₹1,573.92 Lakhs",
+        "pat_margin_pct": 12.98,
+        "eps": 11.74,
+        "cfo": "₹1,431.96 Lakhs"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹32,581.96 Lakhs",
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹5,191.53 Lakhs",
+        "pat_margin_pct": null,
+        "eps": 41.53,
+        "cfo": "₹6,159.84 Lakhs"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹24,394.14 Lakhs",
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹2,619.48 Lakhs",
+        "pat_margin_pct": null,
+        "eps": 20.96,
+        "cfo": "₹2,673.03 Lakhs"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Net Worth",
+         "value": "₹9,347.79 Lakhs"
+        },
+        {
+         "label": "Total Borrowings",
+         "value": "₹2,422.10 Lakhs"
+        },
+        {
+         "label": "NAV per Equity Share",
+         "value": "₹69.74"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW (%)",
+         "value": "16.84"
+        },
+        {
+         "label": "RoCE (%)",
+         "value": "17.77"
+        }
+       ],
+       "valuation_multiples": [],
+       "sector_kpis": [
+        {
+         "label": "Net Fixed Asset Turnover",
+         "value": "1.97"
+        },
+        {
+         "label": "Net Working Capital Days",
+         "value": "132"
+        },
+        {
+         "label": "Debt/Equity",
+         "value": "0.26"
+        }
+       ]
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": [
+      {
+       "name": "Jupiter Wagons Limited",
+       "pe": null,
+       "revenue": "₹2,91,570.31 Lakhs",
+       "pat_margin_pct": 5.6
+      },
+      {
+       "name": "Kalyani Cast-Tech Limited",
+       "pe": null,
+       "revenue": "₹14,994.97 Lakhs",
+       "pat_margin_pct": 11.25
+      },
+      {
+       "name": "DCM Containers & Engineering Pvt. Ltd.",
+       "pe": null,
+       "revenue": "₹5,685.98 Lakhs",
+       "pat_margin_pct": 1.3
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "ipo": "Lalbaba Engineering Limited",
+  "collection": "v2_Lalbaba Engineering Limited",
+  "sets": {
+   "c_short": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 12,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹10,937.25 M",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹1,503.40 M",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹713.56 M",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹527.42 M",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹7,716.07 M",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹974.79 M",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹424.42 M",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹136.72 M",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹5,995.01 M",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹718.41 M",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹266.08 M",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹62.10 M",
+      "in_context": true
+     }
+    },
+    "chars": 95574,
+    "siblings_added": 0,
+    "seconds": 6.2,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹10,937.25 M",
+        "ebitda": "₹1,503.40 M",
+        "ebitda_margin_pct": 13.75,
+        "pat": "₹713.56 M",
+        "pat_margin_pct": 6.5,
+        "eps": 5.8,
+        "cfo": "₹527.42 M"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹7,716.07 M",
+        "ebitda": "₹974.79 M",
+        "ebitda_margin_pct": 12.63,
+        "pat": "₹424.42 M",
+        "pat_margin_pct": 5.49,
+        "eps": 4.35,
+        "cfo": "₹136.72 M"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹5,995.01 M",
+        "ebitda": "₹718.41 M",
+        "ebitda_margin_pct": 11.98,
+        "pat": "₹266.08 M",
+        "pat_margin_pct": 4.43,
+        "eps": null,
+        "cfo": "₹62.10 M"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Total Borrowings (As at June 30, 2026)",
+         "value": "₹3,427.63 M"
+        },
+        {
+         "label": "Total Equity (As at June 30, 2026)",
+         "value": "₹2,704.63 M"
+        },
+        {
+         "label": "Net Asset Value (NAV) per share (As at June 30, 2026)",
+         "value": "₹24.83"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW (FY2026)",
+         "value": "28.07%"
+        },
+        {
+         "label": "RoNW (FY2025)",
+         "value": "25.32%"
+        },
+        {
+         "label": "RoNW (FY2024)",
+         "value": "24.27%"
+        },
+        {
+         "label": "Weighted Average RoNW",
+         "value": "26.52%"
+        }
+       ],
+       "valuation_multiples": [],
+       "sector_kpis": [
+        {
+         "label": "Gross Fixed Asset Turnover Ratio",
+         "value": "4.70x"
+        }
+       ]
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": []
+    }
+   },
+   "d_siblings": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 12,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹10,937.25 M",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹1,503.40 M",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹713.56 M",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹527.42 M",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹7,716.07 M",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹974.79 M",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹424.42 M",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹136.72 M",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹5,995.01 M",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹718.41 M",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹266.08 M",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹62.10 M",
+      "in_context": true
+     }
+    },
+    "chars": 247979,
+    "siblings_added": 114,
+    "seconds": 7.0,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹10,937.25 M",
+        "ebitda": "₹1,503.40 M",
+        "ebitda_margin_pct": 13.75,
+        "pat": "₹713.56 M",
+        "pat_margin_pct": 6.5,
+        "eps": 5.8,
+        "cfo": "₹527.42 M"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹7,716.07 M",
+        "ebitda": "₹974.79 M",
+        "ebitda_margin_pct": 12.63,
+        "pat": "₹424.42 M",
+        "pat_margin_pct": 5.49,
+        "eps": 4.35,
+        "cfo": "₹136.72 M"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹5,995.01 M",
+        "ebitda": "₹718.41 M",
+        "ebitda_margin_pct": 11.98,
+        "pat": "₹266.08 M",
+        "pat_margin_pct": 4.43,
+        "eps": 2.9,
+        "cfo": "₹62.10 M"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Total Borrowings",
+         "value": "₹3,427.63 M"
+        },
+        {
+         "label": "Total Equity",
+         "value": "₹2,704.63 M"
+        },
+        {
+         "label": "Net Worth",
+         "value": "₹2,704.63 M"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW (FY2026)",
+         "value": "28.07%"
+        },
+        {
+         "label": "RoCE (FY2026)",
+         "value": "24.79%"
+        }
+       ],
+       "valuation_multiples": [],
+       "sector_kpis": [
+        {
+         "label": "Gross Profit Margin (FY2026)",
+         "value": "36.96%"
+        },
+        {
+         "label": "Net Debt to Equity (FY2026)",
+         "value": "1.44x"
+        },
+        {
+         "label": "Cash Conversion Cycle (FY2026)",
+         "value": "77 Days"
+        }
+       ]
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": [
+      {
+       "name": "Titagarh Rail Systems Limited",
+       "pe": null,
+       "revenue": "₹31,858.20 M",
+       "pat_margin_pct": 3.8
+      },
+      {
+       "name": "Texmaco Rail & Engineering Limited",
+       "pe": null,
+       "revenue": "₹43,772.66 M",
+       "pat_margin_pct": 4.39
+      },
+      {
+       "name": "Jupiter Wagons Limited",
+       "pe": null,
+       "revenue": "₹29,157.03 M",
+       "pat_margin_pct": 5.7
+      },
+      {
+       "name": "Frontier Springs Limited",
+       "pe": null,
+       "revenue": "₹3,220.61 M",
+       "pat_margin_pct": 18.97
+      },
+      {
+       "name": "Venus Pipes & Tubes Limited",
+       "pe": null,
+       "revenue": "₹11,668.48 M",
+       "pat_margin_pct": 8.7
+      },
+      {
+       "name": "Tube Investments of India Limited",
+       "pe": null,
+       "revenue": "₹228,474.30 M",
+       "pat_margin_pct": 4.81
+      },
+      {
+       "name": "Good Luck India Limited",
+       "pe": null,
+       "revenue": "₹41,002.83 M",
+       "pat_margin_pct": 4.43
+      }
+     ]
+    }
+   },
+   "f_table_sib": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 12,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹10,937.25 M",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹1,503.40 M",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹713.56 M",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹527.42 M",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹7,716.07 M",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹974.79 M",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹424.42 M",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹136.72 M",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹5,995.01 M",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹718.41 M",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹266.08 M",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹62.10 M",
+      "in_context": true
+     }
+    },
+    "chars": 219298,
+    "siblings_added": 72,
+    "seconds": 6.2,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹10,937.25 M",
+        "ebitda": "₹1,503.40 M",
+        "ebitda_margin_pct": 13.75,
+        "pat": "₹713.56 M",
+        "pat_margin_pct": 6.5,
+        "eps": 5.8,
+        "cfo": "₹527.42 M"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹7,716.07 M",
+        "ebitda": "₹974.79 M",
+        "ebitda_margin_pct": 12.63,
+        "pat": "₹424.42 M",
+        "pat_margin_pct": 5.49,
+        "eps": 4.35,
+        "cfo": "₹136.72 M"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹5,995.01 M",
+        "ebitda": "₹718.41 M",
+        "ebitda_margin_pct": 11.98,
+        "pat": "₹266.08 M",
+        "pat_margin_pct": 4.43,
+        "eps": null,
+        "cfo": "₹62.10 M"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Total Borrowings (June 30, 2026)",
+         "value": "₹3,427.63 M"
+        },
+        {
+         "label": "Total Equity (June 30, 2026)",
+         "value": "₹2,704.63 M"
+        },
+        {
+         "label": "Net Asset Value per Share (June 30, 2026)",
+         "value": "₹24.83"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW (FY2026)",
+         "value": "28.07%"
+        },
+        {
+         "label": "RoNW (FY2025)",
+         "value": "25.32%"
+        },
+        {
+         "label": "RoNW (FY2024)",
+         "value": "24.27%"
+        },
+        {
+         "label": "RoCE (FY2025)",
+         "value": "21.01%"
+        }
+       ],
+       "valuation_multiples": [],
+       "sector_kpis": [
+        {
+         "label": "Gross Profit Margin (FY2025)",
+         "value": "38.58%"
+        },
+        {
+         "label": "Gross Profit Margin (FY2024)",
+         "value": "39.73%"
+        }
+       ]
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": []
+    }
+   }
+  }
+ },
+ {
+  "ipo": "Carlsberg India Limited",
+  "collection": "v2_Carlsberg India Limited",
+  "sets": {
+   "c_short": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 10,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹87,087.90 M",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹8,132.46 M",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹5,345.07 M",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹3,011.53 M",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹89,064.95 M",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹6,825.46 M",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹4,379.43 M",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹4,820.55 M",
+      "in_context": false
+     },
+     "FY2024.revenue": {
+      "value": "₹79,424.91 M",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹5,018.90 M",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹3,210.25 M",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹1,670.53 M",
+      "in_context": false
+     }
+    },
+    "chars": 97524,
+    "siblings_added": 0,
+    "seconds": 7.7,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹87,087.90 M",
+        "ebitda": "₹8,132.46 M",
+        "ebitda_margin_pct": 20.9,
+        "pat": "₹5,345.07 M",
+        "pat_margin_pct": 13.73,
+        "eps": 9.28,
+        "cfo": "₹3,011.53 M"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹89,064.95 M",
+        "ebitda": "₹6,825.46 M",
+        "ebitda_margin_pct": 19.85,
+        "pat": "₹4,379.43 M",
+        "pat_margin_pct": 12.74,
+        "eps": 7.6,
+        "cfo": "₹4,820.55 M"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹79,424.91 M",
+        "ebitda": "₹5,018.90 M",
+        "ebitda_margin_pct": 16.94,
+        "pat": "₹3,210.25 M",
+        "pat_margin_pct": 10.84,
+        "eps": 5.57,
+        "cfo": "₹1,670.53 M"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Net Worth",
+         "value": "₹21,493.13 M"
+        },
+        {
+         "label": "Total Debt",
+         "value": "₹181.11 M"
+        },
+        {
+         "label": "Adjusted Net Debt",
+         "value": "₹-830.05 M"
+        },
+        {
+         "label": "Net Asset Value per Equity Share",
+         "value": "₹37.31"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "Return on Net Worth (RoNW)",
+         "value": "24.87%"
+        }
+       ],
+       "valuation_multiples": [],
+       "sector_kpis": [
+        {
+         "label": "Net Revenue FY2026",
+         "value": "₹38,919.56 M"
+        }
+       ]
+      },
+      "ipo_structure": "Book Built Issue of Equity Shares of Face Value ₹1 each",
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": [
+      {
+       "name": "United Breweries Limited",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": 4.47
+      },
+      {
+       "name": "United Spirits Limited",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Radico Khaitan Limited",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Allied Blenders and Distillers Limited",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      }
+     ]
+    }
+   },
+   "d_siblings": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 12,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹87,087.90 M",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹8,132.46 M",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹5,345.07 M",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹3,011.53 M",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹89,064.95 M",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹6,825.46 M",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹4,379.43 M",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹4,820.55 M",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹79,424.91 M",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹5,018.90 M",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹3,210.25 M",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹1,670.53 M",
+      "in_context": true
+     }
+    },
+    "chars": 243850,
+    "siblings_added": 107,
+    "seconds": 6.7,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹87,087.90 M",
+        "ebitda": "₹8,132.46 M",
+        "ebitda_margin_pct": 20.9,
+        "pat": "₹5,345.07 M",
+        "pat_margin_pct": 13.73,
+        "eps": 9.28,
+        "cfo": "₹3,011.53 M"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹89,064.95 M",
+        "ebitda": "₹6,825.46 M",
+        "ebitda_margin_pct": 19.85,
+        "pat": "₹4,379.43 M",
+        "pat_margin_pct": 12.74,
+        "eps": 7.6,
+        "cfo": "₹4,820.55 M"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹79,424.91 M",
+        "ebitda": "₹5,018.90 M",
+        "ebitda_margin_pct": 16.94,
+        "pat": "₹3,210.25 M",
+        "pat_margin_pct": 10.84,
+        "eps": 5.57,
+        "cfo": "₹1,670.53 M"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Net Worth",
+         "value": "₹21,493.13 M"
+        },
+        {
+         "label": "Total Debt",
+         "value": "₹181.11 M"
+        },
+        {
+         "label": "Adjusted Net Debt",
+         "value": "-₹830.05 M"
+        },
+        {
+         "label": "Total Equity",
+         "value": "₹22,258.19 M"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW (%)",
+         "value": "24.87"
+        },
+        {
+         "label": "Adjusted ROCE (%)",
+         "value": "61.70"
+        }
+       ],
+       "valuation_multiples": [],
+       "sector_kpis": [
+        {
+         "label": "Sales Volume (kHL)",
+         "value": "6,374.86"
+        },
+        {
+         "label": "Sales Volume (Million Cases)",
+         "value": "71.20"
+        },
+        {
+         "label": "Gross Profit Margin (%)",
+         "value": "50.03"
+        },
+        {
+         "label": "Realisation per HL (₹)",
+         "value": "6,011.15"
+        }
+       ]
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": [
+      {
+       "name": "United Breweries Limited",
+       "pe": null,
+       "revenue": "₹92,399.40 M",
+       "pat_margin_pct": 4.47
+      },
+      {
+       "name": "United Spirits Limited",
+       "pe": null,
+       "revenue": "₹124,670.00 M",
+       "pat_margin_pct": 14.74
+      },
+      {
+       "name": "Allied Blenders and Distillers Limited",
+       "pe": null,
+       "revenue": "₹39,227.78 M",
+       "pat_margin_pct": 5.61
+      }
+     ]
+    }
+   },
+   "f_table_sib": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 12,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹87,087.90 M",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹8,132.46 M",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹5,345.07 M",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹3,011.53 M",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹89,064.95 M",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹6,825.46 M",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹4,379.43 M",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹4,820.55 M",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹79,424.91 M",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹5,018.90 M",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹3,210.25 M",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹1,670.53 M",
+      "in_context": true
+     }
+    },
+    "chars": 225291,
+    "siblings_added": 84,
+    "seconds": 6.5,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹87,087.90 M",
+        "ebitda": "₹8,132.46 M",
+        "ebitda_margin_pct": 20.9,
+        "pat": "₹5,345.07 M",
+        "pat_margin_pct": 13.73,
+        "eps": 9.28,
+        "cfo": "₹3,011.53 M"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹89,064.95 M",
+        "ebitda": "₹6,825.46 M",
+        "ebitda_margin_pct": 19.85,
+        "pat": "₹4,379.43 M",
+        "pat_margin_pct": 12.74,
+        "eps": 7.6,
+        "cfo": "₹4,820.55 M"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹79,424.91 M",
+        "ebitda": "₹5,018.90 M",
+        "ebitda_margin_pct": 16.94,
+        "pat": "₹3,210.25 M",
+        "pat_margin_pct": 10.84,
+        "eps": 5.57,
+        "cfo": "₹1,670.53 M"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Net Worth",
+         "value": "₹21,493.13 M"
+        },
+        {
+         "label": "Total Debt",
+         "value": "₹181.11 M"
+        },
+        {
+         "label": "Adjusted Net Debt",
+         "value": "-₹830.05 M"
+        },
+        {
+         "label": "Total Equity",
+         "value": "₹22,258.19 M"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW (%)",
+         "value": "24.87"
+        },
+        {
+         "label": "Adjusted ROCE (%)",
+         "value": "61.70"
+        }
+       ],
+       "valuation_multiples": [],
+       "sector_kpis": [
+        {
+         "label": "Sales Volume (kHL)",
+         "value": "6,374.86"
+        },
+        {
+         "label": "Gross Profit Margin (%)",
+         "value": "50.03"
+        },
+        {
+         "label": "Realisation per HL (₹)",
+         "value": "6,011.15"
+        }
+       ]
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": [
+      {
+       "name": "United Breweries Limited",
+       "pe": null,
+       "revenue": "₹92,399.40 M",
+       "pat_margin_pct": 4.47
+      },
+      {
+       "name": "United Spirits Limited",
+       "pe": null,
+       "revenue": "₹124,670.00 M",
+       "pat_margin_pct": 14.74
+      },
+      {
+       "name": "Allied Blenders and Distillers Limited",
+       "pe": null,
+       "revenue": "₹39,227.78 M",
+       "pat_margin_pct": 5.61
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "ipo": "Ujin Pharma Limited",
+  "collection": "v2_Ujin Pharma Limited",
+  "sets": {
+   "c_short": {
+    "years": 3,
+    "filled": 9,
+    "grounded": 5,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹21,943.26 M",
+      "in_context": false
+     },
+     "FY2026.pat": {
+      "value": "₹142.92 M",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹-15.95 M",
+      "in_context": false
+     },
+     "FY2025.revenue": {
+      "value": "₹16,288.27 M",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹141.27 M",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹82.59 M",
+      "in_context": false
+     },
+     "FY2024.revenue": {
+      "value": "₹14,909.02 M",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹160.06 M",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹-0.45 M",
+      "in_context": false
+     }
+    },
+    "chars": 69565,
+    "siblings_added": 0,
+    "seconds": 6.2,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹21,943.26 M",
+        "ebitda": null,
+        "ebitda_margin_pct": 3.32,
+        "pat": "₹142.92 M",
+        "pat_margin_pct": null,
+        "eps": 429.66,
+        "cfo": "₹-15.95 M"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹16,288.27 M",
+        "ebitda": null,
+        "ebitda_margin_pct": 2.18,
+        "pat": "₹141.27 M",
+        "pat_margin_pct": null,
+        "eps": 139.15,
+        "cfo": "₹82.59 M"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹14,909.02 M",
+        "ebitda": null,
+        "ebitda_margin_pct": 1.99,
+        "pat": "₹160.06 M",
+        "pat_margin_pct": null,
+        "eps": 160.06,
+        "cfo": "₹-0.45 M"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Total Borrowings (As of June 30, 2026)",
+         "value": "₹2,993.55 M"
+        },
+        {
+         "label": "Secured Borrowings (As of June 30, 2026)",
+         "value": "₹2,483.57 M"
+        },
+        {
+         "label": "Unsecured Borrowings (As of June 30, 2026)",
+         "value": "₹509.98 M"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW (%) FY2026",
+         "value": "29.16"
+        },
+        {
+         "label": "RoNW (%) FY2025",
+         "value": "11.87"
+        },
+        {
+         "label": "RoNW (%) FY2024",
+         "value": "15.85"
+        },
+        {
+         "label": "Return on Equity (%) FY2026",
+         "value": "30.28"
+        },
+        {
+         "label": "Return on Equity (%) FY2025",
+         "value": "12.15"
+        },
+        {
+         "label": "Return on Equity (%) FY2024",
+         "value": "15.85"
+        }
+       ],
+       "valuation_multiples": [],
+       "sector_kpis": [
+        {
+         "label": "EBITDA Margin (%) FY2026",
+         "value": "3.32"
+        },
+        {
+         "label": "EBITDA Margin (%) FY2025",
+         "value": "2.18"
+        },
+        {
+         "label": "EBITDA Margin (%) FY2024",
+         "value": "1.99"
+        }
+       ]
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": [
+      {
+       "name": "Balaji Amines Limited",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Alkyl Amines Chemicals Limited",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Sanjay Chemicals (India) Pvt Ltd",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      }
+     ]
+    }
+   },
+   "d_siblings": {
+    "years": 3,
+    "filled": 8,
+    "grounded": 6,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹21,943.26 M",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹8,687.81 M",
+      "in_context": false
+     },
+     "FY2026.cfo": {
+      "value": "-₹251.53 M",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹16,288.27 M",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹7,783.75 M",
+      "in_context": false
+     },
+     "FY2025.cfo": {
+      "value": "₹367.78 M",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹14,909.02 M",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "-₹428.91 M",
+      "in_context": true
+     }
+    },
+    "chars": 118410,
+    "siblings_added": 66,
+    "seconds": 6.0,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹21,943.26 M",
+        "ebitda": null,
+        "ebitda_margin_pct": 3.32,
+        "pat": "₹8,687.81 M",
+        "pat_margin_pct": null,
+        "eps": 6.64,
+        "cfo": "-₹251.53 M"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹16,288.27 M",
+        "ebitda": null,
+        "ebitda_margin_pct": 2.18,
+        "pat": "₹7,783.75 M",
+        "pat_margin_pct": null,
+        "eps": 2.51,
+        "cfo": "₹367.78 M"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹14,909.02 M",
+        "ebitda": null,
+        "ebitda_margin_pct": 1.99,
+        "pat": null,
+        "pat_margin_pct": null,
+        "eps": 3.2,
+        "cfo": "-₹428.91 M"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Total Borrowings (As of June 30, 2026)",
+         "value": "₹2,993.55 M"
+        },
+        {
+         "label": "Secured Borrowings (As of June 30, 2026)",
+         "value": "₹2,483.57 M"
+        },
+        {
+         "label": "Unsecured Borrowings (As of June 30, 2026)",
+         "value": "₹509.98 M"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW (Fiscal 2026)",
+         "value": "29.16"
+        },
+        {
+         "label": "RoNW (Fiscal 2025)",
+         "value": "11.87"
+        },
+        {
+         "label": "RoNW (Fiscal 2024)",
+         "value": "15.85"
+        },
+        {
+         "label": "Return on Equity (Fiscal 2026)",
+         "value": "30.28"
+        },
+        {
+         "label": "Return on Equity (Fiscal 2025)",
+         "value": "12.15"
+        }
+       ],
+       "valuation_multiples": [],
+       "sector_kpis": [
+        {
+         "label": "Face Value",
+         "value": "₹10"
+        }
+       ]
+      },
+      "ipo_structure": "Book Built Issue of Equity Shares aggregating up to face value of ₹10 each.",
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": [
+      {
+       "name": "Balaji Amines Limited",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Alkyl Amines Chemicals Limited",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Sanjay Chemicals (India) Pvt Ltd",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      }
+     ]
+    }
+   },
+   "f_table_sib": {
+    "years": 3,
+    "filled": 8,
+    "grounded": 6,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹21,943.26 M",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹8,687.81 M",
+      "in_context": false
+     },
+     "FY2026.cfo": {
+      "value": "-₹251.53 M",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹16,288.27 M",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹7,783.75 M",
+      "in_context": false
+     },
+     "FY2025.cfo": {
+      "value": "₹367.78 M",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹14,909.02 M",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "-₹428.91 M",
+      "in_context": true
+     }
+    },
+    "chars": 110402,
+    "siblings_added": 25,
+    "seconds": 6.0,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹21,943.26 M",
+        "ebitda": null,
+        "ebitda_margin_pct": 3.32,
+        "pat": "₹8,687.81 M",
+        "pat_margin_pct": null,
+        "eps": 429.66,
+        "cfo": "-₹251.53 M"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹16,288.27 M",
+        "ebitda": null,
+        "ebitda_margin_pct": 2.18,
+        "pat": "₹7,783.75 M",
+        "pat_margin_pct": null,
+        "eps": 139.15,
+        "cfo": "₹367.78 M"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹14,909.02 M",
+        "ebitda": null,
+        "ebitda_margin_pct": 1.99,
+        "pat": null,
+        "pat_margin_pct": null,
+        "eps": 160.06,
+        "cfo": "-₹428.91 M"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Total Borrowings (as of June 30, 2026)",
+         "value": "₹2,993.55 M"
+        },
+        {
+         "label": "Secured Borrowings (as of June 30, 2026)",
+         "value": "₹2,483.57 M"
+        },
+        {
+         "label": "Unsecured Borrowings (as of June 30, 2026)",
+         "value": "₹509.98 M"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW (FY2026)",
+         "value": "29.16%"
+        },
+        {
+         "label": "RoNW (FY2025)",
+         "value": "11.87%"
+        },
+        {
+         "label": "RoNW (FY2024)",
+         "value": "15.85%"
+        },
+        {
+         "label": "Return on Equity (FY2026)",
+         "value": "30.28%"
+        },
+        {
+         "label": "Return on Equity (FY2025)",
+         "value": "12.15%"
+        },
+        {
+         "label": "Return on Equity (FY2024)",
+         "value": "15.85%"
+        }
+       ],
+       "valuation_multiples": [],
+       "sector_kpis": []
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": [
+      {
+       "name": "Balaji Amines Limited",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Alkyl Amines Chemicals Limited",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Sanjay Chemicals (India) Pvt Ltd",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "ipo": "Harit Industries Limited",
+  "collection": "v2_Harit Industries Limited",
+  "sets": {
+   "c_short": {
+    "years": 3,
+    "filled": 9,
+    "grounded": 9,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹14,010.58 Lakhs",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹1,410.01 Lakhs",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹946.25 Lakhs",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹12,884.24 Lakhs",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹1,217.43 Lakhs",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹1,652.77 Lakhs",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹11,825.69 Lakhs",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹734.70 Lakhs",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹827.33 Lakhs",
+      "in_context": true
+     }
+    },
+    "chars": 82662,
+    "siblings_added": 0,
+    "seconds": 6.1,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹14,010.58 Lakhs",
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹1,410.01 Lakhs",
+        "pat_margin_pct": 10.06,
+        "eps": 9.97,
+        "cfo": "₹946.25 Lakhs"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹12,884.24 Lakhs",
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹1,217.43 Lakhs",
+        "pat_margin_pct": 9.45,
+        "eps": 8.7,
+        "cfo": "₹1,652.77 Lakhs"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹11,825.69 Lakhs",
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹734.70 Lakhs",
+        "pat_margin_pct": 6.21,
+        "eps": 5.25,
+        "cfo": "₹827.33 Lakhs"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Total Net Worth",
+         "value": "₹6,367.70 Lakhs (FY2026)"
+        },
+        {
+         "label": "Total Borrowings",
+         "value": "₹8,277.54 Lakhs (August 31, 2026)"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW (FY2026)",
+         "value": "27.42"
+        },
+        {
+         "label": "RoNW (FY2025)",
+         "value": "36.79"
+        },
+        {
+         "label": "RoNW (FY2024)",
+         "value": "31.47"
+        }
+       ],
+       "valuation_multiples": [
+        {
+         "label": "P/E at Floor Price (FY2026)",
+         "value": "11.43"
+        },
+        {
+         "label": "P/E at Cap Price (FY2026)",
+         "value": "12.04"
+        }
+       ],
+       "sector_kpis": [
+        {
+         "label": "Debt to Equity (August 31, 2026)",
+         "value": "1.18"
+        }
+       ]
+      },
+      "ipo_structure": "Entire Issue constitutes fresh Equity Shares",
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": [
+      {
+       "name": "Orbit Exports Limited",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Himatsingka Seide Ltd. (India)",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Shree Karni Fabcom Limited",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      }
+     ]
+    }
+   },
+   "d_siblings": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 12,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹14,010.58 Lakhs",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹2,456.92 Lakhs",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹1,410.01 Lakhs",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹946.25 Lakhs",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹12,884.24 Lakhs",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹2,205.02 Lakhs",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹1,217.43 Lakhs",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹1,652.77 Lakhs",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹11,825.69 Lakhs",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹1,547.50 Lakhs",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹734.70 Lakhs",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹827.33 Lakhs",
+      "in_context": true
+     }
+    },
+    "chars": 201548,
+    "siblings_added": 126,
+    "seconds": 8.2,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹14,010.58 Lakhs",
+        "ebitda": "₹2,456.92 Lakhs",
+        "ebitda_margin_pct": 17.54,
+        "pat": "₹1,410.01 Lakhs",
+        "pat_margin_pct": 10.06,
+        "eps": 9.97,
+        "cfo": "₹946.25 Lakhs"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹12,884.24 Lakhs",
+        "ebitda": "₹2,205.02 Lakhs",
+        "ebitda_margin_pct": 17.11,
+        "pat": "₹1,217.43 Lakhs",
+        "pat_margin_pct": 9.45,
+        "eps": 8.7,
+        "cfo": "₹1,652.77 Lakhs"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹11,825.69 Lakhs",
+        "ebitda": "₹1,547.50 Lakhs",
+        "ebitda_margin_pct": 13.09,
+        "pat": "₹734.70 Lakhs",
+        "pat_margin_pct": 6.21,
+        "eps": 5.25,
+        "cfo": "₹827.33 Lakhs"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Equity Share Capital",
+         "value": "₹1,483.20 Lakhs"
+        },
+        {
+         "label": "Reserves & Surplus",
+         "value": "₹3,927.70 Lakhs"
+        },
+        {
+         "label": "Securities Premium Account",
+         "value": "₹956.80 Lakhs"
+        },
+        {
+         "label": "Total Net Worth",
+         "value": "₹6,367.70 Lakhs"
+        },
+        {
+         "label": "Total Borrowings",
+         "value": "₹7,970.96 Lakhs"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "Return on Equity (RoNW)",
+         "value": "27.42%"
+        },
+        {
+         "label": "Return on Capital Employed (RoCE)",
+         "value": "16.73%"
+        }
+       ],
+       "valuation_multiples": [
+        {
+         "label": "P/E at Floor Price",
+         "value": "11.43"
+        },
+        {
+         "label": "P/E at Cap Price",
+         "value": "12.04"
+        }
+       ],
+       "sector_kpis": [
+        {
+         "label": "NAV per equity share",
+         "value": "₹42.93"
+        },
+        {
+         "label": "Debt to Equity Ratio",
+         "value": "1.25 times"
+        }
+       ]
+      },
+      "ipo_structure": "Fresh Issue aggregating to entire Issue size",
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": [
+      {
+       "name": "Orbit Exports Limited",
+       "pe": 21.11,
+       "revenue": "₹23,095.80 Lakhs",
+       "pat_margin_pct": 14.12
+      },
+      {
+       "name": "Himatsingka Seide Ltd. (India)",
+       "pe": null,
+       "revenue": "₹2,51,509.31 Lakhs",
+       "pat_margin_pct": 2.46
+      },
+      {
+       "name": "Shree Karni Fabcom Limited",
+       "pe": null,
+       "revenue": "₹20,354.41 Lakhs",
+       "pat_margin_pct": 7.51
+      }
+     ]
+    }
+   },
+   "f_table_sib": {
+    "years": 3,
+    "filled": 9,
+    "grounded": 9,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹14,010.58 Lakhs",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹1,410.01 Lakhs",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹946.25 Lakhs",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹12,884.24 Lakhs",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹1,217.43 Lakhs",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹1,652.77 Lakhs",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹11,825.69 Lakhs",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹734.70 Lakhs",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹827.33 Lakhs",
+      "in_context": true
+     }
+    },
+    "chars": 150276,
+    "siblings_added": 44,
+    "seconds": 6.2,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹14,010.58 Lakhs",
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹1,410.01 Lakhs",
+        "pat_margin_pct": 10.06,
+        "eps": 9.97,
+        "cfo": "₹946.25 Lakhs"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹12,884.24 Lakhs",
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹1,217.43 Lakhs",
+        "pat_margin_pct": 9.45,
+        "eps": 8.7,
+        "cfo": "₹1,652.77 Lakhs"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹11,825.69 Lakhs",
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹734.70 Lakhs",
+        "pat_margin_pct": 6.21,
+        "eps": 5.25,
+        "cfo": "₹827.33 Lakhs"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Total Net Worth (FY2026)",
+         "value": "₹6,367.70 Lakhs"
+        },
+        {
+         "label": "Total Net Worth (FY2025)",
+         "value": "₹3,917.69 Lakhs"
+        },
+        {
+         "label": "Total Net Worth (FY2024)",
+         "value": "₹2,700.26 Lakhs"
+        },
+        {
+         "label": "Total Borrowings (Pre-Issue August 31, 2026)",
+         "value": "₹8,277.54 Lakhs"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW (FY2026)",
+         "value": "27.42"
+        },
+        {
+         "label": "RoNW (FY2025)",
+         "value": "36.79"
+        },
+        {
+         "label": "RoNW (FY2024)",
+         "value": "31.47"
+        }
+       ],
+       "valuation_multiples": [
+        {
+         "label": "P/E at Floor Price (FY2026)",
+         "value": "11.43"
+        },
+        {
+         "label": "P/E at Cap Price (FY2026)",
+         "value": "12.04"
+        }
+       ],
+       "sector_kpis": [
+        {
+         "label": "Debt to Equity Ratio (August 31, 2026)",
+         "value": "1.18"
+        }
+       ]
+      },
+      "ipo_structure": "Fresh Issue of Equity Shares",
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": [
+      {
+       "name": "Orbit Exports Limited",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Himatsingka Seide Ltd. (India)",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      },
+      {
+       "name": "Shree Karni Fabcom Limited",
+       "pe": null,
+       "revenue": null,
+       "pat_margin_pct": null
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "ipo": "Eco Fuel Systems (India) Limited",
+  "collection": "v2_Eco Fuel Systems India Limited",
+  "sets": {
+   "c_short": {
+    "years": 3,
+    "filled": 9,
+    "grounded": 8,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹9,506.63 Lakhs",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹1,235.87 Lakhs",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹-1,354.91 Lakhs",
+      "in_context": false
+     },
+     "FY2025.revenue": {
+      "value": "₹8,102.62 Lakhs",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹1,226.12 Lakhs",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹647.18 Lakhs",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹7,572.38 Lakhs",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹736.10 Lakhs",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹189.90 Lakhs",
+      "in_context": true
+     }
+    },
+    "chars": 83042,
+    "siblings_added": 0,
+    "seconds": 6.0,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹9,506.63 Lakhs",
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹1,235.87 Lakhs",
+        "pat_margin_pct": null,
+        "eps": 7.85,
+        "cfo": "₹-1,354.91 Lakhs"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹8,102.62 Lakhs",
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹1,226.12 Lakhs",
+        "pat_margin_pct": null,
+        "eps": null,
+        "cfo": "₹647.18 Lakhs"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹7,572.38 Lakhs",
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹736.10 Lakhs",
+        "pat_margin_pct": null,
+        "eps": null,
+        "cfo": "₹189.90 Lakhs"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Total Borrowings",
+         "value": "₹1,815.40 Lakhs"
+        },
+        {
+         "label": "Total Equity",
+         "value": "₹9,108.26 Lakhs"
+        },
+        {
+         "label": "Net Asset Value per Equity Share",
+         "value": "₹53.02"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "Return on Net Worth (RoNW)",
+         "value": "14.80%"
+        }
+       ],
+       "valuation_multiples": [],
+       "sector_kpis": []
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": []
+    }
+   },
+   "d_siblings": {
+    "years": 3,
+    "filled": 12,
+    "grounded": 11,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹9,506.63 Lakhs",
+      "in_context": true
+     },
+     "FY2026.ebitda": {
+      "value": "₹1,708.20 Lakhs",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹1,235.87 Lakhs",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "₹-1,354.91 Lakhs",
+      "in_context": false
+     },
+     "FY2025.revenue": {
+      "value": "₹8,102.62 Lakhs",
+      "in_context": true
+     },
+     "FY2025.ebitda": {
+      "value": "₹1,671.91 Lakhs",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹1,226.12 Lakhs",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹647.18 Lakhs",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹7,572.38 Lakhs",
+      "in_context": true
+     },
+     "FY2024.ebitda": {
+      "value": "₹986.77 Lakhs",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹736.10 Lakhs",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹189.90 Lakhs",
+      "in_context": true
+     }
+    },
+    "chars": 153579,
+    "siblings_added": 78,
+    "seconds": 5.9,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹9,506.63 Lakhs",
+        "ebitda": "₹1,708.20 Lakhs",
+        "ebitda_margin_pct": 17.97,
+        "pat": "₹1,235.87 Lakhs",
+        "pat_margin_pct": 13.0,
+        "eps": 7.85,
+        "cfo": "₹-1,354.91 Lakhs"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹8,102.62 Lakhs",
+        "ebitda": "₹1,671.91 Lakhs",
+        "ebitda_margin_pct": 20.63,
+        "pat": "₹1,226.12 Lakhs",
+        "pat_margin_pct": 15.13,
+        "eps": 7.79,
+        "cfo": "₹647.18 Lakhs"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹7,572.38 Lakhs",
+        "ebitda": "₹986.77 Lakhs",
+        "ebitda_margin_pct": 13.03,
+        "pat": "₹736.10 Lakhs",
+        "pat_margin_pct": 9.72,
+        "eps": 4.67,
+        "cfo": "₹189.90 Lakhs"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Net Worth",
+         "value": "₹8,348.57 Lakhs"
+        },
+        {
+         "label": "Total Borrowings",
+         "value": "₹2,753.32 Lakhs"
+        },
+        {
+         "label": "Net Asset Value per Equity Share",
+         "value": "₹53.02"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "RoNW",
+         "value": "14.80%"
+        }
+       ],
+       "valuation_multiples": [],
+       "sector_kpis": []
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": []
+    }
+   },
+   "f_table_sib": {
+    "years": 3,
+    "filled": 9,
+    "grounded": 9,
+    "cells": {
+     "FY2026.revenue": {
+      "value": "₹9,506.63 Lakhs",
+      "in_context": true
+     },
+     "FY2026.pat": {
+      "value": "₹1,235.87 Lakhs",
+      "in_context": true
+     },
+     "FY2026.cfo": {
+      "value": "-₹1,354.91 Lakhs",
+      "in_context": true
+     },
+     "FY2025.revenue": {
+      "value": "₹8,102.62 Lakhs",
+      "in_context": true
+     },
+     "FY2025.pat": {
+      "value": "₹1,226.12 Lakhs",
+      "in_context": true
+     },
+     "FY2025.cfo": {
+      "value": "₹647.18 Lakhs",
+      "in_context": true
+     },
+     "FY2024.revenue": {
+      "value": "₹7,572.38 Lakhs",
+      "in_context": true
+     },
+     "FY2024.pat": {
+      "value": "₹736.10 Lakhs",
+      "in_context": true
+     },
+     "FY2024.cfo": {
+      "value": "₹189.90 Lakhs",
+      "in_context": true
+     }
+    },
+    "chars": 126533,
+    "siblings_added": 29,
+    "seconds": 5.7,
+    "error": null,
+    "empty_output": false,
+    "output": {
+     "financial_summary": {
+      "yearly_financials": [
+       {
+        "year": "FY2026",
+        "revenue": "₹9,506.63 Lakhs",
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹1,235.87 Lakhs",
+        "pat_margin_pct": null,
+        "eps": 7.85,
+        "cfo": "-₹1,354.91 Lakhs"
+       },
+       {
+        "year": "FY2025",
+        "revenue": "₹8,102.62 Lakhs",
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹1,226.12 Lakhs",
+        "pat_margin_pct": null,
+        "eps": 7.79,
+        "cfo": "₹647.18 Lakhs"
+       },
+       {
+        "year": "FY2024",
+        "revenue": "₹7,572.38 Lakhs",
+        "ebitda": null,
+        "ebitda_margin_pct": null,
+        "pat": "₹736.10 Lakhs",
+        "pat_margin_pct": null,
+        "eps": 4.67,
+        "cfo": "₹189.90 Lakhs"
+       }
+      ],
+      "key_metrics": {
+       "balance_sheet": [
+        {
+         "label": "Net Worth (Total Equity)",
+         "value": "₹8,348.57 Lakhs"
+        },
+        {
+         "label": "Total Borrowings",
+         "value": "₹2,885.15 Lakhs"
+        },
+        {
+         "label": "Net Asset Value (NAV) per Equity Share",
+         "value": "₹53.02"
+        }
+       ],
+       "return_ratios": [
+        {
+         "label": "Return on Net Worth (RoNW)",
+         "value": "14.80%"
+        }
+       ],
+       "valuation_multiples": [],
+       "sector_kpis": []
+      },
+      "ipo_structure": null,
+      "pre_ipo_placements": null
+     },
+     "peer_comparison": []
+    }
+   }
+  }
+ }
+]

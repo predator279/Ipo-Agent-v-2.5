@@ -1030,3 +1030,43 @@ Columns revenue..cfo = number of years where the figure is empty but in the RHP 
 - New queries: "Restated Consolidated Statement of Profit and Loss", "Revenue from operations Other income Total income", "Summary of Financial Information", "Restated Statement of Cash Flows", "Net cash from operating activities", "EBITDA reconciliation Profit before tax Finance costs Depreciation".
 - Hybrid search is not fully repeatable: the same queries gave slightly different context between runs (BLS b_today 59k-61k; Oravel revenue row found in c but not in e, though e adds to c).
 - Qdrant Cloud refuses a `metadata.page` filter without a payload index; the check reads each collection once and groups table chunks by page. Two Qdrant read timeouts on the first runs; the check now retries 3 times.
+
+### R-020b same-table siblings (set f, no LLM, 2026-12-19)
+
+Proposal from the side chat: fetch the other chunks of the same table (`table_id`, already on every table chunk in the pkl and in Qdrant, with `part`/`n_parts`) instead of every table chunk on the page. Re-run of `eval.financials_coverage` with set f added. Note: `b_today` now equals c, because the extractor's `FINANCIAL_QUERIES` already hold the 6 new queries (commit 8cb08ee).
+
+| Set | Revenue | EBITDA | PAT | CFO | Golden | Avg context chars |
+|---|---|---|---|---|---|---|
+| c_short | 11/13 | 9/13 | 12/13 | 9/13 | 46/62 | 90,354 |
+| d_siblings (same page) | 13/13 | 10/13 | 13/13 | 10/13 | 48/62 | 199,995 |
+| f_table_sib (same table) | 13/13 | 9/13 | 13/13 | 10/13 | 48/62 | 174,197 (-13% vs d) |
+
+- f keeps revenue and PAT 13/13 and the golden figures, loses one EBITDA row, and saves only 13% of d's context: the large multi-part tables (notes, long schedules) dominate, not the unrelated tables on a page (Carlsberg 225k, Lalbaba 222k under f).
+- No table spans two pages in Anjali (0 of 787), although the parser has code to keep one `table_id` across a page break.
+
+### R-020b neighbour parts (set g, no LLM, 2026-12-19)
+
+Set g: same `table_id`, only parts within ±2 of each retrieved part. Run with c and d side by side (`--sets=c_short,d_siblings,g_nbr2`, rows in `eval/runs/financials_coverage_c_short_d_siblings_g_nbr2.json`).
+
+| Set | Revenue | EBITDA | PAT | CFO | Golden | Avg context chars |
+|---|---|---|---|---|---|---|
+| c_short | 10/13 | 9/13 | 12/13 | 9/13 | 46/62 | 90,437 |
+| d_siblings (same page) | 12/13 | 10/13 | 13/13 | 10/13 | 48/62 | 199,253 |
+| g_nbr2 (same table, ±2 parts) | 12/13 | 9/13 | 12/13 | 10/13 | 48/62 | 132,630 (-33% vs d) |
+
+- g matches d on revenue, CFO and golden figures with a third less context; it misses Ujin's PAT row (one of the R-020a gaps) and one EBITDA row that d finds.
+- Oravel's revenue row was missed by every set in this run (found by c and d in earlier runs): run-to-run variation of the hybrid search, so differences of one IPO are within noise.
+
+### R-020b AI check: c vs d vs f (39 Gemini calls on key 2, 2026-12-19)
+
+`.venv\Scripts\python -m eval.financials_ai_check`: the production financials stage (`extract_financials_only`) on the 13 IPOs; each IPO searched once and the three contexts built from the same results. Siblings grouped from one read of each collection (no Qdrant change). Rows: `eval/runs/financials_ai_check-20261219T135008Z.json`. Nothing written to Supabase or the cache.
+
+| Set | Money cells filled (revenue/EBITDA/PAT/CFO) | In context | Not in context | Golden figures in output | Errors | Avg s | Avg chars |
+|---|---|---|---|---|---|---|---|
+| c_short | 135 | 126 | 9 | 21/62 | 0 | 6.5 | 89,459 |
+| d_siblings | 146 | 140 | 6 | 24/62 | 0 | 6.8 | 198,538 |
+| f_table_sib | 135 | 133 | 2 | 19/62 | 0 | 6.4 | 172,969 |
+
+- The ~200k context caused no errors, no empty outputs and +0.3 s per call. d fills the most cells (APPL, Harit, Eco Fuel complete; HGS 12/12) and finds the most golden figures. Golden denominators include offer and other non-financial items, so 62 is not reachable by this stage.
+- "Not in context" = the number does not appear in that set's context. Checked by hand for d: Oravel revenue 93,399.84 / 62,572.38 / 54,827.89 M is wrong (RHP p726: 93,579.84 / 62,528.31 / 53,887.89); Ujin PAT 8,687.81 / 7,783.75 M is wrong (also in f); Eco Fuel CFO -1,354.91 is a false alarm (the RHP writes (1,354.91)). c and f left Oravel revenue empty.
+- Anjali: all three sets extract revenue 6,155.13 / 4,725.00 / 2,231.87 M and CFO correctly.

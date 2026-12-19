@@ -3,7 +3,8 @@
   "b_today",
   "c_short",
   "d_siblings",
-  "e_stmt_sib"
+  "e_stmt_sib",
+  "f_table_sib"
  ],
  "ipos": [
   {
@@ -11,16 +12,16 @@
    "collection": "exp_hyb_BLS Polymers Limited",
    "sets": {
     "b_today": {
-     "chars": 61447,
+     "chars": 94903,
      "siblings_added": 0,
      "rows": {
       "revenue": true,
       "ebitda": true,
       "pat": true,
-      "cfo": false
+      "cfo": true
      },
      "golden": [
-      10,
+      11,
       12
      ],
      "golden_hits": [
@@ -33,11 +34,12 @@
       "BLSPOLY-13",
       "BLSPOLY-14",
       "BLSPOLY-15",
+      "BLSPOLY-16",
       "BLSPOLY-17"
      ]
     },
     "c_short": {
-     "chars": 96524,
+     "chars": 95357,
      "siblings_added": 0,
      "rows": {
       "revenue": true,
@@ -64,8 +66,8 @@
      ]
     },
     "d_siblings": {
-     "chars": 224793,
-     "siblings_added": 155,
+     "chars": 225595,
+     "siblings_added": 150,
      "rows": {
       "revenue": true,
       "ebitda": true,
@@ -91,8 +93,35 @@
      ]
     },
     "e_stmt_sib": {
-     "chars": 113285,
+     "chars": 111482,
      "siblings_added": 17,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     },
+     "golden": [
+      11,
+      12
+     ],
+     "golden_hits": [
+      "BLSPOLY-01",
+      "BLSPOLY-02",
+      "BLSPOLY-03",
+      "BLSPOLY-04",
+      "BLSPOLY-11",
+      "BLSPOLY-12",
+      "BLSPOLY-13",
+      "BLSPOLY-14",
+      "BLSPOLY-15",
+      "BLSPOLY-16",
+      "BLSPOLY-17"
+     ]
+    },
+    "f_table_sib": {
+     "chars": 170813,
+     "siblings_added": 49,
      "rows": {
       "revenue": true,
       "ebitda": true,
@@ -124,7 +153,7 @@
    "collection": "exp_hyb_Bombay Coated and Special Steels Limited",
    "sets": {
     "b_today": {
-     "chars": 69052,
+     "chars": 102303,
      "siblings_added": 0,
      "rows": {
       "revenue": true,
@@ -174,7 +203,7 @@
      ]
     },
     "d_siblings": {
-     "chars": 206929,
+     "chars": 207309,
      "siblings_added": 85,
      "rows": {
       "revenue": true,
@@ -199,8 +228,33 @@
      ]
     },
     "e_stmt_sib": {
-     "chars": 117486,
-     "siblings_added": 12,
+     "chars": 109377,
+     "siblings_added": 7,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": false
+     },
+     "golden": [
+      9,
+      13
+     ],
+     "golden_hits": [
+      "BCSSL-01",
+      "BCSSL-02",
+      "BCSSL-03",
+      "BCSSL-04",
+      "BCSSL-12",
+      "BCSSL-13",
+      "BCSSL-14",
+      "BCSSL-15",
+      "BCSSL-19"
+     ]
+    },
+    "f_table_sib": {
+     "chars": 195298,
+     "siblings_added": 64,
      "rows": {
       "revenue": true,
       "ebitda": true,
@@ -230,13 +284,13 @@
    "collection": "v2_Crystal Crop Protection Limited",
    "sets": {
     "b_today": {
-     "chars": 78049,
+     "chars": 103349,
      "siblings_added": 0,
      "rows": {
-      "revenue": false,
+      "revenue": true,
       "ebitda": true,
       "pat": true,
-      "cfo": false
+      "cfo": true
      },
      "golden": [
       6,
@@ -252,7 +306,7 @@
      ]
     },
     "c_short": {
-     "chars": 105114,
+     "chars": 107841,
      "siblings_added": 0,
      "rows": {
       "revenue": true,
@@ -274,8 +328,8 @@
      ]
     },
     "d_siblings": {
-     "chars": 311709,
-     "siblings_added": 194,
+     "chars": 312603,
+     "siblings_added": 193,
      "rows": {
       "revenue": true,
       "ebitda": true,
@@ -297,7 +351,7 @@
      ]
     },
     "e_stmt_sib": {
-     "chars": 119502,
+     "chars": 117025,
      "siblings_added": 10,
      "rows": {
       "revenue": true,
@@ -317,6 +371,29 @@
       "CRYSTALCP-05",
       "CRYSTALCP-11"
      ]
+    },
+    "f_table_sib": {
+     "chars": 272908,
+     "siblings_added": 89,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     },
+     "golden": [
+      7,
+      12
+     ],
+     "golden_hits": [
+      "CRYSTALCP-01",
+      "CRYSTALCP-02",
+      "CRYSTALCP-03",
+      "CRYSTALCP-04",
+      "CRYSTALCP-05",
+      "CRYSTALCP-11",
+      "CRYSTALCP-14"
+     ]
     }
    }
   },
@@ -325,13 +402,13 @@
    "collection": "exp_hyb_HGS India Limited",
    "sets": {
     "b_today": {
-     "chars": 47590,
+     "chars": 79582,
      "siblings_added": 0,
      "rows": {
       "revenue": true,
       "ebitda": true,
-      "pat": false,
-      "cfo": false
+      "pat": true,
+      "cfo": true
      },
      "golden": [
       10,
@@ -351,7 +428,7 @@
      ]
     },
     "c_short": {
-     "chars": 79608,
+     "chars": 81380,
      "siblings_added": 0,
      "rows": {
       "revenue": true,
@@ -403,8 +480,34 @@
      ]
     },
     "e_stmt_sib": {
-     "chars": 102619,
-     "siblings_added": 14,
+     "chars": 109591,
+     "siblings_added": 17,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     },
+     "golden": [
+      10,
+      13
+     ],
+     "golden_hits": [
+      "HGSINDIALT-01",
+      "HGSINDIALT-02",
+      "HGSINDIALT-03",
+      "HGSINDIALT-04",
+      "HGSINDIALT-05",
+      "HGSINDIALT-11",
+      "HGSINDIALT-12",
+      "HGSINDIALT-13",
+      "HGSINDIALT-15",
+      "HGSINDIALT-17"
+     ]
+    },
+    "f_table_sib": {
+     "chars": 178972,
+     "siblings_added": 61,
      "rows": {
       "revenue": true,
       "ebitda": true,
@@ -435,32 +538,6 @@
    "collection": "v2_Mahanadi Coalfields Limited",
    "sets": {
     "b_today": {
-     "chars": 70715,
-     "siblings_added": 0,
-     "rows": {
-      "revenue": true,
-      "ebitda": true,
-      "pat": true,
-      "cfo": false
-     },
-     "golden": [
-      10,
-      12
-     ],
-     "golden_hits": [
-      "MAHACOAL-01",
-      "MAHACOAL-02",
-      "MAHACOAL-03",
-      "MAHACOAL-04",
-      "MAHACOAL-05",
-      "MAHACOAL-11",
-      "MAHACOAL-12",
-      "MAHACOAL-13",
-      "MAHACOAL-16",
-      "MAHACOAL-17"
-     ]
-    },
-    "c_short": {
      "chars": 102645,
      "siblings_added": 0,
      "rows": {
@@ -486,8 +563,34 @@
       "MAHACOAL-17"
      ]
     },
+    "c_short": {
+     "chars": 103316,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     },
+     "golden": [
+      10,
+      12
+     ],
+     "golden_hits": [
+      "MAHACOAL-01",
+      "MAHACOAL-02",
+      "MAHACOAL-03",
+      "MAHACOAL-04",
+      "MAHACOAL-05",
+      "MAHACOAL-11",
+      "MAHACOAL-12",
+      "MAHACOAL-13",
+      "MAHACOAL-16",
+      "MAHACOAL-17"
+     ]
+    },
     "d_siblings": {
-     "chars": 244058,
+     "chars": 244729,
      "siblings_added": 109,
      "rows": {
       "revenue": true,
@@ -514,7 +617,7 @@
      ]
     },
     "e_stmt_sib": {
-     "chars": 132985,
+     "chars": 132661,
      "siblings_added": 18,
      "rows": {
       "revenue": true,
@@ -538,6 +641,33 @@
       "MAHACOAL-16",
       "MAHACOAL-17"
      ]
+    },
+    "f_table_sib": {
+     "chars": 234874,
+     "siblings_added": 92,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     },
+     "golden": [
+      11,
+      12
+     ],
+     "golden_hits": [
+      "MAHACOAL-01",
+      "MAHACOAL-02",
+      "MAHACOAL-03",
+      "MAHACOAL-04",
+      "MAHACOAL-05",
+      "MAHACOAL-11",
+      "MAHACOAL-12",
+      "MAHACOAL-13",
+      "MAHACOAL-14",
+      "MAHACOAL-16",
+      "MAHACOAL-17"
+     ]
     }
    }
   },
@@ -546,13 +676,13 @@
    "collection": "v2_Anjali Labtech Limited",
    "sets": {
     "b_today": {
-     "chars": 58616,
+     "chars": 88170,
      "siblings_added": 0,
      "rows": {
-      "revenue": false,
-      "ebitda": false,
+      "revenue": true,
+      "ebitda": true,
       "pat": true,
-      "cfo": false
+      "cfo": true
      }
     },
     "c_short": {
@@ -566,7 +696,7 @@
      }
     },
     "d_siblings": {
-     "chars": 180018,
+     "chars": 180198,
      "siblings_added": 91,
      "rows": {
       "revenue": true,
@@ -584,6 +714,16 @@
       "pat": true,
       "cfo": true
      }
+    },
+    "f_table_sib": {
+     "chars": 122514,
+     "siblings_added": 22,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     }
     }
    }
   },
@@ -592,7 +732,7 @@
    "collection": "v2_Oravel Stays Limited",
    "sets": {
     "b_today": {
-     "chars": 47146,
+     "chars": 69647,
      "siblings_added": 0,
      "rows": {
       "revenue": false,
@@ -602,7 +742,7 @@
      }
     },
     "c_short": {
-     "chars": 69303,
+     "chars": 70255,
      "siblings_added": 0,
      "rows": {
       "revenue": true,
@@ -612,7 +752,7 @@
      }
     },
     "d_siblings": {
-     "chars": 81998,
+     "chars": 82073,
      "siblings_added": 45,
      "rows": {
       "revenue": true,
@@ -622,10 +762,20 @@
      }
     },
     "e_stmt_sib": {
-     "chars": 70391,
+     "chars": 71343,
      "siblings_added": 2,
      "rows": {
       "revenue": false,
+      "ebitda": false,
+      "pat": true,
+      "cfo": false
+     }
+    },
+    "f_table_sib": {
+     "chars": 69303,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": true,
       "ebitda": false,
       "pat": true,
       "cfo": false
@@ -638,17 +788,17 @@
    "collection": "v2_APPL Containers Limited",
    "sets": {
     "b_today": {
-     "chars": 63280,
+     "chars": 91640,
      "siblings_added": 0,
      "rows": {
       "revenue": false,
       "ebitda": true,
       "pat": true,
-      "cfo": false
+      "cfo": true
      }
     },
     "c_short": {
-     "chars": 91974,
+     "chars": 91386,
      "siblings_added": 0,
      "rows": {
       "revenue": false,
@@ -658,7 +808,7 @@
      }
     },
     "d_siblings": {
-     "chars": 184840,
+     "chars": 186186,
      "siblings_added": 86,
      "rows": {
       "revenue": true,
@@ -668,10 +818,20 @@
      }
     },
     "e_stmt_sib": {
-     "chars": 99134,
+     "chars": 100480,
      "siblings_added": 6,
      "rows": {
       "revenue": false,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     }
+    },
+    "f_table_sib": {
+     "chars": 175066,
+     "siblings_added": 55,
+     "rows": {
+      "revenue": true,
       "ebitda": true,
       "pat": true,
       "cfo": true
@@ -684,17 +844,17 @@
    "collection": "v2_Lalbaba Engineering Limited",
    "sets": {
     "b_today": {
-     "chars": 65453,
+     "chars": 95399,
      "siblings_added": 0,
      "rows": {
-      "revenue": false,
-      "ebitda": false,
+      "revenue": true,
+      "ebitda": true,
       "pat": true,
-      "cfo": false
+      "cfo": true
      }
     },
     "c_short": {
-     "chars": 95144,
+     "chars": 96263,
      "siblings_added": 0,
      "rows": {
       "revenue": true,
@@ -704,8 +864,8 @@
      }
     },
     "d_siblings": {
-     "chars": 250469,
-     "siblings_added": 115,
+     "chars": 247979,
+     "siblings_added": 114,
      "rows": {
       "revenue": true,
       "ebitda": true,
@@ -714,8 +874,18 @@
      }
     },
     "e_stmt_sib": {
-     "chars": 130644,
+     "chars": 132478,
      "siblings_added": 22,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": true
+     }
+    },
+    "f_table_sib": {
+     "chars": 222936,
+     "siblings_added": 73,
      "rows": {
       "revenue": true,
       "ebitda": true,
@@ -730,10 +900,10 @@
    "collection": "v2_Carlsberg India Limited",
    "sets": {
     "b_today": {
-     "chars": 68549,
+     "chars": 97524,
      "siblings_added": 0,
      "rows": {
-      "revenue": false,
+      "revenue": true,
       "ebitda": true,
       "pat": true,
       "cfo": false
@@ -768,6 +938,16 @@
       "pat": true,
       "cfo": false
      }
+    },
+    "f_table_sib": {
+     "chars": 225291,
+     "siblings_added": 84,
+     "rows": {
+      "revenue": true,
+      "ebitda": true,
+      "pat": true,
+      "cfo": false
+     }
     }
    }
   },
@@ -776,17 +956,17 @@
    "collection": "v2_Ujin Pharma Limited",
    "sets": {
     "b_today": {
-     "chars": 46940,
+     "chars": 71962,
      "siblings_added": 0,
      "rows": {
       "revenue": true,
       "ebitda": false,
       "pat": false,
-      "cfo": false
+      "cfo": true
      }
     },
     "c_short": {
-     "chars": 69563,
+     "chars": 71399,
      "siblings_added": 0,
      "rows": {
       "revenue": true,
@@ -796,8 +976,8 @@
      }
     },
     "d_siblings": {
-     "chars": 119035,
-     "siblings_added": 62,
+     "chars": 117667,
+     "siblings_added": 64,
      "rows": {
       "revenue": true,
       "ebitda": false,
@@ -806,12 +986,22 @@
      }
     },
     "e_stmt_sib": {
-     "chars": 94175,
+     "chars": 96428,
      "siblings_added": 15,
      "rows": {
       "revenue": true,
       "ebitda": false,
       "pat": false,
+      "cfo": true
+     }
+    },
+    "f_table_sib": {
+     "chars": 111001,
+     "siblings_added": 25,
+     "rows": {
+      "revenue": true,
+      "ebitda": false,
+      "pat": true,
       "cfo": true
      }
     }
@@ -822,7 +1012,7 @@
    "collection": "v2_Harit Industries Limited",
    "sets": {
     "b_today": {
-     "chars": 59866,
+     "chars": 83540,
      "siblings_added": 0,
      "rows": {
       "revenue": false,
@@ -832,7 +1022,7 @@
      }
     },
     "c_short": {
-     "chars": 83540,
+     "chars": 82662,
      "siblings_added": 0,
      "rows": {
       "revenue": false,
@@ -860,6 +1050,16 @@
       "pat": true,
       "cfo": true
      }
+    },
+    "f_table_sib": {
+     "chars": 150276,
+     "siblings_added": 44,
+     "rows": {
+      "revenue": true,
+      "ebitda": false,
+      "pat": true,
+      "cfo": true
+     }
     }
    }
   },
@@ -868,16 +1068,6 @@
    "collection": "v2_Eco Fuel Systems India Limited",
    "sets": {
     "b_today": {
-     "chars": 55792,
-     "siblings_added": 0,
-     "rows": {
-      "revenue": true,
-      "ebitda": false,
-      "pat": true,
-      "cfo": false
-     }
-    },
-    "c_short": {
      "chars": 83737,
      "siblings_added": 0,
      "rows": {
@@ -887,9 +1077,19 @@
       "cfo": true
      }
     },
+    "c_short": {
+     "chars": 84548,
+     "siblings_added": 0,
+     "rows": {
+      "revenue": true,
+      "ebitda": false,
+      "pat": true,
+      "cfo": true
+     }
+    },
     "d_siblings": {
-     "chars": 161671,
-     "siblings_added": 86,
+     "chars": 155622,
+     "siblings_added": 84,
      "rows": {
       "revenue": true,
       "ebitda": false,
@@ -898,8 +1098,18 @@
      }
     },
     "e_stmt_sib": {
-     "chars": 97445,
+     "chars": 98216,
      "siblings_added": 13,
+     "rows": {
+      "revenue": true,
+      "ebitda": false,
+      "pat": true,
+      "cfo": true
+     }
+    },
+    "f_table_sib": {
+     "chars": 135313,
+     "siblings_added": 33,
      "rows": {
       "revenue": true,
       "ebitda": false,

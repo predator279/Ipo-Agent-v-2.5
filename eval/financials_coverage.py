@@ -13,6 +13,10 @@ Sets:
   b_today      today's FINANCIAL_QUERIES, k=8
   c_short      b + statement / cash-flow short queries, k=8
   d_siblings   c + every other table chunk of each retrieved table page
+  f_table_sib  c + the other chunks of each retrieved table (same `table_id`, which
+               the parser already stores on every table chunk), not the whole page
+  g_nbr2       c + neighbour parts: same `table_id`, parts within +-2 of each
+               retrieved part (a long table is not pulled in whole)
   e_stmt_sib   c + siblings only of retrieved statement tables (P&L, cash flow,
                summary financial information), by the chunk's own heading
 
@@ -29,6 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 K = 8
+NBR = 2   # g_nbr2: sibling parts within +-2 of a retrieved part
 
 NEW_QUERIES = (
     "Restated Consolidated Statement of Profit and Loss",
@@ -117,14 +122,20 @@ def _search_fns(collection):
                 for p in pts:
                     md = p.payload.get("metadata") or {}
                     if md.get("type") == "table":
-                        by_page.setdefault(md.get("page"), []).append(p.payload.get("page_content", ""))
+                        text = p.payload.get("page_content", "")
+                        by_page.setdefault(("page", md.get("page")), []).append(text)
+                        by_page.setdefault(("table", md.get("table_id")), []).append(text)
+                        by_page.setdefault(("tpart", md.get("table_id")), []).append((md.get("part") or 0, text))
                 if offset is None:
                     break
-        return by_page.get(page, [])
+        if page[0] == "nbr":             # ("nbr", table_id, part): parts within NBR of that part
+            _, tid, part = page
+            return [txt for pt, txt in by_page.get(("tpart", tid), []) if abs(pt - part) <= NBR]
+        return by_page.get(page, [])     # page is a ("page", n) or ("table", id) key
     return search, siblings
 
 
-def build_context(search, queries, k=K, siblings=None, only_statements=False):
+def build_context(search, queries, k=K, siblings=None, only_statements=False, by="page"):
     seen, chunks, table_pages = set(), [], []
     for q in queries:
         docs = search(q, k)
@@ -135,9 +146,13 @@ def build_context(search, queries, k=K, siblings=None, only_statements=False):
                 seen.add(t)
                 chunks.append(t)
             head = d.page_content[:300]
-            if siblings and d.metadata.get("type") == "table" and d.metadata.get("page") not in table_pages \
+            if by == "nbr":
+                key = ("nbr", d.metadata.get("table_id"), d.metadata.get("part") or 0)
+            else:
+                key = (by, d.metadata.get("page") if by == "page" else d.metadata.get("table_id"))
+            if siblings and d.metadata.get("type") == "table" and key not in table_pages \
                     and (not only_statements or STATEMENT_RX.search(head)):
-                table_pages.append(d.metadata.get("page"))
+                table_pages.append(key)
     added = 0
     if siblings:
         for page in table_pages:
@@ -160,7 +175,11 @@ def main():
 
     today = tuple(ex.FINANCIAL_QUERIES)
     sets = {"b_today": (today, False), "c_short": (today + NEW_QUERIES, False),
-            "d_siblings": (today + NEW_QUERIES, True), "e_stmt_sib": (today + NEW_QUERIES, "stmt")}
+            "d_siblings": (today + NEW_QUERIES, True), "e_stmt_sib": (today + NEW_QUERIES, "stmt"),
+            "f_table_sib": (today + NEW_QUERIES, "table"), "g_nbr2": (today + NEW_QUERIES, "nbr")}
+    only = [a.split("=", 1)[1].split(",") for a in sys.argv[1:] if a.startswith("--sets=")]
+    if only:
+        sets = {k: v for k, v in sets.items() if k in only[0]}
     golden = json.loads((ROOT / "eval" / "golden_set.json").read_text(encoding="utf-8"))
     items = [g for g in golden if g["type"] in ("numeric", "derived") and figure_of(g["expected_answer"])]
 
@@ -173,7 +192,8 @@ def main():
         row = {"ipo": name, "collection": col, "sets": {}}
         for sname, (queries, use_sib) in sets.items():
             ctx, added = build_context(search, queries, siblings=sib if use_sib else None,
-                                       only_statements=use_sib == "stmt")
+                                       only_statements=use_sib == "stmt",
+                                       by=use_sib if use_sib in ("table", "nbr") else "page")
             res = {"chars": len(ctx), "siblings_added": added,
                    "rows": {f: has_row(f, ctx) for f in LABELS}}
             if sym:
@@ -196,11 +216,13 @@ def main():
         g = [sum(r["golden"][0] for r in rs if "golden" in r), sum(r["golden"][1] for r in rs if "golden" in r)]
         print(f"  {s:<11} " + ", ".join(f"{f} {n}/13" for f, n in counts.items())
               + f", golden {g[0]}/{g[1]}, avg chars {sum(r['chars'] for r in rs) // len(rs):,}")
-    base = {i["ipo"]: set(i["sets"]["b_today"].get("golden_hits", [])) for i in out["ipos"]}
-    for s in ("c_short", "d_siblings", "e_stmt_sib"):
+    ref = "b_today" if "b_today" in sets else next(iter(sets))
+    base = {i["ipo"]: set(i["sets"][ref].get("golden_hits", [])) for i in out["ipos"]}
+    for s in [x for x in sets if x != "b_today"]:
         lost = sorted(x for i in out["ipos"] for x in base[i["ipo"]] - set(i["sets"][s].get("golden_hits", [])))
-        print(f"  golden figures lost by {s} vs b_today: {lost or 'none'}")
-    path = ROOT / "eval" / "runs" / "financials_coverage.json"
+        print(f"  golden figures lost by {s} vs {ref}: {lost or 'none'}")
+    path = ROOT / "eval" / "runs" / ("financials_coverage.json" if not only else
+                                     f"financials_coverage_{'_'.join(sets)}.json")
     path.write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(f"rows: {path.relative_to(ROOT)}")
 
