@@ -974,3 +974,43 @@ Third-person rule added to the risk and strengths prompts; `--stage risks --extr
 - Risks (saved -> new): Alps 21->16, Dasra 24->22, Mahanadi 20->16, Watrana 12->18, Atomberg 11->19, SFC 18->11, Oravel 20->11, BLS 15->20, Crystal 23->15, Social Worth 10->16, M. K. Sons 23->22, Lalbaba 20->25, BCSSL 23->19, Vedant 16->16, HGS 21->22, Maxwell 19->17. Golden IPOs pass the R-018 bar (15-22 risks, 5-8 categories); every IPO >= 11. Changes are run-to-run LLM variation on the same context.
 - Strengths (saved -> new): golden 5-10 (R-019 bar >= 4 passes); Watrana 5 -> 2 (weak again; its stored strengths are already third person).
 - Saved 2026-12-13 by user decision: risks for all 16, strengths for 15 (Watrana keeps its stored, already third-person strengths). After the save every profile matches its previews, `offer_sources` (14) and sentiment unchanged, 0 first-person risk or strength items in Supabase.
+
+## Slice R-020a — profile gap report (no LLM, 2026-12-19)
+
+`.venv\Scripts\python -m eval.profile_gaps` on the 23 IPOs in the Supabase registry (all profiles read from Supabase), causes from each IPO's `parsed_chunks_cache_v2` pkl. Full list: `eval/runs/profile_gaps-20261219T073849Z.json`. 0 LLM calls, 0 writes.
+
+Totals: `in_rhp_not_extracted` 121, `not_in_rhp` 27, `missing` 21, `expected_empty` 26.
+
+Columns revenue..cfo = number of years where the figure is empty but in the RHP (`in_rhp_not_extracted`).
+
+| IPO | Status | revenue | ebitda | pat | eps | cfo | not in RHP | other missing |
+|---|---|---|---|---|---|---|---|---|
+| Dasra Healthcare Limited | Past |  |  |  | 1 |  |  | issue_price, listing_date, market_cap |
+| Alps Digital Devices Limited | Past |  |  |  |  | 3 |  | issue_price, listing_date, market_cap |
+| Anjali Labtech Limited | Current | 3 | 3 |  |  | 3 |  |  |
+| Mahanadi Coalfields Limited | Past |  |  |  |  | 3 |  |  |
+| Watrana Rentals Limited | Past |  |  |  |  | 3 |  |  |
+| Atomberg Technologies Limited | Past |  |  |  |  | 3 |  | issue_price, listing_date, peer_comparison |
+| Sillverton Industries Limited | Current |  |  |  |  | 3 |  |  |
+| Harit Industries Limited | Current |  | 3 |  |  | 3 |  |  |
+| Oravel Stays Limited | Past | 3 | 3 |  |  |  | cfo, ebitda_margin_pct, eps, pat_margin_pct | issue_price, listing_date, peer_comparison, promoter_holding_post_pct |
+| Eco Fuel Systems (India) Limited | Upcoming |  | 3 |  | 2 | 3 |  | peer_comparison |
+| APPL Containers Limited | Current | 3 | 2 |  |  | 3 |  |  |
+| Crystal Crop Protection Limited | Past |  |  |  |  | 3 |  |  |
+| Social Worth Technologies Limited | Past |  |  |  |  | 3 | ebitda_margin_pct, pat_margin_pct | issue_price, listing_date, market_cap, promoter_holding_post_pct, promoter_holding_pre_pct |
+| Krishna Buildspace Limited | Upcoming |  |  |  |  | 3 |  |  |
+| Carlsberg India Limited | Current | 1 | 2 |  |  |  | cfo |  |
+| Lalbaba Engineering Limited | Past | 3 |  |  | 1 | 3 |  | issue_price, listing_date |
+| Sagar Defence Engineering Limited | Upcoming |  |  |  |  | 4 |  |  |
+| Hotel Polo Towers Limited | Current |  |  |  |  | 3 |  |  |
+| Supreet Chemicals Limited | Upcoming |  |  |  |  | 3 |  |  |
+| Ujin Pharma Limited | Current | 1 | 3 | 3 |  | 3 | pat_margin_pct |  |
+| NDR InvIT Trust | Current |  |  |  |  | 3 | ebitda |  |
+| Svatantra Microfin Limited | Current |  |  |  |  | 3 |  |  |
+| Maxwell Engineering Solutions Limited | Past |  |  |  |  | 3 |  |  |
+
+- Revenue missing though in the RHP: Anjali, Oravel, APPL, Lalbaba (3 years each), Carlsberg, Ujin (1). EBITDA: Anjali, Oravel, Harit, Eco Fuel, APPL, Carlsberg, Ujin. PAT: Ujin (3 years).
+- CFO is empty in every profile (no cash-flow query) and found in the RHP for 21 of 23; for Carlsberg and Oravel the pattern finds no CFO line (may be other wording).
+- `not_in_rhp` margins (Oravel, Social Worth, Ujin) and NDR InvIT EBITDA: the RHP states no such figure; these stay empty unless derived (SPEC Later).
+- First run's CFO pattern missed "from/(used)", "Cash flow from" and "flows used in" wordings (45 `not_in_rhp`); widened with a regression test before this run.
+- Outside R-020: 6 Past IPOs (Dasra, Alps, Atomberg, Oravel, Social Worth, Lalbaba) have no `issue_price`/`listing_date`, which the nightly NSE refresh (R-017b) should fill after listing.

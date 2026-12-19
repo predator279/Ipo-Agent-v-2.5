@@ -170,6 +170,8 @@ def nightly(monkeypatch):
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     monkeypatch.setattr(module, "evict_old_ipos", lambda sb, limit=10: None)
+    calls["gap_report"] = []
+    monkeypatch.setattr(module, "gap_report", lambda sb: calls["gap_report"].append(sb))
     monkeypatch.setattr(module.time, "sleep", lambda s: None)
     return module, calls, profiles
 
@@ -272,3 +274,12 @@ def test_new_ipo_runs_sentiment_once(nightly, monkeypatch):
     assert senti_calls == []                                  # the nightly adds no second run
     (_, _, prof), = calls["saved"]
     assert prof["sentiment"] == {"from": "extractor"}
+
+
+def test_nightly_runs_gap_report_last_once(nightly):
+    """R-020a (D-065): the gap report runs once at the end, on the same Supabase client."""
+    module, calls, _ = nightly
+    calls["sb"] = _SB([])
+    calls["lists"] = _lists()
+    module.run_nightly()
+    assert calls["gap_report"] == [calls["sb"]]

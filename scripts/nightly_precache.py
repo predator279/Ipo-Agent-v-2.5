@@ -193,9 +193,20 @@ def run_nightly():
             
     print("Running eviction check for Past IPOs...")
     evict_old_ipos(sb, limit=10)
+    gap_report(sb)
     print("Nightly Pre-cacher completed successfully.")
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+
+def gap_report(sb):
+    """R-020a (D-065): print and save the profile gap report. Report only: a
+    failure here never fails the nightly."""
+    try:
+        from eval.profile_gaps import run_report
+        run_report(sb)
+    except Exception as e:
+        print(f"Profile gap report skipped: {e}")
 
 
 def _golden_ipos():

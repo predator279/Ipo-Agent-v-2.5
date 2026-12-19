@@ -1,0 +1,943 @@
+[
+ {
+  "ipo_name": "Dasra Healthcare Limited",
+  "status": "Past",
+  "source": "supabase",
+  "gaps": [
+   {
+    "field": "FY2024.eps",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "basic_info.market_cap",
+    "cause": "missing"
+   },
+   {
+    "field": "basic_info.listing_date",
+    "cause": "missing"
+   },
+   {
+    "field": "basic_info.issue_price",
+    "cause": "missing"
+   }
+  ]
+ },
+ {
+  "ipo_name": "Alps Digital Devices Limited",
+  "status": "Past",
+  "source": "supabase",
+  "gaps": [
+   {
+    "field": "FY2026.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "basic_info.market_cap",
+    "cause": "missing"
+   },
+   {
+    "field": "basic_info.listing_date",
+    "cause": "missing"
+   },
+   {
+    "field": "basic_info.issue_price",
+    "cause": "missing"
+   }
+  ]
+ },
+ {
+  "ipo_name": "Anjali Labtech Limited",
+  "status": "Current",
+  "source": "supabase",
+  "gaps": [
+   {
+    "field": "FY2026.revenue",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2026.ebitda",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2026.ebitda_margin_pct",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2026.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.revenue",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.ebitda",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.ebitda_margin_pct",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.revenue",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.ebitda",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.ebitda_margin_pct",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "basic_info.listing_date",
+    "cause": "expected_empty"
+   },
+   {
+    "field": "basic_info.issue_price",
+    "cause": "expected_empty"
+   }
+  ]
+ },
+ {
+  "ipo_name": "Mahanadi Coalfields Limited",
+  "status": "Past",
+  "source": "supabase",
+  "gaps": [
+   {
+    "field": "FY2026.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.cfo",
+    "cause": "in_rhp_not_extracted"
+   }
+  ]
+ },
+ {
+  "ipo_name": "Watrana Rentals Limited",
+  "status": "Past",
+  "source": "supabase",
+  "gaps": [
+   {
+    "field": "FY2026.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.cfo",
+    "cause": "in_rhp_not_extracted"
+   }
+  ]
+ },
+ {
+  "ipo_name": "Atomberg Technologies Limited",
+  "status": "Past",
+  "source": "supabase",
+  "gaps": [
+   {
+    "field": "FY2026.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "basic_info.listing_date",
+    "cause": "missing"
+   },
+   {
+    "field": "basic_info.issue_price",
+    "cause": "missing"
+   },
+   {
+    "field": "peer_comparison",
+    "cause": "missing"
+   }
+  ]
+ },
+ {
+  "ipo_name": "Sillverton Industries Limited",
+  "status": "Current",
+  "source": "supabase",
+  "gaps": [
+   {
+    "field": "FY2026.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "basic_info.listing_date",
+    "cause": "expected_empty"
+   },
+   {
+    "field": "basic_info.issue_price",
+    "cause": "expected_empty"
+   }
+  ]
+ },
+ {
+  "ipo_name": "Harit Industries Limited",
+  "status": "Current",
+  "source": "supabase",
+  "gaps": [
+   {
+    "field": "FY2026.ebitda",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2026.ebitda_margin_pct",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2026.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.ebitda",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.ebitda_margin_pct",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.ebitda",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.ebitda_margin_pct",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "basic_info.listing_date",
+    "cause": "expected_empty"
+   },
+   {
+    "field": "basic_info.issue_price",
+    "cause": "expected_empty"
+   }
+  ]
+ },
+ {
+  "ipo_name": "Oravel Stays Limited",
+  "status": "Past",
+  "source": "supabase",
+  "gaps": [
+   {
+    "field": "FY2026.revenue",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2026.ebitda",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2026.ebitda_margin_pct",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2026.pat_margin_pct",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2026.eps",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2026.cfo",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2025.revenue",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.ebitda",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.ebitda_margin_pct",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2025.pat_margin_pct",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2025.eps",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2025.cfo",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2024.revenue",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.ebitda",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.ebitda_margin_pct",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2024.pat_margin_pct",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2024.eps",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2024.cfo",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "basic_info.promoter_holding_post_pct",
+    "cause": "missing"
+   },
+   {
+    "field": "basic_info.listing_date",
+    "cause": "missing"
+   },
+   {
+    "field": "basic_info.issue_price",
+    "cause": "missing"
+   },
+   {
+    "field": "peer_comparison",
+    "cause": "missing"
+   }
+  ]
+ },
+ {
+  "ipo_name": "Eco Fuel Systems (India) Limited",
+  "status": "Upcoming",
+  "source": "supabase",
+  "gaps": [
+   {
+    "field": "FY2026.ebitda",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2026.ebitda_margin_pct",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2026.pat_margin_pct",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2026.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.ebitda",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.ebitda_margin_pct",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.pat_margin_pct",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.eps",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.ebitda",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.ebitda_margin_pct",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.pat_margin_pct",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.eps",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "basic_info.listing_date",
+    "cause": "expected_empty"
+   },
+   {
+    "field": "basic_info.issue_price",
+    "cause": "expected_empty"
+   },
+   {
+    "field": "peer_comparison",
+    "cause": "missing"
+   }
+  ]
+ },
+ {
+  "ipo_name": "APPL Containers Limited",
+  "status": "Current",
+  "source": "supabase",
+  "gaps": [
+   {
+    "field": "FY2026.revenue",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2026.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.revenue",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.ebitda",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.ebitda_margin_pct",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.pat_margin_pct",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.revenue",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.ebitda",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.ebitda_margin_pct",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.pat_margin_pct",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "basic_info.listing_date",
+    "cause": "expected_empty"
+   },
+   {
+    "field": "basic_info.issue_price",
+    "cause": "expected_empty"
+   }
+  ]
+ },
+ {
+  "ipo_name": "Crystal Crop Protection Limited",
+  "status": "Past",
+  "source": "supabase",
+  "gaps": [
+   {
+    "field": "FY2026.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.cfo",
+    "cause": "in_rhp_not_extracted"
+   }
+  ]
+ },
+ {
+  "ipo_name": "Social Worth Technologies Limited",
+  "status": "Past",
+  "source": "supabase",
+  "gaps": [
+   {
+    "field": "FY2026.ebitda_margin_pct",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2026.pat_margin_pct",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2026.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.ebitda_margin_pct",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2025.pat_margin_pct",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2025.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.ebitda_margin_pct",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2024.pat_margin_pct",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2024.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "basic_info.market_cap",
+    "cause": "missing"
+   },
+   {
+    "field": "basic_info.promoter_holding_pre_pct",
+    "cause": "missing"
+   },
+   {
+    "field": "basic_info.promoter_holding_post_pct",
+    "cause": "missing"
+   },
+   {
+    "field": "basic_info.listing_date",
+    "cause": "missing"
+   },
+   {
+    "field": "basic_info.issue_price",
+    "cause": "missing"
+   }
+  ]
+ },
+ {
+  "ipo_name": "Krishna Buildspace Limited",
+  "status": "Upcoming",
+  "source": "supabase",
+  "gaps": [
+   {
+    "field": "FY2026.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "basic_info.listing_date",
+    "cause": "expected_empty"
+   },
+   {
+    "field": "basic_info.issue_price",
+    "cause": "expected_empty"
+   }
+  ]
+ },
+ {
+  "ipo_name": "Carlsberg India Limited",
+  "status": "Current",
+  "source": "supabase",
+  "gaps": [
+   {
+    "field": "FY2026.ebitda",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2026.cfo",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2025.ebitda",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.cfo",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2024.revenue",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.cfo",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "basic_info.listing_date",
+    "cause": "expected_empty"
+   },
+   {
+    "field": "basic_info.issue_price",
+    "cause": "expected_empty"
+   }
+  ]
+ },
+ {
+  "ipo_name": "Lalbaba Engineering Limited",
+  "status": "Past",
+  "source": "supabase",
+  "gaps": [
+   {
+    "field": "FY2026.revenue",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2026.pat_margin_pct",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2026.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.revenue",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.ebitda_margin_pct",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.pat_margin_pct",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.revenue",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.pat_margin_pct",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.eps",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "basic_info.listing_date",
+    "cause": "missing"
+   },
+   {
+    "field": "basic_info.issue_price",
+    "cause": "missing"
+   }
+  ]
+ },
+ {
+  "ipo_name": "Sagar Defence Engineering Limited",
+  "status": "Upcoming",
+  "source": "supabase",
+  "gaps": [
+   {
+    "field": "H1FY27.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2026.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "basic_info.listing_date",
+    "cause": "expected_empty"
+   },
+   {
+    "field": "basic_info.issue_price",
+    "cause": "expected_empty"
+   }
+  ]
+ },
+ {
+  "ipo_name": "Hotel Polo Towers Limited",
+  "status": "Current",
+  "source": "supabase",
+  "gaps": [
+   {
+    "field": "FY2026.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "basic_info.listing_date",
+    "cause": "expected_empty"
+   },
+   {
+    "field": "basic_info.issue_price",
+    "cause": "expected_empty"
+   }
+  ]
+ },
+ {
+  "ipo_name": "Supreet Chemicals Limited",
+  "status": "Upcoming",
+  "source": "supabase",
+  "gaps": [
+   {
+    "field": "FY2026.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "basic_info.listing_date",
+    "cause": "expected_empty"
+   },
+   {
+    "field": "basic_info.issue_price",
+    "cause": "expected_empty"
+   }
+  ]
+ },
+ {
+  "ipo_name": "Ujin Pharma Limited",
+  "status": "Current",
+  "source": "supabase",
+  "gaps": [
+   {
+    "field": "FY2026.ebitda",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2026.pat",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2026.pat_margin_pct",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2026.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.ebitda",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.pat",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.pat_margin_pct",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2025.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.revenue",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.ebitda",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.pat",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.pat_margin_pct",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2024.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "basic_info.listing_date",
+    "cause": "expected_empty"
+   },
+   {
+    "field": "basic_info.issue_price",
+    "cause": "expected_empty"
+   }
+  ]
+ },
+ {
+  "ipo_name": "NDR InvIT Trust",
+  "status": "Current",
+  "source": "supabase",
+  "gaps": [
+   {
+    "field": "FY2026.ebitda",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2026.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.ebitda",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2025.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.ebitda",
+    "cause": "not_in_rhp"
+   },
+   {
+    "field": "FY2024.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "basic_info.issue_price",
+    "cause": "expected_empty"
+   },
+   {
+    "field": "promoters",
+    "cause": "expected_empty"
+   }
+  ]
+ },
+ {
+  "ipo_name": "Svatantra Microfin Limited",
+  "status": "Current",
+  "source": "supabase",
+  "gaps": [
+   {
+    "field": "FY2026.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "basic_info.listing_date",
+    "cause": "expected_empty"
+   },
+   {
+    "field": "basic_info.issue_price",
+    "cause": "expected_empty"
+   }
+  ]
+ },
+ {
+  "ipo_name": "Maxwell Engineering Solutions Limited",
+  "status": "Past",
+  "source": "supabase",
+  "gaps": [
+   {
+    "field": "FY2026.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2025.cfo",
+    "cause": "in_rhp_not_extracted"
+   },
+   {
+    "field": "FY2024.cfo",
+    "cause": "in_rhp_not_extracted"
+   }
+  ]
+ }
+]

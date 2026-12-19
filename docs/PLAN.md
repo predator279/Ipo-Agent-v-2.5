@@ -224,7 +224,7 @@
 - **Cost:** about 21 Gemini calls on key 2; no Tavily, no Groq. Nightly per new IPO: still 1 strengths LLM call, 3-4 Qdrant searches instead of 1.
 - **Done gate:** new tests and the full suite pass; coverage and LLM-check rows in `docs/RESULTS.md`; previews reviewed and saved with the user's OK.
 
-### Slice R-020a — Profile Gap Report (`D-065`)
+### Slice R-020a — Profile Gap Report (`D-065`) — ✅ done (2026-12-19)
 - **Goal:** A no-LLM map of every empty profile field and its cause, run by hand and at the end of each nightly.
 - **Req IDs:** `R-020` (`D-065`).
 - **Steps:** (1) tests first. (2) `eval/profile_gaps.py`: reads Supabase `ipo_profiles` (local cache fallback), lists empty fields, labels each empty financial figure `in_rhp_not_extracted` / `not_in_rhp` / `expected_empty` by searching the parsed RHP chunks. (3) run on all profiles, map in `docs/RESULTS.md`. (4) call it at the end of `scripts/nightly_precache.py` (report only).
