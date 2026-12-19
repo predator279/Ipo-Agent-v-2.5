@@ -224,6 +224,22 @@
 - **Cost:** about 21 Gemini calls on key 2; no Tavily, no Groq. Nightly per new IPO: still 1 strengths LLM call, 3-4 Qdrant searches instead of 1.
 - **Done gate:** new tests and the full suite pass; coverage and LLM-check rows in `docs/RESULTS.md`; previews reviewed and saved with the user's OK.
 
+### Slice R-020a — Profile Gap Report (`D-065`)
+- **Goal:** A no-LLM map of every empty profile field and its cause, run by hand and at the end of each nightly.
+- **Req IDs:** `R-020` (`D-065`).
+- **Steps:** (1) tests first. (2) `eval/profile_gaps.py`: reads Supabase `ipo_profiles` (local cache fallback), lists empty fields, labels each empty financial figure `in_rhp_not_extracted` / `not_in_rhp` / `expected_empty` by searching the parsed RHP chunks. (3) run on all profiles, map in `docs/RESULTS.md`. (4) call it at the end of `scripts/nightly_precache.py` (report only).
+- **Tests first:** `tests/test_profile_gaps.py` (see SPEC).
+- **Cost:** 0 LLM calls.
+- **Done gate:** new tests and the full suite pass; gap map row in `docs/RESULTS.md`.
+
+### Slice R-020b — Financials-Stage Fix (`D-065`)
+- **Goal:** The financials stage finds revenue, EBITDA, PAT and CFO wherever the RHP has them, then all profiles get a financials-only re-run.
+- **Req IDs:** `R-020` (`D-065`).
+- **Steps:** (1) extend `eval/extraction_field_recall.py` on the 5 golden IPOs + 8 gap profiles: today's queries vs new short queries vs new queries + same-page table siblings; results in `docs/RESULTS.md`, user picks the set. (2) tests first, then `FINANCIAL_QUERIES` and sibling expansion in `ipo_extractor.py`, `--stage financials` in `scripts/reextract_profiles.py`. (3) LLM check on the 5 golden IPOs (5 calls, key 2). (4) preview the financials re-run for all profiles (about 23 calls, key 2), user reviews, then save. (5) re-run the gap report.
+- **Tests first:** `tests/test_reextract_profiles.py`, `tests/test_extraction_retrieval.py` (see SPEC).
+- **Cost:** about 28 Gemini calls on key 2; no Tavily, no Groq. Context per financials call grows (estimate +20-40%, measured in step 1).
+- **Done gate:** new tests and the full suite pass; check rows in `docs/RESULTS.md`; previews reviewed and saved with the user's OK; gap report shows no `in_rhp_not_extracted` revenue or PAT.
+
 ### Slice 7c — Dry-Run & Cleanup
 - **Goal:** Build `scripts/cleanup_local.py` (default `--dry-run`), preview deletions, and with user OK run `--apply` to remove `BAD_PAT` junk, stale `*.pkl`, `exp_*` collections, and (after `v2_` prod is verified healthy) legacy unprefixed collections; verify `.gitignore` and `.venv`.
 - **Req IDs:** `R-008` (`D-007`, `D-008`).
@@ -251,3 +267,4 @@
 | **R-017** | NSE > RHP > web offer fields, `offer_sources`, one gap-fill call, nightly NSE-only refresh | `tests/test_nse_offer.py`, `tests/test_offer_merge.py`, `tests/test_nightly_nse_refresh.py` | Slice R-017 |
 | **R-018** | Short risk queries chosen by no-LLM coverage, >= 10 risks / >= 4 categories, risk-only re-run | `tests/test_risk_coverage.py`, `tests/test_reextract_profiles.py` | Slice R-018 |
 | **R-019** | Short strengths queries chosen by no-LLM coverage (5/5 IPOs reach "Our Strengths"), >= 4 strengths, strengths-only re-run | `tests/test_risk_coverage.py`, `tests/test_reextract_profiles.py` | Slice R-019 |
+| **R-020** | No-LLM gap report with causes; financials queries + same-page table siblings (revenue in context 13/13), financials-only re-run | `tests/test_profile_gaps.py`, `tests/test_reextract_profiles.py`, `tests/test_extraction_retrieval.py` | Slices R-020a, R-020b |
