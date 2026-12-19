@@ -1,6 +1,10 @@
 import sys
 import os
 import toml
+import json
+import re
+import shutil
+from pathlib import Path
 
 if sys.stdout.encoding != 'utf-8':
     sys.stdout.reconfigure(encoding='utf-8')
@@ -191,6 +195,47 @@ def run_nightly():
     evict_old_ipos(sb, limit=10)
     print("Nightly Pre-cacher completed successfully.")
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+
+def _golden_ipos():
+    """Symbols and names of the golden-set IPOs, whose local files the eval needs (D-066)."""
+    try:
+        items = json.loads((PROJECT_ROOT / "eval" / "golden_set.json").read_text(encoding="utf-8"))
+    except Exception as e:
+        print(f"  Could not read golden set ({e}); keeping all local files.")
+        return None
+    return {i.get("symbol") for i in items} | {i.get("ipo_name") for i in items}
+
+
+def remove_local_files(ipo_name, symbol):
+    """D-066: remove an evicted past IPO's local files (RHP folder, parsed-chunks pkl,
+    local profile JSON) so local matches the cloud. Golden-set IPOs keep theirs."""
+    symbol = (symbol or "").strip()
+    golden = _golden_ipos()
+    if golden is None or symbol in golden or ipo_name in golden:
+        print(f"  Kept local files of {ipo_name} (golden set).")
+        return
+    prefix = os.environ.get("COLLECTION_PREFIX", "v2_").rstrip("_")
+    safe_pkl = "".join(c for c in ipo_name if c.isalnum() or c in " -_").rstrip()   # chatbot_agent._safe_name
+    safe_profile = re.sub(r"[^a-zA-Z0-9_-]", "_", ipo_name)                         # ipo_extractor cache name
+    targets = [PROJECT_ROOT / f"parsed_chunks_cache_{prefix}" / f"{safe_pkl}.pkl",
+               PROJECT_ROOT / "ipo_analysis_cache" / f"{safe_profile}_profile.json"]
+    if symbol:
+        targets.insert(0, PROJECT_ROOT / "IPO_Documents" / f"RHP_{symbol}")
+    for path in targets:
+        try:
+            if path.is_dir():
+                shutil.rmtree(path)
+            elif path.is_file():
+                path.unlink()
+            else:
+                continue
+            print(f"  Deleted local: {path.relative_to(PROJECT_ROOT)}")
+        except Exception as e:
+            print(f"  Could not delete {path}: {e}")
+
+
 def evict_old_ipos(sb, limit=10):
     try:
         res = sb.table("ipo_cache_registry").select("*").execute()
@@ -233,6 +278,7 @@ def evict_old_ipos(sb, limit=10):
                         pass
             sb.table("ipo_profiles").delete().eq("ipo_name", name).execute()
             sb.table("ipo_cache_registry").delete().eq("ipo_name", name).execute()
+            remove_local_files(name, ipo.get("symbol"))
             print(f"  Successfully evicted {name}.")
     except Exception as e:
         print(f"Error during LRU eviction: {e}")

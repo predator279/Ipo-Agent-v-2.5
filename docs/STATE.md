@@ -55,13 +55,14 @@ Last updated: 2026-12-19
 - D-063: strengths stage uses 8 short queries at k=8 (section headings, Qualitative Factors, common strength topics), chosen by a no-LLM coverage check; strengths-only re-run saved for 15 of 16.
 - D-064: risk and strengths descriptions in the third person (prompt rule), full re-run of both stages.
 - D-065: R-020 — no-LLM profile gap report (report only, causes labelled) + financials stage on short P&L/summary/cash-flow queries with same-page table siblings, then a financials-only re-run.
+- D-066: nightly eviction also deletes the evicted past IPO's local RHP folder, `parsed_chunks_cache_v2` pkl and local profile JSON; the 5 golden-set IPOs keep their local files (cloud eviction unchanged). Tests: `tests/test_nightly_eviction.py`.
 - D-061: R-016b kept the stored risks/strengths (new risk stage finds fewer); risk stage gets its own fix slice.
 - D-060: extraction on `GEMINI_API_KEY2` (falls back to key 1 with a warning), chat on key 1; R-016b skips sentiment and keeps stored sentiment.
 - D-059: issue price and listing date from NSE only (never web); nightly NSE refresh overwrites RHP/web values of NSE fields.
 - D-058: issue size keeps NSE units, no rupee total; `basic_info.issue_price` + top-level `offer_sources`; dead live NSE merge in `api/function_app.py` removed (R-017b).
 
 ## Open questions
-- Financials gaps (2026-12-19): 8 of 23 v2_ profiles miss revenue/EBITDA/PAT although the figures are in the parsed RHP (search miss: e.g. Anjali's P&L revenue chunk not in the top 8 per query); CFO empty for all (no cash-flow query). Fixed by R-020 (D-065). Scan read the local cache; Supabase not checked. `scripts/nightly_precache.py` has an uncommitted edit from before this thread; commit or explain it before R-020a changes that file.
+- Financials gaps (2026-12-19): 8 of 23 v2_ profiles miss revenue/EBITDA/PAT although the figures are in the parsed RHP (search miss: e.g. Anjali's P&L revenue chunk not in the top 8 per query); CFO empty for all (no cash-flow query). Fixed by R-020 (D-065). Scan read the local cache; Supabase not checked.
 - M. K. Sons has no listing date/issue price (NSE past-issues lookup empty for `MKSONS`). `scripts/reextract_active_ipos.py` is replaced by `scripts/reextract_profiles.py`; delete it with your OK.
 - From the 2026-12-13 nightly: Reddit returns 401 for every IPO (sentiment runs without it); Atomberg profile lists 30 promoters (likely the promoter group); Lalbaba financials search timed out once (financials may be incomplete); registry `qdrant_collection` stores names without `v2_` (chat and eviction unaffected); Watrana keeps old top-level `issue_size`/`price_band`/`exchange` keys (R-016b).
 - BLSPOLY promoter holding: web post-issue 71.53% is above RHP pre-issue 66.65% (D-057 revisit trigger).
