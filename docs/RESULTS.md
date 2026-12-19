@@ -1070,3 +1070,14 @@ Set g: same `table_id`, only parts within ±2 of each retrieved part. Run with c
 - The ~200k context caused no errors, no empty outputs and +0.3 s per call. d fills the most cells (APPL, Harit, Eco Fuel complete; HGS 12/12) and finds the most golden figures. Golden denominators include offer and other non-financial items, so 62 is not reachable by this stage.
 - "Not in context" = the number does not appear in that set's context. Checked by hand for d: Oravel revenue 93,399.84 / 62,572.38 / 54,827.89 M is wrong (RHP p726: 93,579.84 / 62,528.31 / 53,887.89); Ujin PAT 8,687.81 / 7,783.75 M is wrong (also in f); Eco Fuel CFO -1,354.91 is a false alarm (the RHP writes (1,354.91)). c and f left Oravel revenue empty.
 - Anjali: all three sets extract revenue 6,155.13 / 4,725.00 / 2,231.87 M and CFO correctly.
+
+### R-020b financials re-run and save (2026-12-19)
+
+Page index (`metadata.page`) created on the 23 live `v2_` collections (`scripts/add_page_index.py --apply`, user OK); a live lookup of Anjali p97 returns all 7 P&L chunks. `--stage financials --extract` for 23 IPOs (23 Gemini calls on key 2, 0 failures, siblings used on all 23).
+
+- Money cells filled (revenue/EBITDA/PAT/CFO): stored 174 -> previews 264. New values not found anywhere in the RHP: 0. Oravel revenue (93,579.84 / 62,528.31 / 53,887.89 M) and Ujin PAT (429.70 / 139.21 / 160.10 M) now match the RHP (both were wrong in the AI check); Sagar FY25 revenue corrected to the RHP's 1,038.77 M.
+- Not saved (D-069, user decision): Mahanadi (peers 5 -> 0), Sillverton (EBITDA 3 -> 0), Dasra (no gain, FY24 EBITDA 1,860.54 vs RHP 1,859.28), NDR InvIT (PAT 1,759.05 -> 1,134.43, other RHP figures, entity unclear).
+- Atomberg's preview wrote losses as "₹(330.04) M", which the dashboard's `parseNum` cannot read; D-069 adds a no-LLM bracket-to-minus step to the financials stage and the same function was applied to that preview before saving (no new call).
+- Saved 19 with `--stage financials --save` (first attempt saved only 1: Windows line endings in the name list; re-run with clean names). Supabase check: 19 of 19 match their previews, the 4 skipped are unchanged, risks and sentiment kept. Anjali live: revenue 6,155.13 / 4,725.00 / 2,231.87 M, CFO 3,069.53 / 496.21 / 1,081.51 M.
+- Gap report after the save (`eval/runs/profile_gaps-20261219T143028Z.json`): `in_rhp_not_extracted` 121 -> 16, IPOs with gaps 23 -> 11; no revenue or PAT left `in_rhp_not_extracted`. Left: CFO for Mahanadi, Sillverton, NDR (skipped) and Svatantra; Oravel EBITDA; Dasra FY24 EPS.
+- The local `ipo_analysis_cache` copies were not updated (the API reads Supabase).

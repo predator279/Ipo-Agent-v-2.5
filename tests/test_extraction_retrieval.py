@@ -444,3 +444,33 @@ def test_table_siblings_filters_by_page_and_keeps_tables(retrieval, monkeypatch)
     assert all(d.metadata["page"] == 97 for d in docs)
     (col, flt, limit), = client.scrolls
     assert col == "v2_Alpha Ltd" and flt.must[0].key == "metadata.page" and limit >= 32
+
+
+# ── D-069: bracketed negatives become a minus sign ──────────────────────────
+
+def test_bracket_negatives_become_minus(extractor):
+    n = extractor._minus_for_brackets
+    assert n("₹(1,488.81) M") == "₹-1,488.81 M"
+    assert n("(330.04)") == "-330.04"
+    assert n("₹(2,483.60) Lakhs") == "₹-2,483.60 Lakhs"
+    assert n("₹-62.60 M") == "₹-62.60 M"                  # already minus: unchanged
+    assert n("₹6,155.13 M") == "₹6,155.13 M"
+    assert n("Revenue (Restated)") == "Revenue (Restated)"   # brackets without a number: unchanged
+    assert n(12.5) == 12.5 and n(None) is None
+
+
+def test_financials_stage_output_has_no_bracket_negatives(extractor, monkeypatch):
+    class LLM:
+        def invoke(self, msgs):
+            return ('{"financial_summary": {"yearly_financials": [{"year": "FY2026", "revenue": "₹100.00 M", '
+                    '"ebitda": "₹(330.04) M", "pat": "₹(1,488.81) M", "ebitda_margin_pct": "(3.2)", "eps": -1.2, '
+                    '"cfo": "₹(2,483.60) M"}], "key_metrics": {"balance_sheet": []}}, '
+                    '"peer_comparison": [{"name": "Peer", "revenue": "₹(5.00) Cr", "pat_margin_pct": "(1.5)"}]}')
+
+    monkeypatch.setattr(extractor, "_get_context_for_queries", lambda *a, **k: "ctx")
+    out = extractor._extract_financials_and_metrics(LLM(), "Alpha Ltd")
+    y = out["financial_summary"]["yearly_financials"][0]
+    assert (y["ebitda"], y["pat"], y["cfo"], y["ebitda_margin_pct"]) == ("₹-330.04 M", "₹-1,488.81 M", "₹-2,483.60 M", "-3.2")
+    assert y["revenue"] == "₹100.00 M" and y["eps"] == -1.2
+    assert out["peer_comparison"][0]["revenue"] == "₹-5.00 Cr"
+    assert out["peer_comparison"][0]["pat_margin_pct"] == "-1.5"

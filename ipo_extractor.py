@@ -573,6 +573,27 @@ def fill_offer_gaps(llm, ipo_name: str, merged: dict, sources: dict, search=None
     return merged, sources
 
 
+_BRACKET_NEG = re.compile(r"\((\d[\d,]*(?:\.\d+)?)\)")
+
+
+def _minus_for_brackets(value):
+    """D-069: accountants' brackets to a minus sign ("₹(330.04) M" -> "₹-330.04 M"), which
+    the dashboard's number parser reads; non-strings and bracketed words are unchanged."""
+    return _BRACKET_NEG.sub(r"-\1", value) if isinstance(value, str) else value
+
+
+def _clean_negatives(data):
+    """Apply _minus_for_brackets to every value of yearly_financials and peer_comparison rows."""
+    if not isinstance(data, dict):
+        return data
+    years = (data.get("financial_summary") or {}).get("yearly_financials") or []
+    for row in [*years, *(data.get("peer_comparison") or [])]:
+        if isinstance(row, dict):
+            for k, v in row.items():
+                row[k] = _minus_for_brackets(v)
+    return data
+
+
 def _extract_financials_and_metrics(llm, ipo_name: str) -> dict:
     """Pipeline 2: Multi-Year Restated Financials, KPIs, Ratios & Peers."""
     ctx = _get_context_for_queries(FINANCIAL_QUERIES, k_per_query=STAGE_K, siblings=True)
@@ -584,7 +605,7 @@ def _extract_financials_and_metrics(llm, ipo_name: str) -> dict:
             SystemMessage(content=FINANCIALS_METRICS_PROMPT),
             HumanMessage(content=prompt_user)
         ])
-        return _parse_json(raw)
+        return _clean_negatives(_parse_json(raw))
     except Exception as e:
         print(f"⚠️ Financials & Metrics extraction failed: {e}")
         return {}

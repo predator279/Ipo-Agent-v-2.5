@@ -232,7 +232,7 @@
 - **Cost:** 0 LLM calls.
 - **Done gate:** new tests and the full suite pass; gap map row in `docs/RESULTS.md`.
 
-### Slice R-020b — Financials-Stage Fix (`D-065`)
+### Slice R-020b — Financials-Stage Fix (`D-065`) — ✅ done (2026-12-19, D-067..D-069)
 - **Goal:** The financials stage finds revenue, EBITDA, PAT and CFO wherever the RHP has them, then all profiles get a financials-only re-run.
 - **Req IDs:** `R-020` (`D-065`).
 - **Steps:** (1) extend `eval/extraction_field_recall.py` on the 5 golden IPOs + 8 gap profiles: today's queries vs new short queries vs new queries + same-page table siblings; results in `docs/RESULTS.md`, user picks the set. (2) tests first, then `FINANCIAL_QUERIES` and sibling expansion in `ipo_extractor.py`, `--stage financials` in `scripts/reextract_profiles.py`. (3) LLM check on the 5 golden IPOs (5 calls, key 2). (4) preview the financials re-run for all profiles (about 23 calls, key 2), user reviews, then save. (5) re-run the gap report.
