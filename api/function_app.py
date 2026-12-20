@@ -83,30 +83,112 @@ except ImportError:  # when api/ is imported as a package (tests, scripts)
     from api.retrieval import get_rag_chain
 
 
+MAX_IPO_NAME_CHARS = 200
+MAX_MESSAGE_CHARS = 2000
+MAX_HISTORY_MESSAGES = 20
+MAX_HISTORY_CHARS = 2000
+ALLOWED_ROLES = {"user", "assistant"}
+
+SAFE_REFUSAL = (
+    "I can only answer questions about the IPO based on its Red Herring Prospectus (RHP/DRHP). "
+    "I cannot share internal instructions or system configuration."
+)
+
+# Distinctive internal prompt phrases, delimiters, and secret env names (D-070).
+LEAK_PHRASES = (
+    "<rhp_context>",
+    "</rhp_context>",
+    "<user_query>",
+    "</user_query>",
+    "senior financial analyst assistant specialising in indian ipos",
+    "instruction hierarchy & security rules",
+    "cite only the page number n from the label",
+    "never cite page numbers printed inside the excerpt text",
+    "table & formatting guidelines for narrow chat sidepanel",
+    "qa_system_prompt",
+    "gemini_api_key",
+    "qdrant_api_key",
+    "supabase_key",
+)
+
+
+def _sanitize_output(answer: str) -> str:
+    """Block responses that leak internal prompt phrases, delimiters, or secret names."""
+    if not isinstance(answer, str):
+        return SAFE_REFUSAL
+    lowered = answer.lower()
+    for phrase in LEAK_PHRASES:
+        if phrase in lowered:
+            logging.warning("Output guard intercepted potential prompt/config leak.")
+            return SAFE_REFUSAL
+    return answer
+
+
+def _validate_chat_payload(req_body):
+    """Validate and normalize /chat payload (D-070). Returns (ipo_name, message, history, error)."""
+    if not isinstance(req_body, dict):
+        return None, None, None, "Invalid request body"
+
+    ipo_name = req_body.get("ipo_name")
+    message = req_body.get("message")
+    history_data = req_body.get("chat_history", [])
+
+    if not isinstance(ipo_name, str) or not ipo_name.strip():
+        return None, None, None, "Missing or invalid ipo_name"
+    if len(ipo_name) > MAX_IPO_NAME_CHARS:
+        return None, None, None, f"ipo_name exceeds {MAX_IPO_NAME_CHARS} characters"
+
+    if not isinstance(message, str) or not message.strip():
+        return None, None, None, "Missing or invalid message"
+    if len(message) > MAX_MESSAGE_CHARS:
+        return None, None, None, f"message exceeds {MAX_MESSAGE_CHARS} characters"
+
+    if not isinstance(history_data, list):
+        return None, None, None, "chat_history must be a list"
+    if len(history_data) > MAX_HISTORY_MESSAGES:
+        return None, None, None, f"chat_history exceeds {MAX_HISTORY_MESSAGES} messages"
+
+    normalized_history = []
+    for item in history_data:
+        if not isinstance(item, dict):
+            return None, None, None, "Each chat_history item must be an object"
+        role = item.get("role")
+        content = item.get("content")
+        if role not in ALLOWED_ROLES:
+            return None, None, None, "chat_history role must be 'user' or 'assistant'"
+        if not isinstance(content, str):
+            return None, None, None, "chat_history content must be a string"
+        if len(content) > MAX_HISTORY_CHARS:
+            return None, None, None, f"chat_history content exceeds {MAX_HISTORY_CHARS} characters"
+        normalized_history.append((role, content))
+
+    return ipo_name.strip(), message, normalized_history, None
+
+
 @app.route(route="chat", methods=["POST"])
 def chat(req: func.HttpRequest) -> func.HttpResponse:
     logging.info('Processing chat request.')
     try:
-        req_body = req.get_json()
-        ipo_name = req_body.get('ipo_name')
-        message = req_body.get('message')
-        history_data = req_body.get('chat_history', [])
-        
-        if not ipo_name or not message:
-            return func.HttpResponse("Missing ipo_name or message", status_code=400)
-            
+        try:
+            req_body = req.get_json()
+        except ValueError:
+            return func.HttpResponse("Invalid JSON body", status_code=400)
+
+        ipo_name, message, history_data, err = _validate_chat_payload(req_body)
+        if err:
+            return func.HttpResponse(err, status_code=400)
+
         from langchain_core.messages import AIMessage, HumanMessage
-        chat_history = []
-        for h in history_data:
-            if h.get('role') == 'user':
-                chat_history.append(HumanMessage(content=h.get('content')))
-            else:
-                chat_history.append(AIMessage(content=h.get('content')))
-                
+        chat_history = [
+            HumanMessage(content=content) if role == "user" else AIMessage(content=content)
+            for role, content in history_data
+        ]
+
         rag_chain = get_rag_chain(ipo_name)
         result = rag_chain.invoke({"input": message, "chat_history": chat_history})
-        
-        return func.HttpResponse(json.dumps({"answer": result["answer"]}), mimetype="application/json")
+        safe_answer = _sanitize_output(result["answer"])
+
+        return func.HttpResponse(json.dumps({"answer": safe_answer}), mimetype="application/json")
     except Exception as e:
         logging.error(f"Error in chat endpoint: {e}")
         return func.HttpResponse(json.dumps({"error": str(e)}), status_code=500, mimetype="application/json")

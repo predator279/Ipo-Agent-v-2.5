@@ -63,6 +63,7 @@ Last updated: 2026-12-19
 - D-060: extraction on `GEMINI_API_KEY2` (falls back to key 1 with a warning), chat on key 1; R-016b skips sentiment and keeps stored sentiment.
 - D-059: issue price and listing date from NSE only (never web); nightly NSE refresh overwrites RHP/web values of NSE fields.
 - D-058: issue size keeps NSE units, no rupee total; `basic_info.issue_price` + top-level `offer_sources`; dead live NSE merge in `api/function_app.py` removed (R-017b).
+- D-070: chatbot prompt-injection safeguards — hardened `QA_SYSTEM_PROMPT` with `<rhp_context>`/`<user_query>` delimiters, Simple input/history bounds, and runtime phrase-leak output guard + adversarial tests.
 
 ## Open questions
 - From R-020b (2026-12-19): CFO still empty for Mahanadi, Sillverton, NDR InvIT (previews not saved) and Svatantra; Oravel EBITDA; Dasra FY24 EPS. NDR InvIT PAT: stored 1,759.05 (RHP p66) vs new 1,134.43 (p58), which entity the dashboard should show is open. Golden BLS, BCSSL and HGS have no v2_ collections (evicted); checks use exp_hyb_.
@@ -116,6 +117,7 @@ Used by: Slice 1 (a) `exp_base_*` ingest, Slice 2a golden set, Slice 3 extractio
 - Recommendation: keep the CPU embedding path for now; pursue GPU embedding only as a separate, measured follow-up if you want it. Do not mix it into the `exp_tbl_` re-ingest.
 
 ## Next step
+- Prompt-injection safeguards slice (D-070) done (hardened prompt + `<rhp_context>`/`<user_query>` delimiters, `/chat` bounds & role validation, runtime phrase-leak output guard, 23 tests in `tests/test_prompt_injection.py`; targeted 34/34 passed, full suite 424 passed with network/model tests blocked offline).
 - Next: 7b-2: read-only Qdrant capacity check, then `scripts/reindex_v2.py --apply` for the 10 registry IPOs (dry run lists 10 to index), then local smoke questions on `v2_*`. Remove `GROQ_API_KEY` from Azure App Settings during 7b-3 (the API no longer uses it). Slice 7b-1 done 2026-12-12 (commit 6ede6f1). Pending: R-014 on the hold-out file after the key reset.
 - Then: Slice 7c (dry-run and cleanup). Run 9/9b leaves 7 wrong: CRYSTALCP-05/-09, HGSINDIALT-04/-11/-15, MAHACOAL-02/-15 (D-047).
 - Slice 6j spike done (D-025): the Run 5 misreads come from ingest, not the table engine — the Pass 2 page check skips ~70% of table pages (all 15 KPI target pages), HGS p119 is dropped as a skip page, `_repair_table` crashes are swallowed. Human-labelled page benchmark in `spikes/table_gt/` (uncommitted); spike script `spikes/borderless_tables.py` (uncommitted).

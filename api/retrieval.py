@@ -15,9 +15,9 @@ import os
 os.environ.setdefault("FASTEMBED_CACHE_PATH", "/tmp/fastembed_cache")
 
 try:  # prod runs with api/ as the import root (see function_app.py)
-    from rag_prompt import DOCUMENT_PROMPT, QA_SYSTEM_PROMPT, label_documents, page_label  # noqa: F401
+    from rag_prompt import DOCUMENT_PROMPT, QA_SYSTEM_PROMPT, USER_QUERY_TEMPLATE, label_documents, page_label  # noqa: F401
 except ImportError:
-    from api.rag_prompt import DOCUMENT_PROMPT, QA_SYSTEM_PROMPT, label_documents, page_label  # noqa: F401
+    from api.rag_prompt import DOCUMENT_PROMPT, QA_SYSTEM_PROMPT, USER_QUERY_TEMPLATE, label_documents, page_label  # noqa: F401
 
 DEFAULT_K = 8
 DEFAULT_FETCH_K = 24
@@ -483,7 +483,7 @@ def get_rag_chain(ipo_name: str, collection: str = None):
     qa_prompt = ChatPromptTemplate.from_messages([
         ("system", QA_SYSTEM_PROMPT),
         MessagesPlaceholder("chat_history"),
-        ("human", "{input}"),
+        ("human", USER_QUERY_TEMPLATE),
     ])
 
     question_answer_chain = create_stuff_documents_chain(
