@@ -1057,7 +1057,7 @@ Columns revenue..cfo = number of years where the figure is empty but in the RHP 
 
 ### R-020b same-table siblings (set f, no LLM, 2026-12-19)
 
-Proposal from the side chat: fetch the other chunks of the same table (`table_id`, already on every table chunk in the pkl and in Qdrant, with `part`/`n_parts`) instead of every table chunk on the page. Re-run of `eval.financials_coverage` with set f added. Note: `b_today` now equals c, because the extractor's `FINANCIAL_QUERIES` already hold the 6 new queries (commit 8cb08ee).
+Proposal from the side chat: fetch the other chunks of the same table (`table_id`, already on every table chunk in the pkl and in Qdrant, with `part`/`n_parts`) instead of every table chunk on the page. Re-run of `eval.financials_coverage` with set f added. Note: `b_today` now equals c, because the extractor's `FINANCIAL_QUERIES` already hold the 6 new queries (commit 654beb8).
 
 | Set | Revenue | EBITDA | PAT | CFO | Golden | Avg context chars |
 |---|---|---|---|---|---|---|

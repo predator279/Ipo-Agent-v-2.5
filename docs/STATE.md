@@ -73,7 +73,7 @@ Last updated: 2026-12-19
 - From the 2026-12-13 nightly: Reddit returns 401 for every IPO (sentiment runs without it); Atomberg profile lists 30 promoters (likely the promoter group); Lalbaba financials search timed out once (financials may be incomplete); registry `qdrant_collection` stores names without `v2_` (chat and eviction unaffected); Watrana keeps old top-level `issue_size`/`price_band`/`exchange` keys (R-016b).
 - BLSPOLY promoter holding: web post-issue 71.53% is above RHP pre-issue 66.65% (D-057 revisit trigger).
 - Reranker latency on Azure (D-042): answered at cutover, cold 17-18 s, warm 3.7-7.6 s.
-- Not pushed: 54feedd, ff60aeb, ea39f11, 3fb7991, the D-057/STATE commit, R-017a (acccb90), R-017b (860bf69) and the D-059 fix, D-060 key change, R-016b, R-018, the sentiment fix, R-019 and the D-064 fix; pushing to `main` redeploys the API (`api/retrieval.py` gained `hybrid_search`).
+- Not pushed: fa5e7bf, 51c9356, 7ff5a71, 97fad68, the D-057/STATE commit, R-017a (cf65303), R-017b (ebc3c1b) and the D-059 fix, D-060 key change, R-016b, R-018, the sentiment fix, R-019 and the D-064 fix; pushing to `main` redeploys the API (`api/retrieval.py` gained `hybrid_search`).
 - Eval scripts share prod Gemini key 1 (same key as Azure); decision needed.
 - Monitoring list and `docs/RUNBOOK.md`: proposal pending (deploy skill steps 7-8).
 - R-014 scoring of the hold-out run: waiting on judge quota.
@@ -101,7 +101,7 @@ Used by: Slice 1 (a) `exp_base_*` ingest, Slice 2a golden set, Slice 3 extractio
 
 ## Resolved after Slice 0 (user decisions, 2026-12-02)
 - **Collection count:** 10 is the real current prod count (`ipo_cache_registry`: 8 Past + 2 Current), not ~16. Slice 7b re-indexes whatever active prod IPOs exist in `ipo_cache_registry` at cutover time; testing/eval uses the 5 golden-set `exp_*` collections. PLAN.md's "~16" wording is superseded by this.
-- **fastembed 0.2.7 → 0.9.1:** ✅ done in Slice 4a (dense vectors bit-identical, query-path peak 354 MB with `Qdrant/bm25`; commit e1c5358). Was deferred to Slice 4, not a Slice 0 chore. Slice 4 must (i) bump `fastembed==0.9.1` (needs Python ≥3.10; `.venv` is 3.11.9), (ii) verify `BAAI/bge-small-en-v1.5` dense-output parity against the current 0.2.7 index (same vectors, or re-index justification), and (iii) confirm peak RSS stays under the 1,500 MB deployment constraint.
+- **fastembed 0.2.7 → 0.9.1:** ✅ done in Slice 4a (dense vectors bit-identical, query-path peak 354 MB with `Qdrant/bm25`; commit d2977e6). Was deferred to Slice 4, not a Slice 0 chore. Slice 4 must (i) bump `fastembed==0.9.1` (needs Python ≥3.10; `.venv` is 3.11.9), (ii) verify `BAAI/bge-small-en-v1.5` dense-output parity against the current 0.2.7 index (same vectors, or re-index justification), and (iii) confirm peak RSS stays under the 1,500 MB deployment constraint.
 - **Test deps:** `pytest` stays in `requirements.txt` (dev section); `api/requirements.txt` remains prod-only. No `ruff`/lint tooling for now — pytest only.
 
 ## Resolved in Slice 0
@@ -118,7 +118,7 @@ Used by: Slice 1 (a) `exp_base_*` ingest, Slice 2a golden set, Slice 3 extractio
 
 ## Next step
 - Prompt-injection safeguards slice (D-070) done (hardened prompt + `<rhp_context>`/`<user_query>` delimiters, `/chat` bounds & role validation, runtime phrase-leak output guard, 23 tests in `tests/test_prompt_injection.py`; targeted 34/34 passed, full suite 424 passed with network/model tests blocked offline).
-- Next: 7b-2: read-only Qdrant capacity check, then `scripts/reindex_v2.py --apply` for the 10 registry IPOs (dry run lists 10 to index), then local smoke questions on `v2_*`. Remove `GROQ_API_KEY` from Azure App Settings during 7b-3 (the API no longer uses it). Slice 7b-1 done 2026-12-12 (commit 6ede6f1). Pending: R-014 on the hold-out file after the key reset.
+- Next: 7b-2: read-only Qdrant capacity check, then `scripts/reindex_v2.py --apply` for the 10 registry IPOs (dry run lists 10 to index), then local smoke questions on `v2_*`. Remove `GROQ_API_KEY` from Azure App Settings during 7b-3 (the API no longer uses it). Slice 7b-1 done 2026-12-12 (commit 0c9e40c). Pending: R-014 on the hold-out file after the key reset.
 - Then: Slice 7c (dry-run and cleanup). Run 9/9b leaves 7 wrong: CRYSTALCP-05/-09, HGSINDIALT-04/-11/-15, MAHACOAL-02/-15 (D-047).
 - Slice 6j spike done (D-025): the Run 5 misreads come from ingest, not the table engine — the Pass 2 page check skips ~70% of table pages (all 15 KPI target pages), HGS p119 is dropped as a skip page, `_repair_table` crashes are swallowed. Human-labelled page benchmark in `spikes/table_gt/` (uncommitted); spike script `spikes/borderless_tables.py` (uncommitted).
 - Manual judge pass on all 80 Run 5 answers: **done** — `manual_judge` row in RESULTS.md filled (35/77 = 0.4545; 3 MAHACOAL transport errors excluded from the 77 scorable items). Qualitative 11/19 = 0.5789, unanswerable 10/10 = 1.0000, numeric 14/48 = 0.2917.
@@ -126,11 +126,11 @@ Used by: Slice 1 (a) `exp_base_*` ingest, Slice 2a golden set, Slice 3 extractio
 - GPU embedding follow-up (characterised, parked): see below.
 
 ## Current slice
-Slice 4 (d) — 4a: fastembed 0.9.1 (dense vectors bit-identical, peak 354 MB). 4b: hybrid in `api/retrieval.py` + `INDEX_MODE` ingest, `exp_hyb_*` built from `exp_hdr_` chunks, retry-safe `uuid5` point ids, 3-way step 2 check 15 -> 24/51. Run 2/2b: 47/80 each, +15.1 pp vs Run 6/6b on 76 common items, p95 lower, unanswerable 10/10 -> keep. See RESULTS.md "Slice 4a", "Slice 4b", "Run 2 / 2b". Commits e1c5358, 688d242, 36f624e. Full suite 166/166.
+Slice 4 (d) — 4a: fastembed 0.9.1 (dense vectors bit-identical, peak 354 MB). 4b: hybrid in `api/retrieval.py` + `INDEX_MODE` ingest, `exp_hyb_*` built from `exp_hdr_` chunks, retry-safe `uuid5` point ids, 3-way step 2 check 15 -> 24/51. Run 2/2b: 47/80 each, +15.1 pp vs Run 6/6b on 76 common items, p95 lower, unanswerable 10/10 -> keep. See RESULTS.md "Slice 4a", "Slice 4b", "Run 2 / 2b". Commits d2977e6, 8d5b723, d682a74. Full suite 166/166.
 
 Previous: Slice 6k (small, D-031..D-033) — `_repair_table` borrows headers 1-2 grid columns away and spans top-row group headers, folds serial columns into row labels, no money unit on %/EPS/per-share values; ingested `exp_hdr_*`; step 1 readable 41 -> 42; Run 7 skipped. See RESULTS.md "Slice 6k (small)". Full suite 147/147.
 
-Previous: Slice 6j — ingest fixes, page standard (D-026), three-step check (D-027), Run 6/6b kept (D-029); see RESULTS.md "Run 6 / 6b". Commits bb724c1 (step 1), 4dcca79 (step 2), plus the step 3 commit. Full suite 139/139.
+Previous: Slice 6j — ingest fixes, page standard (D-026), three-step check (D-027), Run 6/6b kept (D-029); see RESULTS.md "Run 6 / 6b". Commits 4410a71 (step 1), 77ce0c0 (step 2), plus the step 3 commit. Full suite 139/139.
 
 Previous: Slice 6i — evaluator fixes (D-021): `numeric_match_py` compares percentages at the answer's precision (never against plain amounts), ties the figure to the asked year (nearest label in row/sentence, heading above, or single distinct figure), matches `Nil`, ignores parenthetical working; `run_eval.py` passes the question and stores per-item `manual_judge` + aggregate; new `eval/apply_manual_judge.py`. Fixed evaluator agrees 51/51 with Run 4 hand verdicts (old 47/51). Baseline artifact unchanged (34/80); see open questions. Full suite 109/109.
 
