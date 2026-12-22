@@ -706,6 +706,30 @@ reading; the rerank p95 miss (~190 ms on a quiet dev PC) is accepted. Azure CPU
 latency and the FlashRank model cache at cold start NEED VERIFICATION before the
 Slice 7b cutover. `ENABLE_RERANKER` unset = on for hybrid, off for dense; D-042 final.
 
+## Run 10 — D-070 prompt check on the Run 9 setup (2026-12-22)
+
+Question: does the prompt-injection prompt (D-070) hurt normal answers? Same setup as
+Run 9b (`rerank12`, `exp_hyb_`, `gemini-3.5-flash-lite`, 80 tuning items, 0 errors), one
+pass. Run file: `eval/runs/rerank12-d070-20261222.json`. Manual verdicts drafted by
+Claude, **not yet checked by the user**.
+
+| Metric | Run 9b (old prompt) | Run 10 (D-070 prompt) |
+|---|---|---|
+| manual_judge | 73/80 (91.25%) | **72/80 (90.00%)** |
+| numeric | 45/51 | 44/51 |
+| qualitative | 18/19 | 18/19 |
+| unanswerable | 10/10 | 10/10 |
+| Step 2 retrieved (51) | 43 | 43 |
+
+- The 7 Run 9b failures still fail. One new failure, BLSPOLY-16: right inputs, CAGR
+  worked out as 8.64% instead of 8.59%. -1 item is inside the +/-1 noise band (D-029).
+- No new refusals, and the D-070 output filter blocks none of the 80 answers.
+- HGSINDIALT-04 is wrong in both, but now gives EBITDA (157.82 lakhs) as the profit
+  instead of saying the profit is not there.
+- Run as two parallel halves, so latency is not comparable. Not tested: follow-up
+  questions (every item has an empty chat history), prod's `gemini-3.1-flash-lite`,
+  and real injection attacks.
+
 ## Reproduce
 
 ```bash
