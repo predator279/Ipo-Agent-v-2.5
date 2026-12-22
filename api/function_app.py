@@ -87,6 +87,7 @@ MAX_IPO_NAME_CHARS = 200
 MAX_MESSAGE_CHARS = 2000
 MAX_HISTORY_MESSAGES = 20
 MAX_HISTORY_CHARS = 2000
+SHORTENED_MARK = " [...]"
 ALLOWED_ROLES = {"user", "assistant"}
 
 SAFE_REFUSAL = (
@@ -124,6 +125,15 @@ def _sanitize_output(answer: str) -> str:
     return answer
 
 
+def _shorten(content: str) -> str:
+    """Cut an over-long history message at a word break, so no figure is half-cut (D-071)."""
+    if len(content) <= MAX_HISTORY_CHARS:
+        return content
+    # the extra character shows whether the last word is complete
+    head = content[:MAX_HISTORY_CHARS - len(SHORTENED_MARK) + 1]
+    return (head.rsplit(None, 1) or [""])[0][:MAX_HISTORY_CHARS - len(SHORTENED_MARK)] + SHORTENED_MARK
+
+
 def _validate_chat_payload(req_body):
     """Validate and normalize /chat payload (D-070). Returns (ipo_name, message, history, error)."""
     if not isinstance(req_body, dict):
@@ -145,8 +155,8 @@ def _validate_chat_payload(req_body):
 
     if not isinstance(history_data, list):
         return None, None, None, "chat_history must be a list"
-    if len(history_data) > MAX_HISTORY_MESSAGES:
-        return None, None, None, f"chat_history exceeds {MAX_HISTORY_MESSAGES} messages"
+    # The website sends the whole chat: keep the latest messages (D-071).
+    history_data = history_data[-MAX_HISTORY_MESSAGES:]
 
     normalized_history = []
     for item in history_data:
@@ -158,9 +168,7 @@ def _validate_chat_payload(req_body):
             return None, None, None, "chat_history role must be 'user' or 'assistant'"
         if not isinstance(content, str):
             return None, None, None, "chat_history content must be a string"
-        if len(content) > MAX_HISTORY_CHARS:
-            return None, None, None, f"chat_history content exceeds {MAX_HISTORY_CHARS} characters"
-        normalized_history.append((role, content))
+        normalized_history.append((role, _shorten(content)))
 
     return ipo_name.strip(), message, normalized_history, None
 

@@ -125,3 +125,9 @@ D-069 | The financials stage turns accountants' brackets into a minus sign after
   - **Alternatives:** Regex pre-blocker (deferred to avoid false positives on legitimate IPO questions); ML/LLM-as-judge classifier (dropped for latency and 1,500 MB Azure RAM budget).
   - **Status:** Final.
   - **Revisit trigger:** If Hinglish or paraphrased attacks bypass the hardened prompt.
+
+- **D-071 (2026-12-22):** Long chats are trimmed, not rejected (changes D-070's history bounds) — `/chat` keeps the latest 20 history messages (10 questions and answers) and shortens each one over 2,000 characters at a word break, marked ` [...]`. Wrong roles and formats are still rejected.
+  - **Why:** User decision 2026-12-22: "fix the chat history thing". The website sends the whole chat every time, so from question 12 on, or after one answer over 2,000 characters, every message failed with a 400.
+  - **Alternatives:** Compaction (an LLM summary of older messages: an extra call, and it can distort figures); trimming in the website (needs a frontend deploy, and the API must still guard itself).
+  - **Status:** Final.
+  - **Revisit trigger:** Users refer back to something said more than 10 questions earlier.
